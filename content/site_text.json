@@ -3164,28 +3164,44 @@
   "text": "What the AIC verdicts mean"
  },
  {
-  "id": "26225cd4e7",
+  "id": "a02364bbf9",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "List item",
-  "text": "<span class=\"score good\">under 2 points</span>too close to call"
+  "text": "<span class=\"score best\">Lowest</span>best supported on that galaxy"
  },
  {
-  "id": "70fcea04fe",
+  "id": "8061e0b419",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "List item",
-  "text": "<span class=\"score ok\">2 to 10</span>behind"
+  "text": "<span class=\"score good\">under +2</span>too close to call"
  },
  {
-  "id": "303101d7f2",
+  "id": "6828d5e2e1",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "List item",
-  "text": "<span class=\"score poor\">over 10</span>far behind"
+  "text": "<span class=\"score ok\">+2 to +10</span>behind"
+ },
+ {
+  "id": "d92e6e021f",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "List item",
+  "text": "<span class=\"score poor\">over +10</span>far behind"
+ },
+ {
+  "id": "8255ead3ca",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "Colours compare the ideas on the same galaxy, not how close each fit is: a model can be the lowest and still only a rough fit (see At a glance)."
  },
  {
   "id": "94363b0c50",
@@ -5290,12 +5306,12 @@
   "text": "Automatic: lowered to keep the 3D view smooth."
  },
  {
-  "id": "13f3b43809",
+  "id": "8dbc85a702",
   "kind": "js",
   "page": "messages",
   "section": "Aic tie gap",
   "label": "Message",
-  "text": "Too close to call"
+  "text": "too close to call"
  },
  {
   "id": "25a039ea49",

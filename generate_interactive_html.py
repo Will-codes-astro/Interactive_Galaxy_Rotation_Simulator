@@ -1359,6 +1359,9 @@ HTML_TEMPLATE = r"""<!doctype html>
     .glance-note { margin:6px 0 0; color:var(--muted); font-size:12px; } .glance-note sup { color:#ffc48a; }
     .aic-intro { max-width:88ch; margin:8px 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
     .aic-table td small { display:block; margin-top:4px; color:var(--muted); font-size:11.5px; }
+    .aic-sum { display:block; margin-bottom:6px; color:var(--ink-2); font:400 12.5px var(--f-mono); font-variant-numeric:tabular-nums; }
+    .aic-sum b { color:var(--ink); font-size:15px; font-weight:600; }
+    .score.best { border-color:var(--accent); color:var(--accent); }
     /* Scorecard chart: χ²ᵣ on a log scale, one row per galaxy, one lane per model (renderScoreChart). On arrival the
        halo and MOND dots slide in from where visible matter alone sits (visual only). */
     .score-chart { margin:6px 0 22px; }
@@ -2364,7 +2367,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       <p class="glance-note"><sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores).</p>
       <p class="score-notes-title" id="aicVerdict">Which idea does the evidence favour?</p>
       <p class="aic-intro">Tuning more values almost always gets a model closer to the data, so a closer fit alone doesn’t prove an idea is better. AIC (the Akaike information criterion; Akaike 1974) charges for that: it takes each model’s total miss, χ², and adds 2 penalty points for every value tuned to the galaxy. The lowest total is the best-supported idea.</p>
-      <ul class="score-legend" aria-label="What the AIC verdicts mean"><li><span class="score good">under 2 points</span>too close to call</li><li><span class="score ok">2 to 10</span>behind</li><li><span class="score poor">over 10</span>far behind</li></ul>
+      <ul class="score-legend" aria-label="What the AIC verdicts mean"><li><span class="score best">Lowest</span>best supported on that galaxy</li><li><span class="score good">under +2</span>too close to call</li><li><span class="score ok">+2 to +10</span>behind</li><li><span class="score poor">over +10</span>far behind</li></ul>
+      <p class="glance-note">Colours compare the ideas on the same galaxy, not how close each fit is: a model can be the lowest and still only a rough fit (see At a glance).</p>
       <div class="score-scroll" tabindex="0" role="region" aria-label="AIC verdicts">
         <table class="score-table glance-table aic-table" id="aicTable">
           <thead><tr><th scope="col">Galaxy</th><th scope="col">Visible matter only<small>nothing tuned</small></th><th scope="col">Dark matter halo (NFW)<small>whichever of its two fits AIC prefers</small></th><th scope="col">MOND<small>whichever of its two fits AIC prefers</small></th></tr></thead>
@@ -4536,7 +4540,7 @@ __GALAXIES_JS__
     // follow Burnham & Anderson (2004): under 2 too close to call, over 10 strong evidence against the trailing model.
     const AIC_TIE_GAP=2,AIC_STRONG_GAP=10;
     const aicOf=(chi,k)=>chi+2*k;
-    const aicVerdict=gap=>gap===0?{cls:'good',word:'Best supported'}:gap<AIC_TIE_GAP?{cls:'good',word:'Too close to call'}:gap<AIC_STRONG_GAP?{cls:'ok',word:'Behind'}:{cls:'poor',word:'Far behind'};
+    const aicVerdict=gap=>gap===0?{cls:'best',word:'Lowest'}:gap<AIC_TIE_GAP?{cls:'good',word:'too close to call'}:gap<AIC_STRONG_GAP?{cls:'ok',word:'behind'}:{cls:'poor',word:'far behind'};
     let shownRedChi=Infinity;  // the reduced χ² on the fit badge now (the tutorial's fitting goal reads it)
     let shownModelKms=null;    // the model speeds behind it, one per measured point
     // Names the model and fit the badge is scoring, so like-for-like pairs are easy to spot.
@@ -5692,10 +5696,12 @@ __GALAXIES_JS__
         return{idea,label,...options.reduce((a,b)=>b.aic<a.aic?b:a)};
       });
       const lowest=Math.min(...ideas.map(i=>i.aic));
+      const num=v=>v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB');
       const cells=ideas.map(({label,model,aic})=>{
         const gap=aic-lowest,v=aicVerdict(gap),k=score.k[model];
-        const gapText=gap===0?'lowest AIC':`${gap<100?gap.toFixed(1):Math.round(gap).toLocaleString('en-GB')} points behind`;
-        return `<td data-label="${label}"><span class="score ${v.cls}" title="AIC = χ² ${score.chi[model].toFixed(1)} + 2 × ${k} tuned = ${aic.toFixed(1)}">${v.word}</span><small>${gapText}${AIC_VERSION[model]?` · ${AIC_VERSION[model]}, ${k} tuned`:''}</small></td>`;
+        const verdict=gap===0?v.word:`+${num(gap)} · ${v.word}`;
+        // The sum itself (miss + penalty = AIC), then how far behind the galaxy's lowest, then which fit was used.
+        return `<td data-label="${label}"><span class="aic-sum"><span title="Total miss, in error bars squared">χ² ${num(score.chi[model])}</span> + <span title="2 points for each of ${k} values tuned">${2*k} penalty</span> = <b>${num(aic)}</b></span><span class="score ${v.cls}">${verdict}</span>${AIC_VERSION[model]?`<small>${AIC_VERSION[model]}, ${k} tuned</small>`:''}</td>`;
       }).join('');
       return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th>${cells}</tr>`;
     }
