@@ -598,7 +598,11 @@ where visible matter alone sits (visual only; instant with Reduce motion or lite
 1k and 10k. Then an "At a glance" table, one row per galaxy, giving the verdict
 word for visible matter only and, for NFW and MOND, standard values → best
 realistic fit (a † marks a best fit that needed a value at a realistic limit; the
-galaxy name opens it in the simulator). Under it, "Full scores, error bars and tuned
+galaxy name opens it in the simulator). Then "Which idea does the evidence favour?" (`#aicVerdict`, 3 Dec 2026,
+Will's decision): a short intro, a legend (under 2 points too close to call, 2 to 10 behind, over 10 far behind)
+and a table (`aicRowHtml`), one row per galaxy, giving each idea's AIC verdict word, its gap from the galaxy's
+lowest AIC, which of its fits AIC preferred and how many values it tuned (AIC = χ² + 2k in the tooltip). The
+"How AIC works" fold explains the penalty, the gap and its limits (PHYSICS.md, Model comparison: AIC). Under it, "Full scores, error bars and tuned
 values" (closed by default) opens the full table, scoring every preset galaxy in two column groups.
 "Standard values": visible matter only, the NFW halo fit (halo only) and MOND
 at the default a₀. "Best realistic fits": the NFW and MOND best fits. The halo

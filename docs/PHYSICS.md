@@ -279,6 +279,21 @@ while they are applied.
 
 This is calculated only at measured SPARC radii and only for preset galaxies
 (`updateChi` for the fit badge, `scoreGalaxy` for the scorecard).
+
+### Model comparison: AIC
+
+AIC = χ² + 2k (Akaike 1974; the Gaussian-likelihood form, dropping a constant
+that is the same for every model on a galaxy), with the same χ² and k as above.
+The Scorecard's "Which idea does the evidence favour?" table (`aicOf`,
+`aicRowHtml`; Will's decision, 3 Dec 2026, in answer to open question 9) takes,
+for each idea, the lower AIC of its standard values and best realistic fit, and
+shows each idea's gap ΔAIC from the galaxy's lowest. Gap words (`aicVerdict`):
+under 2 too close to call, 2 to 10 behind, over 10 far behind, following
+Burnham & Anderson (2004). χ²ᵣ is still the "how close" score everywhere else.
+AIC assumes the error bars are right and Gaussian and that each tuned value is
+free; a value stopped at a realistic limit is not fully free, and with tens of
+points per galaxy the small-sample AICc (+2k(k+1)/(N−k−1)) would penalise each
+value more. Plain AIC was Will's choice; AICc is open question 11.
 `analysis/baryonic_baseline.py` also uses dof = N for its baryonic-only model.
 
 **Fit verdict**: the words "Close fit" (χ²_ν < 2), "Rough fit" (2–10) and "Poor
@@ -396,8 +411,9 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    only defined for linear models, and that its value is itself noisy for small
    data sets. NFW and MOND are both non-linear and each galaxy has tens of
    points, so small differences (NGC 3198 NFW: 1.40 standard vs 1.47 best fit)
-   cannot pick a winner alone. The site still shows χ²_ν; an information
-   criterion (AIC/BIC) was considered and not added.
+   cannot pick a winner alone. The site still shows χ²_ν; on 3 Dec 2026 Will
+   added AIC to the Scorecard for choosing between models (Model comparison:
+   AIC). BIC was not added.
 10. **Limits that bind across all of SPARC (found 3 Dec 2026, for Will to decide).**
    Scoring all 175 galaxies (`analysis/fit_all_sparc.py`) shows how often the limits,
    not the data, stop a fit: MOND's a₀ sits at an end of 1.16–1.24 in 166 of 175 best
@@ -407,3 +423,8 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    (concentration in 39). The slider ranges were chosen for the four presets; small
    dwarfs may want r_s < 5 kpc. Widening them for the all-galaxy fits only, or using
    Gaussian priors as Li et al. (2018) do, would change the scores, so it is Will's call.
+11. **AIC or AICc (3 Dec 2026, for Will to decide).** The Scorecard uses plain
+   AIC = χ² + 2k. With tens of points per galaxy and k up to 6, Burnham &
+   Anderson (2004) recommend the small-sample AICc, which adds 2k(k+1)/(N−k−1)
+   and so charges the best fits more. Switching would change the AIC gaps, not
+   χ²ᵣ.

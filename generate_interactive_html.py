@@ -1357,6 +1357,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .glance-arrow { color:var(--muted); }
     .glance-table .score { min-width:54px; }
     .glance-note { margin:6px 0 0; color:var(--muted); font-size:12px; } .glance-note sup { color:#ffc48a; }
+    .aic-intro { max-width:88ch; margin:8px 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
+    .aic-table td small { display:block; margin-top:4px; color:var(--muted); font-size:11.5px; }
     /* Scorecard chart: χ²ᵣ on a log scale, one row per galaxy, one lane per model (renderScoreChart). On arrival the
        halo and MOND dots slide in from where visible matter alone sits (visual only). */
     .score-chart { margin:6px 0 22px; }
@@ -2360,6 +2362,21 @@ HTML_TEMPLATE = r"""<!doctype html>
         </table>
       </div>
       <p class="glance-note"><sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores).</p>
+      <p class="score-notes-title" id="aicVerdict">Which idea does the evidence favour?</p>
+      <p class="aic-intro">Tuning more values almost always gets a model closer to the data, so a closer fit alone doesn’t prove an idea is better. AIC (the Akaike information criterion; Akaike 1974) charges for that: it takes each model’s total miss, χ², and adds 2 penalty points for every value tuned to the galaxy. The lowest total is the best-supported idea.</p>
+      <ul class="score-legend" aria-label="What the AIC verdicts mean"><li><span class="score good">under 2 points</span>too close to call</li><li><span class="score ok">2 to 10</span>behind</li><li><span class="score poor">over 10</span>far behind</li></ul>
+      <div class="score-scroll" tabindex="0" role="region" aria-label="AIC verdicts">
+        <table class="score-table glance-table aic-table" id="aicTable">
+          <thead><tr><th scope="col">Galaxy</th><th scope="col">Visible matter only<small>nothing tuned</small></th><th scope="col">Dark matter halo (NFW)<small>whichever of its two fits AIC prefers</small></th><th scope="col">MOND<small>whichever of its two fits AIC prefers</small></th></tr></thead>
+          <tbody id="aicBody"><tr><td colspan="4">Calculating the scores…</td></tr></tbody>
+        </table>
+      </div>
+      <details class="fold" id="aicFold"><summary>How AIC works</summary><div class="fold-body">
+        <p><b>A handicap for extra values:</b> AIC = χ² + 2 × (values tuned). Tuning one more value only helps a model if it cuts the miss by more than 2 points. For each idea, the table uses whichever is lower: its standard values or its best realistic fit. So AIC also says whether the best fit’s extra values were worth it.</p>
+        <p><b>Only the gap matters:</b> compare models on the same galaxy, never across galaxies. A model 10 points behind is about 150 times less likely to be the better description of that galaxy’s speeds. Under 2 points, the data can’t separate them (Burnham &amp; Anderson 2004).</p>
+        <p><b>Why not just χ²<sub>r</sub>?</b> Reduced χ² says how close a fit is, but it is only well defined for the simplest kind of model and is noisy with tens of points (Andrae, Schulze-Hartung &amp; Melchior 2010). AIC is a standard way to choose between models that tune different numbers of values.</p>
+        <p><b>Its limits:</b> AIC trusts the error bars, and a value stopped at a realistic limit wasn’t fully free. With tens of points per galaxy, a small-sample version (AICc) would charge a little more for each value.</p>
+      </div></details>
       <details class="score-details" id="scoreDetails">
       <summary>Full scores, error bars and tuned values</summary>
       <div class="score-scroll" tabindex="0" role="region" aria-label="Scorecard table">
@@ -2629,8 +2646,11 @@ HTML_TEMPLATE = r"""<!doctype html>
       <h3 id="refsTitle">Sources</h3>
       <p class="refs-intro">Every source cited on this site, in Harvard style. Links open in a new tab.</p>
       <ul>
+          <li>Akaike, H. (1974) ‘A new look at the statistical model identification’, <i>IEEE Transactions on Automatic Control</i>, 19(6), pp. 716–723. <a href="https://doi.org/10.1109/TAC.1974.1100705" target="_blank" rel="noopener">doi:10.1109/TAC.1974.1100705</a></li>
+          <li>Andrae, R., Schulze-Hartung, T. and Melchior, P. (2010) <i>Dos and don’ts of reduced chi-squared</i>. arXiv:1012.3754 [Preprint]. Available at: <a href="https://arxiv.org/abs/1012.3754" target="_blank" rel="noopener">https://arxiv.org/abs/1012.3754</a></li>
           <li>Avni, Y. (1976) ‘Energy spectra of X-ray clusters of galaxies’, <i>The Astrophysical Journal</i>, 210, pp. 642–646. <a href="https://doi.org/10.1086/154870" target="_blank" rel="noopener">doi:10.1086/154870</a></li>
           <li>Bertone, G. and Hooper, D. (2018) ‘History of dark matter’, <i>Reviews of Modern Physics</i>, 90(4), 045002. <a href="https://doi.org/10.1103/RevModPhys.90.045002" target="_blank" rel="noopener">doi:10.1103/RevModPhys.90.045002</a></li>
+          <li>Burnham, K.P. and Anderson, D.R. (2004) ‘Multimodel inference: understanding AIC and BIC in model selection’, <i>Sociological Methods &amp; Research</i>, 33(2), pp. 261–304. <a href="https://doi.org/10.1177/0049124104268644" target="_blank" rel="noopener">doi:10.1177/0049124104268644</a></li>
           <li>Clowe, D., Bradač, M., Gonzalez, A.H., Markevitch, M., Randall, S.W., Jones, C. and Zaritsky, D. (2006) ‘A direct empirical proof of the existence of dark matter’, <i>The Astrophysical Journal</i>, 648(2), pp. L109–L113. <a href="https://doi.org/10.1086/508162" target="_blank" rel="noopener">doi:10.1086/508162</a></li>
           <li>de Blok, W.J.G. (2010) ‘The core-cusp problem’, <i>Advances in Astronomy</i>, 2010, 789293. <a href="https://doi.org/10.1155/2010/789293" target="_blank" rel="noopener">doi:10.1155/2010/789293</a></li>
           <li>de Blok, W.J.G. and McGaugh, S.S. (1996) ‘Does low surface brightness mean low density?’, <i>The Astrophysical Journal</i>, 469(2), pp. L89–L92. <a href="https://doi.org/10.1086/310266" target="_blank" rel="noopener">doi:10.1086/310266</a></li>
@@ -4511,6 +4531,12 @@ __GALAXIES_JS__
     // Plain-language verdict for a reduced chi-squared. The cut-offs are this site's rule of thumb, not a published standard.
     const CLOSE_FIT_RED_CHI=2,ROUGH_FIT_RED_CHI=10;
     const fitVerdict=red=>red<CLOSE_FIT_RED_CHI?{cls:'good',word:'Close fit'}:red<ROUGH_FIT_RED_CHI?{cls:'ok',word:'Rough fit'}:{cls:'poor',word:'Poor fit'};
+    // Akaike information criterion (Akaike 1974). With Gaussian error bars AIC = χ² + 2k: the total miss plus 2 points
+    // for every value tuned. Only the gap between models scored on the same speeds means anything; the gap words
+    // follow Burnham & Anderson (2004): under 2 too close to call, over 10 strong evidence against the trailing model.
+    const AIC_TIE_GAP=2,AIC_STRONG_GAP=10;
+    const aicOf=(chi,k)=>chi+2*k;
+    const aicVerdict=gap=>gap===0?{cls:'good',word:'Best supported'}:gap<AIC_TIE_GAP?{cls:'good',word:'Too close to call'}:gap<AIC_STRONG_GAP?{cls:'ok',word:'Behind'}:{cls:'poor',word:'Far behind'};
     let shownRedChi=Infinity;  // the reduced χ² on the fit badge now (the tutorial's fitting goal reads it)
     let shownModelKms=null;    // the model speeds behind it, one per measured point
     // Names the model and fit the badge is scoring, so like-for-like pairs are easy to spot.
@@ -5655,12 +5681,31 @@ __GALAXIES_JS__
       const pair=(std,best,fit)=>`<span class="glance-pair">${pill(std)}<span class="glance-arrow" aria-label="then, with the best realistic fit,">→</span>${pill(best)}${limited(fit)}</span>`;
       return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th><td data-label="${SCORE_COLUMNS.visible}">${pill('visible')}</td><td data-label="Dark matter halo (NFW): standard → best fit">${pair('nfwStd','nfw',nfw)}</td><td data-label="MOND: standard → best fit">${pair('mond','mondBest',mond)}</td></tr>`;
     }
+    // Which idea does the evidence favour: each idea's lower AIC of its standard values and best realistic fit, so AIC
+    // also decides whether a best fit's extra tuned values earned their place, shown as the gap from the galaxy's lowest.
+    const AIC_IDEAS=[['visible','Visible matter only',['visible']],['nfw','Dark matter halo (NFW)',['nfwStd','nfw']],['mond','MOND',['mond','mondBest']]];
+    const AIC_VERSION={visible:'',nfwStd:'standard values',nfw:'best realistic fit',mond:'standard values',mondBest:'best realistic fit'};
+    function aicRowHtml(galaxy){
+      const score=scoreGalaxy(galaxy);
+      const ideas=AIC_IDEAS.map(([idea,label,models])=>{
+        const options=models.map(model=>({model,aic:aicOf(score.chi[model],score.k[model])}));
+        return{idea,label,...options.reduce((a,b)=>b.aic<a.aic?b:a)};
+      });
+      const lowest=Math.min(...ideas.map(i=>i.aic));
+      const cells=ideas.map(({label,model,aic})=>{
+        const gap=aic-lowest,v=aicVerdict(gap),k=score.k[model];
+        const gapText=gap===0?'lowest AIC':`${gap<100?gap.toFixed(1):Math.round(gap).toLocaleString('en-GB')} points behind`;
+        return `<td data-label="${label}"><span class="score ${v.cls}" title="AIC = χ² ${score.chi[model].toFixed(1)} + 2 × ${k} tuned = ${aic.toFixed(1)}">${v.word}</span><small>${gapText}${AIC_VERSION[model]?` · ${AIC_VERSION[model]}, ${k} tuned`:''}</small></td>`;
+      }).join('');
+      return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th>${cells}</tr>`;
+    }
     const scoreBody=document.getElementById('scoreBody');
     function renderScorecard(){
       const galaxies=Object.values(GALAXIES);
       document.getElementById('scoreCount').textContent=String(galaxies.length);
       scoreBody.innerHTML=galaxies.map(scoreRowHtml).join('');
       document.getElementById('glanceBody').innerHTML=galaxies.map(glanceRowHtml).join('');
+      document.getElementById('aicBody').innerHTML=galaxies.map(aicRowHtml).join('');
       renderScoreChart(galaxies);
     }
     /* The chart above the tables: every galaxy's χ²ᵣ on a log scale, one lane per model, standard values (filled dot)
