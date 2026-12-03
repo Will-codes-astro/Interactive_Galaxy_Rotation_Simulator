@@ -369,3 +369,12 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    edges; Li et al. (2018) use Gaussian priors, which would let a value move
    further at a cost in χ². A different FIT_LIMIT_SIGMA would change the
    scores, so it is Will's decision.
+9. **χ²_ν as the score (Will's decision, 3 Dec 2026: keep it, discuss it as a
+   limitation in the report).** Andrae, Schulze-Hartung & Melchior (2010,
+   arXiv:1012.3754, abstract; a preprint) argue that reduced χ² "must not be
+   used for nonlinear models at all", because the degrees of freedom N − k are
+   only defined for linear models, and that its value is itself noisy for small
+   data sets. NFW and MOND are both non-linear and each galaxy has tens of
+   points, so small differences (NGC 3198 NFW: 1.40 standard vs 1.47 best fit)
+   cannot pick a winner alone. The site still shows χ²_ν; an information
+   criterion (AIC/BIC) was considered and not added.
