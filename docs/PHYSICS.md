@@ -174,6 +174,26 @@ the range could reach further without that limit.
   exhaustive scan when one value is left free) found a fit within Δχ² inside and
   none outside, for all 54 ends.
 
+### Every SPARC galaxy (Scorecard, "Does it hold for all 175 SPARC galaxies?")
+
+Added 3 Dec 2026 at Will's request. `analysis/fit_all_sparc.py` runs the generator's own
+`fit_nfw`, `fit_mond` and `_chi_squared`, unchanged, on all 175 SPARC galaxies: visible
+matter only and plain MOND (k = 0), the standard-values halo fit (k = 2) and both best
+realistic fits (k as above). It changes no model, constant or limit, and the four presets
+come out with exactly the χ² the site shows (the generator checks this). χ²_ν is left out
+when N ≤ k (10 galaxies for the NFW best fit, 4 for MOND's). These galaxies are scored
+only; none is in the simulator or the 3D view.
+
+- **Summary statistic: the median** χ²_ν per model, with counts of close / rough / poor
+  (the site's own cut-offs). The mean is also recorded and quoted on the page: χ²_ν runs
+  from below 0.1 to over 1000, so a mean is set by the few worst galaxies (presentation choice).
+- **Groups** (presentation choices, not published classes): Hubble type T 0–3, 4–7, 8–11;
+  stellar mass 0.5 × L[3.6] (the profile card's rough estimate) cut at 0.5, 5 and 50 × 10⁹ M☉.
+- **Quality**: the summary is repeated without SPARC's 12 Q = 3 galaxies. McGaugh, Lelli &
+  Schombert (2016) also drop i < 30° for their 153-galaxy sample; that cut is not applied here.
+- Results (3 Dec 2026), median χ²_ν, all 175: visible 85.2, plain MOND 10.5, NFW standard
+  2.19, NFW best 1.59, MOND best 2.65. Close fits: 5, 20, 81, 93 (of 165), 70 (of 171).
+
 **Halo stability band**: in the sandbox, a warning shows when c is outside 3–25
 (`STABLE_CONCENTRATION`). This range is a rule of thumb, not a published cut.
 
@@ -378,3 +398,12 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    points, so small differences (NGC 3198 NFW: 1.40 standard vs 1.47 best fit)
    cannot pick a winner alone. The site still shows χ²_ν; an information
    criterion (AIC/BIC) was considered and not added.
+10. **Limits that bind across all of SPARC (found 3 Dec 2026, for Will to decide).**
+   Scoring all 175 galaxies (`analysis/fit_all_sparc.py`) shows how often the limits,
+   not the data, stop a fit: MOND's a₀ sits at an end of 1.16–1.24 in 166 of 175 best
+   fits, and 173 of 175 best fits of each model have some value at a limit. The halo
+   fits also keep the simulator's slider ranges (M₂₀₀ 10¹⁰–10¹³ M☉, r_s 5–60 kpc): in
+   the standard-values fit, M₂₀₀ stops at a limit in 21 galaxies and r_s in 19
+   (concentration in 39). The slider ranges were chosen for the four presets; small
+   dwarfs may want r_s < 5 kpc. Widening them for the all-galaxy fits only, or using
+   Gaussian priors as Li et al. (2018) do, would change the scores, so it is Will's call.

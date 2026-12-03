@@ -7,6 +7,7 @@ import csv
 import itertools
 import json
 import math
+import re
 from html import escape
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -23,6 +24,10 @@ GALAXIES_JS_PATH = BASE_DIR / "galaxies.js"
 GALAXY_IMAGE_DIR = BASE_DIR / "assets" / "galaxy_images"
 # 1-sigma ranges of the best fits' values, from analysis/fit_uncertainties.py (it takes minutes, so it is run separately).
 FIT_UNCERTAINTY_PATH = BASE_DIR / "results" / "fit_uncertainties.json"
+# Every SPARC galaxy scored with these same fits (analysis/fit_all_sparc.py): the Scorecard's all-galaxy panel.
+ALL_SPARC_FITS_PATH = BASE_DIR / "results" / "sparc_all_fits.json"
+ALL_SPARC_MODELS = ("visible", "nfw_standard", "mond_plain", "nfw", "mond")  # the order of each galaxy's scores on the page
+SPARC_NAME_SPACING = re.compile(r"^(NGC|UGCA|UGC|IC|DDO)0*(\d)")  # "UGC00128" -> "UGC 128" for display
 
 G_KPC_KMS2_PER_MSUN = 4.30091e-6
 H0_KMS_PER_KPC = 0.07
@@ -377,6 +382,26 @@ def with_uncertainties(sparc_id: str, fits: dict[str, dict[str, Any]]) -> dict[s
         fit.update(uncertainty=record["uncertainty"], uncertainty_cut=record["uncertainty_cut"],
                    uncertainty_halo_limit=record["uncertainty_halo_limit"], uncertainty_chi2_rise=record["chi2_rise"])
     return fits
+
+
+def all_sparc_scores(galaxies: list[dict[str, Any]]) -> dict[str, Any]:
+    """The Scorecard's all-SPARC panel from ALL_SPARC_FITS_PATH (made by analysis/fit_all_sparc.py with this file's own
+    fits). The file is only valid for the fits it was made with, so if it does not give the presets' own chi-squared the
+    build stops. Each galaxy is sent as [display name, SPARC id, chi2_r for each of ALL_SPARC_MODELS (null: N <= k)]."""
+    stored = json.loads(ALL_SPARC_FITS_PATH.read_text(encoding="utf-8"))
+    by_id = {g["name"].upper(): g for g in stored["galaxies"]}
+    for galaxy in galaxies:
+        for kind in ("nfw_standard", "nfw", "mond"):
+            if by_id[galaxy["id"].upper()]["scores"][kind]["chi2"] != galaxy["best_fit"][kind]["chi2"]:
+                raise RuntimeError(f"{ALL_SPARC_FITS_PATH.name} does not match the {galaxy['id']} {kind} fit: "
+                                   "run python analysis/fit_all_sparc.py, then this script again")
+    return {
+        "models": list(ALL_SPARC_MODELS),
+        "galaxies": [[SPARC_NAME_SPACING.sub(lambda m: f"{m[1]} {m[2]}", g["name"]), g["name"], [g["scores"][m]["chi2_r"] for m in ALL_SPARC_MODELS]]
+                     for g in stored["galaxies"]],
+        "low_quality": sum(g["quality"] == 3 for g in stored["galaxies"]),
+        "summary": stored["summary"],
+    }
 
 
 GALAXIES_JS_HEADER = """/*
@@ -1365,6 +1390,37 @@ HTML_TEMPLATE = r"""<!doctype html>
     .score-chart:not(.sc-shown) .sc-link { left:var(--x0); width:0; }
     :is(.calm, .lite) :is(.sc-pt, .sc-link) { transition:none; }
     .score-chart figcaption { margin:8px 0 0 100px; color:var(--muted); font-size:12px; }
+    /* Scorecard: every SPARC galaxy, numbers only ("Every SPARC galaxy" script block). Reuses the chart's bands, grid and ticks. */
+    .all-sparc { margin:28px 0 24px; padding-top:20px; border-top:1px solid var(--line); }
+    .all-sparc .as-intro { max-width:88ch; margin:0 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
+    .as-switch { display:inline-flex; padding:3px; border:1px solid var(--line-strong); border-radius:999px; background:rgba(12,19,34,.72); }
+    .as-switch button { padding:7px 14px; border:0; border-radius:999px; background:none; color:var(--muted); font:500 13px var(--f-ui); cursor:pointer; transition:color .15s,background .15s; }
+    .as-switch button:hover { color:var(--ink); }
+    .as-switch button[aria-pressed="true"] { color:var(--ink); background:rgba(138,180,248,.16); }
+    .as-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .as-lead { max-width:88ch; margin:12px 0 8px; color:var(--ink); font-size:14px; line-height:1.6; }
+    .sc-row.as-row { grid-template-columns:150px minmax(0,1fr); gap:2px 12px; }
+    .as-label { display:grid; gap:1px; color:var(--c); font-size:13px; line-height:1.35; } .as-label b { font-weight:600; }
+    .as-label span { color:var(--muted); font-size:12px; } .as-label strong { color:var(--ink); font:500 12.5px var(--f-mono); }
+    .as-row .sc-track { height:64px; }
+    .as-row.sc-head .sc-track, .as-row.sc-axis .sc-track { height:22px; }
+    .as-pt { position:absolute; z-index:1; top:var(--y); left:var(--x); width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:var(--c); opacity:.7; cursor:help; }
+    .as-pt.preset { z-index:2; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border:2px solid #fff; opacity:1; }
+    .as-pt:hover { z-index:3; opacity:1; box-shadow:0 0 0 3px rgba(255,255,255,.35); }
+    .as-median { position:absolute; z-index:2; top:3px; bottom:3px; left:var(--x); border-left:2px solid var(--ink); pointer-events:none; }
+    .as-counts { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0 12px; color:var(--muted); font-size:12px; }
+    .as-counts .score { min-width:0; padding:1px 8px; font-size:11.5px; }
+    .all-sparc .as-caption { margin:0 0 18px 162px; color:var(--muted); font-size:12px; }
+    .as-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 22px; }
+    .as-group-title { margin:0 0 4px; color:var(--ink); font-size:13px; font-weight:600; }
+    .score-table.as-table { min-width:0; }
+    .as-table th, .as-table td { padding:7px 10px; vertical-align:middle; }
+    .as-table .score { min-width:50px; }
+    .as-table tbody th { white-space:normal; }
+    .as-notes { display:grid; gap:6px; max-width:100ch; margin:16px 0 0; padding-left:18px; color:var(--ink-2); font-size:12.5px; line-height:1.6; }
+    .as-notes b { color:var(--ink); font-weight:600; }
+    @media (max-width:900px) { .as-groups { grid-template-columns:1fr; } }
+    @media (max-width:640px) { .sc-row.as-row { grid-template-columns:minmax(0,1fr); } .as-row.sc-head > span:first-child, .as-row.sc-axis > .sc-name { display:none; } .as-counts { grid-column:1; } .all-sparc .as-caption { margin-left:0; } }
     @media (max-width:640px) { .sc-row { grid-template-columns:64px minmax(0,1fr); gap:8px; } .score-chart figcaption { margin-left:0; } .sc-long { display:none; } .sc-short { display:inline; } }
     .score-details { margin-top:16px; }
     .score-details > summary { cursor:pointer; color:var(--accent); font-size:13px; font-weight:500; padding:6px 0; }
@@ -1449,6 +1505,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     body.sim-unavailable .page:not(.active) { height:auto; overflow:visible; visibility:visible; }
     body.sim-unavailable :is(.page[data-page="simulator"], .page[data-page="scorecard"] > :not(.wider-evidence), .page-next, .topnav a[href="#simulator"], .topnav a[href="#scorecard"]) { display:none; }
     .topnav a[aria-current="page"] { color:var(--ink); background:rgba(138,180,248,.16); }
+    .nav-beat { margin-left:5px; padding:1px 6px; border:1px solid rgba(233,200,138,.55); border-radius:999px; color:var(--gold); font:600 10.5px/1.3 var(--f-mono); vertical-align:1px; }
+    @media (max-width:640px) { .nav-beat { display:none; } }
     .page header { max-width:none; margin:0; padding:36px 0 4px; display:block; }
     /* Opening hero: the title beside a face-on galaxy turning at the default galaxy's real speeds (startHeroGalaxy). */
     .page header.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(44vw,540px)); align-items:center; gap:20px 56px; padding:20px 0 4px; }
@@ -1463,6 +1521,14 @@ HTML_TEMPLATE = r"""<!doctype html>
     .abstract a { color:var(--accent); text-underline-offset:3px; white-space:nowrap; }
     .abstract a::after { content:" →"; }
     @media (max-width:560px) { .abstract { grid-template-columns:1fr; } }
+    /* "Test yourself first": the before/after quiz's way in from the homepage. */
+    .quiz-first { max-width:620px; margin:18px 0 0; }
+    .quiz-first a { display:flex; align-items:center; gap:14px; padding:11px 10px 11px 14px; border:1px solid rgba(233,200,138,.35); border-radius:var(--r); background:linear-gradient(135deg,rgba(233,200,138,.08),rgba(138,180,248,.05)); color:var(--ink); text-decoration:none; transition:border-color .2s,background .2s; }
+    .quiz-first a:hover, .quiz-first a:focus-visible { border-color:rgba(233,200,138,.7); outline:none; }
+    .quiz-first-icon { display:grid; place-items:center; flex:none; width:30px; height:30px; border:1px solid rgba(233,200,138,.6); border-radius:50%; color:var(--gold); font:600 15px/1 var(--f-serif); }
+    .quiz-first b { display:block; font:600 14px/1.35 var(--f-ui); }
+    .quiz-first small { display:block; margin-top:2px; color:var(--ink-2); font-size:12.5px; line-height:1.45; }
+    .quiz-first .next-arrow { margin-left:auto; flex:none; }
     .step-tag { display:block; color:var(--accent); font:500 12px/1.6 var(--f-ui); }
     .hero-galaxy { display:flex; flex-direction:column; align-items:center; gap:12px; margin:0; }
     .hero-galaxy canvas { display:block; width:100%; aspect-ratio:1; }
@@ -1685,6 +1751,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .hero h1 .hl { background:linear-gradient(100deg,#a9c4ff 5%,#d4c6ff 50%,#f0cf91 95%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
     html:not(.calm):not(.lite) .hero h1 .w { animation:word-in 1.05s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(.12s + var(--i,0) * .075s); }
     html:not(.calm):not(.lite) .hero h1 .hl { animation:word-in 1.05s cubic-bezier(.16,1,.3,1) calc(.12s + var(--i,0) * .075s) both, hl-shift 9s ease-in-out 1.4s infinite alternate; }
+    html:not(.calm):not(.lite) .quiz-first { animation:rise .9s 1.07s cubic-bezier(.16,1,.3,1) both; }
     html:not(.calm):not(.lite) :is(.hero .eyebrow,.hero .lead,.abstract > div,.hero-switch,.hero-galaxy figcaption) { animation:rise .9s cubic-bezier(.16,1,.3,1) both; }
     html:not(.calm):not(.lite) .hero .eyebrow { animation-delay:.02s; }
     html:not(.calm):not(.lite) .hero .lead { animation-delay:.6s; }
@@ -1849,6 +1916,24 @@ HTML_TEMPLATE = r"""<!doctype html>
     .quiz-review a { color:var(--accent); font:500 12.5px/1.3 var(--f-ui); text-decoration:none; white-space:nowrap; }
     .quiz-review a:hover { text-decoration:underline; }
     /* A perfect score: sparks fly out from the ring once it has filled. Visual only. */
+    /* Before/after: the first try sets a score to beat (no answers shown); the next shows both scores. */
+    .quiz-to-beat { display:inline-flex; align-items:baseline; gap:10px; margin:0 0 12px; padding:6px 14px; border:1px solid rgba(233,200,138,.5); border-radius:999px; background:rgba(233,200,138,.07); }
+    .quiz-to-beat span { color:var(--gold); font:600 11px/1 var(--f-ui); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+    @media (max-width:640px) { .quiz-to-beat { flex-wrap:wrap; row-gap:4px; border-radius:14px; } }
+    .quiz-to-beat b { color:var(--ink); font:600 20px/1 var(--f-serif); font-variant-numeric:tabular-nums; }
+    .quiz-to-beat small { color:var(--muted); font-size:12px; }
+    .quiz-start-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .quiz-forget { margin:12px 0 0; } .quiz-forget button { padding:0; border:0; background:none; color:var(--muted); font:500 12px var(--f-ui); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .quiz-forget button:hover { color:var(--ink); }
+    .quiz-opt.is-picked { border-color:rgba(138,180,248,.85); background:rgba(138,180,248,.12); }
+    .quiz-opt.is-picked .quiz-letter { border-color:var(--accent); background:var(--accent); color:#071022; }
+    .quiz-progress li.done { background:rgba(138,180,248,.55); }
+    .qr-before { fill:none; stroke:rgba(233,200,138,.55); stroke-width:4; stroke-linecap:round; stroke-dasharray:282.7; stroke-dashoffset:282.7; }
+    .quiz-compare { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:2px 0 8px !important; color:var(--ink-2); font-size:14px; }
+    .quiz-compare b { color:var(--ink); font:600 18px var(--f-serif); font-variant-numeric:tabular-nums; }
+    .quiz-compare .was b { color:var(--gold); }
+    .quiz-delta { padding:2px 9px; border-radius:999px; font:600 12.5px var(--f-mono); }
+    .quiz-delta.up { background:rgba(111,211,160,.15); color:#8fe3b8; } .quiz-delta.same { background:rgba(148,170,200,.14); color:var(--ink-2); } .quiz-delta.down { background:rgba(240,138,138,.14); color:#f5a3a3; }
     .quiz-sparks i { position:absolute; left:calc(50% - 3px); top:calc(50% - 3px); width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold); opacity:0; }
     @keyframes quiz-spark { from { opacity:1; transform:rotate(var(--a)) translateX(60px) scale(1); } to { opacity:0; transform:rotate(var(--a)) translateX(112px) scale(.3); } }
     html:not(.calm):not(.lite) .quiz-results.perfect .quiz-sparks i { animation:quiz-spark 1.1s 1s cubic-bezier(.16,1,.3,1) both; }
@@ -1894,7 +1979,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 <body>
   <nav class="topbar" aria-label="Page sections">
     <a class="brand" href="#puzzle"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b39ae8"/><stop offset="1" stop-color="#f2c879"/></linearGradient></defs><path class="mk-exp" d="M4 27C6.5 14 9 10.5 12 10.5S20 15 29 19.5" fill="none" stroke="#5fd0e0" stroke-width="1.6" stroke-dasharray="2.2 2" stroke-linecap="round" opacity=".75"/><path class="mk-obs" d="M4 27C6.5 14 9 10 12 9.5S20 9 29 9" pathLength="1" fill="none" stroke="url(#markGrad)" stroke-width="2.4" stroke-linecap="round"/><circle class="mk-pt" cx="16.5" cy="9.15" r="1.5" fill="#f4f7fb"/><circle class="mk-pt" cx="22" cy="9.05" r="1.5" fill="#f4f7fb" style="--d:1"/><circle class="mk-pt" cx="27.5" cy="9" r="1.5" fill="#f4f7fb" style="--d:2"/></svg><span>Simulating the Invisible</span></a>
-    <div class="topnav"><span class="nav-ink" aria-hidden="true"></span><a href="#puzzle" aria-current="page">Home</a><a href="#background"><span class="nav-long">The two ideas</span><span class="nav-short">Ideas</span></a><a href="#simulator">Simulator</a><a href="#scorecard">Scorecard</a><a href="#quiz">Quiz</a><a href="#method">Method<span class="nav-long"> &amp; sources</span></a></div>
+    <div class="topnav"><span class="nav-ink" aria-hidden="true"></span><a href="#puzzle" aria-current="page">Home</a><a href="#background"><span class="nav-long">The two ideas</span><span class="nav-short">Ideas</span></a><a href="#simulator">Simulator</a><a href="#scorecard">Scorecard</a><a href="#quiz">Quiz<span class="nav-beat" id="navBeat" title="Your score to beat" hidden></span></a><a href="#method">Method<span class="nav-long"> &amp; sources</span></a></div>
     <div class="settings">
       <button class="settings-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings" tabindex="-1" hidden>
@@ -1918,7 +2003,8 @@ HTML_TEMPLATE = r"""<!doctype html>
         <div><dt>Data</dt><dd>Measured orbit speeds of __GALAXY_NAMES__ (SPARC; Lelli, McGaugh &amp; Schombert 2016).</dd></div>
         <div><dt>Models</dt><dd>An NFW dark matter halo (Navarro, Frenk &amp; White 1996) and MOND (Milgrom 1983).</dd></div>
         <div><dt>Test</dt><dd>Reduced χ² (χ²<sub>r</sub>): roughly the squared miss per measured speed, in error bars. About 1 is as close as the data allow. <a href="#scorecard">See the scores</a></dd></div>
-      </dl></div>
+      </dl>
+      <p class="quiz-first"><a href="#quiz" id="quizFirstLink"><span class="quiz-first-icon" aria-hidden="true">?</span><span><b id="quizFirstTitle">Test yourself first</b><small id="quizFirstText">Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned.</small></span><span class="next-arrow" aria-hidden="true">→</span></a></p></div>
     <figure class="hero-galaxy">
       <canvas id="heroGalaxy" role="img" aria-label="__DEFAULT_GALAXY_NAME__ seen face-on, turning at its measured speeds"></canvas>
       <div class="hero-switch" role="group" aria-label="Speeds to show">
@@ -2289,6 +2375,19 @@ HTML_TEMPLATE = r"""<!doctype html>
         <p><b>Limits:</b> a range never goes past a realistic limit, so it can be one-sided. Ending at a limit means the data alone would allow more.</p>
       </div></details>
       </details>
+      <div class="all-sparc" id="allGalaxies">
+        <p class="score-notes-title">Does it hold for all 175 SPARC galaxies?</p>
+        <p class="as-intro">The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies, which are ringed in white.</p>
+        <div class="as-switch" role="group" aria-label="Values the models use"><button type="button" data-set="standard" aria-pressed="true">Standard values</button><button type="button" data-set="best" aria-pressed="false">Best realistic fits</button></div>
+        <p class="as-lead" id="allLead" aria-live="polite"></p>
+        <div class="as-plot" id="allRows" role="group" aria-label="Scores for every SPARC galaxy"></div>
+        <p class="as-caption">Each dot is one galaxy’s χ²<sub>r</sub>, on the same log scale as the chart above; the white line is the median, the middle galaxy. Point at a dot to see which galaxy it is.</p>
+        <div class="as-groups">
+          <div><p class="as-group-title">Median χ²<sub>r</sub> by galaxy type</p><div class="score-scroll"><table class="score-table as-table" id="allByType"></table></div></div>
+          <div><p class="as-group-title">Median χ²<sub>r</sub> by size (mass of stars)</p><div class="score-scroll"><table class="score-table as-table" id="allBySize"></table></div></div>
+        </div>
+        <ul class="as-notes" id="allNotes"></ul>
+      </div>
       <p class="score-notes-title" id="scoreNotes">Before drawing conclusions</p>
       <ul class="score-notes">
         <li><b>A fair test</b>Every model starts from the same stars and gas, with SPARC’s mass-to-light ratio, distance and tilt. Best realistic fits let each model adjust those, and the score counts every value tuned, so extra freedom costs something.</li>
@@ -2296,7 +2395,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <li><b>MOND’s constant</b>Best fits may nudge a<sub>0</sub> between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). MOND says a<sub>0</sub> is universal (Milgrom 1983), so galaxies needing clearly different values would be a warning sign.</li>
         <li><b>Why MOND scores badly here</b>Plain MOND tunes nothing, and some error bars are tiny (under 1 km/s across much of UGC 128), so a small steady miss adds up. With softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC’s 175 galaxies. A poor score here reflects these galaxies and limits, not a verdict on MOND.</li>
         <li><b>What the error bars cover</b>Only each speed’s own uncertainty. A wrong distance or tilt shifts the whole curve at once, so the best fits vary those separately.</li>
-        <li><b>A small sample</b><span id="scoreCount">A few</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016): enough to show the method, not to pick a winner.</li>
+        <li><b>A small sample</b><span id="scoreCount">A few</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016): enough to show the method, not to pick a winner. <a href="#allGalaxies">All 175, scored the same way</a></li>
       </ul>
     </section>
     <section class="learn wider-evidence" aria-label="The wider evidence">
@@ -2328,9 +2427,12 @@ HTML_TEMPLATE = r"""<!doctype html>
         <div>
           <p class="quiz-eyebrow">Test your knowledge</p>
           <h3>How well do you know the missing mass problem?</h3>
-          <p>Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea. After each answer you’ll see why, with a link to where the site explains it.</p>
-          <ul class="quiz-chips"><li>10 questions</li><li>About 3 minutes</li><li>Nothing is saved</li></ul>
-          <button type="button" class="quiz-btn" id="quizStart">Start the quiz <span class="next-arrow" aria-hidden="true">→</span></button>
+          <p class="quiz-to-beat" id="quizToBeat" hidden><span>Score to beat</span><b id="quizToBeatScore">0/10</b><small>your score before exploring</small></p>
+          <p id="quizIntroFirst">Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea. Take them <b>before</b> you explore to set a score to beat: you won’t see the answers yet. Then come back at the end, take them again and see how much you’ve learned.</p>
+          <p id="quizIntroAgain" hidden>You’ve set your score to beat. Once you’ve explored the site, take the same ten questions again. This time each answer shows why, with a link to where the site explains it.</p>
+          <ul class="quiz-chips"><li>10 questions</li><li>About 3 minutes</li><li>Kept only in this tab</li></ul>
+          <div class="quiz-start-actions"><button type="button" class="quiz-btn" id="quizStartBefore">Set my starting score <span class="next-arrow" aria-hidden="true">→</span></button><button type="button" class="quiz-btn ghost" id="quizStart">Skip to the quiz with answers</button></div>
+          <p class="quiz-forget" hidden><button type="button" class="quiz-forget-btn">New visitor? Clear the score to beat</button></p>
         </div>
       </div>
       <div class="quiz-view" id="quizQuestion" hidden>
@@ -2347,15 +2449,16 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
       <div class="quiz-view quiz-results" id="quizResults" hidden>
         <div class="quiz-score">
-          <svg class="quiz-ring" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="quizRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ab4f8"/><stop offset="1" stop-color="#e9c88a"/></linearGradient></defs><circle cx="70" cy="70" r="58" class="qr-track"/><circle cx="70" cy="70" r="58" class="qr-fill" id="quizRingFill"/></svg>
+          <svg class="quiz-ring" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="quizRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ab4f8"/><stop offset="1" stop-color="#e9c88a"/></linearGradient></defs><circle cx="70" cy="70" r="58" class="qr-track"/><circle cx="70" cy="70" r="45" class="qr-before" id="quizRingBefore"/><circle cx="70" cy="70" r="58" class="qr-fill" id="quizRingFill"/></svg>
           <div class="quiz-score-num"><b id="quizScore">0</b><span>out of <span id="quizTotal">10</span></span></div>
           <div class="quiz-sparks" aria-hidden="true"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i></div>
         </div>
         <div class="quiz-summary">
-          <p class="quiz-eyebrow">Your score</p>
+          <p class="quiz-eyebrow" id="quizResultEyebrow">Your score</p>
           <h3 id="quizBand" tabindex="-1">Score</h3>
+          <p class="quiz-compare" id="quizCompare" hidden></p>
           <p id="quizBandText">Summary</p>
-          <div class="quiz-result-actions"><button type="button" class="quiz-btn ghost" id="quizRetry">Try again</button></div>
+          <div class="quiz-result-actions"><a class="quiz-btn" id="quizExplore" href="#puzzle" hidden>Start exploring <span class="next-arrow" aria-hidden="true">→</span></a><button type="button" class="quiz-btn ghost" id="quizRetry">Try again</button><button type="button" class="quiz-btn ghost quiz-forget-btn" hidden>New visitor? Clear the score to beat</button></div>
         </div>
         <ol class="quiz-review" id="quizReview" aria-label="Your answers"></ol>
       </div>
@@ -2516,7 +2619,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <li><b>A smooth, round halo</b>The halo is perfectly smooth and stops at r<sub>200</sub>. In many small, faint galaxies, the speeds near the centre suggest a flatter middle than NFW’s (the cusp–core problem; de Blok 2010).</li>
           <li><b>Estimated star masses</b>Mass-to-light ratios are averages, not measured per galaxy. Best realistic fits vary them within limits.</li>
           <li><b>Hard limits</b>Best fits stop sharply at each range’s edge. With softer limits, Li et al. (2018) found acceptable MOND fits for most SPARC galaxies.</li>
-          <li><b>Four galaxies</b>SPARC has 175. Four show the method; they cannot decide between the ideas.</li>
+          <li><b>Four galaxies</b>SPARC has 175. Four are in the simulator, to show the method; all 175 are scored on the <a href="#allGalaxies">Scorecard</a>, as numbers only.</li>
           <li><b>Drawn, not calculated</b>The glow, star spikes, purple halo cloud and MOND’s gold shading are visual aids. They change no numbers.</li>
           <li><b>Spiral arms are drawn on</b>The test stars don’t pull on each other, so they can’t form arms. The drawn arms follow density-wave theory (Lin &amp; Shu 1964): a slower pattern the stars pass through, lit mostly by young stars and absent in gas-poor disks. Their shape and speed are a visual choice.</li>
         </ul>
@@ -5594,6 +5697,80 @@ __GALAXIES_JS__
       plot.setAttribute('aria-label','Reduced chi-squared for each galaxy, standard values then best realistic fit. '+rows.map(({galaxy,red})=>
         `${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}.`).join(' '));
     }
+    /* ---------- Every SPARC galaxy (Scorecard) ----------
+       All 175 SPARC galaxies scored with the generator's own fits by analysis/fit_all_sparc.py (DATA.all_sparc; numbers
+       only, never in the 3D view). One row per model: each galaxy a dot on the chart's log χ²ᵣ scale over the close /
+       rough / poor bands, a white line at the median, and the counts. The switch picks standard values or best realistic
+       fits. Medians, not means: χ²ᵣ spans over four powers of ten, so a mean is set by the few worst galaxies. */
+    (()=>{
+      const ALL=DATA.all_sparc;
+      if(!ALL)return;
+      const col=Object.fromEntries(ALL.models.map((model,i)=>[model,i]));
+      const SETS={ // [model, label, short label, colour class]
+        standard:[['visible','Visible matter only','visible matter','sc-visible'],['nfw_standard','Dark matter halo (NFW)','the halo','sc-nfw'],['mond_plain','MOND','MOND','sc-mond']],
+        best:[['visible','Visible matter only','visible matter','sc-visible'],['nfw','Dark matter halo (NFW)','the halo','sc-nfw'],['mond','MOND','MOND','sc-mond']]};
+      const MIN=0.05,lo=Math.log10(MIN);
+      const hi=Math.ceil(Math.log10(Math.max(...ALL.galaxies.flatMap(([,,scores])=>scores.filter(v=>v!=null)))));
+      const x=v=>`${(100*(Math.log10(Math.max(v,MIN))-lo)/(hi-lo)).toFixed(2)}%`;
+      const shown=v=>v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB');
+      const presets=new Set(Object.keys(GALAXIES).map(id=>id.toUpperCase()));
+      const decades=[];for(let p=Math.ceil(lo);p<=hi;p++)decades.push(10**p);
+      const grid=decades.map(v=>`<span class="sc-grid" style="--x:${x(v)}"></span>`).join('');
+      const bands=labels=>[['good',MIN,2,'close'],['ok',2,10,'rough'],['poor',10,10**hi,'poor']].map(([cls,a,b,word])=>
+        `<span class="sc-band ${cls}" style="--a:${x(a)};--w:calc(${x(b)} - ${x(a)})">${labels?word:''}</span>`).join('');
+      const ticks=decades.map((v,i)=>`<span class="sc-tick${i===decades.length-1?' end':''}" style="--x:${x(v)}"><span class="sc-long">${v.toLocaleString('en-GB')}</span><span class="sc-short">${v>=1000?`${v/1000}k`:v}</span></span>`).join('');
+      const spread=i=>(i*0.6180339887)%1; // golden-ratio steps spread the dots evenly up and down the row
+      const total=ALL.summary.all.galaxies,lowQuality=ALL.low_quality;
+      function rowHtml([model,label,,cls]){
+        const s=ALL.summary.all[model],c=s.counts;
+        const dots=ALL.galaxies.map(([name,id,scores],i)=>{
+          const v=scores[col[model]];
+          if(v==null)return'';
+          const preset=presets.has(id.toUpperCase());
+          return `<span class="as-pt ${cls}${preset?' preset':''}" style="--x:${x(v)};--y:${(12+76*spread(i)).toFixed(1)}%" title="${name}: χ²ᵣ ${shown(v)}${preset?' (in the simulator)':''}"></span>`;
+        }).join('');
+        const unscored=total-s.scored;
+        return `<div class="sc-row as-row"><div class="as-label ${cls}"><b>${label}</b><span>median <strong>${shown(s.median_chi2_r)}</strong></span></div>`+
+          `<div class="sc-track">${bands(false)}${grid}${dots}<span class="as-median" style="--x:${x(s.median_chi2_r)}"></span></div>`+
+          `<p class="as-counts"><span class="score good">${c.close} close</span><span class="score ok">${c.rough} rough</span><span class="score poor">${c.poor} poor</span>${unscored?`<span>${unscored} with too few points to score</span>`:''}</p></div>`;
+      }
+      function groupTable(kind,models){
+        const head=`<thead><tr><th scope="col">Group</th>${models.map(([,,short])=>`<th scope="col">${short[0].toUpperCase()+short.slice(1)}</th>`).join('')}</tr></thead>`;
+        const rows=ALL.summary.groups[kind].map(group=>`<tr><th scope="row">${group.label}<small>${group.detail} · ${group.galaxies} galaxies</small></th>${models.map(([model,label])=>{
+          const v=group[model].median_chi2_r;
+          return `<td data-label="${label}">${v==null?'–':`<span class="score ${fitVerdict(v).cls}" title="Median χ²ᵣ of ${group[model].scored} galaxies">${shown(v)}</span>`}</td>`;
+        }).join('')}</tr>`).join('');
+        return head+`<tbody>${rows}</tbody>`;
+      }
+      function render(set){
+        const models=SETS[set],all=ALL.summary.all,hq=ALL.summary.without_low_quality;
+        const [[vis],[halo],[mond]]=models,closeOf=model=>`${all[model].counts.close} of ${all[model].scored}`;
+        document.getElementById('allLead').textContent=set==='standard'?
+          `With standard values, the halo (2 values tuned to each galaxy) is a close fit for ${closeOf(halo)} galaxies, MOND (nothing tuned) for ${closeOf(mond)} and visible matter alone for ${closeOf(vis)}.`:
+          `With best realistic fits, which also tune the mass-to-light ratio, distance and tilt, the halo is a close fit for ${closeOf(halo)} galaxies and MOND for ${closeOf(mond)}.`;
+        const plot=document.getElementById('allRows');
+        plot.innerHTML=`<div class="sc-row as-row sc-head" aria-hidden="true"><span></span><div class="sc-track">${bands(true)}</div></div>${models.map(rowHtml).join('')}`+
+          `<div class="sc-row as-row sc-axis" aria-hidden="true"><span class="sc-name">χ²<sub>r</sub> →</span><div class="sc-track">${ticks}</div></div>`;
+        plot.setAttribute('aria-label',`Reduced chi-squared for all ${total} SPARC galaxies, ${set==='standard'?'standard values':'best realistic fits'}. `+
+          models.map(([model,label])=>`${label}: median ${shown(all[model].median_chi2_r)}; ${all[model].counts.close} close, ${all[model].counts.rough} rough, ${all[model].counts.poor} poor.`).join(' '));
+        document.getElementById('allByType').innerHTML=groupTable('type',models);
+        document.getElementById('allBySize').innerHTML=groupTable('mass',models);
+        const list=(values,unit='')=>{const parts=values.map(v=>v+unit);return parts.slice(0,-1).join(', ')+' and '+parts.at(-1);};
+        const limitText=model=>{const s=all[model];return `${s.any_at_limit} of ${total}`;};
+        const notes=[
+          `<b>Median, not mean.</b> Scores run from under 0.1 to over 1,000, so a mean is pulled up by the few worst galaxies (the means are ${list(models.map(([model])=>shown(all[model].mean_chi2_r)))} for ${list(models.map(([,,short])=>short))}).`,
+          `<b>Data quality.</b> Leaving out SPARC’s ${lowQuality} lowest-quality rotation curves (quality flag 3) gives medians of ${list(models.map(([model])=>shown(hq[model].median_chi2_r)))} for ${list(models.map(([,,short])=>short))}.`,
+          set==='standard'?
+            `<b>Halo limits.</b> The halo fit keeps a typical concentration for its mass and stays within the simulator’s sliders (10¹⁰ to 10¹³ M☉, scale radius 5 to 60 kpc). ${limitText(halo)} halo fits stopped at one of these limits.`:
+            `<b>Realistic limits.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits needed a value at a realistic limit. MOND’s a₀ stopped at an end of its __A0_MIN__ to __A0_MAX__ range in ${all[mond].at_limit_by_value.a0_ms2||0}. A galaxy with no more measured speeds than values tuned has no score.`,
+          `<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice.`,
+          `<b>The same caution.</b> These use the same hard limits and error bars as the four galaxies above, so “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
+        document.getElementById('allNotes').innerHTML=notes.map(note=>`<li>${note}</li>`).join('');
+        document.querySelectorAll('.as-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.set===set)));
+      }
+      document.querySelector('.as-switch').addEventListener('click',e=>{const button=e.target.closest('button[data-set]');if(button)render(button.dataset.set);});
+      render('standard');
+    })();
     setTimeout(renderScorecard,400);
     document.querySelector('.scorecard').addEventListener('click',e=>{
       const button=e.target.closest('.score-show');
@@ -5912,7 +6089,11 @@ __GALAXIES_JS__
        Scorecard judges them, and the wider evidence). Wrong answers are common misconceptions. In each question the
        FIRST answer is the right one; the options are shuffled on every attempt. Each answer explains why and links to
        where the site says so. The missing-pull question reads its numbers from the homepage figure (puzzleGap), so
-       the quiz and the homepage always agree. Nothing is stored. */
+       the quiz and the homepage always agree.
+       Before and after (3 Dec 2026, Will's choice): the first try, from the homepage's "Test yourself first" or the
+       intro, sets a score to beat and shows no answers, so the same questions can be taken again after exploring; the
+       next try shows both scores. The score to beat is kept in sessionStorage (this tab only) and shown on the Quiz
+       menu entry; "New visitor?" clears it, for user testing on one computer. */
     (()=>{
       const box=document.getElementById('quizBox');
       if(!box)return;
@@ -5972,16 +6153,37 @@ __GALAXIES_JS__
         [4,'Wobbly orbit','A good start. The links below go straight to the parts worth another look.'],
         [0,'Drifting off','Worth another lap: read the homepage and The two ideas, then try again.']
       ];
-      const RING=2*Math.PI*58;
-      let quiz=[],index=0,answers=[];
+      const RING=2*Math.PI*58,RING_BEFORE=2*Math.PI*45,BEFORE_KEY='galaxySimQuizBefore';
+      let quiz=[],index=0,answers=[],mode='after';
+      const readBefore=()=>{try{const v=JSON.parse(sessionStorage.getItem(BEFORE_KEY));return v&&Number.isInteger(v.score)&&Number.isInteger(v.total)?v:null;}catch(e){return null;}};
+      let before=readBefore(); // {score,total} from the first try, or null
+      function setBefore(value){
+        before=value;
+        try{if(value)sessionStorage.setItem(BEFORE_KEY,JSON.stringify(value));else sessionStorage.removeItem(BEFORE_KEY);}catch(e){}
+        renderBefore();
+      }
+      // Everywhere the score to beat shows: the intro, the homepage prompt and the Quiz menu entry.
+      function renderBefore(){
+        const has=!!before,beat=has?`${before.score}/${before.total}`:'';
+        $('quizToBeat').hidden=!has;$('quizToBeatScore').textContent=beat;
+        $('quizIntroFirst').hidden=has;$('quizIntroAgain').hidden=!has;$('quizStartBefore').hidden=has;
+        $('quizStart').classList.toggle('ghost',!has);
+        $('quizStart').innerHTML=has?'Beat my score <span class="next-arrow" aria-hidden="true">→</span>':'Skip to the quiz with answers';
+        document.querySelector('.quiz-forget').hidden=!has;
+        $('quizFirstTitle').textContent=has?`Your score to beat: ${beat}`:'Test yourself first';
+        $('quizFirstText').textContent=has?'Take the quiz again once you’ve explored, and see how much you’ve learned.':'Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned.';
+        const badge=$('navBeat');badge.hidden=!has;badge.textContent=has?before.score:'';
+        placeNavInk();
+      }
       const shuffle=list=>{const out=list.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
       function show(view){
         ['quizIntro','quizQuestion','quizResults'].forEach(id=>{const el=$(id);el.hidden=id!==view;el.classList.remove('enter');});
         void box.offsetWidth; // restart the entrance animation
         $(view).classList.add('enter');
-        if(box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
+        if(activePage==='quiz'&&box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
       }
-      function start(){
+      function start(kind){
+        mode=kind;
         quiz=QUIZ_QUESTIONS().map(q=>({...q,options:shuffle(q.options.map((option,i)=>({...option,right:i===0})))}));
         index=0;answers=[];
         $('quizProgress').style.setProperty('--n',quiz.length);
@@ -5990,14 +6192,14 @@ __GALAXIES_JS__
       }
       function renderQuestion(){
         const q=quiz[index];
-        $('quizCount').textContent=`Question ${index+1} of ${quiz.length}`;
+        $('quizCount').textContent=`Question ${index+1} of ${quiz.length}${mode==='before'?' · starting score':''}`;
         $('quizTopic').textContent=q.topic;
         $('quizPrompt').innerHTML=q.prompt;
         $('quizPrompt').style.setProperty('--i',0);
         const list=$('quizOptions');
         list.classList.toggle('figures',!!q.figures);
         list.innerHTML=q.options.map((option,i)=>`<button type="button" class="quiz-opt${option.svg?' figure':''}" data-i="${i}" style="--i:${i+1}">${option.svg||''}<span class="quiz-letter">${'ABCD'[i]}</span><span class="quiz-opt-text">${option.answer}</span><span class="quiz-tick" aria-hidden="true"></span></button>`).join('');
-        [...$('quizProgress').children].forEach((li,i)=>li.className=i<index?(answers[i]?'ok':'miss'):i===index?'now':'');
+        [...$('quizProgress').children].forEach((li,i)=>li.className=i<index?(mode==='before'?'done':answers[i]?'ok':'miss'):i===index?'now':'');
         $('quizFeedback').hidden=true;$('quizNext').hidden=true;
         if(index>0)$('quizPrompt').focus({preventScroll:true});
       }
@@ -6006,6 +6208,17 @@ __GALAXIES_JS__
         const q=quiz[index],right=q.options[i].right;
         answers[index]=right;
         $('quizQuestion').classList.remove('enter');
+        $('quizNextLabel').textContent=index===quiz.length-1?'See my score':'Next question';
+        if(mode==='before'){ // a starting score: no answers yet, so the after quiz still tests what was learned
+          [...$('quizOptions').children].forEach((button,j)=>{
+            button.setAttribute('aria-disabled','true');
+            button.classList.toggle('is-picked',j===i);button.classList.toggle('is-dim',j!==i);
+            if(j===i)button.setAttribute('aria-pressed','true');
+          });
+          $('quizProgress').children[index].className='done';
+          $('quizNext').hidden=false;$('quizNext').focus({preventScroll:true});
+          return;
+        }
         [...$('quizOptions').children].forEach((button,j)=>{
           const option=q.options[j];
           button.setAttribute('aria-disabled','true');
@@ -6022,7 +6235,6 @@ __GALAXIES_JS__
         $('quizMore').href=q.link;$('quizMore').innerHTML=`${q.linkText} <span aria-hidden="true">→</span>`;
         $('quizFeedback').hidden=false;
         $('quizProgress').children[index].className=right?'ok':'miss';
-        $('quizNextLabel').textContent=index===quiz.length-1?'See my score':'Next question';
         $('quizNext').hidden=false;$('quizNext').focus({preventScroll:true});
       }
       function next(){
@@ -6031,12 +6243,25 @@ __GALAXIES_JS__
         else results();
       }
       function results(){
-        const score=answers.filter(Boolean).length,[,title,text]=QUIZ_BANDS.find(([least])=>score>=least);
+        const score=answers.filter(Boolean).length,total=quiz.length,[,title,text]=QUIZ_BANDS.find(([least])=>score>=least);
+        const first=mode==='before',compare=!first&&before;
+        if(first)setBefore({score,total});
         show('quizResults');
-        $('quizResults').classList.toggle('perfect',score===quiz.length);
-        $('quizTotal').textContent=quiz.length;
-        $('quizBand').textContent=title;$('quizBandText').textContent=text;
-        $('quizReview').innerHTML=quiz.map((q,i)=>`<li class="${answers[i]?'ok':'miss'}"><span class="qr-mark" aria-label="${answers[i]?'Right':'Wrong'}">${answers[i]?'✓':'✗'}</span><span class="qr-topic">${q.topic}</span><span>${q.short}</span>${answers[i]?'<span></span>':`<a href="${q.link}">Revisit →</a>`}</li>`).join('');
+        $('quizResults').classList.toggle('perfect',score===total);
+        $('quizTotal').textContent=total;
+        $('quizResultEyebrow').textContent=first?'Your starting score':'Your score';
+        $('quizBand').textContent=first?`Score to beat: ${score} out of ${total}`:title;
+        const change=compare?score-before.score:0;
+        $('quizBandText').textContent=first?'You haven’t seen any answers yet. Explore the site, then come back to the Quiz, take it again and try to beat this.':
+          compare?`${change>0?`You beat your starting score by ${change}.`:change===0?'The same as your starting score.':`${-change} below your starting score.`} ${text}`:text;
+        $('quizCompare').hidden=!compare;
+        if(compare)$('quizCompare').innerHTML=`<span class="was">Before exploring <b>${before.score}</b></span><span aria-hidden="true">→</span><span>Now <b>${score}</b></span><span class="quiz-delta ${change>0?'up':change<0?'down':'same'}">${change>0?'+':change<0?'−':''}${Math.abs(change)}</span>`;
+        $('quizExplore').hidden=!first;$('quizRetry').hidden=first;
+        document.querySelector('.quiz-result-actions .quiz-forget-btn').hidden=first||!before;
+        const ringBefore=$('quizRingBefore'); // the inner gold arc: the score to beat
+        ringBefore.style.strokeDashoffset=compare?RING_BEFORE*(1-before.score/before.total):RING_BEFORE;
+        $('quizReview').hidden=first;
+        $('quizReview').innerHTML=first?'':quiz.map((q,i)=>`<li class="${answers[i]?'ok':'miss'}"><span class="qr-mark" aria-label="${answers[i]?'Right':'Wrong'}">${answers[i]?'✓':'✗'}</span><span class="qr-topic">${q.topic}</span><span>${q.short}</span>${answers[i]?'<span></span>':`<a href="${q.link}">Revisit →</a>`}</li>`).join('');
         const fill=$('quizRingFill');
         fill.style.strokeDashoffset=RING;
         void fill.getBoundingClientRect();
@@ -6048,8 +6273,14 @@ __GALAXIES_JS__
         }
         $('quizBand').focus({preventScroll:true});
       }
-      $('quizStart').addEventListener('click',start);
-      $('quizRetry').addEventListener('click',start);
+      $('quizStartBefore').addEventListener('click',()=>start('before'));
+      $('quizStart').addEventListener('click',()=>start('after'));
+      $('quizRetry').addEventListener('click',()=>start('after'));
+      $('quizFirstLink').addEventListener('click',()=>{if(!before)start('before');}); // the link itself opens the Quiz page
+      document.querySelectorAll('.quiz-forget-btn').forEach(button=>button.addEventListener('click',()=>{setBefore(null);show('quizIntro');}));
+      // Back on the Quiz page after setting a starting score: offer "Beat my score" rather than the old result.
+      document.addEventListener('pagechange',e=>{if(e.detail.page==='quiz'&&mode==='before'&&!$('quizResults').hidden)show('quizIntro');});
+      renderBefore();
       $('quizNext').addEventListener('click',next);
       $('quizOptions').addEventListener('click',e=>{const button=e.target.closest('.quiz-opt');if(button)choose(Number(button.dataset.i));});
       document.addEventListener('keydown',e=>{ // 1–4 or A–D answers, Enter moves on (only on this page, mid-question)
@@ -6065,7 +6296,7 @@ __GALAXIES_JS__
        left alone so the tour's highlights always find its controls in place. The homepage figure draws itself and its
        numbers count up when they arrive. With reduced motion or lite visuals everything simply shows. */
     const REVEAL_SELECTOR=['.page:not([data-page="simulator"]) .section-head','.puzzle-steps > li','.puzzle-fig','.puzzle-cta',
-      '.learn > article:not(.evidence)','.evidence-card','.score-intro','.score-legend','.score-chart','.score-notes > li',
+      '.learn > article:not(.evidence)','.evidence-card','.score-intro','.score-legend','.score-chart','.all-sparc','.score-notes > li',
       '.method-flow > li','.method-step:not(.ms-limits)','.limits-grid > li','.refs','.method-data','.page:not([data-page="simulator"]) .page-next'].join(',');
     const REVEAL_CLEAR_MS=1700;
     let revealObserver=null;
@@ -7832,6 +8063,7 @@ def main() -> None:
         "stable_concentration": list(STABLE_CONCENTRATION),
         "galaxy_images": galaxy_images(),
         "model_tuned_values": MODEL_TUNED_VALUES,
+        "all_sparc": all_sparc_scores(galaxies),
         "particle_model": {
             "base_count": BASE_STAR_COUNT,
             "min_count": MIN_STAR_COUNT,

@@ -615,6 +615,18 @@ scores badly here": tiny error bars, hard limits, and Li et al. 2018's acceptabl
 fits for most SPARC galaxies with soft limits) state
 what limits the comparison; they do not say which idea wins.
 
+"Does it hold for all 175 SPARC galaxies?" (`#allGalaxies`, 3 Dec 2026, Will's request) sits under the full
+scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`
+(`DATA.all_sparc`; numbers only, none of them is in the simulator). A switch picks Standard values or Best
+realistic fits. One row per model (visible matter in cyan, the halo in purple, MOND in gold): every galaxy is a
+dot on the chart's log χ²ᵣ scale (0.05 to 10,000) over the close / rough / poor bands, spread up and down the row
+so they don't overlap (golden-ratio steps, visual only), with a white line at the median and the counts under it;
+the four presets are ringed in white and every dot's tooltip names its galaxy. A lead sentence above gives the
+close-fit counts, two small tables give the median by galaxy type and by size (stellar mass), and notes under them
+say why the median, the medians without SPARC's 12 lowest-quality curves, how many fits sit at a limit, how the
+groups are cut, and that the MOND caution below applies too ("Every SPARC galaxy (Scorecard)" block in the page script). The
+"A small sample" note and Method's "Four galaxies" card link to it.
+
 Predict-first cards (25 Nov 2026, so visitors work as investigators: predict, test, explain). A step's
 `predict` gives a question, its options, the right answer's index and an optional `onPick` (the race uses
 it to restart its clock). The tour's ring goes round the question and its answers together (`#tutorialChoices`).
@@ -736,9 +748,21 @@ curve in miniature, inside a faint halo; visual only), one question at a time, a
 - After each answer: green for right, red for wrong (with the right one shown), a short reason with its source,
   and a link to the section that explains it. Options are shuffled on every attempt (in the code the first
   option is the right one). Keys 1–4 or A–D answer and Enter moves on (on this page only).
+- **Before and after** (3 Dec 2026, Will's request, so the quiz measures what a visitor learned). The homepage has a
+  "Test yourself first" link under the abstract (`.quiz-first`), which opens the Quiz and starts a starting-score
+  run. The intro offers "Set my starting score" or "Skip to the quiz with answers". A starting-score run shows no
+  answers or reasons (picked answers turn blue, progress dots plain blue) and ends with "Score to beat: N out of 10"
+  and "Start exploring", without the review list, so the same ten questions can be taken again after exploring.
+  The score to beat is kept in sessionStorage (`galaxySimQuizBefore`, this tab only) and shown on the homepage
+  link, in the intro (gold pill) and as a small gold badge on the Quiz menu entry (hidden on phones). Returning to
+  the Quiz page then offers "Beat my score": a normal run with answers, whose results show "Before exploring N → Now
+  M" with the change (green up, red down), a sentence saying by how much, and the score to beat as a thin gold
+  inner arc in the ring. "New visitor? Clear the score to beat" (intro and results) resets it, for user testing on
+  one computer.
 - Results: a ring that fills to the score, a title from four bands (Perfect orbit 10, Stable orbit 7–9, Wobbly
   orbit 4–6, Drifting off 0–3), every question marked right or wrong with a "Revisit" link for the misses, and
-  Try again. A perfect score sends a few sparks out of the ring (visual only). Nothing is stored.
+  Try again. A perfect score sends a few sparks out of the ring (visual only). Only the score to beat is kept,
+  and only in this tab.
 - Reduced motion or lite visuals turn off the orbiting, entrance, pop/shake and count-up animations. The quiz
   needs neither Plotly nor Three.js, so it stays available when they fail to load.
 

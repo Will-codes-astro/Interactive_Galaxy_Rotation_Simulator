@@ -68,8 +68,9 @@ and `e_inc_deg` (e_Inc), used by the fits; and, for the galaxy profile card only
 `hubble_type` (T, 0 = S0 … 11 = BCD, Table 1 note 1), `lum_36_1e9_lsun`
 (L[3.6], 10⁹ L☉), `hi_mass_1e9_msun` (MHI,
 10⁹ M☉) and `v_flat_kms` (Vflat, km/s). These reach the page as `catalogue`
-fields in `galaxies.js`. The other columns (surface brightnesses, Reff, Rdisk, RHI,
-errors on L and Vflat, quality flag, references) are not used. For the presets: NGC 3198 13.8 ± 1.4 Mpc,
+fields in `galaxies.js`. `quality_flag` (Q: 1 high, 2 medium, 3 low rotation-curve quality, Table 1 note 3)
+is used only by `analysis/fit_all_sparc.py`, as are T and L[3.6] for its groups. The other columns (surface
+brightnesses, Reff, Rdisk, RHI, errors on L and Vflat, references) are not used. For the presets: NGC 3198 13.8 ± 1.4 Mpc,
 73 ± 3°; NGC 2403 3.16 ± 0.16 Mpc, 63 ± 3°; NGC 7331 14.7 ± 1.5 Mpc, 75 ± 2°;
 UGC 128 64.5 ± 9.7 Mpc, 57 ± 10°.
 
@@ -108,6 +109,7 @@ so they are **not** the raw measurements.
 | File | Made by | Contents |
 |---|---|---|
 | `results/fit_uncertainties.json` | `analysis/fit_uncertainties.py` | **Model**: for each preset and fit (`nfw_standard`, `nfw`, `mond`): `fit_chi2` (the generator's fit it was measured on), `chi2_min` (the global minimum), `chi2_rise`, `uncertainty` (each tuned value's 1σ range [low, high], in the fit record's units) `uncertainty_cut` (ends that stopped at a realistic limit) and `uncertainty_halo_limit` (halo ends where the refitted halo sits on its concentration limit or the scale radius slider's end: `concentration_band` or `scale_radius`, by end). The generator copies these into `best_fit` and stops if `fit_chi2` no longer matches. See PHYSICS.md |
+| `results/sparc_all_fits.json` | `analysis/fit_all_sparc.py` | **Model**: every one of SPARC's 175 galaxies scored with the generator's own fits. `settings` (the limits used); `galaxies`: `name` (SPARC id), `hubble_type`, `stellar_mass_msun` (0.5 × L[3.6], rough), `quality` (Q), `n_points`, and `scores` for `visible`, `mond_plain`, `nfw_standard`, `nfw`, `mond`: `chi2`, `k`, `chi2_r` (null when N ≤ k) and `at_limit` (names of values at a limit); `summary`: for `all`, `without_low_quality` (Q ≠ 3) and each group (`type`, `mass`), per model `scored`, `median_chi2_r`, `mean_chi2_r`, `counts` (close / rough / poor), `any_at_limit` and `at_limit_by_value`. The generator inlines it as `DATA.all_sparc` and stops if the presets' χ² no longer match its fits. See PHYSICS.md |
 | `results/rotation_curve_summary.csv` / `.txt` | `analysis/baryonic_baseline.py` | NGC 3198 baryonic-only fit: distance, N, Υ, χ²_ν (dof = N), peak and outer speeds, outer deficit V_obs − V_bar (km/s) |
 | `plots/ngc3198_baryonic_baseline.png` / `.pdf` | `analysis/baryonic_baseline.py` | V_obs ± σ, components, V_bar and residuals |
 | `results/star_trajectories_baryonic.csv` | `analysis/simulate_baryonic_orbits.py` | **Model**: 200 stars × 301 frames (1 Myr steps), baryons only. Columns: `frame`, `time_myr`, `star_id`, `initial_r_kpc`, `v_obs_kms` (starting speed = observed speed at that radius), `current_v_kms`, `x_kpc`, `y_kpc`, `z_kpc` (always 0) |

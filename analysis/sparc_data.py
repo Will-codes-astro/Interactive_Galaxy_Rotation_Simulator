@@ -43,7 +43,7 @@ TABLE1_SHA256 = "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e572824
 # The data lines are offset from the file's own byte-by-byte description, so they are split on spaces;
 # no field used here contains a space.
 TABLE1_FIELDS = {"name": 0, "dist_mpc": 2, "e_dist_mpc": 3, "inc_deg": 5, "e_inc_deg": 6, "hubble_type": 1,
-                 "lum_36_1e9_lsun": 7, "hi_mass_1e9_msun": 13, "v_flat_kms": 15}
+                 "lum_36_1e9_lsun": 7, "hi_mass_1e9_msun": 13, "v_flat_kms": 15, "quality_flag": 17}
 TABLE1_FIELD_COUNT = 19
 
 
@@ -117,6 +117,7 @@ class GalaxyInfo(NamedTuple):
     lum_36_1e9_lsun: float  # L[3.6]: total luminosity at 3.6 um, 10^9 Lsun
     hi_mass_1e9_msun: float  # MHI: total atomic hydrogen mass, 10^9 Msun
     v_flat_kms: float  # Vflat: asymptotically flat rotation speed, km/s (0 where SPARC gives none)
+    quality_flag: float  # Q: rotation-curve quality, 1 high, 2 medium, 3 low (Table 1 note 3; a whole number)
 
 
 def load_galaxy_info(path: Path = TABLE1_PATH) -> dict[str, GalaxyInfo]:
@@ -143,8 +144,9 @@ def load_galaxy_info(path: Path = TABLE1_PATH) -> dict[str, GalaxyInfo]:
         row = GalaxyInfo(name, *values)
         if not (row.dist_mpc > 0 and row.e_dist_mpc >= 0 and 0 < row.inc_deg <= 90 and row.e_inc_deg >= 0):
             raise ValueError(f"{path}:{line_number}: distance or inclination out of range: {row}")
-        if not (row.hubble_type in range(12) and row.lum_36_1e9_lsun >= 0 and row.hi_mass_1e9_msun >= 0):
-            raise ValueError(f"{path}:{line_number}: Hubble type, luminosity or HI mass out of range: {row}")
+        if not (row.hubble_type in range(12) and row.lum_36_1e9_lsun >= 0 and row.hi_mass_1e9_msun >= 0
+                and row.quality_flag in (1, 2, 3)):
+            raise ValueError(f"{path}:{line_number}: Hubble type, luminosity, HI mass or quality out of range: {row}")
         info[name.upper()] = row
     if len(info) != EXPECTED_GALAXIES:
         raise ValueError(f"{path}: expected {EXPECTED_GALAXIES} galaxies, found {len(info)}")

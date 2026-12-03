@@ -32,12 +32,21 @@
   "text": "Page sections"
  },
  {
-  "id": "c1fb496f52",
+  "id": "687c1b45ff",
   "kind": "html",
   "page": "top bar",
   "section": "Top bar and menu",
   "label": "Text",
-  "text": "<span class=\"nav-ink\" aria-hidden=\"true\"></span><a href=\"#puzzle\" aria-current=\"page\">Home</a><a href=\"#background\"><span class=\"nav-long\">The two ideas</span><span class=\"nav-short\">Ideas</span></a><a href=\"#simulator\">Simulator</a><a href=\"#scorecard\">Scorecard</a><a href=\"#quiz\">Quiz</a><a href=\"#method\">Method<span class=\"nav-long\"> &amp; sources</span></a>"
+  "text": "<span class=\"nav-ink\" aria-hidden=\"true\"></span><a href=\"#puzzle\" aria-current=\"page\">Home</a><a href=\"#background\"><span class=\"nav-long\">The two ideas</span><span class=\"nav-short\">Ideas</span></a><a href=\"#simulator\">Simulator</a><a href=\"#scorecard\">Scorecard</a><a href=\"#quiz\">Quiz<span class=\"nav-beat\" id=\"navBeat\" title=\"Your score to beat\" hidden></span></a><a href=\"#method\">Method<span class=\"nav-long\"> &amp; sources</span></a>"
+ },
+ {
+  "id": "368894e553",
+  "kind": "attr",
+  "page": "top bar",
+  "section": "Top bar and menu",
+  "label": "Tooltip (shows on hover)",
+  "where": "Nav beat",
+  "text": "Your score to beat"
  },
  {
   "id": "113ae53b40",
@@ -232,6 +241,14 @@
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
   "text": "Reduced χ² (χ²<sub>r</sub>): roughly the squared miss per measured speed, in error bars. About 1 is as close as the data allow. <a href=\"#scorecard\">See the scores</a>"
+ },
+ {
+  "id": "4c3bbf2e10",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Paragraph",
+  "text": "<a href=\"#quiz\" id=\"quizFirstLink\"><span class=\"quiz-first-icon\" aria-hidden=\"true\">?</span><span><b id=\"quizFirstTitle\">Test yourself first</b><small id=\"quizFirstText\">Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned.</small></span><span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
  },
  {
   "id": "0c2031bbae",
@@ -3251,6 +3268,79 @@
   "text": "<b>Limits:</b> a range never goes past a realistic limit, so it can be one-sided. Ending at a limit means the data alone would allow more."
  },
  {
+  "id": "e9b10b9026",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "Does it hold for all 175 SPARC galaxies?"
+ },
+ {
+  "id": "09c88a7797",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies, which are ringed in white."
+ },
+ {
+  "id": "191f1e7d2f",
+  "kind": "attr",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "text": "Values the models use"
+ },
+ {
+  "id": "e9e48a10f5",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Button",
+  "text": "Standard values"
+ },
+ {
+  "id": "5f0f855601",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Button",
+  "text": "Best realistic fits"
+ },
+ {
+  "id": "c587ddcdc2",
+  "kind": "attr",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "where": "All rows",
+  "text": "Scores for every SPARC galaxy"
+ },
+ {
+  "id": "ded251dc12",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "Each dot is one galaxy’s χ²<sub>r</sub>, on the same log scale as the chart above; the white line is the median, the middle galaxy. Point at a dot to see which galaxy it is."
+ },
+ {
+  "id": "66b54993a9",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "Median χ²<sub>r</sub> by galaxy type"
+ },
+ {
+  "id": "3ba7b3f8c7",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "Median χ²<sub>r</sub> by size (mass of stars)"
+ },
+ {
   "id": "47dc73c38a",
   "kind": "html",
   "page": "scorecard",
@@ -3299,12 +3389,12 @@
   "text": "<b>What the error bars cover</b>Only each speed’s own uncertainty. A wrong distance or tilt shifts the whole curve at once, so the best fits vary those separately."
  },
  {
-  "id": "7cd206f6dd",
+  "id": "7a5fce73d4",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "List item",
-  "text": "<b>A small sample</b><span id=\"scoreCount\">A few</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016): enough to show the method, not to pick a winner."
+  "text": "<b>A small sample</b><span id=\"scoreCount\">A few</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016): enough to show the method, not to pick a winner. <a href=\"#allGalaxies\">All 175, scored the same way</a>"
  },
  {
   "id": "3b38cf81aa",
@@ -3556,12 +3646,28 @@
   "text": "How well do you know the missing mass problem?"
  },
  {
-  "id": "c95a89097f",
+  "id": "1cab34b75e",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "Paragraph",
-  "text": "Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea. After each answer you’ll see why, with a link to where the site explains it."
+  "text": "<span>Score to beat</span><b id=\"quizToBeatScore\">0/10</b><small>your score before exploring</small>"
+ },
+ {
+  "id": "b6a980f157",
+  "kind": "html",
+  "page": "quiz",
+  "section": "How well do you know the missing mass problem?",
+  "label": "Paragraph",
+  "text": "Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea. Take them <b>before</b> you explore to set a score to beat: you won’t see the answers yet. Then come back at the end, take them again and see how much you’ve learned."
+ },
+ {
+  "id": "27d276471c",
+  "kind": "html",
+  "page": "quiz",
+  "section": "How well do you know the missing mass problem?",
+  "label": "Paragraph",
+  "text": "You’ve set your score to beat. Once you’ve explored the site, take the same ten questions again. This time each answer shows why, with a link to where the site explains it."
  },
  {
   "id": "c1d589d104",
@@ -3580,20 +3686,36 @@
   "text": "About 3 minutes"
  },
  {
-  "id": "b1d03de3e4",
+  "id": "4470034e5a",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "List item",
-  "text": "Nothing is saved"
+  "text": "Kept only in this tab"
  },
  {
-  "id": "3e82f3a1b4",
+  "id": "686637b6b4",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "Button",
-  "text": "Start the quiz <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
+  "text": "Set my starting score <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
+ },
+ {
+  "id": "c9a8111a6d",
+  "kind": "html",
+  "page": "quiz",
+  "section": "How well do you know the missing mass problem?",
+  "label": "Button",
+  "text": "Skip to the quiz with answers"
+ },
+ {
+  "id": "ee79dc9d6d",
+  "kind": "html",
+  "page": "quiz",
+  "section": "How well do you know the missing mass problem?",
+  "label": "Button",
+  "text": "New visitor? Clear the score to beat"
  },
  {
   "id": "a46c69ec44",
@@ -3684,12 +3806,28 @@
   "text": "Summary"
  },
  {
+  "id": "3c461ad84f",
+  "kind": "html",
+  "page": "quiz",
+  "section": "Score",
+  "label": "Text",
+  "text": "<a class=\"quiz-btn\" id=\"quizExplore\" href=\"#puzzle\" hidden>Start exploring <span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
+ },
+ {
   "id": "ce057bec69",
   "kind": "html",
   "page": "quiz",
   "section": "Score",
   "label": "Button",
   "text": "Try again"
+ },
+ {
+  "id": "5e44dc604a",
+  "kind": "html",
+  "page": "quiz",
+  "section": "Score",
+  "label": "Button",
+  "text": "New visitor? Clear the score to beat"
  },
  {
   "id": "6575f0e609",
@@ -4469,12 +4607,12 @@
   "text": "<b>Hard limits</b>Best fits stop sharply at each range’s edge. With softer limits, Li et al. (2018) found acceptable MOND fits for most SPARC galaxies."
  },
  {
-  "id": "aee0ba07b5",
+  "id": "eea7e19513",
   "kind": "html",
   "page": "method",
   "section": "What this model leaves out",
   "label": "List item",
-  "text": "<b>Four galaxies</b>SPARC has 175. Four show the method; they cannot decide between the ideas."
+  "text": "<b>Four galaxies</b>SPARC has 175. Four are in the simulator, to show the method; all 175 are scored on the <a href=\"#allGalaxies\">Scorecard</a>, as numbers only."
  },
  {
   "id": "f87c423914",
@@ -5896,6 +6034,118 @@
   "text": "${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}."
  },
  {
+  "id": "c33b5b1cc4",
+  "kind": "js",
+  "page": "messages",
+  "section": "Sets",
+  "label": "Message",
+  "text": "Visible matter only"
+ },
+ {
+  "id": "46ef792377",
+  "kind": "js",
+  "page": "messages",
+  "section": "Sets",
+  "label": "Message",
+  "text": "Dark matter halo (NFW)"
+ },
+ {
+  "id": "b959fb46f2",
+  "kind": "js",
+  "page": "messages",
+  "section": "Sets",
+  "label": "Message",
+  "text": "Visible matter only"
+ },
+ {
+  "id": "1750c8e3b0",
+  "kind": "js",
+  "page": "messages",
+  "section": "Sets",
+  "label": "Message",
+  "text": "Dark matter halo (NFW)"
+ },
+ {
+  "id": "aebac96bfb",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "With standard values, the halo (2 values tuned to each galaxy) is a close fit for ${closeOf(halo)} galaxies, MOND (nothing tuned) for ${closeOf(mond)} and visible matter alone for ${closeOf(vis)}."
+ },
+ {
+  "id": "2e02a08496",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "With best realistic fits, which also tune the mass-to-light ratio, distance and tilt, the halo is a close fit for ${closeOf(halo)} galaxies and MOND for ${closeOf(mond)}."
+ },
+ {
+  "id": "bc1810400a",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "Reduced chi-squared for all ${total} SPARC galaxies, ${set==='standard'?'standard values':'best realistic fits'}. "
+ },
+ {
+  "id": "8f8a822505",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "${label}: median ${shown(all[model].median_chi2_r)}; ${all[model].counts.close} close, ${all[model].counts.rough} rough, ${all[model].counts.poor} poor."
+ },
+ {
+  "id": "d579b8c849",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>Median, not mean.</b> Scores run from under 0.1 to over 1,000, so a mean is pulled up by the few worst galaxies (the means are ${list(models.map(([model])=>shown(all[model].mean_chi2_r)))} for ${list(models.map(([,,short])=>short))})."
+ },
+ {
+  "id": "12114c03e3",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>Data quality.</b> Leaving out SPARC’s ${lowQuality} lowest-quality rotation curves (quality flag 3) gives medians of ${list(models.map(([model])=>shown(hq[model].median_chi2_r)))} for ${list(models.map(([,,short])=>short))}."
+ },
+ {
+  "id": "d606b1de54",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>Halo limits.</b> The halo fit keeps a typical concentration for its mass and stays within the simulator’s sliders (10¹⁰ to 10¹³ M☉, scale radius 5 to 60 kpc). ${limitText(halo)} halo fits stopped at one of these limits."
+ },
+ {
+  "id": "38c6b82c17",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>Realistic limits.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits needed a value at a realistic limit. MOND’s a₀ stopped at an end of its __A0_MIN__ to __A0_MAX__ range in ${all[mond].at_limit_by_value.a0_ms2||0}. A galaxy with no more measured speeds than values tuned has no score."
+ },
+ {
+  "id": "d426057b25",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice."
+ },
+ {
+  "id": "b46bf3b9ad",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>The same caution.</b> These use the same hard limits and error bars as the four galaxies above, so “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
+ },
+ {
   "id": "a1cf65305b",
   "kind": "js",
   "page": "messages",
@@ -6632,12 +6882,52 @@
   "text": "Worth another lap: read the homepage and The two ideas, then try again."
  },
  {
-  "id": "58f1dfd2ec",
+  "id": "cfe12d2fe9",
   "kind": "js",
   "page": "messages",
-  "section": "Choose",
+  "section": "Render before",
   "label": "Message",
-  "text": "Not quite. The answer is “${answer.answer}”."
+  "text": "Beat my score <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
+ },
+ {
+  "id": "87360765cc",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render before",
+  "label": "Message",
+  "text": "Skip to the quiz with answers"
+ },
+ {
+  "id": "b96db1f1bd",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render before",
+  "label": "Message",
+  "text": "Your score to beat: ${beat}"
+ },
+ {
+  "id": "f9a5fcc5dd",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render before",
+  "label": "Message",
+  "text": "Test yourself first"
+ },
+ {
+  "id": "cb938dd20a",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render before",
+  "label": "Message",
+  "text": "Take the quiz again once you’ve explored, and see how much you’ve learned."
+ },
+ {
+  "id": "0cb5dda2dc",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render before",
+  "label": "Message",
+  "text": "Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned."
  },
  {
   "id": "deb4ac4921",
@@ -6646,6 +6936,46 @@
   "section": "Choose",
   "label": "Message",
   "text": "See my score"
+ },
+ {
+  "id": "58f1dfd2ec",
+  "kind": "js",
+  "page": "messages",
+  "section": "Choose",
+  "label": "Message",
+  "text": "Not quite. The answer is “${answer.answer}”."
+ },
+ {
+  "id": "fab80aad0b",
+  "kind": "js",
+  "page": "messages",
+  "section": "Results",
+  "label": "Message",
+  "text": "Your starting score"
+ },
+ {
+  "id": "2de6717fa3",
+  "kind": "js",
+  "page": "messages",
+  "section": "Results",
+  "label": "Message",
+  "text": "Score to beat: ${score} out of ${total}"
+ },
+ {
+  "id": "47d62adc7b",
+  "kind": "js",
+  "page": "messages",
+  "section": "Results",
+  "label": "Message",
+  "text": "You haven’t seen any answers yet. Explore the site, then come back to the Quiz, take it again and try to beat this."
+ },
+ {
+  "id": "bc92a4305a",
+  "kind": "js",
+  "page": "messages",
+  "section": "Results",
+  "label": "Message",
+  "text": "<span class=\"was\">Before exploring <b>${before.score}</b></span><span aria-hidden=\"true\">→</span><span>Now <b>${score}</b></span><span class=\"quiz-delta ${change>0?'up':change<0?'down':'same'}\">${change>0?'+':change<0?'−':''}${Math.abs(change)}</span>"
  },
  {
   "id": "6ada41a55d",
