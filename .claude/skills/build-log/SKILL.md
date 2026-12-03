@@ -40,11 +40,16 @@ work in progress, open decisions, and the date last updated. Update it only
 after a Big change, a decision or a deadline change. Keep the history in the
 dated entries, not here.
 
-"Part 3: Project context", at the end of the page (report state,
-bibliography, AI declaration, notes for Claude, open to-dos), replaced
-project-status.md. Keep the page order: status callout, Part 1 (before the
-website), Part 2 (dated build log, oldest first), Part 3. When
-one of its facts changes, edit that line, and remove to-dos once done.
+Keep the page order: intro callout, status callout, Part 1 (before the
+website), Part 2 (dated build log, oldest first). The page is for examiners
+too, so nothing addressed to AI models goes on it, and no AI-use
+declarations (Will declares once, in Project Q).
+
+## EPQ Project Context (id 42bc4fda4ef481b8b6a2f5d9faadd2c2, under EPQ Main Hub)
+
+Report state, bibliography, AI declaration list and notes for Claude (moved
+out of the build log on 3 Dec 2026). When one of its facts changes, edit
+that line, and remove to-dos once done.
 
 ## Screenshots (every new feature or visual change)
 
