@@ -1404,18 +1404,16 @@ HTML_TEMPLATE = r"""<!doctype html>
     .as-switch button[aria-pressed="true"] { color:var(--ink); background:rgba(138,180,248,.16); }
     .as-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .as-lead { max-width:88ch; margin:12px 0 8px; color:var(--ink); font-size:14px; line-height:1.6; }
-    .sc-row.as-row { grid-template-columns:150px minmax(0,1fr); gap:2px 12px; }
+    .as-row { display:grid; grid-template-columns:150px minmax(0,1fr); gap:6px 12px; align-items:center; }
     .as-label { display:grid; gap:1px; color:var(--c); font-size:13px; line-height:1.35; } .as-label b { font-weight:600; }
     .as-label span { color:var(--muted); font-size:12px; } .as-label strong { color:var(--ink); font:500 12.5px var(--f-mono); }
-    .as-row .sc-track { height:64px; }
-    .as-row.sc-head .sc-track, .as-row.sc-axis .sc-track { height:22px; }
-    .as-pt { position:absolute; z-index:1; top:var(--y); left:var(--x); width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:var(--c); opacity:.7; cursor:help; }
-    .as-pt.preset { z-index:2; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border:2px solid #fff; opacity:1; }
-    .as-pt:hover { z-index:3; opacity:1; box-shadow:0 0 0 3px rgba(255,255,255,.35); }
-    .as-median { position:absolute; z-index:2; top:3px; bottom:3px; left:var(--x); border-left:2px solid var(--ink); pointer-events:none; }
-    .as-counts { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0 12px; color:var(--muted); font-size:12px; }
+    .as-bar { display:flex; height:30px; overflow:hidden; border-radius:6px; background:rgba(255,255,255,.04); }
+    .as-seg { display:flex; align-items:center; justify-content:center; width:var(--w); color:#0b1320; font:600 12px var(--f-mono); cursor:help; }
+    .as-seg.good { background:#93e3a0; } .as-seg.ok { background:#f2d675; } .as-seg.poor { background:#ff9d94; }
+    .as-seg + .as-seg { border-left:2px solid var(--panel); }
+    .as-counts { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 14px; color:var(--muted); font-size:12px; }
     .as-counts .score { min-width:0; padding:1px 8px; font-size:11.5px; }
-    .all-sparc .as-caption { margin:0 0 18px 162px; color:var(--muted); font-size:12px; }
+    .all-sparc .as-caption { margin:2px 0 18px 162px; color:var(--muted); font-size:12px; }
     .as-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 22px; }
     .as-group-title { margin:0 0 4px; color:var(--ink); font-size:13px; font-weight:600; }
     .score-table.as-table { min-width:0; }
@@ -1425,7 +1423,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .as-notes { display:grid; gap:6px; max-width:100ch; margin:16px 0 0; padding-left:18px; color:var(--ink-2); font-size:12.5px; line-height:1.6; }
     .as-notes b { color:var(--ink); font-weight:600; }
     @media (max-width:900px) { .as-groups { grid-template-columns:1fr; } }
-    @media (max-width:640px) { .sc-row.as-row { grid-template-columns:minmax(0,1fr); } .as-row.sc-head > span:first-child, .as-row.sc-axis > .sc-name { display:none; } .as-counts { grid-column:1; } .all-sparc .as-caption { margin-left:0; } }
+    @media (max-width:640px) { .as-row { grid-template-columns:minmax(0,1fr); } .as-counts { grid-column:1; } .all-sparc .as-caption { margin-left:0; } }
     @media (max-width:640px) { .sc-row { grid-template-columns:64px minmax(0,1fr); gap:8px; } .score-chart figcaption { margin-left:0; } .sc-long { display:none; } .sc-short { display:inline; } }
     .score-details { margin-top:16px; }
     .score-details > summary { cursor:pointer; color:var(--accent); font-size:13px; font-weight:500; padding:6px 0; }
@@ -2398,11 +2396,11 @@ HTML_TEMPLATE = r"""<!doctype html>
       </details>
       <div class="all-sparc" id="allGalaxies">
         <p class="score-notes-title">Does it hold for all 175 SPARC galaxies?</p>
-        <p class="as-intro">The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies, which are ringed in white.</p>
+        <p class="as-intro">The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies.</p>
         <div class="as-switch" role="group" aria-label="Values the models use"><button type="button" data-set="standard" aria-pressed="true">Standard values</button><button type="button" data-set="best" aria-pressed="false">Best realistic fits</button></div>
         <p class="as-lead" id="allLead" aria-live="polite"></p>
         <div class="as-plot" id="allRows" role="group" aria-label="Scores for every SPARC galaxy"></div>
-        <p class="as-caption">Each dot is one galaxy’s χ²<sub>r</sub>, on the same log scale as the chart above; the white line is the median, the middle galaxy. Point at a dot to see which galaxy it is.</p>
+        <p class="as-caption">Each bar is every SPARC galaxy scored with that model: green is a close fit (χ²<sub>r</sub> below 2), yellow rough (2 to 10), red poor (above 10). Point at a section to see how many galaxies it holds.</p>
         <div class="as-groups">
           <div><p class="as-group-title">Median χ²<sub>r</sub> by galaxy type</p><div class="score-scroll"><table class="score-table as-table" id="allByType"></table></div></div>
           <div><p class="as-group-title">Median χ²<sub>r</sub> by size (mass of stars)</p><div class="score-scroll"><table class="score-table as-table" id="allBySize"></table></div></div>
@@ -5750,39 +5748,23 @@ __GALAXIES_JS__
     }
     /* ---------- Every SPARC galaxy (Scorecard) ----------
        All 175 SPARC galaxies scored with the generator's own fits by analysis/fit_all_sparc.py (DATA.all_sparc; numbers
-       only, never in the 3D view). One row per model: each galaxy a dot on the chart's log χ²ᵣ scale over the close /
-       rough / poor bands, a white line at the median, and the counts. The switch picks standard values or best realistic
+       only, never in the 3D view). One row per model: a bar split into the share of galaxies it fits closely, roughly
+       and poorly (fitVerdict's cut-offs), the median, and the counts. The switch picks standard values or best realistic
        fits. Medians, not means: χ²ᵣ spans over four powers of ten, so a mean is set by the few worst galaxies. */
     (()=>{
       const ALL=DATA.all_sparc;
       if(!ALL)return;
-      const col=Object.fromEntries(ALL.models.map((model,i)=>[model,i]));
       const SETS={ // [model, label, short label, colour class]
         standard:[['visible','Visible matter only','visible matter','sc-visible'],['nfw_standard','Dark matter halo (NFW)','the halo','sc-nfw'],['mond_plain','MOND','MOND','sc-mond']],
         best:[['visible','Visible matter only','visible matter','sc-visible'],['nfw','Dark matter halo (NFW)','the halo','sc-nfw'],['mond','MOND','MOND','sc-mond']]};
-      const MIN=0.05,lo=Math.log10(MIN);
-      const hi=Math.ceil(Math.log10(Math.max(...ALL.galaxies.flatMap(([,,scores])=>scores.filter(v=>v!=null)))));
-      const x=v=>`${(100*(Math.log10(Math.max(v,MIN))-lo)/(hi-lo)).toFixed(2)}%`;
       const shown=v=>v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB');
-      const presets=new Set(Object.keys(GALAXIES).map(id=>id.toUpperCase()));
-      const decades=[];for(let p=Math.ceil(lo);p<=hi;p++)decades.push(10**p);
-      const grid=decades.map(v=>`<span class="sc-grid" style="--x:${x(v)}"></span>`).join('');
-      const bands=labels=>[['good',MIN,2,'close'],['ok',2,10,'rough'],['poor',10,10**hi,'poor']].map(([cls,a,b,word])=>
-        `<span class="sc-band ${cls}" style="--a:${x(a)};--w:calc(${x(b)} - ${x(a)})">${labels?word:''}</span>`).join('');
-      const ticks=decades.map((v,i)=>`<span class="sc-tick${i===decades.length-1?' end':''}" style="--x:${x(v)}"><span class="sc-long">${v.toLocaleString('en-GB')}</span><span class="sc-short">${v>=1000?`${v/1000}k`:v}</span></span>`).join('');
-      const spread=i=>(i*0.6180339887)%1; // golden-ratio steps spread the dots evenly up and down the row
       const total=ALL.summary.all.galaxies,lowQuality=ALL.low_quality;
       function rowHtml([model,label,,cls]){
-        const s=ALL.summary.all[model],c=s.counts;
-        const dots=ALL.galaxies.map(([name,id,scores],i)=>{
-          const v=scores[col[model]];
-          if(v==null)return'';
-          const preset=presets.has(id.toUpperCase());
-          return `<span class="as-pt ${cls}${preset?' preset':''}" style="--x:${x(v)};--y:${(12+76*spread(i)).toFixed(1)}%" title="${name}: χ²ᵣ ${shown(v)}${preset?' (in the simulator)':''}"></span>`;
-        }).join('');
-        const unscored=total-s.scored;
-        return `<div class="sc-row as-row"><div class="as-label ${cls}"><b>${label}</b><span>median <strong>${shown(s.median_chi2_r)}</strong></span></div>`+
-          `<div class="sc-track">${bands(false)}${grid}${dots}<span class="as-median" style="--x:${x(s.median_chi2_r)}"></span></div>`+
+        const s=ALL.summary.all[model],c=s.counts,unscored=total-s.scored;
+        const seg=(key,v)=>{const share=100*c[key]/s.scored;
+          return c[key]?`<span class="as-seg ${v.cls}" style="--w:${share.toFixed(2)}%" title="${c[key]} of ${s.scored} galaxies: ${v.word.toLowerCase()}">${share>=6?`${Math.round(share)}%`:''}</span>`:'';};
+        return `<div class="as-row"><div class="as-label ${cls}"><b>${label}</b><span>median χ²<sub>r</sub> <strong>${shown(s.median_chi2_r)}</strong></span></div>`+
+          `<div class="as-bar">${seg('close',fitVerdict(1))}${seg('rough',fitVerdict(5))}${seg('poor',fitVerdict(50))}</div>`+
           `<p class="as-counts"><span class="score good">${c.close} close</span><span class="score ok">${c.rough} rough</span><span class="score poor">${c.poor} poor</span>${unscored?`<span>${unscored} with too few points to score</span>`:''}</p></div>`;
       }
       function groupTable(kind,models){
@@ -5800,8 +5782,7 @@ __GALAXIES_JS__
           `With standard values, the halo (2 values tuned to each galaxy) is a close fit for ${closeOf(halo)} galaxies, MOND (nothing tuned) for ${closeOf(mond)} and visible matter alone for ${closeOf(vis)}.`:
           `With best realistic fits, which also tune the mass-to-light ratio, distance and tilt, the halo is a close fit for ${closeOf(halo)} galaxies and MOND for ${closeOf(mond)}.`;
         const plot=document.getElementById('allRows');
-        plot.innerHTML=`<div class="sc-row as-row sc-head" aria-hidden="true"><span></span><div class="sc-track">${bands(true)}</div></div>${models.map(rowHtml).join('')}`+
-          `<div class="sc-row as-row sc-axis" aria-hidden="true"><span class="sc-name">χ²<sub>r</sub> →</span><div class="sc-track">${ticks}</div></div>`;
+        plot.innerHTML=models.map(rowHtml).join('');
         plot.setAttribute('aria-label',`Reduced chi-squared for all ${total} SPARC galaxies, ${set==='standard'?'standard values':'best realistic fits'}. `+
           models.map(([model,label])=>`${label}: median ${shown(all[model].median_chi2_r)}; ${all[model].counts.close} close, ${all[model].counts.rough} rough, ${all[model].counts.poor} poor.`).join(' '));
         document.getElementById('allByType').innerHTML=groupTable('type',models);

@@ -622,10 +622,10 @@ what limits the comparison; they do not say which idea wins.
 "Does it hold for all 175 SPARC galaxies?" (`#allGalaxies`, 3 Dec 2026, Will's request) sits under the full
 scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`
 (`DATA.all_sparc`; numbers only, none of them is in the simulator). A switch picks Standard values or Best
-realistic fits. One row per model (visible matter in cyan, the halo in purple, MOND in gold): every galaxy is a
-dot on the chart's log χ²ᵣ scale (0.05 to 10,000) over the close / rough / poor bands, spread up and down the row
-so they don't overlap (golden-ratio steps, visual only), with a white line at the median and the counts under it;
-the four presets are ringed in white and every dot's tooltip names its galaxy. A lead sentence above gives the
+realistic fits. One row per model (labels in cyan, purple and gold): a bar split into the share of scored galaxies
+that are close, rough and poor fits (`fitVerdict`'s cut-offs; percentages on sections of 6% or more, counts in each
+section's tooltip), with the median χ²ᵣ beside the label and the counts under it. Will replaced the earlier
+one-dot-per-galaxy log chart with these bars on 3 Dec 2026, as easier to read. A lead sentence above gives the
 close-fit counts, two small tables give the median by galaxy type and by size (stellar mass), and notes under them
 say why the median, the medians without SPARC's 12 lowest-quality curves, how many fits sit at a limit, how the
 groups are cut, and that the MOND caution below applies too ("Every SPARC galaxy (Scorecard)" block in the page script). The

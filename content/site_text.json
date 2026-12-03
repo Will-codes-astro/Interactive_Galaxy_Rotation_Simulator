@@ -3428,12 +3428,12 @@
   "text": "Does it hold for all 175 SPARC galaxies?"
  },
  {
-  "id": "09c88a7797",
+  "id": "b0db493a88",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies, which are ringed in white."
+  "text": "The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies."
  },
  {
   "id": "191f1e7d2f",
@@ -3469,12 +3469,12 @@
   "text": "Scores for every SPARC galaxy"
  },
  {
-  "id": "ded251dc12",
+  "id": "36a64af749",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Each dot is one galaxy’s χ²<sub>r</sub>, on the same log scale as the chart above; the white line is the median, the middle galaxy. Point at a dot to see which galaxy it is."
+  "text": "Each bar is every SPARC galaxy scored with that model: green is a close fit (χ²<sub>r</sub> below 2), yellow rough (2 to 10), red poor (above 10). Point at a section to see how many galaxies it holds."
  },
  {
   "id": "66b54993a9",
