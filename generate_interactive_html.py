@@ -28,6 +28,12 @@ FIT_UNCERTAINTY_PATH = BASE_DIR / "results" / "fit_uncertainties.json"
 ALL_SPARC_FITS_PATH = BASE_DIR / "results" / "sparc_all_fits.json"
 ALL_SPARC_MODELS = ("visible", "nfw_standard", "mond_plain", "nfw", "mond")  # the order of each galaxy's scores on the page
 SPARC_NAME_SPACING = re.compile(r"^(NGC|UGCA|UGC|IC|DDO)0*(\d)")  # "UGC00128" -> "UGC 128" for display
+# AIC = chi2 + 2k (Akaike 1974). Gaps between two models on one galaxy: under AIC_TIE_GAP too close to call, over
+# AIC_STRONG_GAP strong evidence (Burnham & Anderson 2004). The page reads both from DATA.aic_gaps.
+AIC_TIE_GAP = 2
+AIC_STRONG_GAP = 10
+# Each idea's two fits on the Scorecard: AIC takes whichever is lower.
+AIC_IDEA_FITS = {"halo": ("nfw_standard", "nfw"), "mond": ("mond_plain", "mond")}
 
 G_KPC_KMS2_PER_MSUN = 4.30091e-6
 H0_KMS_PER_KPC = 0.07
@@ -395,7 +401,21 @@ def all_sparc_scores(galaxies: list[dict[str, Any]]) -> dict[str, Any]:
             if by_id[galaxy["id"].upper()]["scores"][kind]["chi2"] != galaxy["best_fit"][kind]["chi2"]:
                 raise RuntimeError(f"{ALL_SPARC_FITS_PATH.name} does not match the {galaxy['id']} {kind} fit: "
                                    "run python analysis/fit_all_sparc.py, then this script again")
+    # Halo vs MOND by AIC on every galaxy: each idea's lower AIC of its two fits (a fit with N <= k is skipped).
+    def idea_aic(scores: dict[str, Any], idea: str) -> float | None:
+        options = [scores[m]["chi2"] + 2 * scores[m]["k"] for m in AIC_IDEA_FITS[idea] if scores[m]["chi2_r"] is not None]
+        return min(options) if options else None
+    gaps = []  # MOND's AIC minus the halo's: positive favours the halo
+    for g in stored["galaxies"]:
+        halo, mond = idea_aic(g["scores"], "halo"), idea_aic(g["scores"], "mond")
+        if halo is not None and mond is not None:
+            gaps.append(mond - halo)
+    aic = {"scored": len(gaps),
+           "halo": sum(gap >= AIC_TIE_GAP for gap in gaps), "mond": sum(gap <= -AIC_TIE_GAP for gap in gaps),
+           "tie": sum(abs(gap) < AIC_TIE_GAP for gap in gaps),
+           "halo_strong": sum(gap > AIC_STRONG_GAP for gap in gaps), "mond_strong": sum(gap < -AIC_STRONG_GAP for gap in gaps)}
     return {
+        "aic": aic,
         "models": list(ALL_SPARC_MODELS),
         "galaxies": [[SPARC_NAME_SPACING.sub(lambda m: f"{m[1]} {m[2]}", g["name"]), g["name"], [g["scores"][m]["chi2_r"] for m in ALL_SPARC_MODELS]]
                      for g in stored["galaxies"]],
@@ -1358,10 +1378,13 @@ HTML_TEMPLATE = r"""<!doctype html>
     .glance-table .score { min-width:54px; }
     .glance-note { margin:6px 0 0; color:var(--muted); font-size:12px; } .glance-note sup { color:#ffc48a; }
     .aic-intro { max-width:88ch; margin:8px 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
-    .aic-table td small { display:block; margin-top:4px; color:var(--muted); font-size:11.5px; }
-    .aic-sum { display:block; margin-bottom:6px; color:var(--ink-2); font:400 12.5px var(--f-mono); font-variant-numeric:tabular-nums; }
-    .aic-sum b { color:var(--ink); font-size:15px; font-weight:600; }
-    .score.best { border-color:var(--accent); color:var(--accent); }
+    .aic-value { color:var(--ink); font:600 15px var(--f-mono); font-variant-numeric:tabular-nums; cursor:help; }
+    .score.aic-halo { border-color:var(--c-dm); color:var(--c-dm); } .score.aic-mond { border-color:var(--c-mond); color:var(--c-mond); } .score.aic-tie { color:var(--muted); }
+    .as-verdict { max-width:88ch; margin:8px 0 10px; color:var(--ink-2); font-size:14.5px; line-height:1.6; } .as-verdict b { color:var(--ink); }
+    .as-aic { height:34px; margin-bottom:6px; }
+    .as-seg.halo { background:var(--c-dm); } .as-seg.tie { background:rgba(150,165,185,.45); } .as-seg.mond { background:var(--c-mond); }
+    .all-sparc .as-caption.as-caveat { margin-left:0; }
+    .as-subtitle { margin:22px 0 8px; color:var(--ink); font-size:13.5px; font-weight:600; }
     /* Scorecard chart: χ²ᵣ on a log scale, one row per galaxy, one lane per model (renderScoreChart). On arrival the
        halo and MOND dots slide in from where visible matter alone sits (visual only). */
     .score-chart { margin:6px 0 22px; }
@@ -2363,21 +2386,20 @@ HTML_TEMPLATE = r"""<!doctype html>
         </table>
       </div>
       <p class="glance-note"><sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores).</p>
-      <p class="score-notes-title" id="aicVerdict">Which idea does the evidence favour?</p>
-      <p class="aic-intro">Tuning more values almost always gets a model closer to the data, so a closer fit alone doesn’t prove an idea is better. AIC (the Akaike information criterion; Akaike 1974) charges for that: it takes each model’s total miss, χ², and adds 2 penalty points for every value tuned to the galaxy. The lowest total is the best-supported idea.</p>
-      <ul class="score-legend" aria-label="What the AIC verdicts mean"><li><span class="score best">Lowest</span>best supported on that galaxy</li><li><span class="score good">under +2</span>too close to call</li><li><span class="score ok">+2 to +10</span>behind</li><li><span class="score poor">over +10</span>far behind</li></ul>
-      <p class="glance-note">Colours compare the ideas on the same galaxy, not how close each fit is: a model can be the lowest and still only a rough fit (see At a glance).</p>
+      <p class="score-notes-title" id="aicVerdict">Which idea wins on each galaxy?</p>
+      <p class="aic-intro">AIC (Akaike 1974) = how far the model misses (χ²) + 2 points for every value it tunes. Lower wins; a gap over 10 is decisive.</p>
       <div class="score-scroll" tabindex="0" role="region" aria-label="AIC verdicts">
         <table class="score-table glance-table aic-table" id="aicTable">
-          <thead><tr><th scope="col">Galaxy</th><th scope="col">Visible matter only<small>nothing tuned</small></th><th scope="col">Dark matter halo (NFW)<small>whichever of its two fits AIC prefers</small></th><th scope="col">MOND<small>whichever of its two fits AIC prefers</small></th></tr></thead>
+          <thead><tr><th scope="col">Galaxy</th><th scope="col">Dark matter halo<small>AIC</small></th><th scope="col">MOND<small>AIC</small></th><th scope="col">AIC favours</th></tr></thead>
           <tbody id="aicBody"><tr><td colspan="4">Calculating the scores…</td></tr></tbody>
         </table>
       </div>
+      <p class="glance-note">Visible matter alone is thousands of points behind on every galaxy. Point at a number to see its sum.</p>
       <details class="fold" id="aicFold"><summary>How AIC works</summary><div class="fold-body">
-        <p><b>A handicap for extra values:</b> AIC = χ² + 2 × (values tuned). Tuning one more value only helps a model if it cuts the miss by more than 2 points. For each idea, the table uses whichever is lower: its standard values or its best realistic fit. So AIC also says whether the best fit’s extra values were worth it.</p>
-        <p><b>Only the gap matters:</b> compare models on the same galaxy, never across galaxies. A model 10 points behind is about 150 times less likely to be the better description of that galaxy’s speeds. Under 2 points, the data can’t separate them (Burnham &amp; Anderson 2004).</p>
-        <p><b>Why not just χ²<sub>r</sub>?</b> Reduced χ² says how close a fit is, but it is only well defined for the simplest kind of model and is noisy with tens of points (Andrae, Schulze-Hartung &amp; Melchior 2010). AIC is a standard way to choose between models that tune different numbers of values.</p>
-        <p><b>Its limits:</b> AIC trusts the error bars, and a value stopped at a realistic limit wasn’t fully free. With tens of points per galaxy, a small-sample version (AICc) would charge a little more for each value.</p>
+        <p><b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower.</p>
+        <p><b>Only the gap matters:</b> under 2 points is too close to call; 10 points behind is about 150 times less likely (Burnham &amp; Anderson 2004).</p>
+        <p><b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but isn’t valid for choosing between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010).</p>
+        <p><b>Limits:</b> AIC trusts the error bars, and a value stopped at a realistic limit wasn’t fully free.</p>
       </div></details>
       <details class="score-details" id="scoreDetails">
       <summary>Full scores, error bars and tuned values</summary>
@@ -2395,17 +2417,21 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div></details>
       </details>
       <div class="all-sparc" id="allGalaxies">
-        <p class="score-notes-title">Does it hold for all 175 SPARC galaxies?</p>
-        <p class="as-intro">The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies.</p>
+        <p class="score-notes-title">All 175 SPARC galaxies</p>
+        <p class="as-verdict" id="allVerdict"></p>
+        <div class="as-bar as-aic" id="allAic" role="img"></div>
+        <p class="as-caption as-caveat">Under this site’s fits and limits. With softer limits, MOND fits most of SPARC acceptably too (Li et al. 2018), so this ranks the ideas here, not for good.</p>
+        <p class="as-subtitle">How close is each fit?</p>
         <div class="as-switch" role="group" aria-label="Values the models use"><button type="button" data-set="standard" aria-pressed="true">Standard values</button><button type="button" data-set="best" aria-pressed="false">Best realistic fits</button></div>
-        <p class="as-lead" id="allLead" aria-live="polite"></p>
         <div class="as-plot" id="allRows" role="group" aria-label="Scores for every SPARC galaxy"></div>
-        <p class="as-caption">Each bar is every SPARC galaxy scored with that model: green is a close fit (χ²<sub>r</sub> below 2), yellow rough (2 to 10), red poor (above 10). Point at a section to see how many galaxies it holds.</p>
-        <div class="as-groups">
-          <div><p class="as-group-title">Median χ²<sub>r</sub> by galaxy type</p><div class="score-scroll"><table class="score-table as-table" id="allByType"></table></div></div>
-          <div><p class="as-group-title">Median χ²<sub>r</sub> by size (mass of stars)</p><div class="score-scroll"><table class="score-table as-table" id="allBySize"></table></div></div>
-        </div>
-        <ul class="as-notes" id="allNotes"></ul>
+        <p class="as-caption">Green: close fit (χ²<sub>r</sub> below 2). Yellow: rough (2 to 10). Red: poor (above 10).</p>
+        <details class="fold" id="allMore"><summary>By galaxy type and size, and notes</summary><div class="fold-body">
+          <div class="as-groups">
+            <div><p class="as-group-title">Median χ²<sub>r</sub> by galaxy type</p><div class="score-scroll"><table class="score-table as-table" id="allByType"></table></div></div>
+            <div><p class="as-group-title">Median χ²<sub>r</sub> by size (mass of stars)</p><div class="score-scroll"><table class="score-table as-table" id="allBySize"></table></div></div>
+          </div>
+          <ul class="as-notes" id="allNotes"></ul>
+        </div></details>
       </div>
       <p class="score-notes-title" id="scoreNotes">Before drawing conclusions</p>
       <ul class="score-notes">
@@ -2414,7 +2440,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <li><b>MOND’s constant</b>Best fits may nudge a<sub>0</sub> between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). MOND says a<sub>0</sub> is universal (Milgrom 1983), so galaxies needing clearly different values would be a warning sign.</li>
         <li><b>Why MOND scores badly here</b>Plain MOND tunes nothing, and some error bars are tiny (under 1 km/s across much of UGC 128), so a small steady miss adds up. With softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC’s 175 galaxies. A poor score here reflects these galaxies and limits, not a verdict on MOND.</li>
         <li><b>What the error bars cover</b>Only each speed’s own uncertainty. A wrong distance or tilt shifts the whole curve at once, so the best fits vary those separately.</li>
-        <li><b>A small sample</b><span id="scoreCount">A few</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016): enough to show the method, not to pick a winner. <a href="#allGalaxies">All 175, scored the same way</a></li>
+        <li><b>Four up close, 175 scored</b>The simulator shows <span id="scoreCount">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href="#allGalaxies">See all 175</a></li>
       </ul>
     </section>
     <section class="learn wider-evidence" aria-label="The wider evidence">
@@ -4536,9 +4562,12 @@ __GALAXIES_JS__
     // Akaike information criterion (Akaike 1974). With Gaussian error bars AIC = χ² + 2k: the total miss plus 2 points
     // for every value tuned. Only the gap between models scored on the same speeds means anything; the gap words
     // follow Burnham & Anderson (2004): under 2 too close to call, over 10 strong evidence against the trailing model.
-    const AIC_TIE_GAP=2,AIC_STRONG_GAP=10;
+    const [AIC_TIE_GAP,AIC_STRONG_GAP]=DATA.aic_gaps; // AIC_TIE_GAP and AIC_STRONG_GAP in the generator
     const aicOf=(chi,k)=>chi+2*k;
-    const aicVerdict=gap=>gap===0?{cls:'best',word:'Lowest'}:gap<AIC_TIE_GAP?{cls:'good',word:'too close to call'}:gap<AIC_STRONG_GAP?{cls:'ok',word:'behind'}:{cls:'poor',word:'far behind'};
+    const aicNum=v=>v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB');
+    // Who AIC favours from the gap (MOND's AIC minus the halo's, so positive favours the halo) and how firmly.
+    const aicWinner=gap=>Math.abs(gap)<AIC_TIE_GAP?{cls:'tie',word:'Too close to call'}:
+      {cls:gap>0?'halo':'mond',word:`${gap>0?'Halo':'MOND'} by ${aicNum(Math.abs(gap))}${Math.abs(gap)>AIC_STRONG_GAP?'':' (narrowly)'}`};
     let shownRedChi=Infinity;  // the reduced χ² on the fit badge now (the tutorial's fitting goal reads it)
     let shownModelKms=null;    // the model speeds behind it, one per measured point
     // Names the model and fit the badge is scoring, so like-for-like pairs are easy to spot.
@@ -5683,25 +5712,17 @@ __GALAXIES_JS__
       const pair=(std,best,fit)=>`<span class="glance-pair">${pill(std)}<span class="glance-arrow" aria-label="then, with the best realistic fit,">→</span>${pill(best)}${limited(fit)}</span>`;
       return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th><td data-label="${SCORE_COLUMNS.visible}">${pill('visible')}</td><td data-label="Dark matter halo (NFW): standard → best fit">${pair('nfwStd','nfw',nfw)}</td><td data-label="MOND: standard → best fit">${pair('mond','mondBest',mond)}</td></tr>`;
     }
-    // Which idea does the evidence favour: each idea's lower AIC of its standard values and best realistic fit, so AIC
-    // also decides whether a best fit's extra tuned values earned their place, shown as the gap from the galaxy's lowest.
-    const AIC_IDEAS=[['visible','Visible matter only',['visible']],['nfw','Dark matter halo (NFW)',['nfwStd','nfw']],['mond','MOND',['mond','mondBest']]];
-    const AIC_VERSION={visible:'',nfwStd:'standard values',nfw:'best realistic fit',mond:'standard values',mondBest:'best realistic fit'};
+    // Which idea wins on each galaxy: each idea's lower AIC of its standard values and best realistic fit (so AIC also
+    // decides whether a best fit's extra values earned their place), the two AICs side by side, and the winner.
+    const AIC_IDEA_FITS={halo:['nfwStd','nfw'],mond:['mond','mondBest']}; // AIC_IDEA_FITS in the generator
+    const AIC_FIT_NAME={nfwStd:'standard values',nfw:'best realistic fit',mond:'standard values',mondBest:'best realistic fit'};
     function aicRowHtml(galaxy){
       const score=scoreGalaxy(galaxy);
-      const ideas=AIC_IDEAS.map(([idea,label,models])=>{
-        const options=models.map(model=>({model,aic:aicOf(score.chi[model],score.k[model])}));
-        return{idea,label,...options.reduce((a,b)=>b.aic<a.aic?b:a)};
-      });
-      const lowest=Math.min(...ideas.map(i=>i.aic));
-      const num=v=>v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB');
-      const cells=ideas.map(({label,model,aic})=>{
-        const gap=aic-lowest,v=aicVerdict(gap),k=score.k[model];
-        const verdict=gap===0?v.word:`+${num(gap)} · ${v.word}`;
-        // The sum itself (miss + penalty = AIC), then how far behind the galaxy's lowest, then which fit was used.
-        return `<td data-label="${label}"><span class="aic-sum"><span title="Total miss, in error bars squared">χ² ${num(score.chi[model])}</span> + <span title="2 points for each of ${k} values tuned">${2*k} penalty</span> = <b>${num(aic)}</b></span><span class="score ${v.cls}">${verdict}</span>${AIC_VERSION[model]?`<small>${AIC_VERSION[model]}, ${k} tuned</small>`:''}</td>`;
-      }).join('');
-      return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th>${cells}</tr>`;
+      const best=idea=>AIC_IDEA_FITS[idea].map(model=>({model,aic:aicOf(score.chi[model],score.k[model])})).reduce((a,b)=>b.aic<a.aic?b:a);
+      const halo=best('halo'),mond=best('mond'),w=aicWinner(mond.aic-halo.aic);
+      const cell=(label,{model,aic})=>{const k=score.k[model];
+        return `<td data-label="${label} AIC"><span class="aic-value" title="χ² ${aicNum(score.chi[model])} + ${2*k} penalty (${k} values tuned, ${AIC_FIT_NAME[model]}) = ${aicNum(aic)}">${aicNum(aic)}</span></td>`;};
+      return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th>${cell('Dark matter halo',halo)}${cell('MOND',mond)}<td data-label="AIC favours"><span class="score aic-${w.cls}">${w.word}</span></td></tr>`;
     }
     const scoreBody=document.getElementById('scoreBody');
     function renderScorecard(){
@@ -5777,10 +5798,7 @@ __GALAXIES_JS__
       }
       function render(set){
         const models=SETS[set],all=ALL.summary.all,hq=ALL.summary.without_low_quality;
-        const [[vis],[halo],[mond]]=models,closeOf=model=>`${all[model].counts.close} of ${all[model].scored}`;
-        document.getElementById('allLead').textContent=set==='standard'?
-          `With standard values, the halo (2 values tuned to each galaxy) is a close fit for ${closeOf(halo)} galaxies, MOND (nothing tuned) for ${closeOf(mond)} and visible matter alone for ${closeOf(vis)}.`:
-          `With best realistic fits, which also tune the mass-to-light ratio, distance and tilt, the halo is a close fit for ${closeOf(halo)} galaxies and MOND for ${closeOf(mond)}.`;
+        const [,[halo],[mond]]=models;
         const plot=document.getElementById('allRows');
         plot.innerHTML=models.map(rowHtml).join('');
         plot.setAttribute('aria-label',`Reduced chi-squared for all ${total} SPARC galaxies, ${set==='standard'?'standard values':'best realistic fits'}. `+
@@ -5800,6 +5818,13 @@ __GALAXIES_JS__
         document.getElementById('allNotes').innerHTML=notes.map(note=>`<li>${note}</li>`).join('');
         document.querySelectorAll('.as-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.set===set)));
       }
+      // The overall verdict: halo vs MOND by AIC on every galaxy (counted in the generator, all_sparc_scores).
+      const aic=ALL.aic,share=n=>`${(100*n/aic.scored).toFixed(2)}%`;
+      document.getElementById('allVerdict').innerHTML=`<b>Overall, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call.`;
+      const seg=(cls,n,label,word)=>n?`<span class="as-seg ${cls}" style="--w:${share(n)}" title="${n} galaxies: ${word}">${100*n/aic.scored>=8?`${label} ${n}`:n}</span>`:'';
+      const plotAic=document.getElementById('allAic');
+      plotAic.innerHTML=seg('halo',aic.halo,'Halo','AIC favours the halo')+seg('tie',aic.tie,'Tie','too close to call')+seg('mond',aic.mond,'MOND','AIC favours MOND');
+      plotAic.setAttribute('aria-label',`AIC favours the halo in ${aic.halo} galaxies, MOND in ${aic.mond}, and ${aic.tie} are too close to call.`);
       document.querySelector('.as-switch').addEventListener('click',e=>{const button=e.target.closest('button[data-set]');if(button)render(button.dataset.set);});
       render('standard');
     })();
@@ -8095,6 +8120,7 @@ def main() -> None:
         "stable_concentration": list(STABLE_CONCENTRATION),
         "galaxy_images": galaxy_images(),
         "model_tuned_values": MODEL_TUNED_VALUES,
+        "aic_gaps": [AIC_TIE_GAP, AIC_STRONG_GAP],
         "all_sparc": all_sparc_scores(galaxies),
         "particle_model": {
             "base_count": BASE_STAR_COUNT,

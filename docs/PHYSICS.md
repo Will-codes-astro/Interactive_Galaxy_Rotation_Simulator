@@ -284,12 +284,16 @@ This is calculated only at measured SPARC radii and only for preset galaxies
 
 AIC = χ² + 2k (Akaike 1974; the Gaussian-likelihood form, dropping a constant
 that is the same for every model on a galaxy), with the same χ² and k as above.
-The Scorecard's "Which idea does the evidence favour?" table (`aicOf`,
+The Scorecard's "Which idea wins on each galaxy?" table (`aicOf`,
 `aicRowHtml`; Will's decision, 3 Dec 2026, in answer to open question 9) takes,
-for each idea, the lower AIC of its standard values and best realistic fit, and
-shows each idea's gap ΔAIC from the galaxy's lowest. Gap words (`aicVerdict`):
-under 2 too close to call, 2 to 10 behind, over 10 far behind, following
-Burnham & Anderson (2004). χ²ᵣ is still the "how close" score everywhere else.
+for each idea, the lower AIC of its standard values and best realistic fit
+(`AIC_IDEA_FITS`), and names the winner by the gap ΔAIC = AIC_MOND − AIC_halo
+(`aicWinner`): under `AIC_TIE_GAP` = 2 too close to call, under `AIC_STRONG_GAP`
+= 10 "narrowly", following Burnham & Anderson (2004). The same rule over all 175
+SPARC galaxies (`all_sparc_scores`, from `results/sparc_all_fits.json`'s χ² and k)
+gives the Scorecard's overall verdict: halo favoured in 127, MOND in 29, 19 too
+close (decisively 79 and 10); with SPARC's quality-3 curves left out, 118, 27 and 18.
+χ²ᵣ is still the "how close" score everywhere else.
 AIC assumes the error bars are right and Gaussian and that each tuned value is
 free; a value stopped at a realistic limit is not fully free, and with tens of
 points per galaxy the small-sample AICc (+2k(k+1)/(N−k−1)) would penalise each

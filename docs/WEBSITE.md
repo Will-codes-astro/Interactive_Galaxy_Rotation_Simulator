@@ -598,11 +598,13 @@ where visible matter alone sits (visual only; instant with Reduce motion or lite
 1k and 10k. Then an "At a glance" table, one row per galaxy, giving the verdict
 word for visible matter only and, for NFW and MOND, standard values → best
 realistic fit (a † marks a best fit that needed a value at a realistic limit; the
-galaxy name opens it in the simulator). Then "Which idea does the evidence favour?" (`#aicVerdict`, 3 Dec 2026,
-Will's decision): a short intro, a legend (under 2 points too close to call, 2 to 10 behind, over 10 far behind)
-and a table (`aicRowHtml`), one row per galaxy, giving each idea's AIC as a sum (χ² + penalty = AIC), a verdict pill with its gap from the galaxy's
-lowest AIC, which of its fits AIC preferred and how many values it tuned (AIC = χ² + 2k in the tooltip). The
-"How AIC works" fold explains the penalty, the gap and its limits (PHYSICS.md, Model comparison: AIC). Under it, "Full scores, error bars and tuned
+galaxy name opens it in the simulator). Then "Which idea wins on each galaxy?" (`#aicVerdict`, 3 Dec 2026,
+Will's decision, simplified the same day at his request): a one-line intro (AIC = miss + 2 points per tuned value)
+and a table (`aicRowHtml`), one row per galaxy: the halo's and MOND's AIC (each idea's lower fit; the sum χ² +
+penalty and which fit in the tooltip) and an "AIC favours" pill in that idea's colour, e.g. "Halo by 25.2", with
+"(narrowly)" under 10 points and "Too close to call" under 2 (`aicWinner`). A note says visible matter alone is
+thousands of points behind. The short "How AIC works" fold gives the penalty, the gap, why not χ²ᵣ and the limits
+(PHYSICS.md, Model comparison: AIC). Under it, "Full scores, error bars and tuned
 values" (closed by default) opens the full table, scoring every preset galaxy in two column groups.
 "Standard values": visible matter only, the NFW halo fit (halo only) and MOND
 at the default a₀. "Best realistic fits": the NFW and MOND best fits. The halo
@@ -619,17 +621,19 @@ scores badly here": tiny error bars, hard limits, and Li et al. 2018's acceptabl
 fits for most SPARC galaxies with soft limits) state
 what limits the comparison; they do not say which idea wins.
 
-"Does it hold for all 175 SPARC galaxies?" (`#allGalaxies`, 3 Dec 2026, Will's request) sits under the full
-scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`
-(`DATA.all_sparc`; numbers only, none of them is in the simulator). A switch picks Standard values or Best
-realistic fits. One row per model (labels in cyan, purple and gold): a bar split into the share of scored galaxies
-that are close, rough and poor fits (`fitVerdict`'s cut-offs; percentages on sections of 6% or more, counts in each
-section's tooltip), with the median χ²ᵣ beside the label and the counts under it. Will replaced the earlier
-one-dot-per-galaxy log chart with these bars on 3 Dec 2026, as easier to read. A lead sentence above gives the
-close-fit counts, two small tables give the median by galaxy type and by size (stellar mass), and notes under them
-say why the median, the medians without SPARC's 12 lowest-quality curves, how many fits sit at a limit, how the
-groups are cut, and that the MOND caution below applies too ("Every SPARC galaxy (Scorecard)" block in the page script). The
-"A small sample" note and Method's "Four galaxies" card link to it.
+"All 175 SPARC galaxies" (`#allGalaxies`, 3 Dec 2026, Will's request; simplified the same day) sits under the
+full scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`
+(`DATA.all_sparc`; numbers only, none of them is in the simulator). First the overall verdict: one sentence
+(`#allVerdict`: the halo describes SPARC best; AIC favours it in 127 of 175, decisively in 79; MOND in 29,
+decisively in 10; 19 too close to call) and one bar in the ideas' colours (`#allAic`), from `DATA.all_sparc.aic`,
+counted by `all_sparc_scores` in the generator. A caveat line says it is under this site's fits and limits (Li et al.
+2018). Then "How close is each fit?": a switch (Standard values or Best realistic fits) and one bar per model split
+into close, rough and poor (`fitVerdict`'s cut-offs; percentages on sections of 6% or more, counts in the tooltip),
+with the median χ²ᵣ beside the label and the counts under it (Will replaced a one-dot-per-galaxy log chart with
+these bars). The median tables by galaxy type and by size and the notes (why the median, without SPARC's 12
+lowest-quality curves, fits at a limit, how the groups are cut, the MOND caution) sit in the closed fold "By galaxy
+type and size, and notes". The Scorecard's "Four up close, 175 scored" note and Method's "Four galaxies" card link
+to it.
 
 Predict-first cards (25 Nov 2026, so visitors work as investigators: predict, test, explain). A step's
 `predict` gives a question, its options, the right answer's index and an optional `onPick` (the race uses

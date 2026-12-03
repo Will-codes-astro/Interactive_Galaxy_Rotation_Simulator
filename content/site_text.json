@@ -3140,68 +3140,20 @@
   "text": "<sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores)."
  },
  {
-  "id": "2e60131490",
+  "id": "7a925294c2",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Which idea does the evidence favour?"
+  "text": "Which idea wins on each galaxy?"
  },
  {
-  "id": "eacc19f486",
+  "id": "aee9074e6d",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Tuning more values almost always gets a model closer to the data, so a closer fit alone doesn’t prove an idea is better. AIC (the Akaike information criterion; Akaike 1974) charges for that: it takes each model’s total miss, χ², and adds 2 penalty points for every value tuned to the galaxy. The lowest total is the best-supported idea."
- },
- {
-  "id": "dee6842810",
-  "kind": "attr",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "text": "What the AIC verdicts mean"
- },
- {
-  "id": "a02364bbf9",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score best\">Lowest</span>best supported on that galaxy"
- },
- {
-  "id": "8061e0b419",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score good\">under +2</span>too close to call"
- },
- {
-  "id": "6828d5e2e1",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score ok\">+2 to +10</span>behind"
- },
- {
-  "id": "d92e6e021f",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score poor\">over +10</span>far behind"
- },
- {
-  "id": "8255ead3ca",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "Colours compare the ideas on the same galaxy, not how close each fit is: a model can be the lowest and still only a rough fit (see At a glance)."
+  "text": "AIC (Akaike 1974) = how far the model misses (χ²) + 2 points for every value it tunes. Lower wins; a gap over 10 is decisive."
  },
  {
   "id": "94363b0c50",
@@ -3220,28 +3172,28 @@
   "text": "Galaxy"
  },
  {
-  "id": "db421bcd36",
+  "id": "f4897cb693",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Table heading",
-  "text": "Visible matter only<small>nothing tuned</small>"
+  "text": "Dark matter halo<small>AIC</small>"
  },
  {
-  "id": "342527ffb6",
+  "id": "626a5ad778",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Table heading",
-  "text": "Dark matter halo (NFW)<small>whichever of its two fits AIC prefers</small>"
+  "text": "MOND<small>AIC</small>"
  },
  {
-  "id": "711fd5a2e9",
+  "id": "fc2ae35b13",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Table heading",
-  "text": "MOND<small>whichever of its two fits AIC prefers</small>"
+  "text": "AIC favours"
  },
  {
   "id": "8a4625c195",
@@ -3252,6 +3204,14 @@
   "text": "Calculating the scores…"
  },
  {
+  "id": "d74968f425",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "Visible matter alone is thousands of points behind on every galaxy. Point at a number to see its sum."
+ },
+ {
   "id": "41d7ffe196",
   "kind": "html",
   "page": "scorecard",
@@ -3260,36 +3220,36 @@
   "text": "How AIC works"
  },
  {
-  "id": "179a124966",
+  "id": "daad5a68e2",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>A handicap for extra values:</b> AIC = χ² + 2 × (values tuned). Tuning one more value only helps a model if it cuts the miss by more than 2 points. For each idea, the table uses whichever is lower: its standard values or its best realistic fit. So AIC also says whether the best fit’s extra values were worth it."
+  "text": "<b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower."
  },
  {
-  "id": "0d7b204fb1",
+  "id": "f3c2890d2c",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Only the gap matters:</b> compare models on the same galaxy, never across galaxies. A model 10 points behind is about 150 times less likely to be the better description of that galaxy’s speeds. Under 2 points, the data can’t separate them (Burnham &amp; Anderson 2004)."
+  "text": "<b>Only the gap matters:</b> under 2 points is too close to call; 10 points behind is about 150 times less likely (Burnham &amp; Anderson 2004)."
  },
  {
-  "id": "c486dce819",
+  "id": "938f440d58",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Why not just χ²<sub>r</sub>?</b> Reduced χ² says how close a fit is, but it is only well defined for the simplest kind of model and is noisy with tens of points (Andrae, Schulze-Hartung &amp; Melchior 2010). AIC is a standard way to choose between models that tune different numbers of values."
+  "text": "<b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but isn’t valid for choosing between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010)."
  },
  {
-  "id": "25f1bf958a",
+  "id": "5d31dd18f8",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Its limits:</b> AIC trusts the error bars, and a value stopped at a realistic limit wasn’t fully free. With tens of points per galaxy, a small-sample version (AICc) would charge a little more for each value."
+  "text": "<b>Limits:</b> AIC trusts the error bars, and a value stopped at a realistic limit wasn’t fully free."
  },
  {
   "id": "88aaa9c52c",
@@ -3420,20 +3380,28 @@
   "text": "<b>Limits:</b> a range never goes past a realistic limit, so it can be one-sided. Ending at a limit means the data alone would allow more."
  },
  {
-  "id": "e9b10b9026",
+  "id": "31e6ccb97e",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Does it hold for all 175 SPARC galaxies?"
+  "text": "All 175 SPARC galaxies"
  },
  {
-  "id": "b0db493a88",
+  "id": "9e10f1bb05",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "The same models and the same fits, run on every galaxy in SPARC (Lelli, McGaugh &amp; Schombert 2016). These are scores only: the simulator keeps its four galaxies."
+  "text": "Under this site’s fits and limits. With softer limits, MOND fits most of SPARC acceptably too (Li et al. 2018), so this ranks the ideas here, not for good."
+ },
+ {
+  "id": "1d5359c3c2",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Paragraph",
+  "text": "How close is each fit?"
  },
  {
   "id": "191f1e7d2f",
@@ -3469,12 +3437,20 @@
   "text": "Scores for every SPARC galaxy"
  },
  {
-  "id": "36a64af749",
+  "id": "d95661a62e",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Each bar is every SPARC galaxy scored with that model: green is a close fit (χ²<sub>r</sub> below 2), yellow rough (2 to 10), red poor (above 10). Point at a section to see how many galaxies it holds."
+  "text": "Green: close fit (χ²<sub>r</sub> below 2). Yellow: rough (2 to 10). Red: poor (above 10)."
+ },
+ {
+  "id": "9554021a31",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Click-to-open heading",
+  "text": "By galaxy type and size, and notes"
  },
  {
   "id": "66b54993a9",
@@ -3541,12 +3517,12 @@
   "text": "<b>What the error bars cover</b>Only each speed’s own uncertainty. A wrong distance or tilt shifts the whole curve at once, so the best fits vary those separately."
  },
  {
-  "id": "7a5fce73d4",
+  "id": "f981759c16",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "List item",
-  "text": "<b>A small sample</b><span id=\"scoreCount\">A few</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016): enough to show the method, not to pick a winner. <a href=\"#allGalaxies\">All 175, scored the same way</a>"
+  "text": "<b>Four up close, 175 scored</b>The simulator shows <span id=\"scoreCount\">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href=\"#allGalaxies\">See all 175</a>"
  },
  {
   "id": "3b38cf81aa",
@@ -5306,12 +5282,12 @@
   "text": "Automatic: lowered to keep the 3D view smooth."
  },
  {
-  "id": "8dbc85a702",
+  "id": "13f3b43809",
   "kind": "js",
   "page": "messages",
-  "section": "Aic tie gap",
+  "section": "Close fit red chi",
   "label": "Message",
-  "text": "too close to call"
+  "text": "Too close to call"
  },
  {
   "id": "25a039ea49",
@@ -6178,26 +6154,10 @@
   "text": "<tr><th scope=\"row\">${galaxy.name}<small>${score.pointCount} measured speeds</small><button type=\"button\" class=\"score-show\" data-galaxy=\"${galaxy.id}\">Show in simulator</button></th>${cell('visible')}${cell('nfwStd',stdTuned)}${cell('mond')}${cell('nfw',nfwTuned)}${cell('mondBest',mondTuned)}</tr>"
  },
  {
-  "id": "5c3d97a9d5",
-  "kind": "js",
-  "page": "messages",
-  "section": "Aic ideas",
-  "label": "Message",
-  "text": "Visible matter only"
- },
- {
-  "id": "f3308a6d64",
-  "kind": "js",
-  "page": "messages",
-  "section": "Aic ideas",
-  "label": "Message",
-  "text": "Dark matter halo (NFW)"
- },
- {
   "id": "c2f925649b",
   "kind": "js",
   "page": "messages",
-  "section": "Aic version",
+  "section": "Aic fit name",
   "label": "Message",
   "text": "best realistic fit"
  },
@@ -6205,7 +6165,7 @@
   "id": "6adad97979",
   "kind": "js",
   "page": "messages",
-  "section": "Aic version",
+  "section": "Aic fit name",
   "label": "Message",
   "text": "best realistic fit"
  },
@@ -6218,7 +6178,7 @@
   "text": "${name}, best realistic fit"
  },
  {
-  "id": "c33b5b1cc4",
+  "id": "5c3d97a9d5",
   "kind": "js",
   "page": "messages",
   "section": "Render score chart",
@@ -6226,7 +6186,7 @@
   "text": "Visible matter only"
  },
  {
-  "id": "46ef792377",
+  "id": "f3308a6d64",
   "kind": "js",
   "page": "messages",
   "section": "Render score chart",
@@ -6250,6 +6210,22 @@
   "text": "${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}."
  },
  {
+  "id": "c33b5b1cc4",
+  "kind": "js",
+  "page": "messages",
+  "section": "Sets",
+  "label": "Message",
+  "text": "Visible matter only"
+ },
+ {
+  "id": "46ef792377",
+  "kind": "js",
+  "page": "messages",
+  "section": "Sets",
+  "label": "Message",
+  "text": "Dark matter halo (NFW)"
+ },
+ {
   "id": "b959fb46f2",
   "kind": "js",
   "page": "messages",
@@ -6264,38 +6240,6 @@
   "section": "Sets",
   "label": "Message",
   "text": "Dark matter halo (NFW)"
- },
- {
-  "id": "b0e8960677",
-  "kind": "js",
-  "page": "messages",
-  "section": "Sets",
-  "label": "Message",
-  "text": "Visible matter only"
- },
- {
-  "id": "684d0cd30a",
-  "kind": "js",
-  "page": "messages",
-  "section": "Sets",
-  "label": "Message",
-  "text": "Dark matter halo (NFW)"
- },
- {
-  "id": "aebac96bfb",
-  "kind": "js",
-  "page": "messages",
-  "section": "Render",
-  "label": "Message",
-  "text": "With standard values, the halo (2 values tuned to each galaxy) is a close fit for ${closeOf(halo)} galaxies, MOND (nothing tuned) for ${closeOf(mond)} and visible matter alone for ${closeOf(vis)}."
- },
- {
-  "id": "2e02a08496",
-  "kind": "js",
-  "page": "messages",
-  "section": "Render",
-  "label": "Message",
-  "text": "With best realistic fits, which also tune the mass-to-light ratio, distance and tilt, the halo is a close fit for ${closeOf(halo)} galaxies and MOND for ${closeOf(mond)}."
  },
  {
   "id": "bc1810400a",
@@ -6360,6 +6304,46 @@
   "section": "Render",
   "label": "Message",
   "text": "<b>The same caution.</b> These use the same hard limits and error bars as the four galaxies above, so “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
+ },
+ {
+  "id": "690d569286",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "<b>Overall, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call."
+ },
+ {
+  "id": "1d8d1e4334",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "AIC favours the halo"
+ },
+ {
+  "id": "8dbc85a702",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "too close to call"
+ },
+ {
+  "id": "bdf070f6b7",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "AIC favours MOND"
+ },
+ {
+  "id": "ce4dff1460",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render",
+  "label": "Message",
+  "text": "AIC favours the halo in ${aic.halo} galaxies, MOND in ${aic.mond}, and ${aic.tie} are too close to call."
  },
  {
   "id": "a1cf65305b",
