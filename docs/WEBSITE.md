@@ -615,11 +615,14 @@ On phones (640 px or narrower) the table becomes one stacked card per galaxy,
 with each score labelled by its column, so nothing is off-screen.
 It is calculated in the page when it loads (`scoreGalaxy`), with the
 same functions as the fit badge, so the two always agree. "Show in simulator"
-loads that galaxy (leaving the sandbox if needed). Six short cards underneath (including
-"Only realistic values", which names the sources of the fit limits, and "Why MOND
-scores badly here": tiny error bars, hard limits, and Li et al. 2018's acceptable
-fits for most SPARC galaxies with soft limits) state
-what limits the comparison; they do not say which idea wins.
+loads that galaxy (leaving the sandbox if needed). Four short cards underneath, four across on desktop ("A fair
+test"; "Only realistic values", which names the sources of every fit limit including a₀'s; "Why MOND scores badly
+here": tiny error bars, hard limits, and Li et al. 2018's acceptable fits with soft limits; "Four up close, 175
+scored"), state what limits the comparison. Will asked for less text on 3 Dec 2026, so six cards became four.
+
+The Scorecard opens with a "Short answer" line (`#scoreAnswer`, 3 Dec 2026) above the intro, written by
+`renderScorecard` from the AIC winners on the preset galaxies (`aicCompare`) and `DATA.all_sparc.aic`, so its numbers
+cannot drift: the halo fits best on 4 of 4 here and 127 of 175 in SPARC, MOND on 29, under this site's fits and limits.
 
 "All 175 SPARC galaxies" (`#allGalaxies`, 3 Dec 2026, Will's request; simplified the same day) sits under the
 full scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`

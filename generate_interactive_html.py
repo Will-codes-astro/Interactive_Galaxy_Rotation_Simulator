@@ -1378,6 +1378,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .glance-table .score { min-width:54px; }
     .glance-note { margin:6px 0 0; color:var(--muted); font-size:12px; } .glance-note sup { color:#ffc48a; }
     .aic-intro { max-width:88ch; margin:8px 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
+    .score-answer { max-width:88ch; margin:0 0 14px; padding:12px 16px; border-left:3px solid var(--c-dm); border-radius:0 var(--r) var(--r) 0; background:rgba(0,0,0,.22); color:var(--ink-2); font-size:15px; line-height:1.6; } .score-answer b { color:var(--ink); }
     .aic-value { color:var(--ink); font:600 15px var(--f-mono); font-variant-numeric:tabular-nums; cursor:help; }
     .score.aic-halo { border-color:var(--c-dm); color:var(--c-dm); } .score.aic-mond { border-color:var(--c-mond); color:var(--c-mond); } .score.aic-tie { color:var(--muted); }
     .as-verdict { max-width:88ch; margin:8px 0 10px; color:var(--ink-2); font-size:14.5px; line-height:1.6; } .as-verdict b { color:var(--ink); }
@@ -1607,7 +1608,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     @media (max-width:560px) { .answers { grid-template-columns:1fr; } }
     .score-legend { display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 14px; padding:0; list-style:none; color:var(--ink-2); font-size:12.5px; }
     .score-legend .score { min-width:0; margin-right:8px; font-size:11.5px; }
-    .score-notes-title + .score-notes { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:0; list-style:none; }
+    .score-notes-title + .score-notes { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0; list-style:none; }
     /* Six cards: 3 + 3 on wide screens, 2 + 2 + 2 on tablets, one column on phones, so no row is left half empty. */
     @media (max-width:1000px) { .score-notes-title + .score-notes { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:640px) { .score-notes-title + .score-notes { grid-template-columns:1fr; } }
@@ -2370,6 +2371,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     <div class="page" data-page="scorecard">
     <div class="section-head" id="scorecard"><span class="kicker">05</span><h2>Scorecard</h2><p>How closely each idea matches every galaxy on this site, and what the wider evidence says.</p></div>
     <section class="scorecard" aria-label="Fit scores for every preset galaxy">
+      <p class="score-answer" id="scoreAnswer" aria-live="polite"></p>
       <p class="score-intro">One score per galaxy and idea: χ<sup>2</sup><sub>r</sub> (reduced chi-squared), how far the model misses the measured speeds, in error bars. Lower is better; about 1 is as close as the data allow.</p>
       <ul class="score-legend" aria-label="What the colours mean"><li><span class="score good">below 2</span>close fit</li><li><span class="score ok">2 to 10</span>rough fit</li><li><span class="score poor">above 10</span>poor fit</li></ul>
       <figure class="score-chart" id="scoreChart">
@@ -2435,11 +2437,9 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
       <p class="score-notes-title" id="scoreNotes">Before drawing conclusions</p>
       <ul class="score-notes">
-        <li><b>A fair test</b>Every model starts from the same stars and gas, with SPARC’s mass-to-light ratio, distance and tilt. Best realistic fits let each model adjust those, and the score counts every value tuned, so extra freedom costs something.</li>
-        <li><b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo concentration (Dutton &amp; Macciò 2014). <span class="at-limit">at limit</span> means a better fit needed an unrealistic value. <a href="#mScore">All limits</a></li>
-        <li><b>MOND’s constant</b>Best fits may nudge a<sub>0</sub> between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). MOND says a<sub>0</sub> is universal (Milgrom 1983), so galaxies needing clearly different values would be a warning sign.</li>
-        <li><b>Why MOND scores badly here</b>Plain MOND tunes nothing, and some error bars are tiny (under 1 km/s across much of UGC 128), so a small steady miss adds up. With softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC’s 175 galaxies. A poor score here reflects these galaxies and limits, not a verdict on MOND.</li>
-        <li><b>What the error bars cover</b>Only each speed’s own uncertainty. A wrong distance or tilt shifts the whole curve at once, so the best fits vary those separately.</li>
+        <li><b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free.</li>
+        <li><b>Only realistic values</b>Star masses stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, a typical halo (Dutton &amp; Macciò 2014) and a<sub>0</sub> from __A0_MIN__ to __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class="at-limit">at limit</span> means the fit wanted more. <a href="#mScore">All limits</a></li>
+        <li><b>Why MOND scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018).</li>
         <li><b>Four up close, 175 scored</b>The simulator shows <span id="scoreCount">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href="#allGalaxies">See all 175</a></li>
       </ul>
     </section>
@@ -5716,10 +5716,14 @@ __GALAXIES_JS__
     // decides whether a best fit's extra values earned their place), the two AICs side by side, and the winner.
     const AIC_IDEA_FITS={halo:['nfwStd','nfw'],mond:['mond','mondBest']}; // AIC_IDEA_FITS in the generator
     const AIC_FIT_NAME={nfwStd:'standard values',nfw:'best realistic fit',mond:'standard values',mondBest:'best realistic fit'};
-    function aicRowHtml(galaxy){
+    function aicCompare(galaxy){
       const score=scoreGalaxy(galaxy);
       const best=idea=>AIC_IDEA_FITS[idea].map(model=>({model,aic:aicOf(score.chi[model],score.k[model])})).reduce((a,b)=>b.aic<a.aic?b:a);
-      const halo=best('halo'),mond=best('mond'),w=aicWinner(mond.aic-halo.aic);
+      const halo=best('halo'),mond=best('mond');
+      return{score,halo,mond,w:aicWinner(mond.aic-halo.aic)};
+    }
+    function aicRowHtml(galaxy){
+      const{score,halo,mond,w}=aicCompare(galaxy);
       const cell=(label,{model,aic})=>{const k=score.k[model];
         return `<td data-label="${label} AIC"><span class="aic-value" title="χ² ${aicNum(score.chi[model])} + ${2*k} penalty (${k} values tuned, ${AIC_FIT_NAME[model]}) = ${aicNum(aic)}">${aicNum(aic)}</span></td>`;};
       return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th>${cell('Dark matter halo',halo)}${cell('MOND',mond)}<td data-label="AIC favours"><span class="score aic-${w.cls}">${w.word}</span></td></tr>`;
@@ -5731,6 +5735,10 @@ __GALAXIES_JS__
       scoreBody.innerHTML=galaxies.map(scoreRowHtml).join('');
       document.getElementById('glanceBody').innerHTML=galaxies.map(glanceRowHtml).join('');
       document.getElementById('aicBody').innerHTML=galaxies.map(aicRowHtml).join('');
+      // The short answer at the top: the AIC winners here and across SPARC (DATA.all_sparc.aic), so it can't drift.
+      const here=galaxies.map(g=>aicCompare(g).w.cls),haloHere=here.filter(c=>c==='halo').length,all=DATA.all_sparc&&DATA.all_sparc.aic;
+      document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+
+        (all?` and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}.`:'.')+` Under this site’s fits and limits.`+(all?` <a href="#allGalaxies">See all ${all.scored}</a>`:'');
       renderScoreChart(galaxies);
     }
     /* The chart above the tables: every galaxy's χ²ᵣ on a log scale, one lane per model, standard values (filled dot)
