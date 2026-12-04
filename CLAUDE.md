@@ -21,6 +21,9 @@ halos and MOND against real SPARC rotation curves.
   fetch them: it wastes Will's usage. No AI-use declarations on Notion
   pages: Will declares once, in Project Q.
 - Next deadline: 1500-word checkpoint, 11 Dec 2026
+- Second goal: a CREST Gold Award from the same project. The criteria, where
+  each goes in the report and the CREST to-do routine are in the
+  `crest-gold` skill.
 - If Notion, the browser or the report folder can't be reached, say so in
   one line rather than silently skipping a step.
 
@@ -233,6 +236,9 @@ fails, report it plainly and don't commit.
 - **`big-change`**: the routine for Big changes.
 - **`report-checks`**: report–code check, citation check, and the Word
   safety check, which is required before any edit to the report.
+- **`crest-gold`**: CREST Gold criteria and the CREST to-do routine, which
+  adds highlighted `TO DO (CREST x.x)` prompts to the report (prompts
+  only, never prose).
 - **"What I've learned from the site"** (Notion page id
   `419c4fda4ef481249cd7ecb4f3ff255b`, under EPQ Main Hub): when work turns up
   a high-value finding or evaluation point for the report (a surprising
