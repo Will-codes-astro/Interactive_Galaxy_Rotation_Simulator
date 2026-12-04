@@ -4927,12 +4927,12 @@
   "text": "Moster, B.P., Naab, T. and White, S.D.M. (2013) ‘Galactic star formation and accretion histories from matching galaxies to dark matter haloes’, <i>Monthly Notices of the Royal Astronomical Society</i>, 428(4), pp. 3121–3138. <a href=\"https://doi.org/10.1093/mnras/sts261\" target=\"_blank\" rel=\"noopener\">doi:10.1093/mnras/sts261</a>"
  },
  {
-  "id": "f30659f60b",
+  "id": "7ca523d0e0",
   "kind": "html",
   "page": "method",
   "section": "Sources",
   "label": "List item",
-  "text": "Navarro, J.F., Frenk, C.S. and White, S.D.M. (1996) ‘The structure of cold dark matter halos’, <i>The Astrophysical Journal</i>, 462, p. 563. <a href=\"https://doi.org/10.1086/177173\" target=\"_blank\" rel=\"noopener\">doi:10.1086/177173</a>"
+  "text": "Navarro, J.F., Frenk, C.S. and White, S.D.M. (1996) ‘The structure of cold dark matter halos’, <i>The Astrophysical Journal</i>, 462, pp. 563–575. <a href=\"https://doi.org/10.1086/177173\" target=\"_blank\" rel=\"noopener\">doi:10.1086/177173</a>"
  },
  {
   "id": "6e4ce36644",
@@ -4975,12 +4975,12 @@
   "text": "Williams, D.R. (2024) <i>Planetary fact sheet</i>. NASA Goddard Space Flight Center. <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\" target=\"_blank\" rel=\"noopener\">nssdc.gsfc.nasa.gov/planetary/factsheet</a>"
  },
  {
-  "id": "8894683746",
+  "id": "e24d93870e",
   "kind": "html",
   "page": "method",
   "section": "Sources",
   "label": "List item",
-  "text": "Zwicky, F. (1933) ‘Die Rotverschiebung von extragalaktischen Nebeln’, <i>Helvetica Physica Acta</i>, 6, pp. 110–127. English translation (2009): ‘The redshift of extragalactic nebulae’, <i>General Relativity and Gravitation</i>, 41(1), pp. 207–224. <a href=\"https://doi.org/10.1007/s10714-008-0707-4\" target=\"_blank\" rel=\"noopener\">doi:10.1007/s10714-008-0707-4</a>"
+  "text": "Zwicky, F. (1933) ‘Die Rotverschiebung von extragalaktischen Nebeln’, <i>Helvetica Physica Acta</i>, 6, pp. 110–127. Translated by H. Andernach (2017) as ‘The redshift of extragalactic nebulae’. <a href=\"https://arxiv.org/abs/1711.01693\" target=\"_blank\" rel=\"noopener\">arXiv:1711.01693</a>"
  },
  {
   "id": "d1c3b44c3f",
