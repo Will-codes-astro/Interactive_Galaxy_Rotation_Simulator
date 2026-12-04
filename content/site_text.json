@@ -235,12 +235,12 @@
   "text": "Test"
  },
  {
-  "id": "286d96f417",
+  "id": "041a7fee9c",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Reduced χ² (χ²<sub>r</sub>): roughly the squared miss per measured speed, in error bars. About 1 is as close as the data allow. <a href=\"#scorecard\">See the scores</a>"
+  "text": "Reduced χ² (χ²<sub>r</sub>): roughly the squared miss per measured speed, in error bars. About 1 is as close as the data allow. AIC (Akaike 1974) picks the winner: the miss plus 2 points for every value a model tunes. <a href=\"#scorecard\">See the scores</a>"
  },
  {
   "id": "4c3bbf2e10",
