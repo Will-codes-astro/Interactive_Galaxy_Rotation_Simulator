@@ -108,7 +108,8 @@ of a paper: an eyebrow ("Galaxy rotation curves · real SPARC data"), the title 
 the missing mass problem", a two-sentence lead and a structured abstract (`.abstract`: Question, Data,
 Models, Test, two by two, each cited; Data lists the preset galaxies from `__GALAXY_NAMES__` and Test
 links to the Scorecard). Question is a short form of Will's research question (25 Nov 2026), and
-Test names reduced χ² (χ²ᵣ), the score the badge and Scorecard show.
+Test names reduced χ² (χ²ᵣ), the score the badge and Scorecard show, and AIC (Akaike 1974), which
+picks the winner on the Scorecard (added 4 Dec 2026 at Will's request).
 The hero pairs this with a
 face-on galaxy drawn on a canvas (`startHeroGalaxy`): the default galaxy, every point
 moving on a circle at the speed SPARC measured at its radius (straight lines between
