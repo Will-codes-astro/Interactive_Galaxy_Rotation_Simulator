@@ -21,6 +21,27 @@ against 15 criteria; at least 11 must be met.
 the site code, so Will should email crest@britishscienceassociation.org (or
 ask his supervisor) before paying. Remind him until it's done.
 
+## Will's standard: Gold or nothing
+
+Will will not submit until the project is at Gold standard (his decision,
+4 Dec 2026). Aim for all 15 criteria, not the minimum 11: judge each one
+against Gold depth, independence and sophistication (comparable to early
+undergraduate work), not just whether it is mentioned. Be honest when a
+criterion is only at Silver level and say what would lift it.
+
+Gold-level requirements beyond the 15 criteria (check these too):
+- **70+ hours of independent work:** Will needs evidence (Production Log,
+  build log, Diary). Flag if the hours aren't traceable.
+- **An original contribution:** his own analysis (SPARC fits, the UGC 128
+  finding, fair-comparison tests such as AIC/BIC) and the teaching
+  simulator with user-testing evidence. Point out chances to strengthen it.
+- **A mentor (strongly recommended):** e.g. his supervisor, a Physics
+  teacher or a university astrophysicist. Remind Will until he has one, and
+  record how they shaped the project (criterion 2.1).
+- **Communication in writing and verbally:** the EPQ presentation counts;
+  keep the Explain My Code flashcards current.
+- **Submission:** project report + Gold Student Profile Form.
+
 ## The 15 criteria: where each goes and what could go there
 
 Prompts for Will, never text written for him.
@@ -63,9 +84,11 @@ Run when Will asks, and again when new report sections are added.
    update it instead.
 7. When Will has written the content, remove only that highlighted TO DO
    line, never his writing.
-8. Before CREST submission: check the full report against all 15 criteria,
-   list which are met, weak or missing, and remind Will to fill in the
-   CREST Gold profile form.
+8. Before CREST submission (the Gold audit): grade every one of the 15
+   criteria as Gold / below Gold / missing with the evidence for each, check
+   the extra Gold requirements above, and confirm no TO DO lines remain.
+   Only call it ready when all are at Gold standard; then remind Will to
+   fill in the CREST Gold profile form.
 
 These highlighted TO DO (CREST …) lines are the one allowed kind of note in
 the report (no tracked changes or comments otherwise). Every one must be
