@@ -39,6 +39,7 @@ TEMPLATE_OPENING = 'HTML_TEMPLATE = r"""'
 INLINE_TAGS = {"a", "abbr", "b", "bdi", "br", "cite", "code", "em", "i", "kbd", "mark", "q",
                "s", "small", "span", "strong", "sub", "sup", "u", "var", "wbr", "time"}
 VOID_TAGS = {"br", "wbr"}
+TERM_BUTTON = 'class="term-btn"'  # a tappable term: its definition stays in its sentence
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 MIN_LETTERS_HTML = 2  # a piece of page text needs at least this many letters
 MIN_WORDS_JS = 3  # a script string needs this many words to count as a sentence
@@ -109,6 +110,7 @@ def _html_pieces(template: str):
     page = "head"
     page_depth = None
     pos = 0
+    in_term = False  # inside a tappable term's button: part of the sentence around it
     for match in TAG_RE.finditer(template):
         if match.start() < pos:
             continue
@@ -117,7 +119,10 @@ def _html_pieces(template: str):
             continue
         if name == "body" and not closing:
             page = "top bar"
-        if name in INLINE_TAGS:
+        term_button = name == "button" and (in_term if closing else TERM_BUTTON in match.group(0))
+        if name == "button":
+            in_term = term_button and not closing
+        if name in INLINE_TAGS or term_button:
             if not closing:
                 tags.append((match.start(), match.end(), name, page))
             if run_start is None:

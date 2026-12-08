@@ -694,7 +694,7 @@ biggest open problem, each cited. In each idea's card the schematic comes straig
 summary, before the text (picture first). To keep the reading before the simulator short (26 Nov 2026:
 about 925 words showing on arrival before, 665 after, nothing removed), each card then shows only a
 "Show more" fold (`.fold`, content in one `.fold-body` so it animates as a whole) before its maths:
-the halo's holds the NFW paragraph and "A known weakness"; MOND's holds the boost paragraph, with the
+the halo's holds the NFW paragraph and "A known weakness", followed by a second fold, "What could dark matter be?" (`#dmWhat`, 8 Dec 2026): why it isn't just dim ordinary matter (microlensing searches, the CMB's one-sixth ordinary matter) and that no particle has been detected, so it stays a hypothesis (Bertone & Hooper 2018; Planck Collaboration 2020). Wording across the site presents dark matter as a proposal, not a fact (8 Dec 2026); the homepage's "Two possible answers" says neither is proven and that most astronomers favour dark matter without a direct detection. MOND's holds the boost paragraph, with the
 a₀ explanation beside the boost table. "Where does a₀ come from?" is a fold-out that works as the a₀ explainer. It opens with one line (a₀ is
 measured, and marks the middle of MOND's change, not its start), then two short cards: why gravity is already ×1.6 at a₀ (the ×1 and ×√(a₀/g_N) rules agree at a₀ and
 the formula blends them, ×1.3 to ×1.6 depending on the formula; the card ties ×1.6 to the table's +26% speed, √1.6 ≈ 1.26)
@@ -777,8 +777,10 @@ curve in miniature, inside a faint halo; visual only), one question at a time, a
 - **Ten questions, one per idea a visitor should leave with**, in the site's story order: what a rotation curve
   shows; that a faster orbit means more mass inside; why Neptune is slower than Mercury (the prediction); the
   curve shape Rubin and colleagues found (four mini graphs as the answers); how much extra pull the outer gas
-  needs; how dark matter explains it; what MOND changes; what χ²ᵣ ≈ 1 means; why a closer fit with more tuned
-  values doesn't settle it; and what the Bullet Cluster supports. Wrong answers are common misconceptions
+  needs; how dark matter explains it; what MOND changes; why a closer fit with more tuned values doesn't settle it;
+  what the Bullet Cluster supports; and whether dark matter has been found (8 Dec 2026: replaced the χ²ᵣ ≈ 1
+  question, so the quiz tests the status of the evidence, not a statistic). Option lengths are kept similar so the
+  right answer isn't given away by being the longest. Wrong answers are common misconceptions
   (for example, the speed ratio instead of its square, or a central black hole).
 - The missing-pull question reads the default galaxy's edge speeds and pull ratio from the homepage figure
   (`puzzleGap`, set in `drawPuzzleFigure`), so the quiz and the homepage always give the same numbers.

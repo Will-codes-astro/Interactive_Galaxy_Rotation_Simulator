@@ -187,28 +187,12 @@
   "text": "Question"
  },
  {
-  "id": "40cdf9f19b",
+  "id": "e3e343a43f",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "How well do"
- },
- {
-  "id": "41bdf6099f",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "dark matter halos"
- },
- {
-  "id": "51da976e05",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "MOND"
+  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>The dark matter idea: each galaxy sits inside a huge, roughly round cloud of unseen matter reaching far beyond its stars. It would give out no light, so only its gravity could reveal it. None has been detected directly yet. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Modified Newtonian Dynamics: the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
  },
  {
   "id": "d2bdadc196",
@@ -219,20 +203,12 @@
   "text": "Data"
  },
  {
-  "id": "97d03c14d5",
+  "id": "cbdab4d6e5",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Measured orbit speeds of __GALAXY_NAMES__, from"
- },
- {
-  "id": "a3bc060643",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "SPARC"
+  "text": "Measured orbit speeds of __GALAXY_NAMES__, from <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-sparc\">SPARC</button><span class=\"term-def\" id=\"gl-sparc\" role=\"note\" hidden>Spitzer Photometry and Accurate Rotation Curves: a public catalogue of 175 disk galaxies, each with measured orbit speeds and maps of its stars and gas. <a href=\"#mMeasure\">Where the data comes from</a></span></span>, a public catalogue of real galaxies (Lelli, McGaugh &amp; Schombert 2016)."
  },
  {
   "id": "812e94dfdf",
@@ -243,20 +219,12 @@
   "text": "Models"
  },
  {
-  "id": "c31c42f484",
+  "id": "deeec4d2a2",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Dark matter: an"
- },
- {
-  "id": "e1ee99a293",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "NFW"
+  "text": "Dark matter: an <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-nfw\">NFW</button><span class=\"term-def\" id=\"gl-nfw\" role=\"note\" hidden>The halo shape that computer simulations of dark matter predict: dense in the middle and thinning out further from the centre. It’s named after Navarro, Frenk and White, who found it in those simulations. <a href=\"#ideaHalo\">More on the NFW shape</a></span></span> halo of unseen mass (Navarro, Frenk &amp; White 1996). MOND: gravity that’s stronger where it is very weak (Milgrom 1983). <a href=\"#background\">The two ideas</a>"
  },
  {
   "id": "aa7bbbbbac",
@@ -267,36 +235,12 @@
   "text": "Test"
  },
  {
-  "id": "16097ca9eb",
+  "id": "204d3e07cf",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Each idea is scored on how far its curve misses the measured speeds, counted in"
- },
- {
-  "id": "4b5a7bb6eb",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "error bars"
- },
- {
-  "id": "67a80edc2a",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "reduced χ²"
- },
- {
-  "id": "733eece884",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Galaxy rotation and the missing mass problem",
-  "label": "Button",
-  "text": "AIC"
+  "text": "Each idea is scored on how far its curve misses the measured speeds, counted in <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-err\">error bars</button><span class=\"term-def\" id=\"gl-err\" role=\"note\" hidden>How unsure each measurement is. The real speed is probably within one error bar of the measured one (about a 2 in 3 chance). <a href=\"#mMeasure\">How the speeds are measured</a></span></span>: the <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-chi\">reduced χ²</button><span class=\"term-def\" id=\"gl-chi\" role=\"note\" hidden>The score for how far a model’s curve misses the measured speeds: roughly the average squared miss, counted in error bars. About 1 means it misses by no more than the measurements scatter anyway; above 10 is a poor fit. <a href=\"#mScore\">How the score works</a></span></span> score, where about 1 is as close as the data allow. To pick a winner, <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-aic\">AIC</button><span class=\"term-def\" id=\"gl-aic\" role=\"note\" hidden>Akaike Information Criterion: the miss (χ²) plus 2 points for every value a model adjusts to fit. The lower total wins, so a model can’t win just by having more dials to turn. <a href=\"#aicFold\">How AIC picks a winner</a></span></span> (Akaike 1974) adds a penalty for every value an idea adjusts to fit, and the lower total wins. <a href=\"#scorecard\">See the scores</a>"
  },
  {
   "id": "4c3bbf2e10",
@@ -468,12 +412,12 @@
   "text": "Two possible answers"
  },
  {
-  "id": "555f4afa4f",
+  "id": "4d642b017b",
   "kind": "html",
   "page": "puzzle",
   "section": "Two possible answers",
   "label": "Paragraph",
-  "text": "Either galaxies hold far more mass than we can see, or gravity stops following Newton’s law when it’s very weak."
+  "text": "Either galaxies hold far more mass than we can see, or gravity stops following Newton’s law when it’s very weak. Neither is proven. Most astronomers favour dark matter, mainly because of evidence beyond single galaxies, but nobody has detected it directly yet (Bertone &amp; Hooper 2018)."
  },
  {
   "id": "9f8addbc6c",
@@ -949,12 +893,12 @@
   "text": "What is a dark matter halo?"
  },
  {
-  "id": "112161cf7e",
+  "id": "29e0ce9c73",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "Dark matter gives out no light, so we only detect it through its gravity. A halo is a huge, roughly round cloud of it around a galaxy, reaching far beyond the stars."
+  "text": "Dark matter is a proposed kind of matter that gives out no light, so it could only be detected through its gravity. In this idea, each galaxy sits inside a halo: a huge, roughly round cloud of it reaching far beyond the stars."
  },
  {
   "id": "fda5292cae",
@@ -1035,6 +979,30 @@
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
   "text": "<b>A known weakness.</b> In many small, faint galaxies the inner speeds rise more gently than NFW’s dense centre allows: the cusp–core problem (de Blok 2010). Whether exploding stars could stir the dark matter enough to flatten it is still debated."
+ },
+ {
+  "id": "9a2c6cd393",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Click-to-open heading",
+  "text": "Show more: what could dark matter be?"
+ },
+ {
+  "id": "aaec87f6f3",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>Not just dim ordinary matter.</b> Dark gas, dead stars or black holes would show up in other ways. Searches for dark, star-sized objects that briefly brighten background stars as they pass in front found far too few of them (Bertone &amp; Hooper 2018). And the cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
+ },
+ {
+  "id": "b775a0353e",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>So most ideas are a new kind of particle</b> that barely interacts with light or ordinary matter. Detectors deep underground have looked for decades without a confirmed signal (Bertone &amp; Hooper 2018). Until one is found, dark matter stays a hypothesis that explains a lot of evidence, not a confirmed substance."
  },
  {
   "id": "b01cc403e5",
@@ -2056,20 +2024,20 @@
   "text": "Share of the visible mass that’s gas rather than stars."
  },
  {
-  "id": "4d1155d070",
+  "id": "98c4e39a5c",
   "kind": "html",
   "page": "simulator",
   "section": "Stats",
   "label": "Term",
-  "text": "Typical halo M<sub>200</sub><span class=\"stat-q\" tabindex=\"0\" role=\"img\" aria-label=\"The dark matter halo mass usually found around this many stars (Moster et al. 2013). The halo mass slider starts here.\" data-tip=\"The dark matter halo mass usually found around this many stars (Moster et al. 2013). The halo mass slider starts here.\">?</span>"
+  "text": "Typical halo M<sub>200</sub><span class=\"stat-q\" tabindex=\"0\" role=\"img\" aria-label=\"The dark matter halo mass expected around this many stars, from matching real galaxy counts to simulated halos (Moster et al. 2013). The halo mass slider starts here.\" data-tip=\"The dark matter halo mass expected around this many stars, from matching real galaxy counts to simulated halos (Moster et al. 2013). The halo mass slider starts here.\">?</span>"
  },
  {
-  "id": "09872e297e",
+  "id": "711c503c5d",
   "kind": "attr",
   "page": "simulator",
   "section": "Stats",
   "label": "Tooltip (shows on hover)",
-  "text": "The dark matter halo mass usually found around this many stars (Moster et al. 2013). The halo mass slider starts here."
+  "text": "The dark matter halo mass expected around this many stars, from matching real galaxy counts to simulated halos (Moster et al. 2013). The halo mass slider starts here."
  },
  {
   "id": "e0204b6176",
@@ -2187,12 +2155,12 @@
   "text": "<span>Halo mass, M<sub>200</sub></span>"
  },
  {
-  "id": "492746d7de",
+  "id": "c9a0860ff0",
   "kind": "html",
   "page": "simulator",
   "section": "Stats",
   "label": "Paragraph",
-  "text": "How much dark matter surrounds the galaxy. More mass, faster orbits: the orange curve rises."
+  "text": "How much dark matter the model puts around the galaxy. More mass, faster orbits: the orange curve rises."
  },
  {
   "id": "1c9296ab28",
@@ -5563,12 +5531,12 @@
   "text": "Faint, spread-out disk"
  },
  {
-  "id": "20764a4711",
+  "id": "aebd9dd1c5",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "Every dial turned up. This is heavier than almost any spiral known: a bright, gas-stuffed giant that needs a huge halo to keep its outer stars from flying off."
+  "text": "Every dial turned up. This is heavier than almost any spiral known: a bright, gas-stuffed giant that would need a huge halo to keep its outer stars from flying off."
  },
  {
   "id": "a8bd6000b8",
@@ -5603,12 +5571,12 @@
   "text": "Real example: DDO 154, where the gas outweighs the stars."
  },
  {
-  "id": "e96a1d47f5",
+  "id": "3249f486b9",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A lightweight with only a few billion suns of stars. Dwarfs are the most common galaxies in the Universe, but they’re faint, and their slow-spinning stars are mostly held in by dark matter."
+  "text": "A lightweight with only a few billion suns of stars. Dwarfs are the most common galaxies in the Universe, but they’re faint, and their slow-spinning stars need far more pull than their stars and gas can give."
  },
  {
   "id": "f582bad1e1",
@@ -5627,12 +5595,12 @@
   "text": "Low surface brightness galaxy"
  },
  {
-  "id": "3c3713bf0d",
+  "id": "78c9a820dc",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A ghostly disk: its stars are spread so thinly that it barely shows up against the night sky. These galaxies are packed with dark matter compared with their stars."
+  "text": "A ghostly disk: its stars are spread so thinly that it barely shows up against the night sky. Their stars give so little pull that nearly all of it must come from dark matter, or from MOND’s boost."
  },
  {
   "id": "70732d7121",
@@ -5739,12 +5707,12 @@
   "text": "Bulgeless disk galaxy (Sc–Sd)"
  },
  {
-  "id": "1073476ef6",
+  "id": "20a132023d",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A flat, pure disk with no central bulge. Its rotation curve stays flat far beyond the stars, one of the clearest signs that something unseen is there."
+  "text": "A flat, pure disk with no central bulge. Its rotation curve stays flat far beyond the stars, one of the clearest signs that the visible matter and Newton’s gravity alone aren’t enough."
  },
  {
   "id": "af8b2a2d71",
@@ -6091,12 +6059,12 @@
   "text": "Dark matter around your galaxy: 0 to 5 × the typical halo for these stars (Moster et al. 2013)."
  },
  {
-  "id": "046220a2a0",
+  "id": "8152f7cef3",
   "kind": "js",
   "page": "messages",
   "section": "Apply mode labels",
   "label": "Message",
-  "text": "How much dark matter surrounds the galaxy. More mass, faster orbits: the orange curve rises."
+  "text": "How much dark matter the model puts around the galaxy. More mass, faster orbits: the orange curve rises."
  },
  {
   "id": "bf68c23811",
@@ -6619,12 +6587,12 @@
   "text": "How its brightness changes with distance from the centre"
  },
  {
-  "id": "fc57e26a2c",
+  "id": "91e4634264",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "The path that one star takes around the centre"
+  "text": "The path one star traces around the centre over many orbits"
  },
  {
   "id": "b97d604432",
@@ -6731,36 +6699,36 @@
   "text": "Mercury orbits the Sun at 47 km/s, but Neptune at only 5 km/s. Why is Neptune so much slower?"
  },
  {
-  "id": "f989330419",
+  "id": "ab833da8da",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "The Sun’s pull is much weaker that far out, so a slower speed is enough to stay in orbit"
+  "text": "The Sun’s pull is far weaker out there, so less speed keeps it in orbit"
  },
  {
-  "id": "d6da4ecf12",
+  "id": "12300e6544",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Neptune is bigger, so it’s harder to move"
+  "text": "Neptune is much bigger than Mercury, so it’s harder to move"
  },
  {
-  "id": "e38ff2224a",
+  "id": "2344e6fdb9",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Gas between the planets slows Neptune down by friction"
+  "text": "Thin gas between the planets has slowed Neptune by friction"
  },
  {
-  "id": "c4a03c6b3b",
+  "id": "5132556eca",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Neptune formed later, so it hasn’t sped up yet"
+  "text": "Neptune formed later, so it hasn’t had time to speed up"
  },
  {
   "id": "efba3d85d6",
@@ -6859,12 +6827,12 @@
   "text": "A huge halo of unseen mass adds extra pull. Newton’s gravity is unchanged"
  },
  {
-  "id": "7c48b2ba7a",
+  "id": "45527088df",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Gravity itself becomes stronger where it’s very weak"
+  "text": "Gravity itself gets stronger where it’s very weak, with no extra mass"
  },
  {
   "id": "624dad86f9",
@@ -6875,20 +6843,20 @@
   "text": "A giant black hole at the centre pulls the outer stars round faster"
  },
  {
-  "id": "802c4c02d9",
+  "id": "3f57a3e43f",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Dark dust hides the stars, so the measured speeds are wrong"
+  "text": "Dark dust hides the stars, so the measured speeds are all wrong"
  },
  {
-  "id": "e878a52470",
+  "id": "82cb3c6164",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "Dark matter gives out no light, so we only detect it through its gravity. The halo reaches far beyond the stars, so its share of the pull grows outwards as the visible matter’s fades. A central black hole can’t do this: like the Sun, one central mass gives a falling curve."
+  "text": "Dark matter would give out no light, so only its gravity could reveal it. The halo reaches far beyond the stars, so its share of the pull grows outwards as the visible matter’s fades. A central black hole can’t do this: like the Sun, one central mass gives a falling curve."
  },
  {
   "id": "61389c1207",
@@ -6923,28 +6891,28 @@
   "text": "Nothing is added: gravity gets a boost that grows the weaker it is"
  },
  {
-  "id": "800e90404f",
+  "id": "ddcef3fd0b",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "It adds a halo of unseen mass, just a smaller one"
+  "text": "It adds a halo of unseen mass, just a smaller one than dark matter needs"
  },
  {
-  "id": "3e6ce728b0",
+  "id": "c82b74a093",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "It makes gravity weaker near the centre of a galaxy"
+  "text": "It makes gravity weaker near the centre, so the inner stars slow down"
  },
  {
-  "id": "9feb220f74",
+  "id": "b9ff0c96f3",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "It says the outer stars aren’t really orbiting"
+  "text": "It says the outer stars aren’t really orbiting, just drifting away"
  },
  {
   "id": "4c5b07208a",
@@ -6953,70 +6921,6 @@
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
   "text": "MOND (Milgrom 1983) keeps only the visible matter but changes the law. The boost is tiny where gravity is strong and large where it’s far weaker than a₀ ≈ 1.2 × 10⁻¹⁰ m/s², one constant shared by every galaxy."
- },
- {
-  "id": "5112f1d968",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Line in the results list",
-  "text": "What a χ²<sub>r</sub> of about 1 means"
- },
- {
-  "id": "ad7bdaac35",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Link back to the site",
-  "text": "Scorecard: how each idea scores"
- },
- {
-  "id": "769e06720d",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz question",
-  "text": "On the Scorecard, a model scores χ²<sub>r</sub> ≈ 1 for a galaxy. What does that mean?"
- },
- {
-  "id": "0049428eed",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "It misses the measured speeds by about one error bar on average: as close as the data allow"
- },
- {
-  "id": "e972a37314",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "It misses every speed by exactly 1 km/s"
- },
- {
-  "id": "4397eea27d",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "It’s the worst possible fit"
- },
- {
-  "id": "896f7fcf13",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "It fits perfectly, with no miss at all"
- },
- {
-  "id": "fe5e33db9d",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Why (shown after answering)",
-  "text": "χ²<sub>r</sub> is roughly the squared miss per measured speed, counted in error bars. Below 2 is a close fit, above 10 a poor one. A perfect zero isn’t expected: real measurements scatter by about their error bars."
  },
  {
   "id": "a46d1dd4a1",
@@ -7043,36 +6947,36 @@
   "text": "With standard values, the dark matter halo fits NGC 3198 more closely than MOND. Why doesn’t that settle which idea is right?"
  },
  {
-  "id": "d3d5132811",
+  "id": "765eb1820f",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "The halo tunes two values to each galaxy, while MOND’s one constant is the same for all of them"
+  "text": "The halo adjusts two values to suit each galaxy; MOND adjusts none"
  },
  {
-  "id": "d847659430",
+  "id": "972c4ca2a7",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "MOND was tested against less accurate data"
+  "text": "MOND was tested against older, less accurate measurements"
  },
  {
-  "id": "5939d88801",
+  "id": "f8598b2cef",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "A closer fit always means a worse model"
+  "text": "A closer fit always means a worse model, so MOND wins"
  },
  {
-  "id": "a7c8193ebc",
+  "id": "3f85ab6d5b",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "NGC 3198 is an imaginary galaxy from the sandbox"
+  "text": "NGC 3198 is an imaginary galaxy built in the sandbox"
  },
  {
   "id": "244b855e81",
@@ -7115,36 +7019,100 @@
   "text": "Dark matter: unseen mass can sit apart from the gas and stars"
  },
  {
-  "id": "2fb115c23c",
+  "id": "47eafa95b8",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "MOND: it shows gravity is stronger where it’s weak"
+  "text": "MOND: it shows gravity gets stronger wherever it’s very weak"
  },
  {
-  "id": "ee644d9fcf",
+  "id": "7ba53374e1",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Neither: it shows rotation speeds were measured wrongly"
+  "text": "Neither: it shows the clusters’ speeds were measured wrongly"
  },
  {
-  "id": "7d765e5a08",
+  "id": "ccdcdaf4f6",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Both equally: it’s another flat rotation curve"
+  "text": "Both equally: it’s just another flat rotation curve"
  },
  {
-  "id": "a8685772a6",
+  "id": "82ecd86ada",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "If there were no extra mass, the pull would follow the visible matter. Here it doesn’t (Clowe et al. 2006). The debate isn’t over, though: no dark matter particle has been found yet (Bertone & Hooper 2018)."
+  "text": "If there were no extra mass, the pull would follow the visible matter. Here it doesn’t (Clowe et al. 2006). MOND struggles to explain this without adding unseen matter of its own (Famaey & McGaugh 2012)."
+ },
+ {
+  "id": "68f18523dc",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "Whether dark matter has been found"
+ },
+ {
+  "id": "6821bdadd0",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "The two ideas: what could dark matter be?"
+ },
+ {
+  "id": "724cf5a2bd",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "Which of these best describes dark matter today?"
+ },
+ {
+  "id": "248d6bb066",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "It explains several kinds of evidence, but nobody has detected it directly"
+ },
+ {
+  "id": "5fbb1a1fc2",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Detectors underground have caught its particles, so it’s now confirmed"
+ },
+ {
+  "id": "e263b15408",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The Bullet Cluster ruled it out by showing that gravity is modified"
+ },
+ {
+  "id": "526d989185",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "It’s ordinary gas and dead stars, simply too dim for telescopes to see"
+ },
+ {
+  "id": "622251d4cb",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "Dark matter fits rotation curves, galaxy clusters, the Bullet Cluster and the cosmic microwave background, which is why most astronomers favour it. But no dark matter particle has been confirmed (Bertone & Hooper 2018). It can’t be mostly dim ordinary matter either: the cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
  },
  {
   "id": "7220f3f26b",
@@ -7398,23 +7366,23 @@
   "id": "ffa1ac0a4d",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Spot the mass discrepancy",
+  "section": "Simulator tutorial: Spot the gap",
   "label": "Hint by the highlighted control",
   "text": "Move along the right half"
  },
  {
-  "id": "01a6a1c6b8",
+  "id": "428e3a109d",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Spot the mass discrepancy",
+  "section": "Simulator tutorial: Spot the gap",
   "label": "Card title",
-  "text": "Spot the mass discrepancy"
+  "text": "Spot the gap"
  },
  {
   "id": "11efb2fb80",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Spot the mass discrepancy",
+  "section": "Simulator tutorial: Spot the gap",
   "label": "Shown when the step is done",
   "text": "Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation."
  },
@@ -7422,7 +7390,7 @@
   "id": "872871f17e",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Spot the mass discrepancy",
+  "section": "Simulator tutorial: Spot the gap",
   "label": "Card explanation",
   "text": "Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone: the stars and gas."
  },
@@ -7430,7 +7398,7 @@
   "id": "84f82a7e35",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Spot the mass discrepancy",
+  "section": "Simulator tutorial: Spot the gap",
   "label": "What to do",
   "text": "Move your mouse (or slide your finger) slowly across the right half of the graph, from the middle to the far edge, reading the speeds. Do the white points stay above the cyan line?"
  },
@@ -7531,12 +7499,12 @@
   "text": "Gap closed: with enough dark matter, the model reaches the measured speeds."
  },
  {
-  "id": "9769d1bc70",
+  "id": "46f2266d8e",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Add the halo back",
   "label": "Card explanation",
-  "text": "A halo is a vast, roughly spherical cloud of unseen matter surrounding the galaxy. Its extra gravity raises the orbital speeds, most noticeably far out, where the visible matter thins."
+  "text": "In the dark matter idea, a halo is a vast, roughly spherical cloud of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most noticeably far out, where the visible matter thins."
  },
  {
   "id": "3c793e466f",
@@ -7683,12 +7651,12 @@
   "text": "Fitted by hand: your halo now reproduces the measured speeds closely."
  },
  {
-  "id": "8b771eb4bc",
+  "id": "18e087fff6",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Score your fit",
   "label": "Card explanation",
-  "text": "χ² (yellow box) scores the fit: it adds up the squared gaps between the orange line and the white points, each measured in error bars. The badge shows χ²ᵣ, roughly that total per point. Lower is better."
+  "text": "χ² (yellow box) scores the fit: it adds up the squared gaps between the orange line and the white points, each measured in error bars. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow."
  },
  {
   "id": "aadea5be60",
@@ -7723,12 +7691,12 @@
   "text": "Test a rival idea"
  },
  {
-  "id": "bbef173fe7",
+  "id": "27aefc2b6e",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Test a rival idea",
   "label": "Card explanation",
-  "text": "MOND (Modified Newtonian Dynamics) removes the dark matter and changes the law of gravity instead. Its boost is small where gravity is strong and grows as gravity weakens; deeper gold on the graph means a bigger boost."
+  "text": "MOND (Modified Newtonian Dynamics) has no dark matter at all: it changes the law of gravity instead. Its boost is small where gravity is strong and grows as gravity weakens; deeper gold on the graph means a bigger boost."
  },
  {
   "id": "fd5423f7d6",
@@ -7995,12 +7963,12 @@
   "text": "Clear the stage"
  },
  {
-  "id": "2250ab1133",
+  "id": "ba3b62193f",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Clear the stage",
   "label": "Card explanation",
-  "text": "The blue haze is cold gas. The purple cloud marks the halo so you can see it; real dark matter gives out no light at all."
+  "text": "The blue haze is cold gas. The purple cloud marks the halo so you can see it; dark matter, if it exists, would give out no light at all."
  },
  {
   "id": "763677f610",
@@ -8227,12 +8195,12 @@
   "text": "Tracked: its label shows its laps, its speed, and its distance from the centre (its height above the disk when edge-on)."
  },
  {
-  "id": "b171083d3b",
+  "id": "847ad6a862",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Follow any star",
   "label": "Card explanation",
-  "text": "Every star has a number: star 1 starts nearest the centre."
+  "text": "Every star has a number: star 1 starts nearest the centre. A ringed star shows its laps, speed and distance as it orbits."
  },
  {
   "id": "33f837e04d",
@@ -8587,12 +8555,12 @@
   "text": "Make the disk heavier or lighter"
  },
  {
-  "id": "fea9e2143c",
+  "id": "a6e060d357",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Make the disk heavier or lighter",
   "label": "Card explanation",
-  "text": "The disk is the flat, rotating part that holds most of the stars. Galaxies with more stars tend to sit in more massive halos (Moster et al. 2013), so the halo mass follows."
+  "text": "The disk is the flat, rotating part that holds most of the stars. In the dark matter picture, galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows."
  },
  {
   "id": "2cf29ad1bb",
@@ -8883,12 +8851,12 @@
   "text": "Meet the halo shape monitor"
  },
  {
-  "id": "ed41f1f30d",
+  "id": "b5c03467ae",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Meet the halo shape monitor",
   "label": "Card explanation",
-  "text": "This monitor checks that your halo has a realistic shape, using its concentration c. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb for real halos."
+  "text": "This monitor checks that your halo has a realistic shape, using its concentration c. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb from halos in computer simulations."
  },
  {
   "id": "b0efd02b7b",
@@ -9395,12 +9363,12 @@
   "text": "Found it. Next, push the marker out of the band."
  },
  {
-  "id": "31437238bd",
+  "id": "948f1fa3a5",
   "kind": "js",
   "page": "messages",
   "section": "Check stability step",
   "label": "Message",
-  "text": "Warning shown: this halo is outside the range seen for real halos."
+  "text": "Warning shown: this halo is outside the range seen in simulated halos."
  },
  {
   "id": "d468ec2779",
