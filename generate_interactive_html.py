@@ -1328,7 +1328,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .pf-guess { display:none; } .puzzle-fig:is(.guessing,.guessed) .pf-guess { display:inline; }
     .puzzle-fig.guessing .pf-guess-handle { cursor:grab; touch-action:none; outline:none; } .puzzle-fig.guessing .pf-guess-handle:active { cursor:grabbing; }
     .pf-guess-handle:focus-visible .pf-guess-dot { stroke:#fff; stroke-width:3; }
-    .puzzle-fig.guessed .pf-guess-handle { pointer-events:none; } .puzzle-fig.guessed .pf-guess-ring { display:none; } .puzzle-fig.guessed .pf-guess { opacity:.65; }
+    .puzzle-fig.guessed .pf-guess-handle { pointer-events:none; } .puzzle-fig.guessed .pf-guess-ring { display:none; } .puzzle-fig.guessed .pf-guess { opacity:.65; transition:opacity .6s; } .puzzle-fig.guessed.s-ideas .pf-guess { opacity:.3; } /* fades back once the gap's labels arrive */
     .pf-guess-label { font-size:12px; paint-order:stroke; stroke:#060a12; stroke-width:4px; stroke-linejoin:round; }
     html:not(.calm):not(.lite) .puzzle-fig.guessing .pf-guess-ring { transform-box:fill-box; transform-origin:center; animation:pf-ping 1.8s ease-out infinite; }
     @keyframes pf-ping { from { transform:scale(1); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
