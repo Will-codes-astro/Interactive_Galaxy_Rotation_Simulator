@@ -27,7 +27,9 @@ order of the `.page` blocks in the HTML (`showPage` reads it for the slide direc
 a "Next" button (The two ideas' is the guided tour panel; Method's is "Back to the homepage"), the browser's Back button works, and a link such as
 `#scorecard` or `#curvePanel` opens the right page. A hidden page keeps its
 width (height 0, not `display:none`), so the 3D view and the rotation curve stay
-correctly sized. If Plotly or Three.js fails to load (for example a network that blocks CDNs) or
+correctly sized. Plotly (its basic bundle, `PLOTLY_URL`: scatter and bar, all the page draws, about a quarter of
+the full bundle's download) and Three.js load at the end of the body, preloaded from the head, so the homepage
+shows before they arrive (8 Dec 2026, for speed). If Plotly or Three.js fails to load (for example a network that blocks CDNs) or
 WebGL is off, a red note at the top says which, and the page shows the homepage,
 The two ideas and Method as one long scroll; the Simulator and the Scorecard's scores, which need
 the libraries, are hidden (the wider evidence after the scores stays). On phones (640 px or narrower) the menu uses short labels
@@ -109,7 +111,14 @@ the missing mass problem", a two-sentence lead and a structured abstract (`.abst
 Models, Test, two by two, each cited; Data lists the preset galaxies from `__GALAXY_NAMES__` and Test
 links to the Scorecard). Question is a short form of Will's research question (25 Nov 2026), and
 Test names reduced χ² (χ²ᵣ), the score the badge and Scorecard show, and AIC (Akaike 1974), which
-picks the winner on the Scorecard (added 4 Dec 2026 at Will's request).
+picks the winner on the Scorecard (added 4 Dec 2026 at Will's request). On 8 Dec 2026 (Will's request: beginners
+first, but they still learn every term) the abstract was reworded in plain language (Models says what each idea is;
+Test describes the miss before naming χ²ᵣ and AIC) and its jargon became **tappable terms** (`.term`: dark matter
+halos, MOND, SPARC, NFW, error bars, reduced χ², AIC). Each is a button with a dotted underline that opens a short
+plain definition (`.term-def`) with a link to where the site explains it in full (The two ideas, Method or the
+Scorecard's AIC fold). One opens at a time; it closes on a second tap, a tap elsewhere, Esc (focus returns to the
+term) or a page change, and is nudged sideways to stay on screen. The definitions are page text, so they show in
+Will's text editor.
 The hero pairs this with a
 face-on galaxy drawn on a canvas (`startHeroGalaxy`): the default galaxy, every point
 moving on a circle at the speed SPARC measured at its radius (straight lines between
@@ -144,7 +153,20 @@ measured points and a neutral white gap labelled "the gap" (Observation), then t
 title's violet-to-gold "missing mass" colours and is labelled "unseen mass?" (violet) and
 "stronger gravity?" (gold) (Hypotheses; stage `s-ideas`, added 26 Nov 2026). The step being read
 is lit (its number filled blue) and the others dim; the rail between passed numbers turns blue.
-With reduced motion, lite visuals or the narrow layout the figure shows its final state. The homepage ends with just "Next: the two ideas →" (Will's choice, 24 Nov: the
+In the narrow layout the stages play in turn when the figure scrolls in.
+
+**Predict first** (8 Dec 2026, Will's choice). Once the prediction line is drawn, the figure asks for a guess
+before showing any measurement (`.pf-ask`): "Your turn" asks where the real speeds end up at the edge. The visitor
+drags a blue dot at the last measured radius (UI blue, as the guess is neither data nor either idea), taps the chart,
+or uses the arrow keys on the dot (a `role="slider"` reading out km/s; Enter checks). A curve runs from the visible
+matter's peak, where prediction and data still agree, to the dot. The dot starts on the prediction, so not moving it
+is a real answer. "Show the real speeds" brings in the measured points and the gap; "Skip" brings them in with no
+guess. The measured points stay hidden until then whatever the scroll position, motion setting or layout
+(`puzzleGuessDone` gates the `s-obs` stage). A verdict under the figure (`#puzzleResult`, read aloud) compares the
+guess with the measured and predicted edge speeds, all read from the data: close (within 12%,
+`PUZZLE_GUESS_CLOSE`), too high (the speeds level off), slower than the prediction, about the prediction (what Rubin
+and colleagues kept finding), or between the two. With reduced motion or lite visuals the stages appear without
+animation and the dot doesn't pulse. The homepage ends with just "Next: the two ideas →" (Will's choice, 24 Nov: the
 tour comes after the theory).
 
 The two ideas ends with a "Now test them" panel (`.tour-cta`). "Take the full guided tour"
@@ -170,7 +192,7 @@ keys, Home/End, Enter/Space, Escape), so each option shows its Hubble type badge
 and the preset's one-line `summary`. Under it, the galaxy profile card
 (`renderGalaxyProfile`) shows a real photo of the galaxy (an SDSS colour image, CC BY 4.0, cut out
 with the Legacy Surveys viewer from `assets/galaxy_images/<sparc id>.jpg` and inlined by the
-generator; credited under it and in Method & sources; a preset with no photo shows the Hubble type
+generator as a 240 px WebP, twice the 118 px it shows at (`GALAXY_PHOTO_PX`; 8 Dec 2026, for speed); credited under it and in Method & sources; a preset with no photo shows the Hubble type
 disc instead) with its Hubble type on a tag, and SPARC Table 1's values in plain words: the Hubble
 type with its family and arms (`HUBBLE_TYPES`), whether there is a central bulge (from SPARC's mass model: any non-zero V_bulge, so NGC 3198 shows none although Sc galaxies often have a small one), distance (also in light-years),
 flat rotation speed (also in km/h), how far out it was measured and how many
@@ -623,7 +645,10 @@ scored"), state what limits the comparison. Will asked for less text on 3 Dec 20
 
 The Scorecard opens with a "Short answer" line (`#scoreAnswer`, 3 Dec 2026) above the intro, written by
 `renderScorecard` from the AIC winners on the preset galaxies (`aicCompare`) and `DATA.all_sparc.aic`, so its numbers
-cannot drift: the halo fits best on 4 of 4 here and 127 of 175 in SPARC, MOND on 29, under this site's fits and limits.
+cannot drift: the halo fits best on 4 of 4 here and 127 of 175 in SPARC, MOND on 29. Since 8 Dec 2026 (Will's
+request, for scientific balance) it says in bold that this result depends on the site's limits, and that with softer
+ones Li et al. (2018) found MOND fits most of SPARC acceptably too, linking to the notes ("Why the limits matter")
+as well as to all 175. The all-SPARC verdict likewise begins "Under this site's limits".
 
 "All 175 SPARC galaxies" (`#allGalaxies`, 3 Dec 2026, Will's request; simplified the same day) sits under the
 full scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`
@@ -773,8 +798,12 @@ curve in miniature, inside a faint halo; visual only), one question at a time, a
   one computer.
 - Results: a ring that fills to the score, a title from four bands (Perfect orbit 10, Stable orbit 7–9, Wobbly
   orbit 4–6, Drifting off 0–3), every question marked right or wrong with a "Revisit" link for the misses, and
-  Try again. A perfect score sends a few sparks out of the ring (visual only). Only the score to beat is kept,
-  and only in this tab.
+  Try again. A perfect score sends a few sparks out of the ring (visual only). Only the score to beat (with its
+  answers) is kept, and only in this tab.
+- **Copy my result** (8 Dec 2026, for user testing): on a result with answers, a button copies the scores as plain
+  text: the before and after scores with the change, then each question's short title with ✓ or ✗ before → after,
+  so a tester can paste them into feedback. Nothing is sent anywhere; the note under the button says so. If the
+  browser blocks the clipboard, the text appears in a box, already selected, with how to copy it.
 - Reduced motion or lite visuals turn off the orbiting, entrance, pop/shake and count-up animations. The quiz
   needs neither Plotly nor Three.js, so it stays available when they fail to load.
 

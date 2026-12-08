@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import io
 import csv
 import itertools
 import json
@@ -13,6 +14,8 @@ from pathlib import Path
 from typing import Any, NamedTuple
 
 from analysis.sparc_data import SPARC_PATH, GalaxyInfo, galaxy_rows, load_galaxy_info
+from PIL import Image
+
 from site_text import SNAPSHOT_PATH, write_snapshot
 
 
@@ -22,6 +25,9 @@ GALAXIES_JS_PATH = BASE_DIR / "galaxies.js"
 # Real photos of the preset galaxies for the profile card: SDSS colour cutouts (CC BY 4.0) from the
 # Legacy Surveys viewer, saved as <sparc_id>.jpg. Inlined, since the deployed site is index.html alone.
 GALAXY_IMAGE_DIR = BASE_DIR / "assets" / "galaxy_images"
+GALAXY_PHOTO_PX = 240  # twice the 118 px the galaxy card shows
+GALAXY_PHOTO_QUALITY = 82  # WebP quality: no visible loss at that size
+PLOTLY_URL = "https://cdn.plot.ly/plotly-basic-2.35.2.min.js"
 # 1-sigma ranges of the best fits' values, from analysis/fit_uncertainties.py (it takes minutes, so it is run separately).
 FIT_UNCERTAINTY_PATH = BASE_DIR / "results" / "fit_uncertainties.json"
 # Every SPARC galaxy scored with these same fits (analysis/fit_all_sparc.py): the Scorecard's all-galaxy panel.
@@ -487,14 +493,9 @@ HTML_TEMPLATE = r"""<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <!-- The graph and 3D libraries load at the end of the body (see there), so the homepage shows before they arrive. -->
+  <link rel="preconnect" href="https://cdn.plot.ly"><link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preload" as="script" href="__PLOTLY_URL__"><link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
   <style>
     :root { color-scheme: dark; --bg:#050910; --panel:#0a111b; --line:#1b2a3a; --ink:#dbe7f4; --muted:#91a4b8; --cyan:#8ab4f8; --gold:#f2c879; }
     * { box-sizing:border-box; }
@@ -1322,6 +1323,20 @@ HTML_TEMPLATE = r"""<!doctype html>
     .puzzle-fig { margin:0; position:sticky; top:76px; }
     .puzzle-fig svg { display:block; width:100%; max-width:520px; height:auto; margin:auto; font:13px var(--f-ui); }
     .puzzle-fig figcaption { margin-top:8px; color:var(--muted); font-size:12px; line-height:1.5; }
+    /* Predict first: the guess prompt, the visitor's line and dot, and the verdict. */
+    .puzzle-fig:not(.s-obs) :is(.pf-pt,.pf-gap,.pf-gap-ideas,.pf-l-obs,.pf-l-gap,.pf-l-ideas) { visibility:hidden; }
+    .pf-guess { display:none; } .puzzle-fig:is(.guessing,.guessed) .pf-guess { display:inline; }
+    .puzzle-fig.guessing .pf-guess-handle { cursor:grab; touch-action:none; outline:none; } .puzzle-fig.guessing .pf-guess-handle:active { cursor:grabbing; }
+    .pf-guess-handle:focus-visible .pf-guess-dot { stroke:#fff; stroke-width:3; }
+    .puzzle-fig.guessed .pf-guess-handle { pointer-events:none; } .puzzle-fig.guessed .pf-guess-ring { display:none; } .puzzle-fig.guessed .pf-guess { opacity:.65; }
+    .pf-guess-label { font-size:12px; paint-order:stroke; stroke:#060a12; stroke-width:4px; stroke-linejoin:round; }
+    html:not(.calm):not(.lite) .puzzle-fig.guessing .pf-guess-ring { transform-box:fill-box; transform-origin:center; animation:pf-ping 1.8s ease-out infinite; }
+    @keyframes pf-ping { from { transform:scale(1); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
+    .pf-ask { margin-top:10px; padding:12px 14px 14px; border:1px solid rgba(138,180,248,.38); border-radius:12px; background:rgba(138,180,248,.07); }
+    .pf-ask p { margin:0; color:var(--ink-2); font-size:13.5px; line-height:1.55; } .pf-ask b { color:var(--ink); }
+    .pf-ask-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    html:not(.calm):not(.lite) .pf-ask:not([hidden]) { animation:fade-in .5s ease both; }
+    .pf-result { margin:10px 0 0; padding:10px 14px; border-left:3px solid var(--accent); border-radius:0 10px 10px 0; background:rgba(0,0,0,.22); color:var(--ink-2); font-size:13.5px; line-height:1.55; outline:none; } .pf-result b { color:var(--ink); }
     .puzzle-cta { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:10px; padding-top:16px; border-top:1px solid var(--line); }
     .refs a, .evidence-source a, .score-notes a { color:var(--accent); text-underline-offset:3px; }
     @media (max-width:900px) { .puzzle { grid-template-columns:1fr; gap:18px; padding:18px 16px; } .puzzle-fig { position:static; } }
@@ -1548,6 +1563,17 @@ HTML_TEMPLATE = r"""<!doctype html>
     .abstract a { color:var(--accent); text-underline-offset:3px; white-space:nowrap; }
     .abstract a::after { content:" →"; }
     @media (max-width:560px) { .abstract { grid-template-columns:1fr; } }
+    /* Tappable terms (8 Dec 2026): a word a beginner may not know opens a short plain definition, with a link to where
+       the site explains it in full. One open at a time; Esc or a tap elsewhere closes it. */
+    .term { position:relative; display:inline; }
+    .term-btn { padding:0; border:0; background:none; color:inherit; font:inherit; cursor:help; text-decoration:underline dotted color-mix(in srgb,var(--accent) 75%,transparent); text-decoration-thickness:1.5px; text-underline-offset:3px; }
+    .term-btn:hover, .term-btn[aria-expanded="true"] { color:var(--ink); text-decoration-style:solid; }
+    .term-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
+    .term-def { position:absolute; z-index:40; top:calc(100% + 8px); left:var(--term-left,0px); width:min(300px,calc(100vw - 24px)); padding:11px 13px 12px; border:1px solid var(--line-strong); border-radius:12px; background:#111a2c; box-shadow:0 14px 34px rgba(0,0,0,.5); color:var(--ink-2); font:13px/1.55 var(--f-ui); text-align:left; white-space:normal; }
+    .term-def[hidden] { display:none; }
+    :has(> dd .term-btn[aria-expanded="true"]), :has(> .term-btn[aria-expanded="true"]) { position:relative; z-index:41; } /* lift the open term's card above its neighbours */
+    .term-def a { display:inline-block; margin-top:4px; white-space:normal !important; }
+    html:not(.calm):not(.lite) .term-def:not([hidden]) { animation:fade-in .18s ease both; }
     /* "Test yourself first": the before/after quiz's way in from the homepage. */
     .quiz-first { max-width:620px; margin:18px 0 0; }
     .quiz-first a { display:flex; align-items:center; gap:14px; padding:11px 10px 11px 14px; border:1px solid rgba(233,200,138,.35); border-radius:var(--r); background:linear-gradient(135deg,rgba(233,200,138,.08),rgba(138,180,248,.05)); color:var(--ink); text-decoration:none; transition:border-color .2s,background .2s; }
@@ -1933,6 +1959,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .quiz-summary h3 { margin:8px 0 6px; color:var(--ink); font:600 26px/1.2 var(--f-serif); }
     .quiz-summary p:not(.quiz-eyebrow) { margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.6; }
     .quiz-result-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .quiz-copy-note { margin:10px 0 0 !important; color:var(--muted) !important; font-size:13px !important; }
+    .quiz-copy-text { display:block; width:100%; margin-top:8px; padding:10px 12px; border:1px solid var(--line-strong); border-radius:10px; background:rgba(255,255,255,.04); color:var(--ink); font:12.5px/1.5 var(--f-ui); resize:vertical; }
     .quiz-review { grid-column:1 / -1; display:grid; gap:4px; margin:6px 0 0; padding:18px 0 0; border-top:1px solid var(--line); list-style:none; }
     .quiz-review li { display:grid; grid-template-columns:22px 112px minmax(0,1fr) auto; align-items:center; gap:12px; padding:8px 10px; border-radius:8px; color:var(--ink-2); font-size:13.5px; line-height:1.4; }
     .quiz-review li:nth-child(odd) { background:rgba(255,255,255,.02); }
@@ -2026,10 +2054,10 @@ HTML_TEMPLATE = r"""<!doctype html>
     <header id="top" class="hero">
     <div class="intro"><div class="eyebrow">Galaxy rotation curves · real SPARC data</div><h1 aria-label="Galaxy rotation and the missing mass problem"><span class="w" style="--i:0">Galaxy</span> <span class="w" style="--i:1">rotation</span> <span class="w" style="--i:2">and</span> <span class="w" style="--i:3">the</span> <span class="w hl" style="--i:4">missing mass</span> <span class="w" style="--i:5">problem</span></h1><p class="lead">The outer stars and gas of a galaxy orbit faster than the gravity of its visible matter can explain. This site measures that gap in real galaxies and tests two explanations for it.</p>
       <dl class="abstract" aria-label="The project in brief">
-        <div><dt>Question</dt><dd>How well do dark matter halos and MOND reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?</dd></div>
-        <div><dt>Data</dt><dd>Measured orbit speeds of __GALAXY_NAMES__ (SPARC; Lelli, McGaugh &amp; Schombert 2016).</dd></div>
-        <div><dt>Models</dt><dd>An NFW dark matter halo (Navarro, Frenk &amp; White 1996) and MOND (Milgrom 1983).</dd></div>
-        <div><dt>Test</dt><dd>Reduced χ² (χ²<sub>r</sub>): roughly the squared miss per measured speed, in error bars. About 1 is as close as the data allow. AIC (Akaike 1974) picks the winner: the miss plus 2 points for every value a model tunes. <a href="#scorecard">See the scores</a></dd></div>
+        <div><dt>Question</dt><dd>How well do <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-halo">dark matter halos</button><span class="term-def" id="gl-halo" role="note" hidden>A huge, roughly round cloud of unseen matter around a galaxy, reaching far beyond its stars. It gives out no light, so we only know it’s there from its gravity. <a href="#ideaHalo">More on dark matter halos</a></span></span> and <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-mond">MOND</button><span class="term-def" id="gl-mond" role="note" hidden>Modified Newtonian Dynamics: the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href="#ideaMond">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?</dd></div>
+        <div><dt>Data</dt><dd>Measured orbit speeds of __GALAXY_NAMES__, from <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-sparc">SPARC</button><span class="term-def" id="gl-sparc" role="note" hidden>Spitzer Photometry and Accurate Rotation Curves: a public catalogue of 175 disk galaxies, each with measured orbit speeds and maps of its stars and gas. <a href="#mMeasure">Where the data comes from</a></span></span>, a public catalogue of real galaxies (Lelli, McGaugh &amp; Schombert 2016).</dd></div>
+        <div><dt>Models</dt><dd>Dark matter: an <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-nfw">NFW</button><span class="term-def" id="gl-nfw" role="note" hidden>The halo shape that computer simulations of dark matter predict: dense in the middle and thinning out further from the centre. It’s named after Navarro, Frenk and White, who found it. <a href="#ideaHalo">More on the NFW shape</a></span></span> halo of unseen mass (Navarro, Frenk &amp; White 1996). MOND: gravity that’s stronger where it is very weak (Milgrom 1983). <a href="#background">The two ideas</a></dd></div>
+        <div><dt>Test</dt><dd>Each idea is scored on how far its curve misses the measured speeds, counted in <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-err">error bars</button><span class="term-def" id="gl-err" role="note" hidden>How unsure each measurement is. The real speed is probably within one error bar of the measured one (about a 2 in 3 chance). <a href="#mMeasure">How the speeds are measured</a></span></span>: the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-chi">reduced χ²</button><span class="term-def" id="gl-chi" role="note" hidden>The score for how far a model’s curve misses the measured speeds: roughly the average squared miss, counted in error bars. About 1 means it misses by no more than the measurements scatter anyway; above 10 is a poor fit. <a href="#mScore">How the score works</a></span></span> score, where about 1 is as close as the data allow. To pick a winner, <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="gl-aic">AIC</button><span class="term-def" id="gl-aic" role="note" hidden>Akaike Information Criterion: the miss (χ²) plus 2 points for every value a model adjusts to fit. The lower total wins, so a model can’t win just by having more dials to turn. <a href="#aicFold">How AIC picks a winner</a></span></span> (Akaike 1974) adds a penalty for every value an idea adjusts to fit, and the lower total wins. <a href="#scorecard">See the scores</a></dd></div>
       </dl>
       <p class="quiz-first"><a href="#quiz" id="quizFirstLink"><span class="quiz-first-icon" aria-hidden="true">?</span><span><b id="quizFirstTitle">Test yourself first</b><small id="quizFirstText">Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned.</small></span><span class="next-arrow" aria-hidden="true">→</span></a></p></div>
     <figure class="hero-galaxy">
@@ -2057,6 +2085,11 @@ HTML_TEMPLATE = r"""<!doctype html>
       </ol>
       <figure class="puzzle-fig">
         <div id="puzzleChart"></div>
+        <div class="pf-ask" id="puzzleAsk" hidden>
+          <p><b>Your turn.</b> The dashed line is what Newton’s gravity predicts from the stars and gas we can see. Where do you think the real speeds end up, out at the edge? Drag the blue dot up or down, or tap where you think it goes, then check.</p>
+          <div class="pf-ask-actions"><button type="button" class="quiz-btn" id="puzzleCheck">Show the real speeds <span class="next-arrow" aria-hidden="true">→</span></button><button type="button" class="quiz-btn ghost" id="puzzleSkip">Skip</button></div>
+        </div>
+        <p class="pf-result" id="puzzleResult" aria-live="polite" tabindex="-1" hidden></p>
         <figcaption>__DEFAULT_GALAXY_NAME__, measured by SPARC (Lelli, McGaugh &amp; Schombert 2016). Dashed: Newton’s prediction from its stars and gas. 1 kpc (kiloparsec) ≈ 3,260 light-years.</figcaption>
       </figure>
       <div class="puzzle-cta"><span>Next, see how each answer works:</span><a class="next-link" href="#background">Next: the two ideas <span class="next-arrow" aria-hidden="true">→</span></a></div>
@@ -2503,7 +2536,9 @@ HTML_TEMPLATE = r"""<!doctype html>
           <h3 id="quizBand" tabindex="-1">Score</h3>
           <p class="quiz-compare" id="quizCompare" hidden></p>
           <p id="quizBandText">Summary</p>
-          <div class="quiz-result-actions"><a class="quiz-btn" id="quizExplore" href="#puzzle" hidden>Start exploring <span class="next-arrow" aria-hidden="true">→</span></a><button type="button" class="quiz-btn ghost" id="quizRetry">Try again</button><button type="button" class="quiz-btn ghost quiz-forget-btn" hidden>New visitor? Clear the score to beat</button></div>
+          <div class="quiz-result-actions"><a class="quiz-btn" id="quizExplore" href="#puzzle" hidden>Start exploring <span class="next-arrow" aria-hidden="true">→</span></a><button type="button" class="quiz-btn ghost" id="quizRetry">Try again</button><button type="button" class="quiz-btn ghost" id="quizCopy" hidden>Copy my result</button><button type="button" class="quiz-btn ghost quiz-forget-btn" hidden>New visitor? Clear the score to beat</button></div>
+          <p class="quiz-copy-note" id="quizCopyNote" aria-live="polite" hidden></p>
+          <textarea class="quiz-copy-text" id="quizCopyText" readonly rows="6" aria-label="Your result, to copy" hidden></textarea>
         </div>
         <ol class="quiz-review" id="quizReview" aria-label="Your answers"></ol>
       </div>
@@ -2739,6 +2774,15 @@ HTML_TEMPLATE = r"""<!doctype html>
     <div class="tutorial-feedback" id="tutorialFeedback" hidden><span id="tutorialFeedbackText" role="status" aria-live="polite"></span><button type="button" class="tutorial-auto" id="tutorialAuto" aria-label="Go to the next slide now" title="Moving on in a few seconds. Press to go now." hidden>Next slide<span class="tutorial-clock" aria-hidden="true"><svg viewBox="0 0 20 20"><circle class="track" cx="10" cy="10" r="7"/><circle class="ring" id="tutorialAutoRing" cx="10" cy="10" r="7"/></svg><b id="tutorialAutoNum">5</b></span></button></div>
     <div class="tutorial-actions"><span class="tutorial-keys">← → to navigate</span><button type="button" id="tutorialBack">Back</button><button type="button" id="tutorialMore" hidden>Sandbox tutorial</button><button type="button" class="tutorial-primary" id="tutorialNext">Next</button></div>
   </aside>
+  <!-- Plotly's basic bundle (scatter and bar, all the page draws): about a quarter of the full bundle's download. -->
+  <script src="__PLOTLY_URL__"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
   <script>
 __GALAXIES_JS__
   </script>
@@ -5737,8 +5781,9 @@ __GALAXIES_JS__
       document.getElementById('aicBody').innerHTML=galaxies.map(aicRowHtml).join('');
       // The short answer at the top: the AIC winners here and across SPARC (DATA.all_sparc.aic), so it can't drift.
       const here=galaxies.map(g=>aicCompare(g).w.cls),haloHere=here.filter(c=>c==='halo').length,all=DATA.all_sparc&&DATA.all_sparc.aic;
-      document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+
-        (all?` and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}.`:'.')+` Under this site’s fits and limits.`+(all?` <a href="#allGalaxies">See all ${all.scored}</a>`:'');
+      document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> on this site, once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+
+        (all?` and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}.`:'.')+
+        ` <b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href="#scoreNotes">Why the limits matter</a>`+(all?` · <a href="#allGalaxies">See all ${all.scored}</a>`:'');
       renderScoreChart(galaxies);
     }
     /* The chart above the tables: every galaxy's χ²ᵣ on a log scale, one lane per model, standard values (filled dot)
@@ -5828,7 +5873,7 @@ __GALAXIES_JS__
       }
       // The overall verdict: halo vs MOND by AIC on every galaxy (counted in the generator, all_sparc_scores).
       const aic=ALL.aic,share=n=>`${(100*n/aic.scored).toFixed(2)}%`;
-      document.getElementById('allVerdict').innerHTML=`<b>Overall, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call.`;
+      document.getElementById('allVerdict').innerHTML=`<b>Under this site’s limits, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call.`;
       const seg=(cls,n,label,word)=>n?`<span class="as-seg ${cls}" style="--w:${share(n)}" title="${n} galaxies: ${word}">${100*n/aic.scored>=8?`${label} ${n}`:n}</span>`:'';
       const plotAic=document.getElementById('allAic');
       plotAic.innerHTML=seg('halo',aic.halo,'Halo','AIC favours the halo')+seg('tie',aic.tie,'Tie','too close to call')+seg('mond',aic.mond,'MOND','AIC favours MOND');
@@ -5850,6 +5895,8 @@ __GALAXIES_JS__
        The default galaxy's real SPARC speeds against the speed its visible matter predicts, drawn once as an SVG.
        The colours match the rotation-curve plot; the shaded gap is a visual aid only. */
     let puzzleGap=null; // the homepage figure's edge speeds and pull ratio, read by the quiz
+    let puzzleGuessScale=null; // the figure's scales, for the visitor's guess
+    const PUZZLE_GUESS_COLOUR='#8ab4f8'; // the UI blue: the visitor's own line is neither data nor either idea
     function drawPuzzleFigure(){
       const galaxy=GALAXIES[DATA.default_galaxy_id],rows=sparcRowsOf(galaxy),vBar=sparcBaryons(rows,DATA.upsilon_disk,DATA.upsilon_bulge);
       const n=rows.length,outer=rows[n-1],W=400,H=250,LEFT=44,RIGHT=12,TOP=14,BOTTOM=38;
@@ -5877,8 +5924,15 @@ __GALAXIES_JS__
       svg+=`<text class="pf-label pf-l-gap" x="${gapX}" y="${f(gapY+4)}" text-anchor="middle" fill="${white}" font-weight="600">the gap</text>`;
       svg+=`<g class="pf-label pf-l-ideas" text-anchor="middle" font-weight="600"><text x="${gapX}" y="${f(gapY-4)}" fill="${violet}">unseen mass?</text><text x="${gapX}" y="${f(gapY+13)}" fill="${gold}">stronger gravity?</text></g>`;
       svg+=`<text class="pf-label pf-l-obs" x="${W-RIGHT}" y="${f(y(outer.observed_kms+outer.error_kms)-9)}" text-anchor="end" fill="${white}">measured</text>`;
-      svg+=`<text class="pf-label pf-l-pred" x="${W-RIGHT}" y="${f(y(vBar[n-1])+17)}" text-anchor="end" fill="${cyan}">expected from visible matter</text></svg>`;
+      svg+=`<text class="pf-label pf-l-pred" x="${W-RIGHT}" y="${f(y(vBar[n-1])+17)}" text-anchor="end" fill="${cyan}">expected from visible matter</text>`;
+      // The visitor's guess (hidden until asked): a curve from the visible matter's peak, where prediction and data
+      // still agree, to a dot at the last measured radius that they drag up or down.
+      const peak=vBar.indexOf(Math.max(...vBar));
+      svg+=`<g class="pf-guess"><path class="pf-guess-line" fill="none" stroke="${PUZZLE_GUESS_COLOUR}" stroke-width="2.5" stroke-linecap="round"/>`+
+        `<text class="pf-guess-label" x="${f(x(outer.radius_kpc)+4)}" text-anchor="end" fill="${PUZZLE_GUESS_COLOUR}" font-weight="600">your guess</text>`+
+        `<g class="pf-guess-handle" tabindex="0" role="slider" aria-label="Your guess for the orbit speed at the edge: use the up and down arrow keys, then Enter to check" aria-valuemin="0" aria-valuemax="${Math.round(vMax)}"><circle class="pf-guess-hit" r="22" fill="transparent"/><circle class="pf-guess-ring" r="7.5" fill="none" stroke="${PUZZLE_GUESS_COLOUR}" stroke-width="2"/><circle class="pf-guess-dot" r="7.5" fill="${PUZZLE_GUESS_COLOUR}" stroke="#060a12" stroke-width="2"/></g></g></svg>`;
       document.getElementById('puzzleChart').innerHTML=svg;
+      puzzleGuessScale={y,vOf:py=>vMax*(H-BOTTOM-py)/(H-TOP-BOTTOM),vMax,from:[x(rows[peak].radius_kpc),y(vBar[peak])],edgeX:x(outer.radius_kpc)};
       const ratio=(outer.observed_kms/vBar[n-1])**2;
       puzzleGap={name:galaxy.name,obs:outer.observed_kms,bar:vBar[n-1],ratio};
       setCountable('puzzleObs',Math.round(outer.observed_kms),0,' km/s');
@@ -6310,7 +6364,7 @@ __GALAXIES_JS__
       function results(){
         const score=answers.filter(Boolean).length,total=quiz.length,[,title,text]=QUIZ_BANDS.find(([least])=>score>=least);
         const first=mode==='before',compare=!first&&before;
-        if(first)setBefore({score,total});
+        if(first)setBefore({score,total,answers:answers.slice()}); // the answers too, for the copied before → after result
         show('quizResults');
         $('quizResults').classList.toggle('perfect',score===total);
         $('quizTotal').textContent=total;
@@ -6322,6 +6376,8 @@ __GALAXIES_JS__
         $('quizCompare').hidden=!compare;
         if(compare)$('quizCompare').innerHTML=`<span class="was">Before exploring <b>${before.score}</b></span><span aria-hidden="true">→</span><span>Now <b>${score}</b></span><span class="quiz-delta ${change>0?'up':change<0?'down':'same'}">${change>0?'+':change<0?'−':''}${Math.abs(change)}</span>`;
         $('quizExplore').hidden=!first;$('quizRetry').hidden=first;
+        resultText=first?'':copyText(score,total);
+        $('quizCopy').hidden=first;$('quizCopyNote').hidden=true;$('quizCopyText').hidden=true;
         document.querySelector('.quiz-result-actions .quiz-forget-btn').hidden=first||!before;
         const ringBefore=$('quizRingBefore'); // the inner gold arc: the score to beat
         ringBefore.style.strokeDashoffset=compare?RING_BEFORE*(1-before.score/before.total):RING_BEFORE;
@@ -6338,6 +6394,31 @@ __GALAXIES_JS__
         }
         $('quizBand').focus({preventScroll:true});
       }
+      /* "Copy my result" (8 Dec 2026, for user testing): the scores as plain text, before → after question by question,
+         so a tester can paste them into feedback. Nothing is sent anywhere. If the clipboard is blocked, the text shows
+         in a box, selected, to copy by hand. */
+      let resultText='';
+      function copyText(score,total){
+        const mark=right=>right?'✓':'✗';
+        const was=before&&Array.isArray(before.answers)&&before.answers.length===total?before.answers:null;
+        const lines=['Simulating the Invisible: quiz result'];
+        if(before)lines.push(`Before exploring: ${before.score}/${before.total}`);
+        lines.push(`${before?'After exploring':'Score'}: ${score}/${total}${before?` (${score>=before.score?'+':'−'}${Math.abs(score-before.score)})`:''}`);
+        lines.push(was?'Question by question (before → after):':'Question by question:');
+        quiz.forEach((q,i)=>lines.push(`${i+1}. ${q.short.replace(/<[^>]+>/g,'')}: ${was?`${mark(was[i])} → `:''}${mark(answers[i])}`));
+        return lines.join('\n');
+      }
+      $('quizCopy').addEventListener('click',async()=>{
+        const note=$('quizCopyNote'),box=$('quizCopyText');
+        try{
+          await navigator.clipboard.writeText(resultText);
+          note.textContent='Copied. Paste it wherever you like: nothing is sent anywhere.';box.hidden=true;
+        }catch(e){
+          box.value=resultText;box.hidden=false;box.focus();box.select();
+          note.textContent='Your browser blocked copying, so here is the text, already selected: press Ctrl+C (⌘C on a Mac).';
+        }
+        note.hidden=false;
+      });
       $('quizStartBefore').addEventListener('click',()=>start('before'));
       $('quizStart').addEventListener('click',()=>start('after'));
       $('quizRetry').addEventListener('click',()=>start('after'));
@@ -6354,6 +6435,31 @@ __GALAXIES_JS__
         if(e.key.length===1&&pick>=0&&pick<quiz[index].options.length){e.preventDefault();choose(pick);}
         else if(e.key==='Enter'&&!e.target.closest('button,a')&&answers[index]!==undefined){e.preventDefault();next();}
       });
+    })();
+
+    /* ---------- Tappable terms ----------
+       A .term-btn shows the plain definition after it (.term-def) and keeps it inside the screen. */
+    (()=>{
+      const EDGE_PX=12;
+      let open=null;
+      function close(){if(!open)return;open.setAttribute('aria-expanded','false');open.nextElementSibling.hidden=true;open=null;}
+      function show(button){
+        close();
+        const def=button.nextElementSibling;
+        def.style.setProperty('--term-left','0px');def.hidden=false;
+        button.setAttribute('aria-expanded','true');open=button;
+        const box=def.getBoundingClientRect();
+        const width=document.documentElement.clientWidth; // without the scrollbar
+        const shift=box.right>width-EDGE_PX?width-EDGE_PX-box.right:box.left<EDGE_PX?EDGE_PX-box.left:0;
+        def.style.setProperty('--term-left',`${Math.round(shift)}px`);
+      }
+      document.addEventListener('click',e=>{
+        const button=e.target.closest('.term-btn');
+        if(button){button===open?close():show(button);return;}
+        if(open&&!e.target.closest('.term-def'))close();
+      });
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){const button=open;close();button.focus();}});
+      document.addEventListener('pagechange',close);
     })();
 
     /* ---------- Scroll reveal (visual only) ----------
@@ -6392,10 +6498,89 @@ __GALAXIES_JS__
       (function next(){
         puzzleStageTimer=0;
         if(puzzleStageShown>=puzzleStageWanted)return;
-        document.querySelector('.puzzle-fig').classList.add(PUZZLE_STAGES[puzzleStageShown++]);
-        puzzleStageTimer=setTimeout(next,PUZZLE_STAGE_GAP_MS);
+        const stage=PUZZLE_STAGES[puzzleStageShown];
+        if(stage==='s-obs'&&!puzzleGuessDone){askPuzzleGuess();return;} // the measurements wait for the guess
+        document.querySelector('.puzzle-fig').classList.add(stage);puzzleStageShown++;
+        puzzleStageTimer=setTimeout(stage==='s-pred'&&!puzzleGuessDone?()=>{puzzleStageTimer=0;askPuzzleGuess();}:next,PUZZLE_STAGE_GAP_MS);
       })();
     }
+    /* Predict first (8 Dec 2026, Will's choice): once the prediction line is drawn, the visitor drags a dot to where
+       they think the speed at the edge ends up, then checks it against the measured speeds. Committing to a guess
+       before seeing the data makes the surprise stick. The measured points stay hidden until they check or skip,
+       whatever the scroll position or motion setting. */
+    const PUZZLE_GUESS_STEP_KMS=5,PUZZLE_GUESS_CLOSE=.12,PUZZLE_GUESS_LABEL_GAP_PX=26; // arrow-key step; "close" = within 12% of the measured speed
+    let puzzleGuessDone=false,puzzleGuessKms=0;
+    const puzzleFig=()=>document.querySelector('.puzzle-fig');
+    function setPuzzleGuess(kms){
+      const scale=puzzleGuessScale,fig=puzzleFig();
+      kms=Math.round(Math.min(scale.vMax*.97,Math.max(5,kms)));
+      puzzleGuessKms=kms;
+      const [x0,y0]=scale.from,x1=scale.edgeX,y1=scale.y(kms),dx=x1-x0,f=v=>v.toFixed(1);
+      fig.querySelector('.pf-guess-line').setAttribute('d',`M${f(x0)} ${f(y0)}C${f(x0+.45*dx)} ${f(y0)} ${f(x1-.45*dx)} ${f(y1)} ${f(x1)} ${f(y1)}`);
+      const handle=fig.querySelector('.pf-guess-handle');
+      handle.setAttribute('transform',`translate(${f(x1)} ${f(y1)})`);
+      handle.setAttribute('aria-valuenow',kms);handle.setAttribute('aria-valuetext',`${kms} km/s`);
+      const label=fig.querySelector('.pf-guess-label');
+      // Above the dot, clear of the prediction's label below its line; once the measurements show, below the dot if
+      // it sits next to the "measured" label.
+      const nearData=puzzleGuessDone&&Math.abs(y1-scale.y(puzzleGap.obs))<PUZZLE_GUESS_LABEL_GAP_PX;
+      label.setAttribute('y',f(nearData?y1+22:y1-13));label.textContent=puzzleGuessDone?'your guess':`your guess: ${kms} km/s`;
+    }
+    function askPuzzleGuess(){
+      const fig=puzzleFig();
+      if(puzzleGuessDone||fig.classList.contains('guessing'))return;
+      if(!puzzleGuessScale||!puzzleGap){puzzleGuessDone=true;stagePuzzleFigure(puzzleStageWanted);return;}
+      fig.classList.add('guessing');
+      setPuzzleGuess(puzzleGap.bar); // starts on the prediction: moving it is the visitor's own call
+      document.getElementById('puzzleAsk').hidden=false;
+    }
+    function puzzleGuessVerdict(guess){
+      const obs=Math.round(puzzleGap.obs),bar=Math.round(puzzleGap.bar);
+      if(Math.abs(guess-obs)<=PUZZLE_GUESS_CLOSE*obs)
+        return `<b>Close: you guessed ${guess} km/s, and the gas at the edge really orbits at ${obs} km/s.</b> The visible matter can only explain about ${bar} km/s, so something has to supply the extra pull.`;
+      if(guess>obs)
+        return `<b>You guessed ${guess} km/s, but it’s ${obs} km/s.</b> The speeds don’t keep climbing: they level off. That’s still far above the ${bar} km/s the visible matter can explain.`;
+      if(guess<.8*bar)
+        return `<b>You guessed ${guess} km/s, even slower than Newton’s prediction (${bar} km/s). The gas actually orbits at ${obs} km/s.</b> The speeds stay high instead of dropping off.`;
+      if(guess-bar<obs-guess)
+        return `<b>You guessed ${guess} km/s, about what Newton’s gravity predicts. The gas actually orbits at ${obs} km/s.</b> That’s what Rubin and colleagues kept finding: the speeds stay high instead of dropping off.`;
+      return `<b>You guessed ${guess} km/s, faster than Newton’s prediction (${bar} km/s), but the real speed is higher still: ${obs} km/s.</b> The speeds stay high right out to the edge.`;
+    }
+    function finishPuzzleGuess(guessed){
+      if(puzzleGuessDone)return;
+      puzzleGuessDone=true;
+      const fig=puzzleFig(),result=document.getElementById('puzzleResult');
+      fig.classList.remove('guessing');fig.classList.toggle('guessed',guessed);
+      document.getElementById('puzzleAsk').hidden=true;
+      if(guessed){
+        setPuzzleGuess(puzzleGuessKms);
+        result.innerHTML=puzzleGuessVerdict(puzzleGuessKms);result.hidden=false;result.focus({preventScroll:true});
+      }
+      stagePuzzleFigure(Math.max(puzzleStageWanted,PUZZLE_STAGES.indexOf('s-obs')+1));
+    }
+    (function setupPuzzleGuess(){
+      const chart=document.getElementById('puzzleChart'),guessing=()=>puzzleFig().classList.contains('guessing');
+      const kmsAt=e=>{const svg=chart.querySelector('svg'),point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;
+        return puzzleGuessScale.vOf(point.matrixTransform(svg.getScreenCTM().inverse()).y);};
+      let dragging=false;
+      chart.addEventListener('pointerdown',e=>{
+        const handle=e.target.closest('.pf-guess-handle');
+        if(!guessing()||!handle)return;
+        dragging=true;handle.setPointerCapture(e.pointerId);handle.focus({preventScroll:true});e.preventDefault();
+      });
+      chart.addEventListener('pointermove',e=>{if(dragging)setPuzzleGuess(kmsAt(e));});
+      ['pointerup','pointercancel'].forEach(type=>chart.addEventListener(type,()=>{dragging=false;}));
+      chart.addEventListener('click',e=>{if(guessing()&&!e.target.closest('.pf-guess-handle'))setPuzzleGuess(kmsAt(e));}); // a tap on the chart moves the dot there
+      chart.addEventListener('keydown',e=>{
+        if(!guessing()||!e.target.closest('.pf-guess-handle'))return;
+        const steps={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:4,PageDown:-4}[e.key];
+        if(steps){e.preventDefault();setPuzzleGuess(puzzleGuessKms+steps*PUZZLE_GUESS_STEP_KMS);}
+        else if(e.key==='Home'||e.key==='End'){e.preventDefault();setPuzzleGuess(e.key==='Home'?0:Infinity);}
+        else if(e.key==='Enter'){e.preventDefault();finishPuzzleGuess(true);}
+      });
+      document.getElementById('puzzleCheck').addEventListener('click',()=>finishPuzzleGuess(true));
+      document.getElementById('puzzleSkip').addEventListener('click',()=>finishPuzzleGuess(false));
+    })();
     function watchPuzzleSteps(){ // stage = how many of the Prediction and Observation steps have passed the reading line
       const steps=[...document.querySelectorAll('.puzzle-steps > li')],home=document.querySelector('.page[data-page="puzzle"]');
       const check=()=>{
@@ -6409,7 +6594,7 @@ __GALAXIES_JS__
       steps.concat(document.querySelector('.puzzle-cta')).forEach(el=>watcher.observe(el));
     }
     (function setupReveal(){
-      if(calmMotion()||!('IntersectionObserver' in window)){document.querySelector('.puzzle-fig').classList.add(...PUZZLE_STAGES);document.getElementById('scoreChart').classList.add('sc-shown');return;}
+      if(calmMotion()||!('IntersectionObserver' in window)){stagePuzzleFigure(PUZZLE_STAGES.length);document.getElementById('scoreChart').classList.add('sc-shown');return;}
       watchPuzzleSteps();
       revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)arrive(entry.target);}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
       document.querySelectorAll(REVEAL_SELECTOR).forEach(el=>{
@@ -8104,12 +8289,21 @@ def tuned_count_text(galaxies: list[dict[str, Any]], model: str, fit_key: str) -
 
 
 def galaxy_images() -> dict[str, str]:
-    """Each preset's photo as a data URI, keyed by SPARC id; a preset with no photo is left out."""
+    """Each preset's photo as a WebP data URI, keyed by SPARC id; a preset with no photo is left out.
+
+    The page shows them at 118 px, so they are shrunk to GALAXY_PHOTO_PX (sharp on 2x screens) to keep the page light.
+    The originals in GALAXY_IMAGE_DIR are not changed.
+    """
     images = {}
     for preset in GALAXY_PRESETS:
         path = GALAXY_IMAGE_DIR / f"{preset.sparc_id}.jpg"
         if path.is_file():
-            images[preset.sparc_id] = "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+            with Image.open(path) as photo:
+                photo = photo.convert("RGB")
+                photo.thumbnail((GALAXY_PHOTO_PX, GALAXY_PHOTO_PX), Image.LANCZOS)
+                buffer = io.BytesIO()
+                photo.save(buffer, "WEBP", quality=GALAXY_PHOTO_QUALITY, method=6)
+            images[preset.sparc_id] = "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
     return images
 
 
@@ -8150,6 +8344,7 @@ def main() -> None:
         "__GALAXY_NAMES__", escape(join_names([preset.name for preset in GALAXY_PRESETS]))
     )
     html = html.replace("__FRAME_MAX__", "1000")
+    html = html.replace("__PLOTLY_URL__", PLOTLY_URL)
     html = html.replace("__MOND_FORMULA_ROWS__", mond_formula_table(galaxies, galaxy_info))
     html = html.replace("__K_NFW_FIT__", escape(tuned_count_text(galaxies, "nfw", "nfw")))
     html = html.replace("__K_MOND_FIT__", escape(tuned_count_text(galaxies, "mondBest", "mond")))

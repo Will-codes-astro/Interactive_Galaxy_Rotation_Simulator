@@ -187,12 +187,28 @@
   "text": "Question"
  },
  {
-  "id": "31703c10cf",
+  "id": "40cdf9f19b",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "How well do dark matter halos and MOND reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
+  "text": "How well do"
+ },
+ {
+  "id": "41bdf6099f",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "dark matter halos"
+ },
+ {
+  "id": "51da976e05",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "MOND"
  },
  {
   "id": "d2bdadc196",
@@ -203,12 +219,20 @@
   "text": "Data"
  },
  {
-  "id": "7c2e5e7aee",
+  "id": "97d03c14d5",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Measured orbit speeds of __GALAXY_NAMES__ (SPARC; Lelli, McGaugh &amp; Schombert 2016)."
+  "text": "Measured orbit speeds of __GALAXY_NAMES__, from"
+ },
+ {
+  "id": "a3bc060643",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "SPARC"
  },
  {
   "id": "812e94dfdf",
@@ -219,12 +243,20 @@
   "text": "Models"
  },
  {
-  "id": "088e501623",
+  "id": "c31c42f484",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "An NFW dark matter halo (Navarro, Frenk &amp; White 1996) and MOND (Milgrom 1983)."
+  "text": "Dark matter: an"
+ },
+ {
+  "id": "e1ee99a293",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "NFW"
  },
  {
   "id": "aa7bbbbbac",
@@ -235,12 +267,36 @@
   "text": "Test"
  },
  {
-  "id": "041a7fee9c",
+  "id": "16097ca9eb",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Reduced χ² (χ²<sub>r</sub>): roughly the squared miss per measured speed, in error bars. About 1 is as close as the data allow. AIC (Akaike 1974) picks the winner: the miss plus 2 points for every value a model tunes. <a href=\"#scorecard\">See the scores</a>"
+  "text": "Each idea is scored on how far its curve misses the measured speeds, counted in"
+ },
+ {
+  "id": "4b5a7bb6eb",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "error bars"
+ },
+ {
+  "id": "67a80edc2a",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "reduced χ²"
+ },
+ {
+  "id": "733eece884",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Galaxy rotation and the missing mass problem",
+  "label": "Button",
+  "text": "AIC"
  },
  {
   "id": "4c3bbf2e10",
@@ -434,6 +490,30 @@
   "section": "Two possible answers",
   "label": "Text",
   "text": "<b>MOND</b><span>Very weak gravity is stronger than Newton’s law predicts (Milgrom 1983).</span>"
+ },
+ {
+  "id": "a5e85864b4",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Two possible answers",
+  "label": "Paragraph",
+  "text": "<b>Your turn.</b> The dashed line is what Newton’s gravity predicts from the stars and gas we can see. Where do you think the real speeds end up, out at the edge? Drag the blue dot up or down, or tap where you think it goes, then check."
+ },
+ {
+  "id": "4062dabf5d",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Two possible answers",
+  "label": "Button",
+  "text": "Show the real speeds <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
+ },
+ {
+  "id": "f2f09f5698",
+  "kind": "html",
+  "page": "puzzle",
+  "section": "Two possible answers",
+  "label": "Button",
+  "text": "Skip"
  },
  {
   "id": "79884b9bd5",
@@ -3934,12 +4014,29 @@
   "text": "Try again"
  },
  {
+  "id": "6d0a939b85",
+  "kind": "html",
+  "page": "quiz",
+  "section": "Score",
+  "label": "Button",
+  "text": "Copy my result"
+ },
+ {
   "id": "5e44dc604a",
   "kind": "html",
   "page": "quiz",
   "section": "Score",
   "label": "Button",
   "text": "New visitor? Clear the score to beat"
+ },
+ {
+  "id": "7477b5893a",
+  "kind": "attr",
+  "page": "quiz",
+  "section": "Score",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "where": "Quiz copy text",
+  "text": "Your result, to copy"
  },
  {
   "id": "6575f0e609",
@@ -6154,12 +6251,12 @@
   "text": "best realistic fit"
  },
  {
-  "id": "95f28efe2a",
+  "id": "b851fcbf9a",
   "kind": "js",
   "page": "messages",
   "section": "Render scorecard",
   "label": "Message",
-  "text": "<b>Short answer:</b> once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies"
+  "text": "<b>Short answer:</b> on this site, once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies"
  },
  {
   "id": "6eadb6699b",
@@ -6170,12 +6267,12 @@
   "text": " and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}."
  },
  {
-  "id": "1a3a0dcc40",
+  "id": "3c6583616c",
   "kind": "js",
   "page": "messages",
   "section": "Render scorecard",
   "label": "Message",
-  "text": " Under this site’s fits and limits."
+  "text": " <b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href=\"#scoreNotes\">Why the limits matter</a>"
  },
  {
   "id": "e995c2c1ff",
@@ -6314,12 +6411,12 @@
   "text": "<b>The same caution.</b> These use the same hard limits and error bars as the four galaxies above, so “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
  },
  {
-  "id": "690d569286",
+  "id": "cdd7df1050",
   "kind": "js",
   "page": "messages",
   "section": "Render",
   "label": "Message",
-  "text": "<b>Overall, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call."
+  "text": "<b>Under this site’s limits, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call."
  },
  {
   "id": "1d8d1e4334",
@@ -6370,12 +6467,12 @@
   "text": "<g class=\"pf-label pf-l-ideas\" text-anchor=\"middle\" font-weight=\"600\"><text x=\"${gapX}\" y=\"${f(gapY-4)}\" fill=\"${violet}\">unseen mass?</text><text x=\"${gapX}\" y=\"${f(gapY+13)}\" fill=\"${gold}\">stronger gravity?</text></g>"
  },
  {
-  "id": "f471138234",
+  "id": "df3d270a76",
   "kind": "js",
   "page": "messages",
   "section": "Draw puzzle figure",
   "label": "Message",
-  "text": "<text class=\"pf-label pf-l-pred\" x=\"${W-RIGHT}\" y=\"${f(y(vBar[n-1])+17)}\" text-anchor=\"end\" fill=\"${cyan}\">expected from visible matter</text></svg>"
+  "text": "<text class=\"pf-label pf-l-pred\" x=\"${W-RIGHT}\" y=\"${f(y(vBar[n-1])+17)}\" text-anchor=\"end\" fill=\"${cyan}\">expected from visible matter</text>"
  },
  {
   "id": "6188d31803",
@@ -7184,6 +7281,94 @@
   "section": "Results",
   "label": "Message",
   "text": "<span class=\"was\">Before exploring <b>${before.score}</b></span><span aria-hidden=\"true\">→</span><span>Now <b>${score}</b></span><span class=\"quiz-delta ${change>0?'up':change<0?'down':'same'}\">${change>0?'+':change<0?'−':''}${Math.abs(change)}</span>"
+ },
+ {
+  "id": "b5cfc45179",
+  "kind": "js",
+  "page": "messages",
+  "section": "Copy text",
+  "label": "Message",
+  "text": "Simulating the Invisible: quiz result"
+ },
+ {
+  "id": "06a6829945",
+  "kind": "js",
+  "page": "messages",
+  "section": "Copy text",
+  "label": "Message",
+  "text": "Question by question (before → after):"
+ },
+ {
+  "id": "b7b4f3bb78",
+  "kind": "js",
+  "page": "messages",
+  "section": "Copy text",
+  "label": "Message",
+  "text": "Question by question:"
+ },
+ {
+  "id": "ce5cd48941",
+  "kind": "js",
+  "page": "messages",
+  "section": "Copy text",
+  "label": "Message",
+  "text": "Copied. Paste it wherever you like: nothing is sent anywhere."
+ },
+ {
+  "id": "ce8ac646b8",
+  "kind": "js",
+  "page": "messages",
+  "section": "Copy text",
+  "label": "Message",
+  "text": "Your browser blocked copying, so here is the text, already selected: press Ctrl+C (⌘C on a Mac)."
+ },
+ {
+  "id": "740f414d92",
+  "kind": "js",
+  "page": "messages",
+  "section": "Set puzzle guess",
+  "label": "Message",
+  "text": "your guess: ${kms} km/s"
+ },
+ {
+  "id": "3a0c8f8e46",
+  "kind": "js",
+  "page": "messages",
+  "section": "Puzzle guess verdict",
+  "label": "Message",
+  "text": "<b>Close: you guessed ${guess} km/s, and the gas at the edge really orbits at ${obs} km/s.</b> The visible matter can only explain about ${bar} km/s, so something has to supply the extra pull."
+ },
+ {
+  "id": "adbc027856",
+  "kind": "js",
+  "page": "messages",
+  "section": "Puzzle guess verdict",
+  "label": "Message",
+  "text": "<b>You guessed ${guess} km/s, but it’s ${obs} km/s.</b> The speeds don’t keep climbing: they level off. That’s still far above the ${bar} km/s the visible matter can explain."
+ },
+ {
+  "id": "f7dfc46a34",
+  "kind": "js",
+  "page": "messages",
+  "section": "Puzzle guess verdict",
+  "label": "Message",
+  "text": "<b>You guessed ${guess} km/s, even slower than Newton’s prediction (${bar} km/s). The gas actually orbits at ${obs} km/s.</b> The speeds stay high instead of dropping off."
+ },
+ {
+  "id": "cedad88752",
+  "kind": "js",
+  "page": "messages",
+  "section": "Puzzle guess verdict",
+  "label": "Message",
+  "text": "<b>You guessed ${guess} km/s, about what Newton’s gravity predicts. The gas actually orbits at ${obs} km/s.</b> That’s what Rubin and colleagues kept finding: the speeds stay high instead of dropping off."
+ },
+ {
+  "id": "f536821701",
+  "kind": "js",
+  "page": "messages",
+  "section": "Puzzle guess verdict",
+  "label": "Message",
+  "text": "<b>You guessed ${guess} km/s, faster than Newton’s prediction (${bar} km/s), but the real speed is higher still: ${obs} km/s.</b> The speeds stay high right out to the edge."
  },
  {
   "id": "6ada41a55d",
