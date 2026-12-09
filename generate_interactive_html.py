@@ -2698,7 +2698,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <p>\(M_\text{halo}(r)\) is the dark matter inside radius \(r\). For a round cloud, only that mass pulls overall (Newton’s shell theorem). In an NFW halo it is</p>
             <span class="eq">\[M_\text{halo}(r)=M_{200}\,\frac{f(r/r_s)}{f(c)}\]</span>
             <span class="eq">\[f(x)=\ln(1+x)-\frac{x}{1+x},\qquad c=\frac{r_{200}}{r_s}\]</span>
-            <p>The two halo sliders set the halo’s mass, \(M_{200}\), and its scale radius, \(r_s\). Their ratio to the halo’s edge, \(c\), is its concentration.</p>
+            <p>The two halo sliders set the halo’s mass, \(M_{200}\), and its scale radius, \(r_s\). The concentration, \(c\), is the halo’s edge divided by its scale radius, so a bigger \(c\) means the dark matter is packed more towards the centre.</p>
             <details class="fold"><summary>Where the mass formula comes from</summary>
               <p>Add up thin shells of the NFW density (on The two ideas page). A shell of radius \(r'\) and thickness \(dr'\) holds a mass \(4\pi r'^2\rho(r')\,dr'\), so the mass inside \(r\) is</p>
               <span class="eq">\[M(r)=\int_0^r 4\pi r'^2\rho(r')\,dr'\]</span>

@@ -4660,12 +4660,12 @@
   "text": "<span class=\"eq\">\\[M_\\text{halo}(r)=M_{200}\\,\\frac{f(r/r_s)}{f(c)}\\]</span>\n            <span class=\"eq\">\\[f(x)=\\ln(1+x)-\\frac{x}{1+x},\\qquad c=\\frac{r_{200}}{r_s}\\]</span>"
  },
  {
-  "id": "770c0e2132",
+  "id": "2b31e3ce4f",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "The two halo sliders set the halo’s mass, \\(M_{200}\\), and its scale radius, \\(r_s\\). Their ratio to the halo’s edge, \\(c\\), is its concentration."
+  "text": "The two halo sliders set the halo’s mass, \\(M_{200}\\), and its scale radius, \\(r_s\\). The concentration, \\(c\\), is the halo’s edge divided by its scale radius, so a bigger \\(c\\) means the dark matter is packed more towards the centre."
  },
  {
   "id": "b15036ac5e",
