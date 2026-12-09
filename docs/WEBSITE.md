@@ -763,19 +763,23 @@ Between the Scorecard and Method (the Scorecard's Next button leads to it; its o
 (`#quizBox`) with three views: an intro (an emblem of two stars orbiting at the same speed, a flat rotation
 curve in miniature, inside a faint halo; visual only), one question at a time, and the results.
 
-- **Ten questions, one per idea a visitor should leave with**, in the site's story order: what a rotation curve
-  shows; that a faster orbit means more mass inside; why Neptune is slower than Mercury (the prediction); the
-  curve shape Rubin and colleagues found (four mini graphs as the answers); how much extra pull the outer gas
-  needs; how dark matter explains it; what MOND changes; why a closer fit with more tuned values doesn't settle it;
-  what the Bullet Cluster supports; and whether dark matter has been found (8 Dec 2026: replaced the χ²ᵣ ≈ 1
-  question, so the quiz tests the status of the evidence, not a statistic). Option lengths are kept similar so the
-  right answer isn't given away by being the longest. Wrong answers are common misconceptions
-  (for example, the speed ratio instead of its square, or a central black hole).
-- The missing-pull question reads the default galaxy's edge speeds and pull ratio from the homepage figure
-  (`puzzleGap`, set in `drawPuzzleFigure`), so the quiz and the homepage always give the same numbers.
-- After each answer: green for right, red for wrong (with the right one shown), a short reason with its source,
-  and a link to the section that explains it. Options are shuffled on every attempt (in the code the first
-  option is the right one). Keys 1–4 or A–D answer and Enter moves on (on this page only).
+- **Ten questions, one per idea a visitor should leave with**, in the site's story order: reading a point on a
+  rotation curve; that a faster orbit means more mass inside; why Neptune is slower than Mercury (the prediction);
+  the curve shape Rubin and colleagues found (four mini graphs as the answers); what fast outer orbits tell
+  astronomers (the missing mass problem); where dark matter would have to be (a halo, not the centre or following
+  the stars); how MOND explains the same orbits; why a closer fit with more tuned values doesn't settle it; what
+  the Bullet Cluster supports; and whether dark matter has been found. 9 Dec 2026 (Will's call): the questions
+  test what an idea means or predicts, not a sum or a recalled fact, so the "how many times more pull" sum was
+  replaced by the missing mass question and the definition question became a graph-reading one. Option lengths are
+  kept similar so the right answer isn't given away by being the longest. Wrong answers are common misconceptions
+  (for example, a heavier star orbiting faster, the x-axis read as time, or a central black hole).
+- **Answering** (9 Dec 2026, Will's request): options are numbered 1–4. A pick can be changed freely until
+  "Check answer"; then it shows green for right, red for wrong (with the right one shown), a short reason with
+  its source, and a link to the section that explains it, and that question is settled. A starting-score run has
+  no check, so any pick can be changed until the results. Back and Next move between questions (Next is greyed
+  until something is picked and only goes past an answered question); the progress dot of the current question
+  glows. Keys: 1–4 pick, Enter or → checks then moves on, ← goes back (on this page only). Options are shuffled on
+  every attempt (in the code the first option is the right one).
 - **Before and after** (3 Dec 2026, Will's request, so the quiz measures what a visitor learned). The homepage has a
   "Test yourself first" link under the abstract (`.quiz-first`), which opens the Quiz and starts a starting-score
   run. The intro offers "Set my starting score" or "Skip to the quiz with answers". A starting-score run shows no

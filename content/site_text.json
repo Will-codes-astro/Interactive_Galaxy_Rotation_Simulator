@@ -3894,20 +3894,28 @@
   "text": "<a class=\"quiz-more\" id=\"quizMore\" href=\"#puzzle\">See it on the site</a>"
  },
  {
-  "id": "d985770d9e",
-  "kind": "html",
-  "page": "quiz",
-  "section": "Question",
-  "label": "Text",
-  "text": "<span class=\"quiz-keys\">Keys 1–4 to answer · Enter for the next question</span>"
- },
- {
-  "id": "d9a90f1534",
+  "id": "9ea2129ce6",
   "kind": "html",
   "page": "quiz",
   "section": "Question",
   "label": "Button",
-  "text": "<span id=\"quizNextLabel\">Next question</span> <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
+  "text": "<span aria-hidden=\"true\">←</span> Back"
+ },
+ {
+  "id": "77871748f6",
+  "kind": "html",
+  "page": "quiz",
+  "section": "Question",
+  "label": "Button",
+  "text": "<span class=\"quiz-keys\">Keys 1–4 to pick · ← → to move</span>"
+ },
+ {
+  "id": "8946fac068",
+  "kind": "html",
+  "page": "quiz",
+  "section": "Question",
+  "label": "Button",
+  "text": "<span id=\"quizNextLabel\">Check answer</span> <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
  },
  {
   "id": "737ad51987",
@@ -6459,76 +6467,12 @@
   "text": "Your choice, remembered on this device."
  },
  {
-  "id": "8e8e4b4a53",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Line in the results list",
-  "text": "How much extra pull the outer gas needs"
- },
- {
-  "id": "7c7d0b670e",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Link back to the site",
-  "text": "Homepage: the gap in the figure"
- },
- {
-  "id": "65af0a71fd",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Quiz question",
-  "text": "At the edge of ${gap.name}, gas orbits at ${obs} km/s, but its visible matter could only hold it in orbit at about ${bar} km/s. About how much more pull does keeping it there take?"
- },
- {
-  "id": "28260ef588",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "About ${pull} times as much"
- },
- {
-  "id": "082a624eae",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "About ${speed} times as much"
- },
- {
-  "id": "ae2edcaee7",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "About ${far} times as much"
- },
- {
-  "id": "bd65272faa",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "No more: orbit speed doesn’t depend on the pull"
- },
- {
-  "id": "960ce5f2f8",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz pull question",
-  "label": "Why (shown after answering)",
-  "text": "For a circular orbit the pull needed is V²/r, so it grows with the speed squared: (${obs} ÷ ${bar})² ≈ ${pull}. About ${speed} times the speed takes about ${pull} times the pull. That shortfall is the missing mass problem."
- },
- {
-  "id": "12859a9852",
+  "id": "8416b3579d",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "What a rotation curve shows"
+  "text": "Reading a rotation curve"
  },
  {
   "id": "b9feeb78e0",
@@ -6539,52 +6483,52 @@
   "text": "Homepage: a rotation curve is a speed chart"
  },
  {
-  "id": "6bc2373e0d",
+  "id": "f16fc235ee",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "What does a galaxy’s rotation curve show?"
+  "text": "On a galaxy’s rotation curve, what does a point far to the right and high up tell you?"
  },
  {
-  "id": "3f5075affb",
+  "id": "29eeed99dc",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "How fast its stars and gas orbit at each distance from the centre"
+  "text": "Gas far from the centre is orbiting fast"
  },
  {
-  "id": "00de7deaa7",
+  "id": "0c74f51c4a",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "How its brightness changes with distance from the centre"
+  "text": "A bright patch of stars far from the centre"
  },
  {
-  "id": "91e4634264",
+  "id": "3e6286f980",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "The path one star traces around the centre over many orbits"
+  "text": "A far-out star that is heavier than the rest"
  },
  {
-  "id": "b97d604432",
+  "id": "700692a46c",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "How the galaxy’s spin has changed over billions of years"
+  "text": "The galaxy was spinning fast long ago"
  },
  {
-  "id": "9cd4d9f980",
+  "id": "fda5598835",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "It’s a speed chart: orbit speed going up, distance from the centre going across. Each point is a different ring of stars or gas, all measured today."
+  "text": "A rotation curve is a speed chart: orbit speed going up, distance from the centre going across. So far right means far out, and high up means fast. Each point is a different ring of stars or gas, all measured today, so the chart shows no change over time."
  },
  {
   "id": "32b996ba8c",
@@ -6771,12 +6715,76 @@
   "text": "The speeds rise, then stay high far beyond most of the stars (Rubin, Ford & Thonnard 1980). Rising then falling is what the visible matter alone predicts: the dashed line on the homepage."
  },
  {
-  "id": "8c68f037b7",
+  "id": "e79417da3a",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "How dark matter explains the fast orbits"
+  "text": "What the fast outer orbits mean"
+ },
+ {
+  "id": "7c7d0b670e",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Homepage: the gap in the figure"
+ },
+ {
+  "id": "2317b4cbe1",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "Far out in spiral galaxies, beyond most of the stars, gas still orbits about as fast as the stars further in. What does that tell astronomers?"
+ },
+ {
+  "id": "9fbb255b0a",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Something gives more pull out there than the visible matter can"
+ },
+ {
+  "id": "7fcc43d155",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The outer gas is heavier, so gravity swings it round faster"
+ },
+ {
+  "id": "5d8844e3ea",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "These galaxies are flying apart, flinging their outer gas away"
+ },
+ {
+  "id": "f7cead9eb8",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Nothing odd: the visible matter predicts exactly that"
+ },
+ {
+  "id": "2a199d2c8c",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "Out there, the pull of the visible matter is far too weak to hold gas moving that fast, yet spiral galaxies keep their shape for billions of years. So something adds pull: unseen mass (dark matter) or gravity working differently (MOND). That gap is the missing mass problem. The gas’s own mass makes no difference to its orbit."
+ },
+ {
+  "id": "0a4fe5ee35",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "Where the dark matter would have to be"
  },
  {
   "id": "e1343fa82b",
@@ -6787,60 +6795,60 @@
   "text": "The two ideas: what is a dark matter halo?"
  },
  {
-  "id": "f4376ba552",
+  "id": "6d668abe8f",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "How does the dark matter idea explain the fast outer orbits?"
+  "text": "For dark matter to keep the outer orbits fast, where would most of it have to be?"
  },
  {
-  "id": "1ca3909841",
+  "id": "873b511d77",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "A huge halo of unseen mass adds extra pull. Newton’s gravity is unchanged"
+  "text": "In a huge halo reaching far beyond the stars"
  },
  {
-  "id": "45527088df",
+  "id": "d520895340",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Gravity itself gets stronger where it’s very weak, with no extra mass"
+  "text": "Packed into the centre, like a giant black hole"
  },
  {
-  "id": "624dad86f9",
+  "id": "9fa3c43c00",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "A giant black hole at the centre pulls the outer stars round faster"
+  "text": "Spread out just like the stars, only more of it"
  },
  {
-  "id": "3f57a3e43f",
+  "id": "ca5fac2dd5",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Dark dust hides the stars, so the measured speeds are all wrong"
+  "text": "Only in the spiral arms, where the stars bunch up"
  },
  {
-  "id": "82cb3c6164",
+  "id": "d61ee3b8f7",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "Dark matter would give out no light, so only its gravity could reveal it. The halo reaches far beyond the stars, so its share of the pull grows outwards as the visible matter’s fades. A central black hole can’t do this: like the Sun, one central mass gives a falling curve."
+  "text": "An orbit’s speed is set mainly by the mass inside it. To keep the speed up far out, that mass has to keep growing with distance long after the starlight fades, so the dark matter must reach far beyond the stars. Mass packed at the centre gives a falling curve, like the planets round the Sun; mass spread like the stars gives the same falling shape, just faster."
  },
  {
-  "id": "61389c1207",
+  "id": "70991c2969",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "What MOND changes"
+  "text": "How MOND explains the fast orbits"
  },
  {
   "id": "6277ecf384",
@@ -6851,20 +6859,20 @@
   "text": "The two ideas: what is MOND?"
  },
  {
-  "id": "afb88e1ef1",
+  "id": "b950046779",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "What does MOND change to explain the same fast orbits?"
+  "text": "How does MOND explain the same fast outer orbits?"
  },
  {
-  "id": "8da274c04c",
+  "id": "feadb91775",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Nothing is added: gravity gets a boost that grows the weaker it is"
+  "text": "Nothing is added: gravity gets a boost where it’s very weak"
  },
  {
   "id": "ddcef3fd0b",
@@ -6891,12 +6899,12 @@
   "text": "It says the outer stars aren’t really orbiting, just drifting away"
  },
  {
-  "id": "4c5b07208a",
+  "id": "63538c5d1b",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "MOND (Milgrom 1983) keeps only the visible matter but changes the law. The boost is tiny where gravity is strong and large where it’s far weaker than a₀ ≈ 1.2 × 10⁻¹⁰ m/s², one constant shared by every galaxy."
+  "text": "MOND (Milgrom 1983) keeps only the visible matter but changes the law. The boost is tiny where gravity is strong and large where it’s far weaker than a₀ ≈ 1.2 × 10⁻¹⁰ m/s², one constant shared by every galaxy. So it matters most in the outskirts, where the stars’ pull has faded."
  },
  {
   "id": "a46d1dd4a1",
@@ -6947,12 +6955,12 @@
   "text": "A closer fit always means a worse model, so MOND wins"
  },
  {
-  "id": "3f85ab6d5b",
+  "id": "36b4a84fab",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "NGC 3198 is an imaginary galaxy built in the sandbox"
+  "text": "Dark matter is already confirmed, so the fit adds nothing"
  },
  {
   "id": "244b855e81",
@@ -7171,20 +7179,20 @@
   "text": "Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned."
  },
  {
-  "id": "deb4ac4921",
-  "kind": "js",
-  "page": "messages",
-  "section": "Choose",
-  "label": "Message",
-  "text": "See my score"
- },
- {
   "id": "58f1dfd2ec",
   "kind": "js",
   "page": "messages",
-  "section": "Choose",
+  "section": "Render state",
   "label": "Message",
   "text": "Not quite. The answer is “${answer.answer}”."
+ },
+ {
+  "id": "deb4ac4921",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render state",
+  "label": "Message",
+  "text": "See my score"
  },
  {
   "id": "fab80aad0b",
