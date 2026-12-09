@@ -763,16 +763,18 @@ Between the Scorecard and Method (the Scorecard's Next button leads to it; its o
 (`#quizBox`) with three views: an intro (an emblem of two stars orbiting at the same speed, a flat rotation
 curve in miniature, inside a faint halo; visual only), one question at a time, and the results.
 
-- **Ten questions, one per idea a visitor should leave with**, in the site's story order, seven multiple choice
-  and three written (9 Dec 2026, Will's call): that a faster orbit means more mass inside the orbit (not more mass
-  in total); why Neptune is slower than Mercury (the prediction); the curve shape Rubin and colleagues found (four
-  mini graphs as the answers); *written:* why fast outer orbits suggest something is missing; *written:* why a
-  central black hole can't explain it; where MOND's boost matters most; *written:* how a dark matter supporter and
-  a MOND supporter would each explain a flat curve; the fairest conclusion when a better fit has more tuned values
-  (AIC); what the Bullet Cluster supports and why; and whether dark matter has been found. The questions test what
-  an idea means or predicts, not a sum or a recalled fact. Wrong answers are near-misses (a half-truth such as
-  "more mass in total", the right idea for the wrong reason, a familiar misconception), each ruled out in the
-  reason. Option lengths are kept similar so the right answer isn't given away by being the longest.
+- **15 questions in the site's story order**, 12 multiple choice and 3 written (9 Dec 2026: Will picked each one
+  from a longer list and set the difficulty, so they test understanding of the site, not recall): the curve shape
+  telescopes measured (four mini graphs as the answers, one that drops where the stars end); what the homepage
+  figure's dashed line shows; what the homepage galaxy's "Visible matter only" switch changes; *written:* why fast
+  outer orbits suggest something is missing; where MOND's boost matters most; what a heavier halo, a bigger scale
+  radius, a heavier bulge (custom galaxy builder) and a higher mass-to-light ratio each do to the curve;
+  *written:* how a halo and MOND each add the extra pull; why MOND's one constant makes it easier to prove wrong;
+  the fairest conclusion when a better fit has more tuned values; why the Scorecard penalises tuned values (AIC);
+  whether LZ's 2.6σ event means dark matter has been found; and *written:* why dark matter is thought to be a new
+  particle rather than dim ordinary matter. Wrong answers are near-misses (a half-truth, the right idea for the
+  wrong reason, a familiar misconception), each ruled out in the reason. Option lengths are kept similar so the
+  right answer isn't given away by being the longest.
 - **Answering** (9 Dec 2026, Will's request): options are numbered 1–4. A pick can be changed freely until
   "Check answer"; then it shows green for right, red for wrong (with the right one shown), a short reason with
   its source, and a link to the section that explains it, and that question is settled. A written question has a
@@ -781,13 +783,13 @@ curve in miniature, inside a faint halo; visual only), one question at a time, a
   greyed until something is answered and only goes past an answered question); the progress dot of the current
   question glows. Keys: 1–4 pick, Enter or → checks then moves on, ← goes back (on this page only, never while
   typing). Options are shuffled on every attempt (in the code the first option is the right one).
-- **Scoring**: the score counts the seven multiple-choice questions only, and the results say so; written answers
+- **Scoring**: the score counts the 12 multiple-choice questions only, and the results say so; written answers
   are marked by hand in Quiz responses (below).
 - **Before and after** (3 Dec 2026, Will's request, so the quiz measures what a visitor learned). The homepage has a
   "Test yourself first" link under the abstract (`.quiz-first`), which opens the Quiz and starts a starting-score
   run. The intro offers "Set my starting score" or "Skip to the quiz with answers". A starting-score run shows no
-  answers or reasons (picked answers turn blue, progress dots plain blue) and ends with "Score to beat: N out of 7"
-  and "Start exploring", without the review list, so the same ten questions can be taken again after exploring.
+  answers or reasons (picked answers turn blue, progress dots plain blue) and ends with "Score to beat: N out of 12"
+  and "Start exploring", without the review list, so the same questions can be taken again after exploring.
   The score to beat is kept in sessionStorage (`galaxySimQuizBefore`, this tab only) and shown on the homepage
   link, in the intro (gold pill) and as a small gold badge on the Quiz menu entry (hidden on phones). Returning to
   the Quiz page then offers "Beat my score": a normal run with answers, whose results show "Before exploring N → Now

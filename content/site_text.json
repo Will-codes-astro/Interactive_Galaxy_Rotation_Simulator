@@ -293,12 +293,12 @@
   "text": "Each idea is scored on how far its curve misses the measured speeds, counted in <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-err\">error bars</button><span class=\"term-def\" id=\"gl-err\" role=\"note\" hidden>How unsure each measurement is. The real speed is probably within one error bar of the measured one (about a 2 in 3 chance). <a href=\"#mMeasure\">How the speeds are measured</a></span></span>: the <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-chi\">reduced χ²</button><span class=\"term-def\" id=\"gl-chi\" role=\"note\" hidden>The score for how far a model’s curve misses the measured speeds: roughly the average squared miss, counted in error bars. About 1 means it misses by no more than the measurements scatter anyway; above 10 is a poor fit. <a href=\"#mScore\">How the score works</a></span></span> score, where about 1 is as close as the data allow. To pick a winner, <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-aic\">AIC</button><span class=\"term-def\" id=\"gl-aic\" role=\"note\" hidden>Akaike Information Criterion: the miss (χ²) plus 2 points for every value a model adjusts to fit. The lower total wins, so a model can’t win just by having more dials to turn. <a href=\"#aicFold\">How AIC picks a winner</a></span></span> (Akaike 1974) adds a penalty for every value an idea adjusts to fit, and the lower total wins. <a href=\"#scorecard\">See the scores</a>"
  },
  {
-  "id": "4c3bbf2e10",
+  "id": "24f8c526db",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Paragraph",
-  "text": "<a href=\"#quiz\" id=\"quizFirstLink\"><span class=\"quiz-first-icon\" aria-hidden=\"true\">?</span><span><b id=\"quizFirstTitle\">Test yourself first</b><small id=\"quizFirstText\">Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned.</small></span><span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
+  "text": "<a href=\"#quiz\" id=\"quizFirstLink\"><span class=\"quiz-first-icon\" aria-hidden=\"true\">?</span><span><b id=\"quizFirstTitle\">Test yourself first</b><small id=\"quizFirstText\">15 quick questions set a score to beat. Take them again at the end to see what you’ve learned.</small></span><span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
  },
  {
   "id": "0c2031bbae",
@@ -3799,12 +3799,12 @@
   "text": "Test your knowledge"
  },
  {
-  "id": "c0f4a2653e",
+  "id": "ddc6c9ae26",
   "kind": "html",
   "page": "quiz",
   "section": "Test your knowledge",
   "label": "Paragraph",
-  "text": "Ten questions on the story so far, with the reason behind every answer."
+  "text": "15 questions on the story so far, with the reason behind every answer."
  },
  {
   "id": "6df4bc3015",
@@ -3840,28 +3840,28 @@
   "text": "<span>Score to beat</span><b id=\"quizToBeatScore\">0/10</b><small>your score before exploring</small>"
  },
  {
-  "id": "702e6fbbc9",
+  "id": "5e259342dd",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "Paragraph",
-  "text": "Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea: seven to choose from and three to answer in your own words. Take them <b>before</b> you explore to set a score to beat: you won’t see the answers yet. Then come back at the end, take them again and see how much you’ve learned."
+  "text": "15 questions that follow the site’s story, from what a rotation curve is to what the simulator shows and where each idea stands: 12 to choose from and 3 to answer in your own words. Take them <b>before</b> you explore to set a score to beat: you won’t see the answers yet. Then come back at the end, take them again and see how much you’ve learned."
  },
  {
-  "id": "27d276471c",
+  "id": "11b46035a9",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "Paragraph",
-  "text": "You’ve set your score to beat. Once you’ve explored the site, take the same ten questions again. This time each answer shows why, with a link to where the site explains it."
+  "text": "You’ve set your score to beat. Once you’ve explored the site, take the same questions again. This time each answer shows why, with a link to where the site explains it."
  },
  {
-  "id": "7842d19cbe",
+  "id": "7080797d93",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "List item",
-  "text": "7 multiple choice"
+  "text": "12 multiple choice"
  },
  {
   "id": "775f035cf7",
@@ -3872,12 +3872,12 @@
   "text": "3 written"
  },
  {
-  "id": "b00041395e",
+  "id": "7355b159f9",
   "kind": "html",
   "page": "quiz",
   "section": "How well do you know the missing mass problem?",
   "label": "List item",
-  "text": "About 6 minutes"
+  "text": "About 10 minutes"
  },
  {
   "id": "18713939e5",
@@ -6600,140 +6600,12 @@
   "text": "Your choice, remembered on this device."
  },
  {
-  "id": "32b996ba8c",
+  "id": "8c7b695010",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "What a faster orbit tells you"
- },
- {
-  "id": "8861769d1f",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Link back to the site",
-  "text": "Homepage: orbit speed works like a scale"
- },
- {
-  "id": "45e581955e",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz question",
-  "text": "Two stars orbit at the same distance from the centres of two different galaxies. Star A orbits faster. What does that tell you?"
- },
- {
-  "id": "115236c8f5",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "More mass lies inside star A’s orbit"
- },
- {
-  "id": "d0118186ca",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Star A’s galaxy has more mass in total"
- },
- {
-  "id": "813fe3efed",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Star A itself is heavier than star B"
- },
- {
-  "id": "b88eee8743",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Star A’s galaxy spins faster as a whole, like a wheel"
- },
- {
-  "id": "5e22d514ab",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Why (shown after answering)",
-  "text": "Orbit speed works like a weighing scale: at a given distance, a faster orbit needs a stronger pull, so more mass inside the orbit. Only that mass counts: in a round galaxy, mass further out pulls from all sides and cancels (Newton’s shell theorem), so star A’s galaxy could still be lighter overall. The star’s own mass doesn’t matter, just as a hammer and a feather fall together without air."
- },
- {
-  "id": "e70d456fbd",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Line in the results list",
-  "text": "Why Neptune orbits slower than Mercury"
- },
- {
-  "id": "2fa2d341d5",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Link back to the site",
-  "text": "Homepage: outer stars should slow down"
- },
- {
-  "id": "67747308ea",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz question",
-  "text": "Mercury orbits the Sun at 47 km/s, but Neptune at only 5 km/s. Why is Neptune so much slower?"
- },
- {
-  "id": "ab833da8da",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "The Sun’s pull is far weaker out there, so less speed keeps it in orbit"
- },
- {
-  "id": "a8dbd2891a",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Less of the Solar System’s mass lies inside Neptune’s orbit"
- },
- {
-  "id": "c833f09cfd",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Neptune is heavier, so the Sun’s pull can’t speed it up as much"
- },
- {
-  "id": "5a66c4112d",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Neptune’s orbit is so much longer that it has to move more slowly"
- },
- {
-  "id": "118f43d256",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Why (shown after answering)",
-  "text": "Almost all the Solar System’s mass is in the Sun, inside both orbits, so the difference is distance, not mass: the Sun’s pull weakens with distance (Williams 2024 gives the speeds). A planet’s own mass cancels out, and a longer orbit only means a longer year. Astronomers expected galaxies to behave the same way, because most of their visible matter sits near the centre."
- },
- {
-  "id": "20c35b1d96",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Line in the results list",
-  "text": "The shape Rubin and colleagues found"
+  "text": "The shape telescopes measured"
  },
  {
   "id": "eeb7757f81",
@@ -6744,12 +6616,12 @@
   "text": "Homepage: what telescopes found"
  },
  {
-  "id": "235d282dd7",
+  "id": "560da19486",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "By 1980, Vera Rubin and colleagues had measured many spiral galaxies and found one rotation curve shape again and again. Which one?"
+  "text": "Which of these four rotation curves matches what telescopes actually measured?"
  },
  {
   "id": "ee7916322d",
@@ -6768,20 +6640,156 @@
   "text": "Rises, then falls away"
  },
  {
-  "id": "2fc1a3bb9d",
+  "id": "838fb51d08",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Falls from the centre outwards"
+  "text": "Keeps rising in a straight line"
  },
  {
-  "id": "b59da72675",
+  "id": "f02504b043",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Rises, levels off, then drops where the stars end"
+ },
+ {
+  "id": "3236a59bc9",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "The speeds rise, then stay high far beyond most of the stars (Rubin, Ford & Thonnard 1980). Rising then falling is what the visible matter alone predicts: the dashed line on the homepage."
+  "text": "The speeds rise, then stay high far beyond most of the stars (Rubin, Ford & Thonnard 1980). They don’t drop where the stars thin out either: gas orbiting further out still moves just as fast, which is the whole puzzle. Rising then falling is what the visible matter alone predicts: the dashed line on the homepage."
+ },
+ {
+  "id": "8453096bf4",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "What the dashed line shows"
+ },
+ {
+  "id": "849eb1fc64",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Homepage: expected from visible matter"
+ },
+ {
+  "id": "ab445f9035",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "What does the dashed “visible matter” line in the homepage figure show?"
+ },
+ {
+  "id": "412bf18232",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The speeds the stars and gas we can see could hold up on their own"
+ },
+ {
+  "id": "73dd8a606c",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The speeds measured from starlight, before the gas was added"
+ },
+ {
+  "id": "fd7f44f134",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The extra speed the dark matter halo adds on top of the stars"
+ },
+ {
+  "id": "c5aecec9bd",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The measured speeds, smoothed out to remove the error bars"
+ },
+ {
+  "id": "6d66ab9cd4",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "The dashed line isn’t a measurement. It’s worked out from the stars’ light and the gas radio telescopes pick up, turned into mass and then into the speed that mass could hold in orbit (Lelli, McGaugh & Schombert 2016). It has no dark matter in it, as it’s what astronomers expected before they measured. The gap between it and the measured dots is the missing mass problem."
+ },
+ {
+  "id": "8c83114951",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "What the visible-matter switch changes"
+ },
+ {
+  "id": "f9566372bc",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Homepage: the spinning galaxy"
+ },
+ {
+  "id": "32c2d723eb",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "What changes when you switch the homepage galaxy to “Visible matter only”?"
+ },
+ {
+  "id": "f3888272ad",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The outer stars slow down far more than the inner ones"
+ },
+ {
+  "id": "0066b2f447",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Every star slows down by about the same amount"
+ },
+ {
+  "id": "d38663ef09",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The outer stars fly off, since nothing is holding them in any more"
+ },
+ {
+  "id": "37e686e773",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The inner stars slow down most, where the dark matter would be densest"
+ },
+ {
+  "id": "78c47122b0",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "Visible matter can hold the inner stars at close to their real speeds, but its pull fades further out. In NGC 3198, stars 2 kpc out would slow by about 18 km/s and the ones at the edge by about 84 km/s (SPARC, Lelli et al. 2016). Nothing flies off: the switch shows the speeds visible matter could hold, so every star still orbits, just more slowly. Dark matter would be densest in the middle, but there the stars and gas already give most of the pull."
  },
  {
   "id": "25c13c6ad8",
@@ -6800,20 +6808,20 @@
   "text": "Homepage: the gap in the figure"
  },
  {
-  "id": "863f1a5497",
+  "id": "2f073e3b62",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "In your own words: why do stars and gas orbiting fast, far from a galaxy’s centre, suggest that something is missing?"
+  "text": "Far from a galaxy’s centre, stars and gas are still orbiting fast. Why does that suggest something is missing?"
  },
  {
-  "id": "a9ada0c35b",
+  "id": "723b0e8e24",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Model answer (written question)",
-  "text": "To orbit fast at a given distance, something has to pull hard, and that pull comes from the mass inside the orbit. Most of the stars and gas we can see sit near the centre, so far out their pull should be weak and the speeds should drop, like the planets’ speeds round the Sun. They don’t drop, so either there is mass we can’t see, or gravity works differently out there."
+  "text": "To orbit fast at a given distance, something has to pull hard, and that pull comes from the mass inside the orbit. Most of the stars and gas we can see sit near the centre, so far out their pull should be weak and the speeds should drop, like the planets round the Sun. They don’t drop, so either there’s mass we can’t see, or gravity works differently out there."
  },
  {
   "id": "d826a2aff3",
@@ -6840,62 +6848,6 @@
   "text": "So something adds pull: unseen mass (dark matter) or gravity working differently (MOND)."
  },
  {
-  "id": "d613833421",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Line in the results list",
-  "text": "Why a central black hole can’t explain it"
- },
- {
-  "id": "e1343fa82b",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Link back to the site",
-  "text": "The two ideas: what is a dark matter halo?"
- },
- {
-  "id": "e6970d77bf",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Quiz question",
-  "text": "Someone suggests the missing mass is just a giant black hole at the galaxy’s centre. Why can’t that explain the fast outer orbits?"
- },
- {
-  "id": "341d8c3bf9",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Model answer (written question)",
-  "text": "A black hole at the centre would pull like the Sun does on the planets: strongly close in, but weaker and weaker further out. So the outer stars would still slow down with distance, like Neptune compared with Mercury, and the curve would fall. To keep the speeds level, the mass inside each orbit has to keep growing as you go out, so the extra mass must be spread far beyond the stars, which is why the dark matter idea uses a huge halo."
- },
- {
-  "id": "ed1041aab0",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Mark scheme point",
-  "text": "Mass at the centre pulls like the Sun on the planets: its pull weakens with distance."
- },
- {
-  "id": "28cdf257f2",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Mark scheme point",
-  "text": "So the outer stars would still slow down and the curve would fall, not stay level."
- },
- {
-  "id": "77ade2f791",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Mark scheme point",
-  "text": "A level curve needs the mass inside each orbit to keep growing outwards, so the extra mass must be spread far out (a halo)."
- },
- {
   "id": "e95d4fe9e3",
   "kind": "js",
   "page": "messages",
@@ -6912,12 +6864,12 @@
   "text": "The two ideas: what is MOND?"
  },
  {
-  "id": "c1785a0517",
+  "id": "56a0aa53a1",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "MOND adds no unseen mass. Instead, gravity gets a boost where it is very weak. Where in a spiral galaxy does that boost matter most?"
+  "text": "Where in a spiral galaxy does MOND’s boost to gravity matter most?"
  },
  {
   "id": "8816237f84",
@@ -6960,60 +6912,380 @@
   "text": "MOND (Milgrom 1983) changes nothing where gravity is strong, so near the centre it agrees with Newton. The boost grows as gravity weakens below a₀ ≈ 1.2 × 10⁻¹⁰ m/s², which happens far out. Every galaxy shares the same a₀, but how much it boosts depends on how weak the pull is at each place."
  },
  {
-  "id": "5fe95c3636",
+  "id": "b4a9d18a0b",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "How each idea explains a flat curve"
+  "text": "What a heavier halo changes"
  },
  {
-  "id": "6118d0c360",
+  "id": "7aa6df2be5",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Link back to the site",
-  "text": "The two ideas"
+  "text": "Simulator: the halo mass slider"
  },
  {
-  "id": "c958eb3028",
+  "id": "e0f8d064fe",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "A dark matter supporter and a MOND supporter look at the same flat rotation curve. How would each explain why the outer stars move so fast?"
+  "text": "In the simulator, if you turn up the halo mass, which part of the curve changes the most?"
  },
  {
-  "id": "3a69cb242f",
+  "id": "0c14c877cc",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The outer part, where the halo gives most of the pull"
+ },
+ {
+  "id": "ce52ed30a2",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The centre, where the halo is at its densest"
+ },
+ {
+  "id": "cd59e0beb9",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Every part, by about the same amount"
+ },
+ {
+  "id": "83dccb50d4",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Only the peak, since that’s where the halo pulls hardest"
+ },
+ {
+  "id": "699766713e",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "The halo’s pull adds to the pull of the stars and gas. Near the centre the stars and gas already give most of the pull, so a heavier halo adds little there, even though the halo is densest in the middle. Far out the visible matter’s pull has faded and the halo gives most of it, so that’s where the curve lifts most (Navarro, Frenk & White 1996)."
+ },
+ {
+  "id": "c69d1e5055",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "What the scale radius changes"
+ },
+ {
+  "id": "034b797842",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Simulator: the scale radius slider"
+ },
+ {
+  "id": "17eed38e8c",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "In the simulator, keep the halo mass the same and turn up the scale radius (how spread out the halo is). What happens to the curve?"
+ },
+ {
+  "id": "ac1fe2a097",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "It rises more gently and reaches its top speed further out"
+ },
+ {
+  "id": "80d3e6e6c6",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The whole curve moves up, since the halo is now bigger"
+ },
+ {
+  "id": "35b1a1a84f",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Nothing changes, as only the halo’s mass sets the speeds"
+ },
+ {
+  "id": "3365489719",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "It climbs faster near the centre, then falls away sooner"
+ },
+ {
+  "id": "3728dfabff",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "The same mass spread over a bigger region means less of it sits inside each inner orbit, so the halo’s pull builds up more slowly with distance. A halo’s own speed peaks at about 2.2 scale radii (Navarro, Frenk & White 1996), so a bigger scale radius moves that peak outwards. The halo isn’t any heavier: a “bigger” halo here is more spread out, and where it ends doesn’t change."
+ },
+ {
+  "id": "722fcfb87e",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "What a heavier bulge changes"
+ },
+ {
+  "id": "f973e399f6",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Simulator: Custom galaxy builder"
+ },
+ {
+  "id": "46fcc3d2e5",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "In the custom galaxy builder, if you make the bulge (the ball of stars at the centre) heavier, which part of the curve changes the most?"
+ },
+ {
+  "id": "119f8c4f4b",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The inner part, close to the centre where the bulge sits"
+ },
+ {
+  "id": "f899e57de0",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "The outer part, since the bulge’s mass is inside every outer orbit"
+ },
+ {
+  "id": "94e5621032",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Every part by the same amount, since the extra mass is the same"
+ },
+ {
+  "id": "aeeaa3bd80",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "None of it: a bulge is too small to change the speeds"
+ },
+ {
+  "id": "f3bba0b009",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "The bulge’s mass is packed into the middle, so its pull weakens with distance, like the Sun’s pull on the planets. It does sit inside every outer orbit, but by the outskirts its pull is small next to everything else, so the outer speeds barely move. Close in it can give most of the pull, so the inner curve climbs much more steeply."
+ },
+ {
+  "id": "5de7b7f848",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "Whether heavier stars can level the curve"
+ },
+ {
+  "id": "0bbc4eae11",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Simulator: mass-to-light (M/L)"
+ },
+ {
+  "id": "0d01c6ae2c",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "If you turn up the mass-to-light ratio (how much mass each bit of starlight stands for), can that alone keep the outer curve level?"
+ },
+ {
+  "id": "6c3dcba26a",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "No: it lifts the inner curve most, and the outer curve still falls away"
+ },
+ {
+  "id": "170c22c337",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Yes: make the stars heavy enough and the outer speeds can be matched"
+ },
+ {
+  "id": "705a335ee2",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "No: mass-to-light only changes how bright the galaxy looks, not its pull"
+ },
+ {
+  "id": "88e241e7eb",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Yes, but only for galaxies with a big central bulge"
+ },
+ {
+  "id": "04a582b909",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "The mass-to-light ratio turns the stars’ light into mass, so raising it makes the stars heavier everywhere by the same factor. The stars’ own curve rises then falls, so the inner curve goes up most and the outer part still falls, just from higher up. Pushing it far enough to reach the outer speeds would make the inner curve far too fast, and needs much heavier stars than stellar models allow (about 0.6 to 1.6 times SPARC’s values; McGaugh & Schombert 2014)."
+ },
+ {
+  "id": "d1d57a88a1",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "How a halo and MOND each add pull"
+ },
+ {
+  "id": "1a10106f15",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Simulator: switch between the two ideas"
+ },
+ {
+  "id": "bac8181f66",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "In the simulator, try the dark matter halo and then MOND. Both can keep the outer stars moving fast, so what’s actually different about how they do it?"
+ },
+ {
+  "id": "6cce2469d6",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Model answer (written question)",
-  "text": "The dark matter supporter would say the galaxy sits inside a huge halo of unseen mass that reaches far beyond the stars and adds the extra pull, with Newton’s gravity unchanged. The MOND supporter would say there is no extra mass at all: gravity itself is stronger than Newton’s law predicts where it is very weak, as it is far out in a galaxy."
+  "text": "The halo idea adds mass: a huge cloud of dark matter reaching far beyond the stars, whose extra pull keeps the outer stars fast, with Newton’s gravity left as it is. MOND adds nothing. It changes gravity itself, making it stronger than Newton says where it’s very weak, which is out in the edges of a galaxy. So one adds unseen mass and the other changes the law."
  },
  {
-  "id": "15cc06c9c9",
+  "id": "6557e92a3c",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Mark scheme point",
-  "text": "Dark matter: a huge halo of unseen mass, reaching far beyond the stars, adds the extra pull."
+  "text": "Dark matter: a halo of unseen mass, reaching far beyond the stars, adds the extra pull."
  },
  {
-  "id": "dd6a3d0338",
+  "id": "eceaa7164d",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Mark scheme point",
-  "text": "In the dark matter view Newton’s gravity is unchanged; only the mass is different."
+  "text": "In the dark matter idea, Newton’s gravity stays the same; only the mass is different."
  },
  {
-  "id": "5d1ca65ec8",
+  "id": "7aa479acd6",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Mark scheme point",
-  "text": "MOND: no extra mass; gravity itself is stronger than Newton’s law says where it is very weak, as in the outskirts."
+  "text": "MOND: no extra mass; gravity itself is stronger than Newton says where it’s very weak, as in the outskirts."
+ },
+ {
+  "id": "abb480c152",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "Why MOND is easier to prove wrong"
+ },
+ {
+  "id": "dd2d9b83ef",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "The two ideas: what is MOND?"
+ },
+ {
+  "id": "737fe34b68",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "MOND uses the same constant (a₀) for every galaxy, but each halo gets its own mass and size. Why does that make MOND easier to prove wrong?"
+ },
+ {
+  "id": "684a174745",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "It can’t be re-tuned for each galaxy, so one clear miss counts against it"
+ },
+ {
+  "id": "3833b23875",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Halos are measured directly, so only MOND’s constant can be wrong"
+ },
+ {
+  "id": "02122c8d2c",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "One fixed constant makes MOND less accurate, so it’s bound to miss"
+ },
+ {
+  "id": "dbe8ff1d80",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "a₀ was set using the Solar System, where MOND can be checked"
+ },
+ {
+  "id": "9968f14b6b",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "A halo’s mass and size are chosen to fit each galaxy, so a halo can be adjusted to match a lot of different curves. MOND gets no such freedom: once the stars and gas are known, its one constant fixes the whole curve (McGaugh, Lelli & Schombert 2016). That’s a sharp prediction, so it’s easier to test, not less accurate. Halos can’t be seen directly, and a₀ was measured from galaxies, not the Solar System."
  },
  {
   "id": "25d84560b6",
@@ -7032,124 +7304,188 @@
   "text": "Scorecard: how AIC picks a winner"
  },
  {
-  "id": "eaca3398a2",
+  "id": "c24c01c72e",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "Model A fits a galaxy’s curve slightly better than model B, but A has two values tuned to that galaxy and B has none. What is the fairest conclusion?"
+  "text": "Model A fits a galaxy slightly better than model B, but A has two values tuned to that galaxy and B has none. What is the fairest conclusion?"
  },
  {
-  "id": "fe72e8c2fb",
+  "id": "0ba8769ad3",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "A’s better fit may only come from its tuned values, so they should count against it"
+  "text": "A’s small edge may only come from its tuned values, so they should count against it"
  },
  {
-  "id": "b086cbe006",
+  "id": "d177a18160",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "A wins: whichever fits the measured speeds more closely is the better idea"
+  "text": "A is better: fitting the real measurements more closely is what matters"
  },
  {
-  "id": "04fcb6d55c",
+  "id": "3e6464b098",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "B wins: a model with tuned values can never be trusted at all"
+  "text": "B is better: a model with tuned values can be bent to fit anything"
  },
  {
-  "id": "edbd434da6",
+  "id": "19288be13f",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "It’s a tie: no fit can be trusted when the speeds have error bars"
+  "text": "Neither: with error bars on every point, the two can’t be compared"
  },
  {
-  "id": "7d6be74c10",
+  "id": "6a34d50a65",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "A model with more values to tune can be bent closer to almost any data, so a closer fit alone doesn’t prove it’s right. The Scorecard’s AIC (Akaike 1974) adds 2 points for every tuned value, so A only wins if its fit is better by more than its extra values explain. Error bars don’t make fits worthless: they say how big a miss counts as a real one."
+  "text": "A model with more values to tune can be bent closer to the data, so a slightly closer fit alone doesn’t show it’s the better idea. Tuning doesn’t let it fit anything, though: a wrong idea still misses, however it’s tuned. Error bars don’t stop a comparison either, as they say how big a miss counts as a real one. So A’s edge has to be big enough to be worth its two extra values."
  },
  {
-  "id": "fd7a2f1658",
+  "id": "4f698073cf",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "What the Bullet Cluster supports"
+  "text": "Why the Scorecard penalises tuned values"
  },
  {
-  "id": "c0615a466d",
+  "id": "53a0a905aa",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Link back to the site",
-  "text": "Scorecard: the Bullet Cluster"
+  "text": "Scorecard: how AIC picks a winner"
  },
  {
-  "id": "57869b7218",
+  "id": "bd15f9aaae",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "When the two clusters of the Bullet Cluster collided, their hot gas (most of their visible matter) slowed in the middle, but most of the mass carried on with the galaxies. Which idea does that support, and why?"
+  "text": "Why does the Scorecard add a penalty for every value a model tunes?"
  },
  {
-  "id": "cd6a8d7524",
+  "id": "d92a21ee6d",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Dark matter: most of the pull no longer follows the visible matter"
+  "text": "More values to tune make any curve easier to fit, so a close fit means less"
  },
  {
-  "id": "a312cf4d46",
+  "id": "c311d4519b",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Dark matter: the hot gas is too dim for telescopes to see"
+  "text": "Each tuned value is a guess, so it adds extra error to the curve"
  },
  {
-  "id": "fab449322e",
+  "id": "27158a1aa6",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "MOND: its boosted pull would follow the galaxies, not the gas"
+  "text": "Simpler models are always right, so extra values are a warning sign"
  },
  {
-  "id": "811bd7f511",
+  "id": "e5386220de",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz answer (the first is the right one)",
-  "text": "Both: either idea can put the pull where the galaxies are"
+  "text": "Tuned values can’t be checked against any real measurement"
  },
  {
-  "id": "1e9d41e960",
+  "id": "67ebe5ef69",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Why (shown after answering)",
-  "text": "In MOND all the pull comes from visible matter, so it should centre on the hot gas, which holds most of it. The bending of background light shows most of the mass went with the galaxies instead (Clowe et al. 2006). Unseen mass that passed straight through explains that; MOND struggles to without adding unseen matter of its own (Famaey & McGaugh 2012). The gas isn’t hidden: it glows brightly in X-rays."
+  "text": "With more values to tune, a model can be bent closer to almost any curve, so a close fit proves less. The Scorecard uses AIC (Akaike 1974), which adds 2 points for every tuned value, so a model only wins if it fits better by more than its extra freedom explains. Tuned values aren’t guesses: they’re fitted to the measured speeds. And simpler isn’t always right: a simple model that misses still loses."
  },
  {
-  "id": "68f18523dc",
+  "id": "ef8c24d108",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Line in the results list",
-  "text": "Whether dark matter has been found"
+  "text": "Whether LZ found dark matter"
+ },
+ {
+  "id": "74214ad465",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Link back to the site",
+  "text": "Scorecard: still open"
+ },
+ {
+  "id": "1e0e178ab0",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz question",
+  "text": "In September 2026 the LZ experiment (a dark matter detector deep underground) saw one event it couldn’t explain, at 2.6σ. Does that mean dark matter has been found?"
+ },
+ {
+  "id": "5a9baa5257",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "No: 2.6σ is well short of the 5σ needed, and it isn’t peer reviewed yet"
+ },
+ {
+  "id": "ec455874e0",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Yes: 2.6σ means scientists can be over 99% sure it’s real"
+ },
+ {
+  "id": "f1d8cd2d4e",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "Yes: a detector built to find dark matter saw something new"
+ },
+ {
+  "id": "a36a40b4f5",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Quiz answer (the first is the right one)",
+  "text": "No: LZ’s result showed that dark matter particles don’t exist"
+ },
+ {
+  "id": "660cdc8b81",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Why (shown after answering)",
+  "text": "Physicists only claim a discovery at 5σ, where a result this strong would turn up by chance about once in 3.5 million tries. A 2.6σ blip turns up by luck a few times in every thousand, so it’s a hint at most, and it isn’t peer reviewed yet (LZ Collaboration 2026). σ isn’t how sure anyone is that a signal is real, only how often luck alone would give it. And one unexplained event can’t show dark matter doesn’t exist."
+ },
+ {
+  "id": "98d7a03c56",
+  "kind": "js",
+  "page": "messages",
+  "section": "Quiz questions",
+  "label": "Line in the results list",
+  "text": "Why dark matter is thought to be a new particle"
  },
  {
   "id": "6821bdadd0",
@@ -7160,52 +7496,44 @@
   "text": "The two ideas: what could dark matter be?"
  },
  {
-  "id": "724cf5a2bd",
+  "id": "edd04af8c0",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "Which of these best describes dark matter today?"
+  "text": "Why do most astronomers think dark matter is a new kind of particle, instead of just gas or dead stars that are too dim to see?"
  },
  {
-  "id": "248d6bb066",
+  "id": "d1088a5661",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "It explains several kinds of evidence, but nobody has detected it directly"
+  "label": "Model answer (written question)",
+  "text": "If dark matter were ordinary stuff that’s just dim, like cold gas, dead stars or black holes, it would show up in other ways. Searches for dark, star-sized objects passing in front of background stars found far too few of them. And the pattern in the cosmic microwave background only allows about a sixth of all matter to be ordinary. So most of it has to be something else, probably a new kind of particle that barely interacts with light."
  },
  {
-  "id": "032c876b3a",
+  "id": "ae9aa2e2d9",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Underground detectors have caught its particles, so it’s now confirmed"
+  "label": "Mark scheme point",
+  "text": "Dim ordinary matter would show up in other ways: searches for dark star-sized objects found far too few (Bertone & Hooper 2018)."
  },
  {
-  "id": "bf80165073",
+  "id": "83e6079595",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "Bent light from lensing has imaged its particles, so it’s confirmed"
+  "label": "Mark scheme point",
+  "text": "The cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
  },
  {
-  "id": "95979ceabb",
+  "id": "2e4d9f6f1c",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
-  "label": "Quiz answer (the first is the right one)",
-  "text": "It’s mostly dead stars and black holes, too dim for telescopes to see"
- },
- {
-  "id": "a666cbb60b",
-  "kind": "js",
-  "page": "messages",
-  "section": "Quiz questions",
-  "label": "Why (shown after answering)",
-  "text": "Dark matter fits rotation curves, galaxy clusters, the Bullet Cluster and the cosmic microwave background, which is why most astronomers favour it. But no dark matter particle has been confirmed (Bertone & Hooper 2018), and bent light (lensing) shows where mass is, not what it is. It can’t be mostly dim ordinary matter either: the cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
+  "label": "Mark scheme point",
+  "text": "So most of it must be something else, probably a new particle that barely interacts with light or ordinary matter."
  },
  {
   "id": "7881e29525",
@@ -7280,12 +7608,12 @@
   "text": "Take the quiz again once you’ve explored, and see how much you’ve learned."
  },
  {
-  "id": "0cb5dda2dc",
+  "id": "7faca3d9e9",
   "kind": "js",
   "page": "messages",
   "section": "Render before",
   "label": "Message",
-  "text": "Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned."
+  "text": "15 quick questions set a score to beat. Take them again at the end to see what you’ve learned."
  },
  {
   "id": "2a8ab04816",
