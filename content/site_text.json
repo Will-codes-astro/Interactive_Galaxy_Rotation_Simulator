@@ -919,6 +919,14 @@
   "text": "Show the maths (A-level circular motion)"
  },
  {
+  "id": "ac1978b18f",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(v\\) = a star’s orbit speed; \\(r\\) = its distance from the centre; \\(m\\) = the star’s mass; \\(M(r)\\) = the mass inside radius \\(r\\); \\(G\\) = the gravitational constant, \\(6.67\\times10^{-11}\\ \\text{N m}^2\\,\\text{kg}^{-2}\\); \\(\\rho\\) = density (mass per cubic metre); \\(\\Delta r\\) = a thin step outwards, and \\(\\Delta M\\) = the mass in it; \\(\\rho_s\\) and \\(r_s\\) = the halo’s density scale and scale radius; \\(\\propto\\) = “is proportional to”; \\(\\ll\\) and \\(\\gg\\) = “much smaller than” and “much bigger than”."
+ },
+ {
   "id": "afbedcae56",
   "kind": "html",
   "page": "background",
@@ -1191,6 +1199,14 @@
   "text": "Show the maths (A-level circular motion)"
  },
  {
+  "id": "db7eb1676d",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(v\\) = a star’s orbit speed; \\(r\\) = its distance from the centre; \\(M\\) = the visible mass inside its orbit; \\(G\\) = the gravitational constant; \\(g\\) = the actual pull on the star, as an acceleration in m/s²; \\(g_N\\) = the pull Newton’s law gives from the visible matter alone; \\(a_0\\) = MOND’s constant, \\(1.2\\times10^{-10}\\ \\text{m/s}^2\\)."
+ },
+ {
   "id": "e1d7c78fe0",
   "kind": "html",
   "page": "background",
@@ -1287,12 +1303,12 @@
   "text": "MOND doesn’t predict the value of a<sub>0</sub>. It has to be measured from real galaxies, and you can measure it here."
  },
  {
-  "id": "34d98e2374",
+  "id": "87770da175",
   "kind": "html",
   "page": "background",
   "section": "Find a0 yourself",
   "label": "Paragraph",
-  "text": "<b>How it’s measured.</b> Far out in a galaxy, MOND says \\(v^4 = GMa_0\\). So if you measure how fast the outer stars move (\\(v\\)) and weigh the visible matter (\\(M\\)), you can rearrange for \\(a_0 = v^4/GM\\). The graph does this for every measured point at once."
+  "text": "<b>How it’s measured.</b> Far out in a galaxy, MOND says \\(v^4 = GMa_0\\). So if you measure how fast the outer stars move (\\(v\\)) and weigh the visible matter (\\(M\\)), you can rearrange for \\(a_0 = v^4/GM\\), where \\(G\\) is the gravitational constant. The graph does this for every measured point at once."
  },
  {
   "id": "31c6f18c06",
@@ -1311,12 +1327,12 @@
   "text": "<b>The measured value.</b> Using 153 SPARC galaxies, McGaugh, Lelli &amp; Schombert (2016) found a<sub>0</sub> = 1.20 × 10⁻¹⁰ m/s², with the same value working for every galaxy, just as MOND claims."
  },
  {
-  "id": "3a534f1da6",
+  "id": "558159c7a9",
   "kind": "html",
   "page": "background",
   "section": "Find a0 yourself",
   "label": "Paragraph",
-  "text": "<b>A strange coincidence.</b> a<sub>0</sub> is close to \\(cH_0/2\\pi\\), built from the speed of light and the Universe’s expansion rate (Famaey &amp; McGaugh 2012). Nobody knows why."
+  "text": "<b>A strange coincidence.</b> a<sub>0</sub> is close to \\(cH_0/2\\pi\\), where \\(c\\) is the speed of light and \\(H_0\\) is the Hubble constant, how fast the Universe is expanding (Famaey &amp; McGaugh 2012). Nobody knows why."
  },
  {
   "id": "d8db57eb74",
@@ -3366,12 +3382,12 @@
   "text": "Which idea wins on each galaxy?"
  },
  {
-  "id": "d578bd5ea5",
+  "id": "42cea136d7",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \\(\\text{AIC} = \\chi^2 + 2k\\), where \\(k\\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive."
+  "text": "To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \\(\\text{AIC} = \\chi^2 + 2k\\), where \\(\\chi^2\\) is how far the model misses and \\(k\\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive."
  },
  {
   "id": "94363b0c50",
@@ -4380,6 +4396,14 @@
   "text": "Correcting for tilt"
  },
  {
+  "id": "7ce41839ad",
+  "kind": "html",
+  "page": "method",
+  "section": "Correcting for tilt",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(i\\) = the tilt, 0° face-on and 90° edge-on; \\(V\\) = a star’s true orbit speed; \\(V_\\text{line of sight}\\) = the part of that speed pointing towards or away from us, which is all a telescope can measure; \\(V_\\text{obs}\\) = the corrected speed SPARC lists."
+ },
+ {
   "id": "59c64e0af3",
   "kind": "html",
   "page": "method",
@@ -4420,12 +4444,12 @@
   "text": "What if SPARC’s tilt is slightly off?"
  },
  {
-  "id": "8ab9336d3e",
+  "id": "6dd6c4836b",
   "kind": "html",
   "page": "method",
   "section": "Correcting for tilt",
   "label": "Paragraph",
-  "text": "SPARC’s tilt, \\(i_\\text{SPARC}\\), has an error of a few degrees. If the true tilt is \\(i\\), the true speed is \\(V_\\text{line of sight}/\\sin i\\) instead of SPARC’s \\(V_\\text{line of sight}/\\sin i_\\text{SPARC}\\). Dividing one by the other, \\(V_\\text{line of sight}\\) cancels, so every speed changes by the same factor (Li et al. 2018, eq. 5):"
+  "text": "SPARC’s tilt, \\(i_\\text{SPARC}\\), has an error of a few degrees. If the true tilt is \\(i\\), the true speed is \\(V_\\text{line of sight}/\\sin i\\) instead of SPARC’s \\(V_\\text{line of sight}/\\sin i_\\text{SPARC}\\). Dividing one by the other, \\(V_\\text{line of sight}\\) cancels, so every speed changes by the same factor. Call it \\(s\\), the speed correction factor (Li et al. 2018, eq. 5):"
  },
  {
   "id": "3a2ca7137b",
@@ -4434,6 +4458,14 @@
   "section": "Correcting for tilt",
   "label": "Paragraph",
   "text": "<span class=\"eq\">\\[s=\\frac{V_\\text{true}}{V_\\text{obs}}=\\frac{\\sin i_\\text{SPARC}}{\\sin i}\\]</span>"
+ },
+ {
+  "id": "fb94fcb5cb",
+  "kind": "html",
+  "page": "method",
+  "section": "Correcting for tilt",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(s\\) = the speed correction factor: the true speeds are \\(s\\) times SPARC’s; \\(i_\\text{SPARC}\\) = the tilt SPARC used; \\(i\\) = the true tilt; \\(V_\\text{obs}\\) = SPARC’s speed; \\(V_\\text{true}\\) = the speed with the true tilt."
  },
  {
   "id": "c08c375df9",
@@ -4482,6 +4514,14 @@
   "section": "Add up the visible matter",
   "label": "Paragraph",
   "text": "<b>Turning starlight into mass.</b> Telescopes measure starlight, not mass. So the formula multiplies the disk and the bulge by a mass-to-light ratio, \\(\\Upsilon\\) (upsilon): the number of Suns’ worth of mass for each Sun’s worth of infrared light. SPARC’s standard 0.50 for the disk and 0.70 for the older bulge come from models of how ageing stars change in brightness and mass (McGaugh &amp; Schombert 2014)."
+ },
+ {
+  "id": "a2c41c9b71",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(g\\) = the pull, as an acceleration; \\(V\\) = an orbit speed; \\(r\\) = distance from the centre; \\(V_\\text{bar}\\) = the speed from all the visible matter together (“bar” for baryons, the ordinary matter that atoms are made of); \\(V_\\text{gas}\\), \\(V_\\text{disk}\\), \\(V_\\text{bulge}\\) = the speed each part would give on its own, from SPARC; \\(\\lvert V_\\text{gas}\\rvert\\) = the size of \\(V_\\text{gas}\\), ignoring its sign; \\(\\Upsilon\\) = a mass-to-light ratio."
  },
  {
   "id": "54e70dfd78",
@@ -4620,6 +4660,14 @@
   "text": "Keep Newton’s gravity and add unseen mass. The halo’s speed is worked out like any orbit, from the mass inside it:"
  },
  {
+  "id": "b62ab4f7cd",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(G\\) = the gravitational constant; \\(r\\) = distance from the centre; \\(M_\\text{halo}(r)\\) = the dark matter inside radius \\(r\\); \\(V_\\text{halo}\\) = the speed the halo alone would give; \\(V_\\text{model}\\) = the model’s total speed (the orange line); \\(M_{200}\\) = the halo’s mass, set by a slider; \\(r_s\\) = its scale radius, set by a slider; \\(r_{200}\\) = the halo’s edge (see below); \\(c = r_{200}/r_s\\) = its concentration; \\(x = r/r_s\\) = distance measured in scale radii, and \\(f(x)\\) = how much of the halo’s mass has built up by then; \\(\\ln\\) = the natural logarithm."
+ },
+ {
   "id": "0a760744d7",
   "kind": "html",
   "page": "method",
@@ -4660,12 +4708,12 @@
   "text": "<span class=\"eq\">\\[M_\\text{halo}(r)=M_{200}\\,\\frac{f(r/r_s)}{f(c)}\\]</span>\n            <span class=\"eq\">\\[f(x)=\\ln(1+x)-\\frac{x}{1+x},\\qquad c=\\frac{r_{200}}{r_s}\\]</span>"
  },
  {
-  "id": "2b31e3ce4f",
+  "id": "7fc571fa92",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "The two halo sliders set the halo’s mass, \\(M_{200}\\), and its scale radius, \\(r_s\\). The concentration, \\(c\\), is the halo’s edge divided by its scale radius, so a bigger \\(c\\) means the dark matter is packed more towards the centre."
+  "text": "Dividing by \\(f(c)\\) makes the mass inside the edge, \\(r_{200}\\), exactly \\(M_{200}\\). A bigger concentration \\(c\\) means the dark matter is packed more towards the centre."
  },
  {
   "id": "b15036ac5e",
@@ -4676,12 +4724,12 @@
   "text": "Where the mass formula comes from"
  },
  {
-  "id": "5f8fd353f8",
+  "id": "8f3892742b",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Add up thin shells of the NFW density (on The two ideas page). A shell of radius \\(r'\\) and thickness \\(dr'\\) holds a mass \\(4\\pi r'^2\\rho(r')\\,dr'\\), so the mass inside \\(r\\) is"
+  "text": "Add up thin shells of the NFW density (on The two ideas page). Call the radius of each thin shell \\(r'\\), running from 0 out to \\(r\\), and its thickness \\(dr'\\). Each shell holds a mass \\(4\\pi r'^2\\rho(r')\\,dr'\\), so the mass inside \\(r\\) is"
  },
  {
   "id": "d8c6682c06",
@@ -4708,12 +4756,12 @@
   "text": "<span class=\"eq\">\\[M(r)=4\\pi\\rho_s r_s^3\\int_0^{r/r_s}\\frac{x}{(1+x)^2}\\,dx\\]</span>"
  },
  {
-  "id": "1778b80e79",
+  "id": "60be822bda",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Split the fraction with partial fractions, then integrate each part:"
+  "text": "Split the fraction with partial fractions, then integrate each part from 0 up to \\(X = r/r_s\\):"
  },
  {
   "id": "96a4dddbfc",
@@ -4756,20 +4804,20 @@
   "text": "Keep only the visible matter and change the law of gravity instead (Milgrom 1983). The page does this in three steps, with \\(a_0 = 1.2\\times10^{-10}\\ \\text{m/s}^2\\):"
  },
  {
-  "id": "3c98f48ec4",
+  "id": "474f9fefea",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "List item",
-  "text": "<b>Newton’s pull</b> from the visible matter:<span class=\"eq\">\\[g_N=\\frac{V_\\text{bar}^2}{r}\\]</span>"
+  "text": "<b>Newton’s pull</b>, \\(g_N\\), from the visible matter:<span class=\"eq\">\\[g_N=\\frac{V_\\text{bar}^2}{r}\\]</span>"
  },
  {
-  "id": "bc5cd8a8cd",
+  "id": "e0d3516b77",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "List item",
-  "text": "<b>MOND’s boost</b> turns it into the actual pull:<span class=\"eq\">\\[g=\\frac{g_N}{1-e^{-\\sqrt{g_N/a_0}}}\\]</span>"
+  "text": "<b>MOND’s boost</b> turns it into the actual pull, \\(g\\), where \\(e = 2.718\\ldots\\) is the base of natural logarithms:<span class=\"eq\">\\[g=\\frac{g_N}{1-e^{-\\sqrt{g_N/a_0}}}\\]</span>"
  },
  {
   "id": "9516719b51",
@@ -4812,12 +4860,12 @@
   "text": "Why this formula?"
  },
  {
-  "id": "7d663dae83",
+  "id": "41aedb6dca",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "Paragraph",
-  "text": "MOND fixes how gravity behaves when it’s strong and when it’s very weak, but not the blend in between. This site uses the radial acceleration relation’s formula (McGaugh, Lelli &amp; Schombert 2016, eq. 4), because a<sub>0</sub> was measured with it from the same SPARC data, and Li et al. (2018), whose fit limits the site follows, use it too. Older work often used the “standard” formula, \\(\\mu(x) = x/\\sqrt{1+x^2}\\) (Famaey &amp; McGaugh 2012)."
+  "text": "MOND fixes how gravity behaves when it’s strong and when it’s very weak, but not the blend in between. This site uses the radial acceleration relation’s formula (McGaugh, Lelli &amp; Schombert 2016, eq. 4), because a<sub>0</sub> was measured with it from the same SPARC data, and Li et al. (2018), whose fit limits the site follows, use it too. Older work often used the “standard” formula, which works the other way round: Newton’s pull is \\(g_N = \\mu(x)\\,g\\), with \\(\\mu(x) = x/\\sqrt{1+x^2}\\) and \\(x = g/a_0\\) (Famaey &amp; McGaugh 2012)."
  },
  {
   "id": "ccc5b4723e",
@@ -4916,11 +4964,19 @@
   "text": "<b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard."
  },
  {
-  "id": "56889e301a",
+  "id": "5947f10881",
   "kind": "html",
   "page": "method",
   "section": "Score the fit",
-  "label": "Text",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(V_\\text{obs}\\) = a measured speed; \\(V_\\text{model}\\) = the model’s speed at the same radius; \\(\\sigma\\) = that point’s error bar; \\(\\sum\\) = add up over every measured point; \\(N\\) = the number of points; \\(k\\) = the number of values tuned to fit; \\(\\chi^2_r\\) = reduced chi-squared."
+ },
+ {
+  "id": "1930a9a6fa",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
   "text": "<span class=\"eq\">\\[\\chi^2=\\sum_{\\text{points}}\\left(\\frac{V_\\text{obs}-V_\\text{model}}{\\sigma}\\right)^2\\]</span>\n            <span class=\"eq\">\\[\\chi^2_r=\\frac{\\chi^2}{N-k}\\]</span>"
  },
  {
@@ -5106,6 +5162,14 @@
   "section": "One small step at a time",
   "label": "Heading",
   "text": "One small step at a time"
+ },
+ {
+  "id": "a1ede8284f",
+  "kind": "html",
+  "page": "method",
+  "section": "One small step at a time",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(x\\) = a star’s position; \\(v\\) = its velocity; \\(a\\) = its acceleration where it is now; \\(\\Delta t\\) = one time step; \\(x_\\text{new}\\), \\(v_\\text{new}\\), \\(a_\\text{new}\\) = the same after the step; in SUVAT, \\(s\\) = displacement, \\(u\\) = starting velocity and \\(t\\) = time."
  },
  {
   "id": "0e44e10485",

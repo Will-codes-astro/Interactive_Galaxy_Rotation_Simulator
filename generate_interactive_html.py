@@ -1658,6 +1658,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .a0-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,520px); gap:4px 28px; align-items:start; }
     .a0-card .a0-graph { margin-top:0; } .a0-card .a0-facts { grid-template-columns:1fr; }
     @media (max-width:900px) { .a0-layout { grid-template-columns:1fr; } }
+    .eq-key, .learn p.eq-key { margin:0 0 10px; padding:7px 10px; border-radius:var(--r); background:rgba(255,255,255,.035); color:var(--muted); font-size:12.5px; line-height:1.65; }
+    .eq-key b { color:var(--ink-2); font-weight:600; }
     .ev-open { margin-top:16px; } .learn .ev-open-title { margin:0 0 10px; font:600 15px var(--f-serif); color:var(--ink); }
     .a0-graph { margin:8px 0 14px; padding:12px 14px 10px; border:1px solid var(--line); border-radius:var(--r); background:rgba(0,0,0,.22); color:var(--muted); }
     .a0-graph svg { display:block; width:100%; max-width:520px; height:auto; margin:auto; font:11px var(--f-ui); touch-action:pan-y; cursor:crosshair; }
@@ -2191,6 +2193,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <p>In many small, faint galaxies the speeds near the centre rise more gently than an NFW halo’s steep, dense middle (its “cusp”) allows. They suggest a flatter middle, or “core”, instead (de Blok 2010). Some astronomers think exploding stars could stir the dark matter enough to flatten its centre, but that’s still debated.</p>
         </div></details>
         <details class="maths"><summary>Show the maths (A-level circular motion)</summary>
+        <p class="eq-key"><b>Key:</b> \(v\) = a star’s orbit speed; \(r\) = its distance from the centre; \(m\) = the star’s mass; \(M(r)\) = the mass inside radius \(r\); \(G\) = the gravitational constant, \(6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}\); \(\rho\) = density (mass per cubic metre); \(\Delta r\) = a thin step outwards, and \(\Delta M\) = the mass in it; \(\rho_s\) and \(r_s\) = the halo’s density scale and scale radius; \(\propto\) = “is proportional to”; \(\ll\) and \(\gg\) = “much smaller than” and “much bigger than”.</p>
         <p><b>1. Speed from the mass inside.</b> Gravity provides the centripetal force that keeps a star of mass \(m\) moving in a circle. For a round cloud of mass, only the mass inside the star’s orbit, \(M(r)\), pulls on it overall (Newton’s shell theorem). Set the two forces equal, then rearrange for \(v\):</p>
         <div class="eq">\[\begin{aligned}\frac{mv^2}{r}&=\frac{GM(r)\,m}{r^2}\\ v^2&=\frac{GM(r)}{r}\\ v&=\sqrt{\frac{GM(r)}{r}}\end{aligned}\]</div>
         <p>The star’s own mass cancels, so every star at the same radius orbits at the same speed.</p>
@@ -2239,6 +2242,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <p><b>Why is there already a boost at a<sub>0</sub>?</b> MOND has two rules. For strong gravity, leave it alone (×1). For weak gravity, multiply it by \(\sqrt{a_0/g_N}\). The two rules give the same answer right at a<sub>0</sub>, and MOND’s formula blends them smoothly instead of switching sharply. So a<sub>0</sub> marks the middle of the change, where gravity is already 1.6 times Newton’s. That’s the +26% speed in the table, since √1.6 ≈ 1.26. Other blending formulas give 1.3 to 1.6 times (Famaey &amp; McGaugh 2012).</p>
         </div></details>
         <details class="maths"><summary>Show the maths (A-level circular motion)</summary>
+        <p class="eq-key"><b>Key:</b> \(v\) = a star’s orbit speed; \(r\) = its distance from the centre; \(M\) = the visible mass inside its orbit; \(G\) = the gravitational constant; \(g\) = the actual pull on the star, as an acceleration in m/s²; \(g_N\) = the pull Newton’s law gives from the visible matter alone; \(a_0\) = MOND’s constant, \(1.2\times10^{-10}\ \text{m/s}^2\).</p>
         <p><b>1. Two accelerations.</b> A star in a circular orbit has a centripetal acceleration \(g\). Newton’s law of gravity gives the pull \(g_N\) of the visible mass \(M\):</p>
         <div class="eq">\[g=\frac{v^2}{r}\qquad\qquad g_N=\frac{GM}{r^2}\]</div>
         <p><b>2. MOND’s rule.</b> Strong gravity is left almost alone, and weak gravity is boosted:</p>
@@ -2256,11 +2260,11 @@ HTML_TEMPLATE = r"""<!doctype html>
         <div class="a0-layout">
         <div class="a0-words">
         <p class="tldr">MOND doesn’t predict the value of a<sub>0</sub>. It has to be measured from real galaxies, and you can measure it here.</p>
-        <p><b>How it’s measured.</b> Far out in a galaxy, MOND says \(v^4 = GMa_0\). So if you measure how fast the outer stars move (\(v\)) and weigh the visible matter (\(M\)), you can rearrange for \(a_0 = v^4/GM\). The graph does this for every measured point at once.</p>
+        <p><b>How it’s measured.</b> Far out in a galaxy, MOND says \(v^4 = GMa_0\). So if you measure how fast the outer stars move (\(v\)) and weigh the visible matter (\(M\)), you can rearrange for \(a_0 = v^4/GM\), where \(G\) is the gravitational constant. The graph does this for every measured point at once.</p>
         <p><b>Reading the graph.</b> Each dot is one measured point in a real galaxy. Going across shows how strong its visible matter’s pull is. Going up shows how many times stronger gravity has to be there to match the measured speed. The dots are measurements, so they stay put. Slide a<sub>0</sub> to move MOND’s curve until it runs through them.</p>
         <div class="a0-facts">
           <p><b>The measured value.</b> Using 153 SPARC galaxies, McGaugh, Lelli &amp; Schombert (2016) found a<sub>0</sub> = 1.20 × 10⁻¹⁰ m/s², with the same value working for every galaxy, just as MOND claims.</p>
-          <p><b>A strange coincidence.</b> a<sub>0</sub> is close to \(cH_0/2\pi\), built from the speed of light and the Universe’s expansion rate (Famaey &amp; McGaugh 2012). Nobody knows why.</p>
+          <p><b>A strange coincidence.</b> a<sub>0</sub> is close to \(cH_0/2\pi\), where \(c\) is the speed of light and \(H_0\) is the Hubble constant, how fast the Universe is expanding (Famaey &amp; McGaugh 2012). Nobody knows why.</p>
         </div>
         </div>
         <figure class="a0-graph">
@@ -2490,7 +2494,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
       <p class="glance-note"><sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores).</p>
       <p class="score-notes-title" id="aicVerdict">Which idea wins on each galaxy?</p>
-      <p class="aic-intro">To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \(\text{AIC} = \chi^2 + 2k\), where \(k\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive.</p>
+      <p class="aic-intro">To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \(\text{AIC} = \chi^2 + 2k\), where \(\chi^2\) is how far the model misses and \(k\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive.</p>
       <div class="score-scroll" tabindex="0" role="region" aria-label="AIC verdicts">
         <table class="score-table glance-table aic-table" id="aicTable">
           <thead><tr><th scope="col">Galaxy</th><th scope="col">Dark matter halo<small>AIC</small></th><th scope="col">MOND<small>AIC</small></th><th scope="col">AIC favours</th></tr></thead>
@@ -2641,13 +2645,15 @@ HTML_TEMPLATE = r"""<!doctype html>
           </div>
           <div class="ms-maths">
             <h4>Correcting for tilt</h4>
+            <p class="eq-key"><b>Key:</b> \(i\) = the tilt, 0° face-on and 90° edge-on; \(V\) = a star’s true orbit speed; \(V_\text{line of sight}\) = the part of that speed pointing towards or away from us, which is all a telescope can measure; \(V_\text{obs}\) = the corrected speed SPARC lists.</p>
             <p>A telescope only sees motion towards or away from us (the Doppler shift). When a disk is tilted at an angle \(i\), where 0° is face-on and 90° edge-on, only part of each star’s speed \(V\) points along our line of sight:</p>
             <span class="eq">\[V_\text{line of sight}=V\sin i\]</span>
             <p>So a tilted disk looks slower than it really spins, and SPARC divides by \(\sin i\) to get the true orbit speed:</p>
             <span class="eq">\[V_\text{obs}=\frac{V_\text{line of sight}}{\sin i}\]</span>
             <details class="fold"><summary>What if SPARC’s tilt is slightly off?</summary>
-              <p>SPARC’s tilt, \(i_\text{SPARC}\), has an error of a few degrees. If the true tilt is \(i\), the true speed is \(V_\text{line of sight}/\sin i\) instead of SPARC’s \(V_\text{line of sight}/\sin i_\text{SPARC}\). Dividing one by the other, \(V_\text{line of sight}\) cancels, so every speed changes by the same factor (Li et al. 2018, eq. 5):</p>
+              <p>SPARC’s tilt, \(i_\text{SPARC}\), has an error of a few degrees. If the true tilt is \(i\), the true speed is \(V_\text{line of sight}/\sin i\) instead of SPARC’s \(V_\text{line of sight}/\sin i_\text{SPARC}\). Dividing one by the other, \(V_\text{line of sight}\) cancels, so every speed changes by the same factor. Call it \(s\), the speed correction factor (Li et al. 2018, eq. 5):</p>
               <span class="eq">\[s=\frac{V_\text{true}}{V_\text{obs}}=\frac{\sin i_\text{SPARC}}{\sin i}\]</span>
+              <p class="eq-key"><b>Key:</b> \(s\) = the speed correction factor: the true speeds are \(s\) times SPARC’s; \(i_\text{SPARC}\) = the tilt SPARC used; \(i\) = the true tilt; \(V_\text{obs}\) = SPARC’s speed; \(V_\text{true}\) = the speed with the true tilt.</p>
               <p><b>Example.</b> If SPARC says 60° but the truth is 55°, then \(s = 0.866/0.819 \approx 1.06\), so the real speeds are 6% higher. At 25° instead of 30°, \(s \approx 1.18\). Nearly face-on galaxies are far more sensitive.</p>
               <p>With Best realistic fits on, each model may change \(i\) by up to __FIT_LIMIT_SIGMA__× SPARC’s error (never past 90°). The page leaves the points where SPARC put them and divides the model by \(s\) instead, which gives the same score.</p>
             </details>
@@ -2662,6 +2668,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <p><b>Turning starlight into mass.</b> Telescopes measure starlight, not mass. So the formula multiplies the disk and the bulge by a mass-to-light ratio, \(\Upsilon\) (upsilon): the number of Suns’ worth of mass for each Sun’s worth of infrared light. SPARC’s standard 0.50 for the disk and 0.70 for the older bulge come from models of how ageing stars change in brightness and mass (McGaugh &amp; Schombert 2014).</p>
           </div>
           <div class="ms-maths">
+            <p class="eq-key"><b>Key:</b> \(g\) = the pull, as an acceleration; \(V\) = an orbit speed; \(r\) = distance from the centre; \(V_\text{bar}\) = the speed from all the visible matter together (“bar” for baryons, the ordinary matter that atoms are made of); \(V_\text{gas}\), \(V_\text{disk}\), \(V_\text{bulge}\) = the speed each part would give on its own, from SPARC; \(\lvert V_\text{gas}\rvert\) = the size of \(V_\text{gas}\), ignoring its sign; \(\Upsilon\) = a mass-to-light ratio.</p>
             <p>Since \(g = V^2/r\) and the pulls add,</p>
             <span class="eq">\[\frac{V_\text{bar}^2}{r}=\frac{V_\text{gas}^2}{r}+\frac{V_\text{disk}^2}{r}+\frac{V_\text{bulge}^2}{r}\]</span>
             <p>Multiply by \(r\), put in the mass-to-light ratios and take the square root:</p>
@@ -2692,19 +2699,20 @@ HTML_TEMPLATE = r"""<!doctype html>
           <section class="ms-option nfw" aria-labelledby="mNfwTitle">
             <h4 id="mNfwTitle">Answer A: a dark matter halo</h4>
             <p>Keep Newton’s gravity and add unseen mass. The halo’s speed is worked out like any orbit, from the mass inside it:</p>
+            <p class="eq-key"><b>Key:</b> \(G\) = the gravitational constant; \(r\) = distance from the centre; \(M_\text{halo}(r)\) = the dark matter inside radius \(r\); \(V_\text{halo}\) = the speed the halo alone would give; \(V_\text{model}\) = the model’s total speed (the orange line); \(M_{200}\) = the halo’s mass, set by a slider; \(r_s\) = its scale radius, set by a slider; \(r_{200}\) = the halo’s edge (see below); \(c = r_{200}/r_s\) = its concentration; \(x = r/r_s\) = distance measured in scale radii, and \(f(x)\) = how much of the halo’s mass has built up by then; \(\ln\) = the natural logarithm.</p>
             <span class="eq">\[V_\text{halo}=\sqrt{\frac{GM_\text{halo}(r)}{r}}\]</span>
             <p>Its pull adds to the visible matter’s, so the speeds add as squares, for the same reason as in step 2:</p>
             <span class="eq">\[V_\text{model}=\sqrt{V_\text{bar}^2+V_\text{halo}^2}\]</span>
             <p>\(M_\text{halo}(r)\) is the dark matter inside radius \(r\). For a round cloud, only that mass pulls overall (Newton’s shell theorem). In an NFW halo it is</p>
             <span class="eq">\[M_\text{halo}(r)=M_{200}\,\frac{f(r/r_s)}{f(c)}\]</span>
             <span class="eq">\[f(x)=\ln(1+x)-\frac{x}{1+x},\qquad c=\frac{r_{200}}{r_s}\]</span>
-            <p>The two halo sliders set the halo’s mass, \(M_{200}\), and its scale radius, \(r_s\). The concentration, \(c\), is the halo’s edge divided by its scale radius, so a bigger \(c\) means the dark matter is packed more towards the centre.</p>
+            <p>Dividing by \(f(c)\) makes the mass inside the edge, \(r_{200}\), exactly \(M_{200}\). A bigger concentration \(c\) means the dark matter is packed more towards the centre.</p>
             <details class="fold"><summary>Where the mass formula comes from</summary>
-              <p>Add up thin shells of the NFW density (on The two ideas page). A shell of radius \(r'\) and thickness \(dr'\) holds a mass \(4\pi r'^2\rho(r')\,dr'\), so the mass inside \(r\) is</p>
+              <p>Add up thin shells of the NFW density (on The two ideas page). Call the radius of each thin shell \(r'\), running from 0 out to \(r\), and its thickness \(dr'\). Each shell holds a mass \(4\pi r'^2\rho(r')\,dr'\), so the mass inside \(r\) is</p>
               <span class="eq">\[M(r)=\int_0^r 4\pi r'^2\rho(r')\,dr'\]</span>
               <p>Put in the NFW density and change variable to \(x = r'/r_s\), so \(r' = r_s x\) and \(dr' = r_s\,dx\). Everything that isn’t \(x\) comes outside the integral:</p>
               <span class="eq">\[M(r)=4\pi\rho_s r_s^3\int_0^{r/r_s}\frac{x}{(1+x)^2}\,dx\]</span>
-              <p>Split the fraction with partial fractions, then integrate each part:</p>
+              <p>Split the fraction with partial fractions, then integrate each part from 0 up to \(X = r/r_s\):</p>
               <span class="eq">\[\frac{x}{(1+x)^2}=\frac{1}{1+x}-\frac{1}{(1+x)^2}\]</span>
               <span class="eq">\[\int_0^{X}\frac{x\,dx}{(1+x)^2}=\Big[\ln(1+x)+\frac{1}{1+x}\Big]_0^{X}=\ln(1+X)-\frac{X}{1+X}\]</span>
               <p>That last expression is \(f(X)\), so \(M(r) = 4\pi\rho_s r_s^3 f(r/r_s)\). At the halo’s edge \(r = r_{200}\), so \(r/r_s = c\) and \(M_{200} = 4\pi\rho_s r_s^3 f(c)\). Dividing the first by the second cancels \(4\pi\rho_s r_s^3\) and gives the formula above. The NFW shape itself comes from cosmological simulations of cold dark matter (Navarro, Frenk &amp; White 1996).</p>
@@ -2715,15 +2723,15 @@ HTML_TEMPLATE = r"""<!doctype html>
             <h4 id="mMondTitle">Answer B: MOND</h4>
             <p>Keep only the visible matter and change the law of gravity instead (Milgrom 1983). The page does this in three steps, with \(a_0 = 1.2\times10^{-10}\ \text{m/s}^2\):</p>
             <ol class="ms-steps">
-              <li><b>Newton’s pull</b> from the visible matter:<span class="eq">\[g_N=\frac{V_\text{bar}^2}{r}\]</span></li>
-              <li><b>MOND’s boost</b> turns it into the actual pull:<span class="eq">\[g=\frac{g_N}{1-e^{-\sqrt{g_N/a_0}}}\]</span></li>
+              <li><b>Newton’s pull</b>, \(g_N\), from the visible matter:<span class="eq">\[g_N=\frac{V_\text{bar}^2}{r}\]</span></li>
+              <li><b>MOND’s boost</b> turns it into the actual pull, \(g\), where \(e = 2.718\ldots\) is the base of natural logarithms:<span class="eq">\[g=\frac{g_N}{1-e^{-\sqrt{g_N/a_0}}}\]</span></li>
               <li><b>Back to a speed</b>, since \(g = V^2/r\):<span class="eq">\[V_\text{model}=\sqrt{gr}\]</span></li>
             </ol>
             <p><b>What the boost does.</b> When \(g_N\) is much bigger than \(a_0\), the exponential is tiny, so the bottom of the fraction is almost 1 and \(g \approx g_N\), which is plain Newton. When \(g_N\) is much smaller than \(a_0\), write \(x=\sqrt{g_N/a_0}\), which is small. For small \(x\), \(e^{-x}\approx 1-x\), so</p>
             <span class="eq">\[g\approx\frac{g_N}{1-(1-x)}=\frac{g_N}{x}=g_N\sqrt{\frac{a_0}{g_N}}=\sqrt{g_N\,a_0}\]</span>
             <p>This is MOND’s weak-gravity rule, the stronger pull that keeps the curve flat far out.</p>
             <details class="fold"><summary>Why this formula?</summary>
-              <p>MOND fixes how gravity behaves when it’s strong and when it’s very weak, but not the blend in between. This site uses the radial acceleration relation’s formula (McGaugh, Lelli &amp; Schombert 2016, eq. 4), because a<sub>0</sub> was measured with it from the same SPARC data, and Li et al. (2018), whose fit limits the site follows, use it too. Older work often used the “standard” formula, \(\mu(x) = x/\sqrt{1+x^2}\) (Famaey &amp; McGaugh 2012).</p>
+              <p>MOND fixes how gravity behaves when it’s strong and when it’s very weak, but not the blend in between. This site uses the radial acceleration relation’s formula (McGaugh, Lelli &amp; Schombert 2016, eq. 4), because a<sub>0</sub> was measured with it from the same SPARC data, and Li et al. (2018), whose fit limits the site follows, use it too. Older work often used the “standard” formula, which works the other way round: Newton’s pull is \(g_N = \mu(x)\,g\), with \(\mu(x) = x/\sqrt{1+x^2}\) and \(x = g/a_0\) (Famaey &amp; McGaugh 2012).</p>
               <p>The choice matters for single galaxies. Plain MOND’s χ<sup>2</sup><sub>r</sub> with each formula:</p>
               <table class="mini-table"><thead><tr><th>Galaxy</th><th>Standard</th><th>RAR (used)</th></tr></thead><tbody>__MOND_FORMULA_ROWS__</tbody></table>
               <p>So MOND’s formula was itself fitted to SPARC (one curve shared by 153 galaxies, not tuned to each), while the halo is fitted to each galaxy separately. Neither model meets this data completely fresh.</p>
@@ -2741,6 +2749,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <p><b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard.</p>
           </div>
           <div class="ms-maths">
+            <p class="eq-key"><b>Key:</b> \(V_\text{obs}\) = a measured speed; \(V_\text{model}\) = the model’s speed at the same radius; \(\sigma\) = that point’s error bar; \(\sum\) = add up over every measured point; \(N\) = the number of points; \(k\) = the number of values tuned to fit; \(\chi^2_r\) = reduced chi-squared.</p>
             <span class="eq">\[\chi^2=\sum_{\text{points}}\left(\frac{V_\text{obs}-V_\text{model}}{\sigma}\right)^2\]</span>
             <span class="eq">\[\chi^2_r=\frac{\chi^2}{N-k}\]</span>
             <p><b>Example.</b> Twenty points, each missed by exactly one error bar, give \(\chi^2 = 20\). With the halo’s two tuned values, \(\chi^2_r = 20/(20-2) \approx 1.1\).</p>
@@ -2771,6 +2780,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           </div>
           <div class="ms-maths">
             <h4>One small step at a time</h4>
+            <p class="eq-key"><b>Key:</b> \(x\) = a star’s position; \(v\) = its velocity; \(a\) = its acceleration where it is now; \(\Delta t\) = one time step; \(x_\text{new}\), \(v_\text{new}\), \(a_\text{new}\) = the same after the step; in SUVAT, \(s\) = displacement, \(u\) = starting velocity and \(t\) = time.</p>
             <p>An orbit can’t be solved in one go, so the computer moves each star in small steps of \(\Delta t = 0.5\) Myr, 2000 times over 1 Gyr (the velocity-Verlet method). First it moves the star, using SUVAT’s \(s = ut + \tfrac12 at^2\) with \(u = v\) and \(t = \Delta t\):</p>
             <span class="eq">\[x_\text{new}=x+v\,\Delta t+\tfrac12 a\,\Delta t^2\]</span>
             <p>Then it works out the acceleration at the new position, \(a_\text{new}\), and updates the velocity using the average of the old and new accelerations, as in \(v = u + at\):</p>

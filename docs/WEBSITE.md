@@ -746,7 +746,9 @@ MathML, which only covered the displayed equations). KaTeX's own error display i
 (`throwOnError:false`), so a typo shows the LaTeX in red instead of breaking the page. Live numbers stay
 outside the LaTeX: Method's visible-matter formula uses Υ_disk and Υ_bulge, and the values in use
 (`#methodDisk`, `#methodBulge`, `#methodMlSource`) are plain text under it. Don't put LaTeX in text that
-a script rewrites, since auto-render runs only once.
+a script rewrites, since auto-render runs only once. Every maths section opens with a small "Key:" box
+(`.eq-key`, 9 Dec 2026, Will's request) naming each symbol it uses, so no letter appears unexplained;
+symbols that appear only once are defined in the sentence instead.
 
 Method & sources opens with a five-step flow (Measure, Weigh, Explain, Score,
 Animate), each linking to its card below. Each card has a number, a title and a
