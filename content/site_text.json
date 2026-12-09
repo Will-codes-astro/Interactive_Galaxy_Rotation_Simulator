@@ -436,30 +436,6 @@
   "text": "<b>MOND</b><span>Very weak gravity is stronger than Newton’s law predicts (Milgrom 1983).</span>"
  },
  {
-  "id": "a5e85864b4",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Two possible answers",
-  "label": "Paragraph",
-  "text": "<b>Your turn.</b> The dashed line is what Newton’s gravity predicts from the stars and gas we can see. Where do you think the real speeds end up, out at the edge? Drag the blue dot up or down, or tap where you think it goes, then check."
- },
- {
-  "id": "4062dabf5d",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Two possible answers",
-  "label": "Button",
-  "text": "Show the real speeds <span class=\"next-arrow\" aria-hidden=\"true\">→</span>"
- },
- {
-  "id": "f2f09f5698",
-  "kind": "html",
-  "page": "puzzle",
-  "section": "Two possible answers",
-  "label": "Button",
-  "text": "Skip"
- },
- {
   "id": "79884b9bd5",
   "kind": "html",
   "page": "puzzle",
@@ -6427,12 +6403,12 @@
   "text": "<g class=\"pf-label pf-l-ideas\" text-anchor=\"middle\" font-weight=\"600\"><text x=\"${gapX}\" y=\"${f(gapY-4)}\" fill=\"${violet}\">unseen mass?</text><text x=\"${gapX}\" y=\"${f(gapY+13)}\" fill=\"${gold}\">stronger gravity?</text></g>"
  },
  {
-  "id": "df3d270a76",
+  "id": "f471138234",
   "kind": "js",
   "page": "messages",
   "section": "Draw puzzle figure",
   "label": "Message",
-  "text": "<text class=\"pf-label pf-l-pred\" x=\"${W-RIGHT}\" y=\"${f(y(vBar[n-1])+17)}\" text-anchor=\"end\" fill=\"${cyan}\">expected from visible matter</text>"
+  "text": "<text class=\"pf-label pf-l-pred\" x=\"${W-RIGHT}\" y=\"${f(y(vBar[n-1])+17)}\" text-anchor=\"end\" fill=\"${cyan}\">expected from visible matter</text></svg>"
  },
  {
   "id": "6188d31803",
@@ -7281,54 +7257,6 @@
   "section": "Copy text",
   "label": "Message",
   "text": "Your browser blocked copying, so here is the text, already selected: press Ctrl+C (⌘C on a Mac)."
- },
- {
-  "id": "740f414d92",
-  "kind": "js",
-  "page": "messages",
-  "section": "Set puzzle guess",
-  "label": "Message",
-  "text": "your guess: ${kms} km/s"
- },
- {
-  "id": "3a0c8f8e46",
-  "kind": "js",
-  "page": "messages",
-  "section": "Puzzle guess verdict",
-  "label": "Message",
-  "text": "<b>Close: you guessed ${guess} km/s, and the gas at the edge really orbits at ${obs} km/s.</b> The visible matter can only explain about ${bar} km/s, so something has to supply the extra pull."
- },
- {
-  "id": "adbc027856",
-  "kind": "js",
-  "page": "messages",
-  "section": "Puzzle guess verdict",
-  "label": "Message",
-  "text": "<b>You guessed ${guess} km/s, but it’s ${obs} km/s.</b> The speeds don’t keep climbing: they level off. That’s still far above the ${bar} km/s the visible matter can explain."
- },
- {
-  "id": "f7dfc46a34",
-  "kind": "js",
-  "page": "messages",
-  "section": "Puzzle guess verdict",
-  "label": "Message",
-  "text": "<b>You guessed ${guess} km/s, even slower than Newton’s prediction (${bar} km/s). The gas actually orbits at ${obs} km/s.</b> The speeds stay high instead of dropping off."
- },
- {
-  "id": "cedad88752",
-  "kind": "js",
-  "page": "messages",
-  "section": "Puzzle guess verdict",
-  "label": "Message",
-  "text": "<b>You guessed ${guess} km/s, about what Newton’s gravity predicts. The gas actually orbits at ${obs} km/s.</b> That’s what Rubin and colleagues kept finding: the speeds stay high instead of dropping off."
- },
- {
-  "id": "f536821701",
-  "kind": "js",
-  "page": "messages",
-  "section": "Puzzle guess verdict",
-  "label": "Message",
-  "text": "<b>You guessed ${guess} km/s, faster than Newton’s prediction (${bar} km/s), but the real speed is higher still: ${obs} km/s.</b> The speeds stay high right out to the edge."
  },
  {
   "id": "6ada41a55d",

@@ -155,18 +155,7 @@ title's violet-to-gold "missing mass" colours and is labelled "unseen mass?" (vi
 is lit (its number filled blue) and the others dim; the rail between passed numbers turns blue.
 In the narrow layout the stages play in turn when the figure scrolls in.
 
-**Predict first** (8 Dec 2026, Will's choice). Once the prediction line is drawn, the figure asks for a guess
-before showing any measurement (`.pf-ask`): "Your turn" asks where the real speeds end up at the edge. The visitor
-drags a blue dot at the last measured radius (UI blue, as the guess is neither data nor either idea), taps the chart,
-or uses the arrow keys on the dot (a `role="slider"` reading out km/s; Enter checks). A curve runs from the visible
-matter's peak, where prediction and data still agree, to the dot. The dot starts on the prediction, so not moving it
-is a real answer. "Show the real speeds" brings in the measured points and the gap; "Skip" brings them in with no
-guess. The measured points stay hidden until then whatever the scroll position, motion setting or layout
-(`puzzleGuessDone` gates the `s-obs` stage). A verdict under the figure (`#puzzleResult`, read aloud) compares the
-guess with the measured and predicted edge speeds, all read from the data: close (within 12%,
-`PUZZLE_GUESS_CLOSE`), too high (the speeds level off), slower than the prediction, about the prediction (what Rubin
-and colleagues kept finding), or between the two. With reduced motion or lite visuals the stages appear without
-animation and the dot doesn't pulse. The homepage ends with just "Next: the two ideas →" (Will's choice, 24 Nov: the
+A guess-the-edge-speed step ("Predict first") was tried on 8 Dec 2026 and removed on 9 Dec at Will's request: the figure is back to building as the steps are read. With reduced motion or lite visuals all stages show at once. The homepage ends with just "Next: the two ideas →" (Will's choice, 24 Nov: the
 tour comes after the theory).
 
 The two ideas ends with a "Now test them" panel (`.tour-cta`). "Take the full guided tour"

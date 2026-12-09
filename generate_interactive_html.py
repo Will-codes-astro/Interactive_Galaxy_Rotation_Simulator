@@ -1323,20 +1323,6 @@ HTML_TEMPLATE = r"""<!doctype html>
     .puzzle-fig { margin:0; position:sticky; top:76px; }
     .puzzle-fig svg { display:block; width:100%; max-width:520px; height:auto; margin:auto; font:13px var(--f-ui); }
     .puzzle-fig figcaption { margin-top:8px; color:var(--muted); font-size:12px; line-height:1.5; }
-    /* Predict first: the guess prompt, the visitor's line and dot, and the verdict. */
-    .puzzle-fig:not(.s-obs) :is(.pf-pt,.pf-gap,.pf-gap-ideas,.pf-l-obs,.pf-l-gap,.pf-l-ideas) { visibility:hidden; }
-    .pf-guess { display:none; } .puzzle-fig:is(.guessing,.guessed) .pf-guess { display:inline; }
-    .puzzle-fig.guessing .pf-guess-handle { cursor:grab; touch-action:none; outline:none; } .puzzle-fig.guessing .pf-guess-handle:active { cursor:grabbing; }
-    .pf-guess-handle:focus-visible .pf-guess-dot { stroke:#fff; stroke-width:3; }
-    .puzzle-fig.guessed .pf-guess-handle { pointer-events:none; } .puzzle-fig.guessed .pf-guess-ring { display:none; } .puzzle-fig.guessed .pf-guess { opacity:.65; transition:opacity .6s; } .puzzle-fig.guessed.s-ideas .pf-guess { opacity:.3; } /* fades back once the gap's labels arrive */
-    .pf-guess-label { font-size:12px; paint-order:stroke; stroke:#060a12; stroke-width:4px; stroke-linejoin:round; }
-    html:not(.calm):not(.lite) .puzzle-fig.guessing .pf-guess-ring { transform-box:fill-box; transform-origin:center; animation:pf-ping 1.8s ease-out infinite; }
-    @keyframes pf-ping { from { transform:scale(1); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
-    .pf-ask { margin-top:10px; padding:12px 14px 14px; border:1px solid rgba(138,180,248,.38); border-radius:12px; background:rgba(138,180,248,.07); }
-    .pf-ask p { margin:0; color:var(--ink-2); font-size:13.5px; line-height:1.55; } .pf-ask b { color:var(--ink); }
-    .pf-ask-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
-    html:not(.calm):not(.lite) .pf-ask:not([hidden]) { animation:fade-in .5s ease both; }
-    .pf-result { margin:10px 0 0; padding:10px 14px; border-left:3px solid var(--accent); border-radius:0 10px 10px 0; background:rgba(0,0,0,.22); color:var(--ink-2); font-size:13.5px; line-height:1.55; outline:none; } .pf-result b { color:var(--ink); }
     .puzzle-cta { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:10px; padding-top:16px; border-top:1px solid var(--line); }
     .refs a, .evidence-source a, .score-notes a { color:var(--accent); text-underline-offset:3px; }
     @media (max-width:900px) { .puzzle { grid-template-columns:1fr; gap:18px; padding:18px 16px; } .puzzle-fig { position:static; } }
@@ -2085,11 +2071,6 @@ HTML_TEMPLATE = r"""<!doctype html>
       </ol>
       <figure class="puzzle-fig">
         <div id="puzzleChart"></div>
-        <div class="pf-ask" id="puzzleAsk" hidden>
-          <p><b>Your turn.</b> The dashed line is what Newton’s gravity predicts from the stars and gas we can see. Where do you think the real speeds end up, out at the edge? Drag the blue dot up or down, or tap where you think it goes, then check.</p>
-          <div class="pf-ask-actions"><button type="button" class="quiz-btn" id="puzzleCheck">Show the real speeds <span class="next-arrow" aria-hidden="true">→</span></button><button type="button" class="quiz-btn ghost" id="puzzleSkip">Skip</button></div>
-        </div>
-        <p class="pf-result" id="puzzleResult" aria-live="polite" tabindex="-1" hidden></p>
         <figcaption>__DEFAULT_GALAXY_NAME__, measured by SPARC (Lelli, McGaugh &amp; Schombert 2016). Dashed: Newton’s prediction from its stars and gas. 1 kpc (kiloparsec) ≈ 3,260 light-years.</figcaption>
       </figure>
       <div class="puzzle-cta"><span>Next, see how each answer works:</span><a class="next-link" href="#background">Next: the two ideas <span class="next-arrow" aria-hidden="true">→</span></a></div>
@@ -5899,8 +5880,6 @@ __GALAXIES_JS__
        The default galaxy's real SPARC speeds against the speed its visible matter predicts, drawn once as an SVG.
        The colours match the rotation-curve plot; the shaded gap is a visual aid only. */
     let puzzleGap=null; // the homepage figure's edge speeds and pull ratio, read by the quiz
-    let puzzleGuessScale=null; // the figure's scales, for the visitor's guess
-    const PUZZLE_GUESS_COLOUR='#8ab4f8'; // the UI blue: the visitor's own line is neither data nor either idea
     function drawPuzzleFigure(){
       const galaxy=GALAXIES[DATA.default_galaxy_id],rows=sparcRowsOf(galaxy),vBar=sparcBaryons(rows,DATA.upsilon_disk,DATA.upsilon_bulge);
       const n=rows.length,outer=rows[n-1],W=400,H=250,LEFT=44,RIGHT=12,TOP=14,BOTTOM=38;
@@ -5928,15 +5907,8 @@ __GALAXIES_JS__
       svg+=`<text class="pf-label pf-l-gap" x="${gapX}" y="${f(gapY+4)}" text-anchor="middle" fill="${white}" font-weight="600">the gap</text>`;
       svg+=`<g class="pf-label pf-l-ideas" text-anchor="middle" font-weight="600"><text x="${gapX}" y="${f(gapY-4)}" fill="${violet}">unseen mass?</text><text x="${gapX}" y="${f(gapY+13)}" fill="${gold}">stronger gravity?</text></g>`;
       svg+=`<text class="pf-label pf-l-obs" x="${W-RIGHT}" y="${f(y(outer.observed_kms+outer.error_kms)-9)}" text-anchor="end" fill="${white}">measured</text>`;
-      svg+=`<text class="pf-label pf-l-pred" x="${W-RIGHT}" y="${f(y(vBar[n-1])+17)}" text-anchor="end" fill="${cyan}">expected from visible matter</text>`;
-      // The visitor's guess (hidden until asked): a curve from the visible matter's peak, where prediction and data
-      // still agree, to a dot at the last measured radius that they drag up or down.
-      const peak=vBar.indexOf(Math.max(...vBar));
-      svg+=`<g class="pf-guess"><path class="pf-guess-line" fill="none" stroke="${PUZZLE_GUESS_COLOUR}" stroke-width="2.5" stroke-linecap="round"/>`+
-        `<text class="pf-guess-label" x="${f(x(outer.radius_kpc)+4)}" text-anchor="end" fill="${PUZZLE_GUESS_COLOUR}" font-weight="600">your guess</text>`+
-        `<g class="pf-guess-handle" tabindex="0" role="slider" aria-label="Your guess for the orbit speed at the edge: use the up and down arrow keys, then Enter to check" aria-valuemin="0" aria-valuemax="${Math.round(vMax)}"><circle class="pf-guess-hit" r="22" fill="transparent"/><circle class="pf-guess-ring" r="7.5" fill="none" stroke="${PUZZLE_GUESS_COLOUR}" stroke-width="2"/><circle class="pf-guess-dot" r="7.5" fill="${PUZZLE_GUESS_COLOUR}" stroke="#060a12" stroke-width="2"/></g></g></svg>`;
+      svg+=`<text class="pf-label pf-l-pred" x="${W-RIGHT}" y="${f(y(vBar[n-1])+17)}" text-anchor="end" fill="${cyan}">expected from visible matter</text></svg>`;
       document.getElementById('puzzleChart').innerHTML=svg;
-      puzzleGuessScale={y,vOf:py=>vMax*(H-BOTTOM-py)/(H-TOP-BOTTOM),vMax,from:[x(rows[peak].radius_kpc),y(vBar[peak])],edgeX:x(outer.radius_kpc)};
       const ratio=(outer.observed_kms/vBar[n-1])**2;
       puzzleGap={name:galaxy.name,obs:outer.observed_kms,bar:vBar[n-1],ratio};
       setCountable('puzzleObs',Math.round(outer.observed_kms),0,' km/s');
@@ -6502,89 +6474,10 @@ __GALAXIES_JS__
       (function next(){
         puzzleStageTimer=0;
         if(puzzleStageShown>=puzzleStageWanted)return;
-        const stage=PUZZLE_STAGES[puzzleStageShown];
-        if(stage==='s-obs'&&!puzzleGuessDone){askPuzzleGuess();return;} // the measurements wait for the guess
-        document.querySelector('.puzzle-fig').classList.add(stage);puzzleStageShown++;
-        puzzleStageTimer=setTimeout(stage==='s-pred'&&!puzzleGuessDone?()=>{puzzleStageTimer=0;askPuzzleGuess();}:next,PUZZLE_STAGE_GAP_MS);
+        document.querySelector('.puzzle-fig').classList.add(PUZZLE_STAGES[puzzleStageShown++]);
+        puzzleStageTimer=setTimeout(next,PUZZLE_STAGE_GAP_MS);
       })();
     }
-    /* Predict first (8 Dec 2026, Will's choice): once the prediction line is drawn, the visitor drags a dot to where
-       they think the speed at the edge ends up, then checks it against the measured speeds. Committing to a guess
-       before seeing the data makes the surprise stick. The measured points stay hidden until they check or skip,
-       whatever the scroll position or motion setting. */
-    const PUZZLE_GUESS_STEP_KMS=5,PUZZLE_GUESS_CLOSE=.12,PUZZLE_GUESS_LABEL_GAP_PX=26; // arrow-key step; "close" = within 12% of the measured speed
-    let puzzleGuessDone=false,puzzleGuessKms=0;
-    const puzzleFig=()=>document.querySelector('.puzzle-fig');
-    function setPuzzleGuess(kms){
-      const scale=puzzleGuessScale,fig=puzzleFig();
-      kms=Math.round(Math.min(scale.vMax*.97,Math.max(5,kms)));
-      puzzleGuessKms=kms;
-      const [x0,y0]=scale.from,x1=scale.edgeX,y1=scale.y(kms),dx=x1-x0,f=v=>v.toFixed(1);
-      fig.querySelector('.pf-guess-line').setAttribute('d',`M${f(x0)} ${f(y0)}C${f(x0+.45*dx)} ${f(y0)} ${f(x1-.45*dx)} ${f(y1)} ${f(x1)} ${f(y1)}`);
-      const handle=fig.querySelector('.pf-guess-handle');
-      handle.setAttribute('transform',`translate(${f(x1)} ${f(y1)})`);
-      handle.setAttribute('aria-valuenow',kms);handle.setAttribute('aria-valuetext',`${kms} km/s`);
-      const label=fig.querySelector('.pf-guess-label');
-      // Above the dot, clear of the prediction's label below its line; once the measurements show, below the dot if
-      // it sits next to the "measured" label.
-      const nearData=puzzleGuessDone&&Math.abs(y1-scale.y(puzzleGap.obs))<PUZZLE_GUESS_LABEL_GAP_PX;
-      label.setAttribute('y',f(nearData?y1+22:y1-13));label.textContent=puzzleGuessDone?'your guess':`your guess: ${kms} km/s`;
-    }
-    function askPuzzleGuess(){
-      const fig=puzzleFig();
-      if(puzzleGuessDone||fig.classList.contains('guessing'))return;
-      if(!puzzleGuessScale||!puzzleGap){puzzleGuessDone=true;stagePuzzleFigure(puzzleStageWanted);return;}
-      fig.classList.add('guessing');
-      setPuzzleGuess(puzzleGap.bar); // starts on the prediction: moving it is the visitor's own call
-      document.getElementById('puzzleAsk').hidden=false;
-    }
-    function puzzleGuessVerdict(guess){
-      const obs=Math.round(puzzleGap.obs),bar=Math.round(puzzleGap.bar);
-      if(Math.abs(guess-obs)<=PUZZLE_GUESS_CLOSE*obs)
-        return `<b>Close: you guessed ${guess} km/s, and the gas at the edge really orbits at ${obs} km/s.</b> The visible matter can only explain about ${bar} km/s, so something has to supply the extra pull.`;
-      if(guess>obs)
-        return `<b>You guessed ${guess} km/s, but it’s ${obs} km/s.</b> The speeds don’t keep climbing: they level off. That’s still far above the ${bar} km/s the visible matter can explain.`;
-      if(guess<.8*bar)
-        return `<b>You guessed ${guess} km/s, even slower than Newton’s prediction (${bar} km/s). The gas actually orbits at ${obs} km/s.</b> The speeds stay high instead of dropping off.`;
-      if(guess-bar<obs-guess)
-        return `<b>You guessed ${guess} km/s, about what Newton’s gravity predicts. The gas actually orbits at ${obs} km/s.</b> That’s what Rubin and colleagues kept finding: the speeds stay high instead of dropping off.`;
-      return `<b>You guessed ${guess} km/s, faster than Newton’s prediction (${bar} km/s), but the real speed is higher still: ${obs} km/s.</b> The speeds stay high right out to the edge.`;
-    }
-    function finishPuzzleGuess(guessed){
-      if(puzzleGuessDone)return;
-      puzzleGuessDone=true;
-      const fig=puzzleFig(),result=document.getElementById('puzzleResult');
-      fig.classList.remove('guessing');fig.classList.toggle('guessed',guessed);
-      document.getElementById('puzzleAsk').hidden=true;
-      if(guessed){
-        setPuzzleGuess(puzzleGuessKms);
-        result.innerHTML=puzzleGuessVerdict(puzzleGuessKms);result.hidden=false;result.focus({preventScroll:true});
-      }
-      stagePuzzleFigure(Math.max(puzzleStageWanted,PUZZLE_STAGES.indexOf('s-obs')+1));
-    }
-    (function setupPuzzleGuess(){
-      const chart=document.getElementById('puzzleChart'),guessing=()=>puzzleFig().classList.contains('guessing');
-      const kmsAt=e=>{const svg=chart.querySelector('svg'),point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;
-        return puzzleGuessScale.vOf(point.matrixTransform(svg.getScreenCTM().inverse()).y);};
-      let dragging=false;
-      chart.addEventListener('pointerdown',e=>{
-        const handle=e.target.closest('.pf-guess-handle');
-        if(!guessing()||!handle)return;
-        dragging=true;handle.setPointerCapture(e.pointerId);handle.focus({preventScroll:true});e.preventDefault();
-      });
-      chart.addEventListener('pointermove',e=>{if(dragging)setPuzzleGuess(kmsAt(e));});
-      ['pointerup','pointercancel'].forEach(type=>chart.addEventListener(type,()=>{dragging=false;}));
-      chart.addEventListener('click',e=>{if(guessing()&&!e.target.closest('.pf-guess-handle'))setPuzzleGuess(kmsAt(e));}); // a tap on the chart moves the dot there
-      chart.addEventListener('keydown',e=>{
-        if(!guessing()||!e.target.closest('.pf-guess-handle'))return;
-        const steps={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:4,PageDown:-4}[e.key];
-        if(steps){e.preventDefault();setPuzzleGuess(puzzleGuessKms+steps*PUZZLE_GUESS_STEP_KMS);}
-        else if(e.key==='Home'||e.key==='End'){e.preventDefault();setPuzzleGuess(e.key==='Home'?0:Infinity);}
-        else if(e.key==='Enter'){e.preventDefault();finishPuzzleGuess(true);}
-      });
-      document.getElementById('puzzleCheck').addEventListener('click',()=>finishPuzzleGuess(true));
-      document.getElementById('puzzleSkip').addEventListener('click',()=>finishPuzzleGuess(false));
-    })();
     function watchPuzzleSteps(){ // stage = how many of the Prediction and Observation steps have passed the reading line
       const steps=[...document.querySelectorAll('.puzzle-steps > li')],home=document.querySelector('.page[data-page="puzzle"]');
       const check=()=>{
@@ -6598,7 +6491,7 @@ __GALAXIES_JS__
       steps.concat(document.querySelector('.puzzle-cta')).forEach(el=>watcher.observe(el));
     }
     (function setupReveal(){
-      if(calmMotion()||!('IntersectionObserver' in window)){stagePuzzleFigure(PUZZLE_STAGES.length);document.getElementById('scoreChart').classList.add('sc-shown');return;}
+      if(calmMotion()||!('IntersectionObserver' in window)){document.querySelector('.puzzle-fig').classList.add(...PUZZLE_STAGES);document.getElementById('scoreChart').classList.add('sc-shown');return;}
       watchPuzzleSteps();
       revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)arrive(entry.target);}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
       document.querySelectorAll(REVEAL_SELECTOR).forEach(el=>{
