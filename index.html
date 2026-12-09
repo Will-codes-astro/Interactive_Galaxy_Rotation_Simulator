@@ -1404,7 +1404,7 @@
     .quiz-btn:disabled { opacity:.45; box-shadow:none; cursor:default; }
     html:not(.calm):not(.lite) .quiz-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 26px rgba(70,120,235,.38); }
     .quiz-back { padding:0 20px 0 14px; }
-    .quiz-back[hidden] { display:inline-flex; visibility:hidden; } /* keeps its space, so the Next button never jumps */
+    .quiz .quiz-back[hidden] { display:inline-flex !important; visibility:hidden; } /* keeps its space, so the Next button never jumps */
     html:not(.calm):not(.lite) .quiz-btn.ghost:hover { box-shadow:none; }
     .quiz-btn:focus-visible, .quiz-opt:focus-visible, .quiz-more:focus-visible, .quiz-review a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     .quiz-q:focus, .quiz-summary h3:focus { outline:none; }
@@ -1496,6 +1496,61 @@
     .quiz-opt.is-picked { border-color:rgba(138,180,248,.85); background:rgba(138,180,248,.12); }
     .quiz-opt.is-picked .quiz-letter { border-color:var(--accent); background:var(--accent); color:#071022; }
     .quiz-progress li.done { background:rgba(138,180,248,.55); }
+    /* Written questions: a text box, then a model answer and its key points to compare with. */
+    .quiz-write { display:block; width:100%; min-height:118px; padding:12px 14px; border:1px solid var(--line-strong); border-radius:var(--r); background:rgba(255,255,255,.03); color:var(--ink); font:500 14.5px/1.55 var(--f-ui); resize:vertical; }
+    .quiz-write:focus { outline:2px solid var(--accent); outline-offset:2px; border-color:transparent; }
+    .quiz-write[readonly] { opacity:.8; }
+    .quiz-write::placeholder { color:var(--muted); }
+    .quiz-feedback.model { border-left-color:var(--gold); background:rgba(233,200,138,.06); }
+    .quiz-feedback.model .quiz-verdict { color:var(--gold); }
+    .quiz-points { margin:10px 0 0; padding-left:20px; color:var(--ink-2); font-size:13.5px; line-height:1.55; }
+    .quiz-points li + li { margin-top:3px; }
+    .quiz-review .written .qr-mark { background:rgba(233,200,138,.16); color:var(--gold); }
+    .quiz-summary .quiz-mcq-note { margin-top:8px; color:var(--muted); font-size:12.5px; }
+    .quiz-name { display:grid; gap:6px; max-width:360px; margin:0 0 14px; color:var(--ink-2); font:500 13px var(--f-ui); }
+    .quiz-name small { color:var(--muted); font-weight:400; }
+    .quiz-name input { min-height:40px; padding:0 12px; border:1px solid var(--line-strong); border-radius:10px; background:rgba(255,255,255,.03); color:var(--ink); font:500 14px var(--f-ui); }
+    .quiz-name input:focus { outline:2px solid var(--accent); outline-offset:2px; }
+    .quiz-who { margin:0 0 14px; color:var(--ink-2); font:500 13px var(--f-ui); }
+    .quiz-intro p.quiz-saved { margin:12px 0 0; color:var(--muted); font-size:12px; }
+    /* Quiz responses (Settings, password): Will's marking screen. */
+    .settings-panel [hidden], .quiz-admin [hidden] { display:none !important; }
+    .settings-admin { margin-top:8px; }
+    .settings-admin-form { display:flex; gap:8px; margin:8px 10px 0; }
+    .settings-admin-form input { flex:1; min-width:0; height:32px; padding:0 10px; border:1px solid var(--line-strong); border-radius:8px; background:rgba(255,255,255,.04); color:var(--ink); font:13px var(--f-ui); }
+    .settings-admin-form button { padding:0 12px; border:1px solid var(--line-strong); border-radius:8px; background:rgba(138,180,248,.12); color:var(--ink); font:500 12.5px var(--f-ui); cursor:pointer; }
+    .quiz-admin { width:min(880px,calc(100vw - 24px)); max-height:88vh; padding:22px 24px; border:1px solid var(--line-strong); border-radius:var(--r); background:#0b1322; color:var(--ink); box-shadow:0 24px 60px rgba(0,0,0,.6); }
+    .quiz-admin::backdrop { background:rgba(3,6,12,.72); }
+    .qa-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .qa-head h2 { margin:0; font:600 22px var(--f-serif); }
+    .qa-tools { display:flex; flex-wrap:wrap; gap:8px; }
+    .qa-note { margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .qa-empty { margin:18px 0 0; color:var(--ink-2); }
+    .qa-person { margin-top:18px; padding:16px 18px; border:1px solid var(--line-strong); border-radius:var(--r); background:rgba(255,255,255,.02); }
+    .qa-person-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; }
+    .qa-person h3 { margin:0; font:600 17px var(--f-ui); }
+    .qa-person h3 span { color:var(--accent); font-weight:500; }
+    .qa-person-head small { color:var(--muted); font-size:12px; }
+    .qa-delete { margin-left:auto; padding:4px 12px; border:1px solid rgba(240,138,138,.5); border-radius:999px; background:none; color:#f5a3a3; font:500 12.5px var(--f-ui); cursor:pointer; }
+    .qa-delete:hover { background:rgba(240,138,138,.1); }
+    .qa-attempt { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+    .qa-attempt h4 { margin:0; font:600 14px var(--f-ui); }
+    .qa-attempt h4 small { margin-left:6px; color:var(--muted); font-weight:400; }
+    .qa-sum { margin:4px 0 8px; color:var(--ink-2); font-size:13.5px; }
+    .qa-sum em { color:var(--gold); font-style:normal; }
+    .qa-attempt details { margin:6px 0; color:var(--ink-2); font-size:13px; line-height:1.5; }
+    .qa-attempt summary { color:var(--accent); cursor:pointer; }
+    .qa-choices ol { margin:6px 0 0; padding-left:20px; }
+    .qa-choices .ok span { color:#8fe3b8; } .qa-choices .miss span { color:#f5a3a3; }
+    .qa-written { margin-top:12px; padding:12px 14px; border-radius:10px; background:rgba(255,255,255,.025); }
+    .qa-q { margin:0; color:var(--ink); font:600 13.5px/1.45 var(--f-ui); }
+    .qa-written blockquote { margin:8px 0; padding:8px 12px; border-left:3px solid var(--accent); color:var(--ink); font-size:14px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .qa-written details ol { margin:6px 0; padding-left:20px; }
+    .qa-written details p { margin:6px 0 0; }
+    .qa-marks { display:flex; align-items:center; gap:6px; margin-top:8px; color:var(--muted); font-size:12.5px; }
+    .qa-marks button { width:34px; height:30px; border:1px solid var(--line-strong); border-radius:8px; background:rgba(255,255,255,.03); color:var(--ink); font:600 13px var(--f-mono); cursor:pointer; }
+    .qa-marks button[aria-pressed=true] { border-color:var(--gold); background:var(--gold); color:#1a1306; }
+    .quiz-admin :is(button,summary):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .qr-before { fill:none; stroke:rgba(233,200,138,.55); stroke-width:4; stroke-linecap:round; stroke-dasharray:282.7; stroke-dashoffset:282.7; }
     .quiz-compare { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:2px 0 8px !important; color:var(--ink-2); font-size:14px; }
     .quiz-compare b { color:var(--ink); font:600 18px var(--f-serif); font-variant-numeric:tabular-nums; }
@@ -1559,6 +1614,9 @@
         <label class="settings-row"><input type="checkbox" id="glideToggle"><span><b>Camera glide</b><small>Let go mid-drag and the 3D view coasts to a smooth stop. Untick it to stop the view the moment you let go.</small></span></label>
         <p class="settings-note"><span id="glideNote" aria-live="polite"></span><button type="button" id="glideAuto" hidden>Use default</button></p>
         <p class="settings-note settings-reset"><button type="button" id="settingsReset">Reset all settings</button></p>
+        <p class="settings-note settings-admin"><span>Quiz responses (for marking)</span><button type="button" id="adminShow">Open</button></p>
+        <form class="settings-admin-form" id="adminForm" hidden><input type="password" id="adminPass" aria-label="Password for quiz responses" placeholder="Password" autocomplete="off"><button type="submit">Unlock</button></form>
+        <p class="settings-note" id="adminMsg" role="alert" hidden>Wrong password.</p>
       </div>
     </div>
   </nav>
@@ -2018,9 +2076,12 @@
           <p class="quiz-eyebrow">Test your knowledge</p>
           <h3>How well do you know the missing mass problem?</h3>
           <p class="quiz-to-beat" id="quizToBeat" hidden><span>Score to beat</span><b id="quizToBeatScore">0/10</b><small>your score before exploring</small></p>
-          <p id="quizIntroFirst">Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea. Take them <b>before</b> you explore to set a score to beat: you won’t see the answers yet. Then come back at the end, take them again and see how much you’ve learned.</p>
+          <p id="quizIntroFirst">Ten questions that follow the site’s story, from what a rotation curve is to the evidence for each idea: seven to choose from and three to answer in your own words. Take them <b>before</b> you explore to set a score to beat: you won’t see the answers yet. Then come back at the end, take them again and see how much you’ve learned.</p>
           <p id="quizIntroAgain" hidden>You’ve set your score to beat. Once you’ve explored the site, take the same ten questions again. This time each answer shows why, with a link to where the site explains it.</p>
-          <ul class="quiz-chips"><li>10 questions</li><li>About 3 minutes</li><li>Kept only in this tab</li></ul>
+          <ul class="quiz-chips"><li>7 multiple choice</li><li>3 written</li><li>About 6 minutes</li></ul>
+          <label class="quiz-name" id="quizNameRow"><span>Your first name <small>(optional)</small></span><input type="text" id="quizName" maxlength="40" autocomplete="off" placeholder="Leave blank to stay anonymous"></label>
+          <p class="quiz-who" id="quizWho" hidden></p>
+          <p class="quiz-saved">Your answers are saved only in this browser, for my EPQ user testing. Nothing is sent anywhere.</p>
           <div class="quiz-start-actions"><button type="button" class="quiz-btn" id="quizStartBefore">Set my starting score <span class="next-arrow" aria-hidden="true">→</span></button><button type="button" class="quiz-btn ghost" id="quizStart">Skip to the quiz with answers</button></div>
           <p class="quiz-forget" hidden><button type="button" class="quiz-forget-btn">New visitor? Clear the score to beat</button></p>
         </div>
@@ -2033,6 +2094,7 @@
         <div class="quiz-feedback" id="quizFeedback" aria-live="polite" hidden>
           <p class="quiz-verdict" id="quizVerdict">Correct</p>
           <p class="quiz-why" id="quizWhy">Why</p>
+          <ul class="quiz-points" id="quizPoints" aria-label="A full answer mentions" hidden></ul>
           <a class="quiz-more" id="quizMore" href="#puzzle">See it on the site</a>
         </div>
         <div class="quiz-actions"><button type="button" class="quiz-btn ghost quiz-back" id="quizBack" hidden><span aria-hidden="true">←</span> Back</button><span class="quiz-keys">Keys 1–4 to pick · ← → to move</span><button type="button" class="quiz-btn" id="quizNext" disabled><span id="quizNextLabel">Check answer</span> <span class="next-arrow" aria-hidden="true">→</span></button></div>
@@ -2048,6 +2110,7 @@
           <h3 id="quizBand" tabindex="-1">Score</h3>
           <p class="quiz-compare" id="quizCompare" hidden></p>
           <p id="quizBandText">Summary</p>
+          <p class="quiz-mcq-note" id="quizMcqNote">This score counts the multiple-choice questions only.</p>
           <div class="quiz-result-actions"><a class="quiz-btn" id="quizExplore" href="#puzzle" hidden>Start exploring <span class="next-arrow" aria-hidden="true">→</span></a><button type="button" class="quiz-btn ghost" id="quizRetry">Try again</button><button type="button" class="quiz-btn ghost" id="quizCopy" hidden>Copy my result</button><button type="button" class="quiz-btn ghost quiz-forget-btn" hidden>New visitor? Clear the score to beat</button></div>
           <p class="quiz-copy-note" id="quizCopyNote" aria-live="polite" hidden></p>
           <textarea class="quiz-copy-text" id="quizCopyText" readonly rows="6" aria-label="Your result, to copy" hidden></textarea>
@@ -2258,6 +2321,13 @@
     <nav class="page-next" aria-label="Next page"><a class="next-link" href="#puzzle">Back to the homepage <span class="next-arrow up" aria-hidden="true">↑</span></a></nav>
     </div>
   </main>
+  <dialog class="quiz-admin" id="quizAdmin" aria-labelledby="quizAdminTitle">
+    <div class="qa-head"><h2 id="quizAdminTitle">Quiz responses</h2><div class="qa-tools"><button type="button" class="quiz-btn ghost" id="qaCopy">Copy all as text</button><button type="button" class="quiz-btn ghost" id="qaClose">Close</button></div></div>
+    <p class="qa-note">Saved in this browser only. Scores count the multiple-choice questions; mark each written answer out of 3 with its mark scheme (one mark per point). Marks save as you click.</p>
+    <p class="qa-note" id="qaCopyNote" aria-live="polite" hidden></p>
+    <textarea class="quiz-copy-text" id="qaCopyText" readonly rows="6" aria-label="All responses, to copy" hidden></textarea>
+    <div id="qaList"></div>
+  </dialog>
   <dialog class="tutorial-welcome" id="tutorialWelcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeDescription">
     <div class="tutorial-eyebrow">Explore <span data-galaxy-name>NGC 3198</span></div>
     <h2 id="welcomeTitle">Welcome to the simulator</h2>
@@ -5797,80 +5867,106 @@ window.GALAXIES = {
     })();
 
     /* ---------- Test your knowledge (quiz page) ----------
-       Ten multiple-choice questions in the order of the site's story: one for each idea a visitor should leave with
-       (what a rotation curve is, what was expected, what was seen, why that is a problem, the two answers, how the
-       Scorecard judges them, and the wider evidence). They ask what an idea means or predicts, not for a sum or a
-       fact to recall (9 Dec 2026, Will's call). Wrong answers are common misconceptions. In each question the FIRST
-       answer is the right one; the options are shuffled on every attempt. Each answer explains why and links to
-       where the site says so.
-       Picking (9 Dec 2026, Will's request): a pick can be changed until it is checked ("Check answer"); a starting-
-       score run has no check, so any pick can be changed until the results. Back and Next (or ← →) move between
-       questions; Next only goes past a question once it is answered.
+       Ten questions in the order of the site's story, one for each idea a visitor should leave with: seven multiple
+       choice and three written (9 Dec 2026, Will's call). They ask what an idea means or predicts, not for a sum or a
+       fact to recall. Wrong answers are near-misses a thoughtful beginner could pick (a half-truth, the right idea for
+       the wrong reason, a familiar misconception), each ruled out in the reason. In each multiple-choice question the
+       FIRST answer is the right one; the options are shuffled on every attempt. Each answer explains why and links to
+       where the site says so. Written questions carry a model answer and a 3-mark scheme: shown to the visitor after
+       "Show a model answer" (not on a starting-score run) and to Will when he marks.
+       Picking: a pick can be changed until it is checked; a starting-score run has no check, so any answer can be
+       changed until the results. Back and Next (or ← →) move between questions; Next only goes past an answered one.
+       The score counts the multiple-choice questions only; written answers are marked by hand.
        Before and after (3 Dec 2026, Will's choice): the first try, from the homepage's "Test yourself first" or the
        intro, sets a score to beat and shows no answers, so the same questions can be taken again after exploring; the
        next try shows both scores. The score to beat is kept in sessionStorage (this tab only) and shown on the Quiz
-       menu entry; "New visitor?" clears it, for user testing on one computer. */
+       menu entry; "New visitor?" clears it, for user testing on one computer.
+       Saved attempts (9 Dec 2026, Will's request, for user testing): each finished attempt is saved in localStorage
+       (this browser only, nothing is sent anywhere) under Person 1, Person 2... with an optional first name. "New
+       visitor?" starts the next person. Will reads, marks and deletes them in Settings → Quiz responses, behind a
+       password. The password sits in the page's code, so it keeps testers out of the marking screen, nothing more. */
     (()=>{
       const box=document.getElementById('quizBox');
       if(!box)return;
       const $=id=>document.getElementById(id);
+      const esc=text=>String(text).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
       const curve=d=>`<svg viewBox="0 0 120 64" aria-hidden="true"><path class="qc-axis" d="M8 58H116M8 58V4"/><path class="qc-line" d="${d}"/></svg>`;
       const QUIZ_QUESTIONS=()=>[
-        {topic:'Definition',short:'Reading a rotation curve',link:'#puzzle',linkText:'Homepage: a rotation curve is a speed chart',
-          prompt:'On a galaxy’s rotation curve, what does a point far to the right and high up tell you?',
-          options:[{answer:'Gas far from the centre is orbiting fast'},{answer:'A bright patch of stars far from the centre'},{answer:'A far-out star that is heavier than the rest'},{answer:'The galaxy was spinning fast long ago'}],
-          why:'A rotation curve is a speed chart: orbit speed going up, distance from the centre going across. So far right means far out, and high up means fast. Each point is a different ring of stars or gas, all measured today, so the chart shows no change over time.'},
         {topic:'Definition',short:'What a faster orbit tells you',link:'#puzzle',linkText:'Homepage: orbit speed works like a scale',
           prompt:'Two stars orbit at the same distance from the centres of two different galaxies. Star A orbits faster. What does that tell you?',
-          options:[{answer:'More mass lies inside star A’s orbit'},{answer:'Star A itself is heavier than star B'},{answer:'Star A’s galaxy is further away from us'},{answer:'Star A is younger than star B'}],
-          why:'Orbit speed works like a weighing scale: at a given distance, a faster orbit needs a stronger pull, so more mass inside the orbit. The star’s own mass doesn’t matter, just as a hammer and a feather fall together without air.'},
+          options:[{answer:'More mass lies inside star A’s orbit'},{answer:'Star A’s galaxy has more mass in total'},{answer:'Star A itself is heavier than star B'},{answer:'Star A’s galaxy spins faster as a whole, like a wheel'}],
+          why:'Orbit speed works like a weighing scale: at a given distance, a faster orbit needs a stronger pull, so more mass inside the orbit. Only that mass counts: in a round galaxy, mass further out pulls from all sides and cancels (Newton’s shell theorem), so star A’s galaxy could still be lighter overall. The star’s own mass doesn’t matter, just as a hammer and a feather fall together without air.'},
         {topic:'Prediction',short:'Why Neptune orbits slower than Mercury',link:'#puzzle',linkText:'Homepage: outer stars should slow down',
           prompt:'Mercury orbits the Sun at 47 km/s, but Neptune at only 5 km/s. Why is Neptune so much slower?',
-          options:[{answer:'The Sun’s pull is far weaker out there, so less speed keeps it in orbit'},{answer:'Neptune is much bigger than Mercury, so it’s harder to move'},{answer:'Thin gas between the planets has slowed Neptune by friction'},{answer:'Neptune formed later, so it hasn’t had time to speed up'}],
-          why:'Almost all the Solar System’s mass is in the Sun, and its pull weakens with distance (Williams 2024 gives the speeds). Astronomers expected galaxies to behave the same way, because most of their visible matter sits near the centre.'},
+          options:[{answer:'The Sun’s pull is far weaker out there, so less speed keeps it in orbit'},{answer:'Less of the Solar System’s mass lies inside Neptune’s orbit'},{answer:'Neptune is heavier, so the Sun’s pull can’t speed it up as much'},{answer:'Neptune’s orbit is so much longer that it has to move more slowly'}],
+          why:'Almost all the Solar System’s mass is in the Sun, inside both orbits, so the difference is distance, not mass: the Sun’s pull weakens with distance (Williams 2024 gives the speeds). A planet’s own mass cancels out, and a longer orbit only means a longer year. Astronomers expected galaxies to behave the same way, because most of their visible matter sits near the centre.'},
         {topic:'Observation',short:'The shape Rubin and colleagues found',link:'#puzzleChart',linkText:'Homepage: what telescopes found',figures:true,
           prompt:'By 1980, Vera Rubin and colleagues had measured many spiral galaxies and found one rotation curve shape again and again. Which one?',
           options:[{answer:'Rises, then stays level',svg:curve('M10 56C18 20 28 14 44 13S100 12 114 12')},{answer:'Rises, then falls away',svg:curve('M10 56C15 18 22 12 32 14S70 37 114 45')},{answer:'Keeps rising',svg:curve('M10 56L114 8')},{answer:'Falls from the centre outwards',svg:curve('M10 10C40 24 80 40 114 50')}],
           why:'The speeds rise, then stay high far beyond most of the stars (Rubin, Ford & Thonnard 1980). Rising then falling is what the visible matter alone predicts: the dashed line on the homepage.'},
-        {topic:'The problem',short:'What the fast outer orbits mean',link:'#puzzleChart',linkText:'Homepage: the gap in the figure',
-          prompt:'Far out in spiral galaxies, beyond most of the stars, gas still orbits about as fast as the stars further in. What does that tell astronomers?',
-          options:[{answer:'Something gives more pull out there than the visible matter can'},{answer:'The outer gas is heavier, so gravity swings it round faster'},{answer:'These galaxies are flying apart, flinging their outer gas away'},{answer:'Nothing odd: the visible matter predicts exactly that'}],
-          why:'Out there, the pull of the visible matter is far too weak to hold gas moving that fast, yet spiral galaxies keep their shape for billions of years. So something adds pull: unseen mass (dark matter) or gravity working differently (MOND). That gap is the missing mass problem. The gas’s own mass makes no difference to its orbit.'},
-        {topic:'Dark matter',short:'Where the dark matter would have to be',link:'#ideaHalo',linkText:'The two ideas: what is a dark matter halo?',
-          prompt:'For dark matter to keep the outer orbits fast, where would most of it have to be?',
-          options:[{answer:'In a huge halo reaching far beyond the stars'},{answer:'Packed into the centre, like a giant black hole'},{answer:'Spread out just like the stars, only more of it'},{answer:'Only in the spiral arms, where the stars bunch up'}],
-          why:'An orbit’s speed is set mainly by the mass inside it. To keep the speed up far out, that mass has to keep growing with distance long after the starlight fades, so the dark matter must reach far beyond the stars. Mass packed at the centre gives a falling curve, like the planets round the Sun; mass spread like the stars gives the same falling shape, just faster.'},
-        {topic:'MOND',short:'How MOND explains the fast orbits',link:'#ideaMond',linkText:'The two ideas: what is MOND?',
-          prompt:'How does MOND explain the same fast outer orbits?',
-          options:[{answer:'Nothing is added: gravity gets a boost where it’s very weak'},{answer:'It adds a halo of unseen mass, just a smaller one than dark matter needs'},{answer:'It makes gravity weaker near the centre, so the inner stars slow down'},{answer:'It says the outer stars aren’t really orbiting, just drifting away'}],
-          why:'MOND (Milgrom 1983) keeps only the visible matter but changes the law. The boost is tiny where gravity is strong and large where it’s far weaker than a₀ ≈ 1.2 × 10⁻¹⁰ m/s², one constant shared by every galaxy. So it matters most in the outskirts, where the stars’ pull has faded.'},
-        {topic:'Fair test',short:'Why a closer fit doesn’t settle it',link:'#scoreNotes',linkText:'Scorecard: before drawing conclusions',
-          prompt:'With standard values, the dark matter halo fits NGC 3198 more closely than MOND. Why doesn’t that settle which idea is right?',
-          options:[{answer:'The halo adjusts two values to suit each galaxy; MOND adjusts none'},{answer:'MOND was tested against older, less accurate measurements'},{answer:'A closer fit always means a worse model, so MOND wins'},{answer:'Dark matter is already confirmed, so the fit adds nothing'}],
-          why:'The more values a model can adjust, the easier any curve is to fit, which is why the Scorecard counts every tuned value. And 4 of SPARC’s 175 galaxies are enough to show the method, not to pick a winner.'},
+        {topic:'The problem',short:'Why fast outer orbits point to missing mass',link:'#puzzleChart',linkText:'Homepage: the gap in the figure',written:true,
+          prompt:'In your own words: why do stars and gas orbiting fast, far from a galaxy’s centre, suggest that something is missing?',
+          model:'To orbit fast at a given distance, something has to pull hard, and that pull comes from the mass inside the orbit. Most of the stars and gas we can see sit near the centre, so far out their pull should be weak and the speeds should drop, like the planets’ speeds round the Sun. They don’t drop, so either there is mass we can’t see, or gravity works differently out there.',
+          scheme:['A faster orbit at a given distance needs a stronger pull, which comes from the mass inside the orbit.','Most visible matter is near the centre, so far out its pull is too weak for those speeds: they should fall, like the planets’.','So something adds pull: unseen mass (dark matter) or gravity working differently (MOND).']},
+        {topic:'Dark matter',short:'Why a central black hole can’t explain it',link:'#ideaHalo',linkText:'The two ideas: what is a dark matter halo?',written:true,
+          prompt:'Someone suggests the missing mass is just a giant black hole at the galaxy’s centre. Why can’t that explain the fast outer orbits?',
+          model:'A black hole at the centre would pull like the Sun does on the planets: strongly close in, but weaker and weaker further out. So the outer stars would still slow down with distance, like Neptune compared with Mercury, and the curve would fall. To keep the speeds level, the mass inside each orbit has to keep growing as you go out, so the extra mass must be spread far beyond the stars, which is why the dark matter idea uses a huge halo.',
+          scheme:['Mass at the centre pulls like the Sun on the planets: its pull weakens with distance.','So the outer stars would still slow down and the curve would fall, not stay level.','A level curve needs the mass inside each orbit to keep growing outwards, so the extra mass must be spread far out (a halo).']},
+        {topic:'MOND',short:'Where MOND’s boost matters most',link:'#ideaMond',linkText:'The two ideas: what is MOND?',
+          prompt:'MOND adds no unseen mass. Instead, gravity gets a boost where it is very weak. Where in a spiral galaxy does that boost matter most?',
+          options:[{answer:'In the outskirts, where the pull of the stars has faded'},{answer:'At the centre, where the stars are packed most tightly'},{answer:'Equally everywhere, since one constant a₀ covers every galaxy'},{answer:'Wherever the stars orbit fastest, at the peak of the curve'}],
+          why:'MOND (Milgrom 1983) changes nothing where gravity is strong, so near the centre it agrees with Newton. The boost grows as gravity weakens below a₀ ≈ 1.2 × 10⁻¹⁰ m/s², which happens far out. Every galaxy shares the same a₀, but how much it boosts depends on how weak the pull is at each place.'},
+        {topic:'Two ideas',short:'How each idea explains a flat curve',link:'#background',linkText:'The two ideas',written:true,
+          prompt:'A dark matter supporter and a MOND supporter look at the same flat rotation curve. How would each explain why the outer stars move so fast?',
+          model:'The dark matter supporter would say the galaxy sits inside a huge halo of unseen mass that reaches far beyond the stars and adds the extra pull, with Newton’s gravity unchanged. The MOND supporter would say there is no extra mass at all: gravity itself is stronger than Newton’s law predicts where it is very weak, as it is far out in a galaxy.',
+          scheme:['Dark matter: a huge halo of unseen mass, reaching far beyond the stars, adds the extra pull.','In the dark matter view Newton’s gravity is unchanged; only the mass is different.','MOND: no extra mass; gravity itself is stronger than Newton’s law says where it is very weak, as in the outskirts.']},
+        {topic:'Fair test',short:'Comparing a fit with tuned values',link:'#aicFold',linkText:'Scorecard: how AIC picks a winner',
+          prompt:'Model A fits a galaxy’s curve slightly better than model B, but A has two values tuned to that galaxy and B has none. What is the fairest conclusion?',
+          options:[{answer:'A’s better fit may only come from its tuned values, so they should count against it'},{answer:'A wins: whichever fits the measured speeds more closely is the better idea'},{answer:'B wins: a model with tuned values can never be trusted at all'},{answer:'It’s a tie: no fit can be trusted when the speeds have error bars'}],
+          why:'A model with more values to tune can be bent closer to almost any data, so a closer fit alone doesn’t prove it’s right. The Scorecard’s AIC (Akaike 1974) adds 2 points for every tuned value, so A only wins if its fit is better by more than its extra values explain. Error bars don’t make fits worthless: they say how big a miss counts as a real one.'},
         {topic:'Evidence',short:'What the Bullet Cluster supports',link:'#evBullet',linkText:'Scorecard: the Bullet Cluster',
-          prompt:'When the two galaxy clusters of the Bullet Cluster collided, most of their mass ended up away from most of their visible matter. Which idea does that support most?',
-          options:[{answer:'Dark matter: unseen mass can sit apart from the gas and stars'},{answer:'MOND: it shows gravity gets stronger wherever it’s very weak'},{answer:'Neither: it shows the clusters’ speeds were measured wrongly'},{answer:'Both equally: it’s just another flat rotation curve'}],
-          why:'If there were no extra mass, the pull would follow the visible matter. Here it doesn’t (Clowe et al. 2006). MOND struggles to explain this without adding unseen matter of its own (Famaey & McGaugh 2012).'},
+          prompt:'When the two clusters of the Bullet Cluster collided, their hot gas (most of their visible matter) slowed in the middle, but most of the mass carried on with the galaxies. Which idea does that support, and why?',
+          options:[{answer:'Dark matter: most of the pull no longer follows the visible matter'},{answer:'Dark matter: the hot gas is too dim for telescopes to see'},{answer:'MOND: its boosted pull would follow the galaxies, not the gas'},{answer:'Both: either idea can put the pull where the galaxies are'}],
+          why:'In MOND all the pull comes from visible matter, so it should centre on the hot gas, which holds most of it. The bending of background light shows most of the mass went with the galaxies instead (Clowe et al. 2006). Unseen mass that passed straight through explains that; MOND struggles to without adding unseen matter of its own (Famaey & McGaugh 2012). The gas isn’t hidden: it glows brightly in X-rays.'},
         {topic:'Status',short:'Whether dark matter has been found',link:'#dmWhat',linkText:'The two ideas: what could dark matter be?',
           prompt:'Which of these best describes dark matter today?',
-          options:[{answer:'It explains several kinds of evidence, but nobody has detected it directly'},{answer:'Detectors underground have caught its particles, so it’s now confirmed'},{answer:'The Bullet Cluster ruled it out by showing that gravity is modified'},{answer:'It’s ordinary gas and dead stars, simply too dim for telescopes to see'}],
-          why:'Dark matter fits rotation curves, galaxy clusters, the Bullet Cluster and the cosmic microwave background, which is why most astronomers favour it. But no dark matter particle has been confirmed (Bertone & Hooper 2018). It can’t be mostly dim ordinary matter either: the cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020).'}
+          options:[{answer:'It explains several kinds of evidence, but nobody has detected it directly'},{answer:'Underground detectors have caught its particles, so it’s now confirmed'},{answer:'Bent light from lensing has imaged its particles, so it’s confirmed'},{answer:'It’s mostly dead stars and black holes, too dim for telescopes to see'}],
+          why:'Dark matter fits rotation curves, galaxy clusters, the Bullet Cluster and the cosmic microwave background, which is why most astronomers favour it. But no dark matter particle has been confirmed (Bertone & Hooper 2018), and bent light (lensing) shows where mass is, not what it is. It can’t be mostly dim ordinary matter either: the cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020).'}
       ];
-      const QUIZ_BANDS=[ // [lowest score, title, message]
-        [10,'Perfect orbit','Ten out of ten. You could explain the missing mass problem to anyone.'],
-        [7,'Stable orbit','You have the core of the story. The links below go straight to anything you missed.'],
-        [4,'Wobbly orbit','A good start. The links below go straight to the parts worth another look.'],
+      const WRITTEN_MARKS=3; // each written answer is marked out of 3, one mark per point in its scheme
+      const QUIZ_BANDS=[ // [lowest share of the multiple-choice questions right, title, message]
+        [1,'Perfect orbit','Full marks. You could explain the missing mass problem to anyone.'],
+        [.7,'Stable orbit','You have the core of the story. The links below go straight to anything you missed.'],
+        [.4,'Wobbly orbit','A good start. The links below go straight to the parts worth another look.'],
         [0,'Drifting off','Worth another lap: read the homepage and The two ideas, then try again.']
       ];
-      const RING=2*Math.PI*58,RING_BEFORE=2*Math.PI*45,BEFORE_KEY='galaxySimQuizBefore';
-      let quiz=[],index=0,picks=[],checked=[],answers=[],mode='after'; // picks: the option chosen per question; answers: right or not, at the end
+      const RING=2*Math.PI*58,RING_BEFORE=2*Math.PI*45,BEFORE_KEY='galaxySimQuizBefore',PEOPLE_KEY='galaxySimQuizPeople',PERSON_KEY='galaxySimQuizPerson';
+      const ADMIN_PASSWORD='EPQ'; // Will's choice; a soft lock only, as it sits in the page's code
+      let quiz=[],index=0,picks=[],checked=[],answers=[],mode='after'; // picks: the option chosen (or text written) per question; answers: right or not, at the end
       const readBefore=()=>{try{const v=JSON.parse(sessionStorage.getItem(BEFORE_KEY));return v&&Number.isInteger(v.score)&&Number.isInteger(v.total)?v:null;}catch(e){return null;}};
       let before=readBefore(); // {score,total} from the first try, or null
       function setBefore(value){
         before=value;
         try{if(value)sessionStorage.setItem(BEFORE_KEY,JSON.stringify(value));else sessionStorage.removeItem(BEFORE_KEY);}catch(e){}
         renderBefore();
+      }
+      // Saved attempts: [{id, name, started, attempts:[{kind, at, score, total, choices:[{key,picked,right}], written:[{key,prompt,text,mark}]}]}]
+      const readPeople=()=>{try{const v=JSON.parse(localStorage.getItem(PEOPLE_KEY));return Array.isArray(v)?v:[];}catch(e){return [];}};
+      const writePeople=people=>{try{localStorage.setItem(PEOPLE_KEY,JSON.stringify(people));}catch(e){}};
+      const personId=()=>{try{return Number(sessionStorage.getItem(PERSON_KEY))||0;}catch(e){return 0;}};
+      const currentPerson=()=>readPeople().find(p=>p.id===personId())||null;
+      function ensurePerson(){
+        const found=currentPerson();
+        if(found)return found.id;
+        const people=readPeople(),id=people.reduce((most,p)=>Math.max(most,p.id),0)+1;
+        people.push({id,name:$('quizName').value.trim().slice(0,40),started:Date.now(),attempts:[]});
+        writePeople(people);
+        try{sessionStorage.setItem(PERSON_KEY,String(id));}catch(e){}
+        return id;
+      }
+      function saveAttempt(attempt){
+        const people=readPeople(),person=people.find(p=>p.id===ensurePerson())||people[people.length-1];
+        if(person){person.attempts.push(attempt);writePeople(people);}
       }
       // Everywhere the score to beat shows: the intro, the homepage prompt and the Quiz menu entry.
       function renderBefore(){
@@ -5883,6 +5979,10 @@ window.GALAXIES = {
         $('quizFirstTitle').textContent=has?`Your score to beat: ${beat}`:'Test yourself first';
         $('quizFirstText').textContent=has?'Take the quiz again once you’ve explored, and see how much you’ve learned.':'Ten quick questions set a score to beat. Take them again at the end to see what you’ve learned.';
         const badge=$('navBeat');badge.hidden=!has;badge.textContent=has?before.score:'';
+        const person=currentPerson(); // the name box is only for someone new
+        $('quizNameRow').hidden=!!person;
+        $('quizWho').hidden=!person;
+        if(person)$('quizWho').textContent=`Answering as Person ${person.id}${person.name?` (${person.name})`:''}`;
         placeNavInk();
       }
       const shuffle=list=>{const out=list.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
@@ -5894,55 +5994,64 @@ window.GALAXIES = {
       }
       function start(kind){
         mode=kind;
-        quiz=QUIZ_QUESTIONS().map(q=>({...q,options:shuffle(q.options.map((option,i)=>({...option,right:i===0})))}));
+        ensurePerson();renderBefore();
+        quiz=QUIZ_QUESTIONS().map(q=>q.written?q:{...q,options:shuffle(q.options.map((option,i)=>({...option,right:i===0})))});
         index=0;picks=[];checked=[];answers=[];
         $('quizProgress').style.setProperty('--n',quiz.length);
         $('quizProgress').innerHTML=quiz.map(()=>'<li></li>').join('');
         show('quizQuestion');renderQuestion();
       }
-      const isRight=i=>quiz[i].options[picks[i]]?.right===true;
-      // A question is done once checked (with answers) or picked (a starting score, which shows no answers).
-      const isDone=i=>mode==='before'?picks[i]!==undefined:!!checked[i];
+      const isRight=i=>!quiz[i].written&&quiz[i].options[picks[i]]?.right===true;
+      const hasAnswer=i=>quiz[i].written?!!String(picks[i]||'').trim():picks[i]!==undefined;
+      // A question is done once checked (with answers) or answered (a starting score, which shows no answers).
+      const isDone=i=>mode==='before'?hasAnswer(i):!!checked[i];
       function renderQuestion(){
         const q=quiz[index];
-        $('quizCount').textContent=`Question ${index+1} of ${quiz.length}${mode==='before'?' · starting score':''}`;
+        $('quizCount').textContent=`Question ${index+1} of ${quiz.length}${q.written?' · in your own words':''}${mode==='before'?' · starting score':''}`;
         $('quizTopic').textContent=q.topic;
         $('quizPrompt').innerHTML=q.prompt;
         $('quizPrompt').style.setProperty('--i',0);
         const list=$('quizOptions');
         list.classList.toggle('figures',!!q.figures);
-        list.innerHTML=q.options.map((option,i)=>`<button type="button" class="quiz-opt${option.svg?' figure':''}" data-i="${i}" style="--i:${i+1}">${option.svg||''}<span class="quiz-letter">${i+1}</span><span class="quiz-opt-text">${option.answer}</span><span class="quiz-tick" aria-hidden="true"></span></button>`).join('');
+        if(q.written){
+          list.innerHTML='<textarea class="quiz-write" id="quizWrite" rows="4" maxlength="1500" style="--i:1" aria-labelledby="quizPrompt" placeholder="Type your answer in a sentence or two. A guess is fine."></textarea>';
+          $('quizWrite').value=picks[index]||'';
+        }
+        else list.innerHTML=q.options.map((option,i)=>`<button type="button" class="quiz-opt${option.svg?' figure':''}" data-i="${i}" style="--i:${i+1}">${option.svg||''}<span class="quiz-letter">${i+1}</span><span class="quiz-opt-text">${option.answer}</span><span class="quiz-tick" aria-hidden="true"></span></button>`).join('');
         renderState();
         if(index>0)$('quizPrompt').focus({preventScroll:true});
       }
-      // Draws the current question's pick, its check (if any), the progress dots and the Back/Next buttons.
+      // Draws the current question's answer, its check (if any), the progress dots and the Back/Next buttons.
       function renderState(){
-        const q=quiz[index],pick=picks[index],shown=mode==='after'&&checked[index];
-        [...$('quizOptions').children].forEach((button,j)=>{
+        const q=quiz[index],pick=picks[index],shown=mode==='after'&&!!checked[index];
+        if(q.written)$('quizWrite').readOnly=shown;
+        else [...$('quizOptions').children].forEach((button,j)=>{
           const option=q.options[j];
-          button.setAttribute('aria-disabled',String(!!shown));
+          button.setAttribute('aria-disabled',String(shown));
           button.setAttribute('aria-pressed',String(j===pick));
           button.classList.toggle('is-picked',!shown&&j===pick);
-          button.classList.toggle('is-correct',!!shown&&option.right);
-          button.classList.toggle('is-wrong',!!shown&&j===pick&&!option.right);
-          button.classList.toggle('is-dim',!!shown&&j!==pick&&!option.right);
+          button.classList.toggle('is-correct',shown&&option.right);
+          button.classList.toggle('is-wrong',shown&&j===pick&&!option.right);
+          button.classList.toggle('is-dim',shown&&j!==pick&&!option.right);
           button.querySelector('.quiz-tick').textContent=shown?(option.right?'✓':j===pick?'✗':''):'';
         });
         $('quizFeedback').hidden=!shown;
         if(shown){
-          const right=isRight(index),answer=q.options.find(option=>option.right);
-          $('quizFeedback').className=`quiz-feedback ${right?'ok':'miss'}`;
-          $('quizVerdict').innerHTML=right?'Correct':`Not quite. The answer is “${answer.answer}”.`;
-          $('quizWhy').innerHTML=q.why;
+          const right=isRight(index),answer=q.written?null:q.options.find(option=>option.right);
+          $('quizFeedback').className=`quiz-feedback ${q.written?'model':right?'ok':'miss'}`;
+          $('quizVerdict').innerHTML=q.written?'A model answer to compare with yours':right?'Correct':`Not quite. The answer is “${answer.answer}”.`;
+          $('quizWhy').innerHTML=q.written?q.model:q.why;
+          $('quizPoints').hidden=!q.written;
+          $('quizPoints').innerHTML=q.written?q.scheme.map(point=>`<li>${point}</li>`).join(''):'';
           $('quizMore').href=q.link;$('quizMore').innerHTML=`${q.linkText} <span aria-hidden="true">→</span>`;
         }
         [...$('quizProgress').children].forEach((li,i)=>{
-          const state=!isDone(i)?'':mode==='before'?'done':isRight(i)?'ok':'miss';
+          const state=!isDone(i)?'':mode==='before'||quiz[i].written?'done':isRight(i)?'ok':'miss';
           li.className=`${state} ${i===index?'now':''}`.trim(); // an answered dot keeps its colour and glows when current
         });
         $('quizBack').hidden=index===0;
-        $('quizNext').disabled=pick===undefined;
-        $('quizNextLabel').textContent=mode==='after'&&!checked[index]?'Check answer':index===quiz.length-1?'See my score':'Next question';
+        $('quizNext').disabled=!hasAnswer(index);
+        $('quizNextLabel').textContent=mode==='after'&&!checked[index]?(q.written?'Show a model answer':'Check answer'):index===quiz.length-1?'See my score':'Next question';
       }
       function choose(i){
         if(mode==='after'&&checked[index])return; // once its answer is shown, a question is settled
@@ -5950,15 +6059,15 @@ window.GALAXIES = {
         renderState();
       }
       function check(){
-        if(picks[index]===undefined||checked[index])return;
+        if(!hasAnswer(index)||checked[index])return;
         checked[index]=true;
         $('quizQuestion').classList.remove('enter'); // so the right answer pops and a wrong one shakes
         renderState();
         $('quizNext').focus({preventScroll:true});
       }
-      // Next (button, Enter or →): check the pick first if there's an answer to show, then move on.
+      // Next (button, Enter or →): check the answer first if there's one to show, then move on.
       function next(){
-        if(picks[index]===undefined)return;
+        if(!hasAnswer(index))return;
         if(mode==='after'&&!checked[index]){check();return;}
         if(index<quiz.length-1){index++;show('quizQuestion');renderQuestion();}
         else results();
@@ -5968,9 +6077,13 @@ window.GALAXIES = {
         index--;show('quizQuestion');renderQuestion();
       }
       function results(){
-        answers=quiz.map((q,i)=>isRight(i));
-        const score=answers.filter(Boolean).length,total=quiz.length,[,title,text]=QUIZ_BANDS.find(([least])=>score>=least);
+        answers=quiz.map((q,i)=>q.written?null:isRight(i));
+        const score=answers.filter(a=>a===true).length,total=quiz.filter(q=>!q.written).length;
+        const [,title,text]=QUIZ_BANDS.find(([least])=>score/total>=least);
         const first=mode==='before',compare=!first&&before;
+        saveAttempt({kind:mode,at:Date.now(),score,total,
+          choices:quiz.map((q,i)=>q.written?null:{key:q.short,picked:q.options[picks[i]].answer,right:answers[i]}).filter(Boolean),
+          written:quiz.map((q,i)=>q.written?{key:q.short,prompt:q.prompt,text:String(picks[i]).trim(),mark:null}:null).filter(Boolean)});
         if(first)setBefore({score,total,answers:answers.slice()}); // the answers too, for the copied before → after result
         show('quizResults');
         $('quizResults').classList.toggle('perfect',score===total);
@@ -5980,6 +6093,7 @@ window.GALAXIES = {
         const change=compare?score-before.score:0;
         $('quizBandText').textContent=first?'You haven’t seen any answers yet. Explore the site, then come back to the Quiz, take it again and try to beat this.':
           compare?`${change>0?`You beat your starting score by ${change}.`:change===0?'The same as your starting score.':`${-change} below your starting score.`} ${text}`:text;
+        $('quizMcqNote').textContent=`This score counts the ${total} multiple-choice questions only. Your written answers are saved on this device to be marked by hand.`;
         $('quizCompare').hidden=!compare;
         if(compare)$('quizCompare').innerHTML=`<span class="was">Before exploring <b>${before.score}</b></span><span aria-hidden="true">→</span><span>Now <b>${score}</b></span><span class="quiz-delta ${change>0?'up':change<0?'down':'same'}">${change>0?'+':change<0?'−':''}${Math.abs(change)}</span>`;
         $('quizExplore').hidden=!first;$('quizRetry').hidden=first;
@@ -5989,11 +6103,13 @@ window.GALAXIES = {
         const ringBefore=$('quizRingBefore'); // the inner gold arc: the score to beat
         ringBefore.style.strokeDashoffset=compare?RING_BEFORE*(1-before.score/before.total):RING_BEFORE;
         $('quizReview').hidden=first;
-        $('quizReview').innerHTML=first?'':quiz.map((q,i)=>`<li class="${answers[i]?'ok':'miss'}"><span class="qr-mark" aria-label="${answers[i]?'Right':'Wrong'}">${answers[i]?'✓':'✗'}</span><span class="qr-topic">${q.topic}</span><span>${q.short}</span>${answers[i]?'<span></span>':`<a href="${q.link}">Revisit →</a>`}</li>`).join('');
+        $('quizReview').innerHTML=first?'':quiz.map((q,i)=>q.written?
+          `<li class="written"><span class="qr-mark" aria-label="Written answer">✎</span><span class="qr-topic">${q.topic}</span><span>${q.short}</span><a href="${q.link}">Revisit →</a></li>`:
+          `<li class="${answers[i]?'ok':'miss'}"><span class="qr-mark" aria-label="${answers[i]?'Right':'Wrong'}">${answers[i]?'✓':'✗'}</span><span class="qr-topic">${q.topic}</span><span>${q.short}</span>${answers[i]?'<span></span>':`<a href="${q.link}">Revisit →</a>`}</li>`).join('');
         const fill=$('quizRingFill');
         fill.style.strokeDashoffset=RING;
         void fill.getBoundingClientRect();
-        requestAnimationFrame(()=>{fill.style.strokeDashoffset=RING*(1-score/quiz.length);});
+        requestAnimationFrame(()=>{fill.style.strokeDashoffset=RING*(1-score/total);});
         if(calmMotion())$('quizScore').textContent=score;
         else{
           const t0=performance.now(),tick=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1100));$('quizScore').textContent=Math.round(score*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick);};
@@ -6007,42 +6123,113 @@ window.GALAXIES = {
       let resultText='';
       function copyText(score,total){
         const mark=right=>right?'✓':'✗';
-        const was=before&&Array.isArray(before.answers)&&before.answers.length===total?before.answers:null;
-        const lines=['Simulating the Invisible: quiz result'];
+        const was=before&&Array.isArray(before.answers)&&before.answers.length===quiz.length?before.answers:null;
+        const lines=['Simulating the Invisible: quiz result (multiple choice only)'];
         if(before)lines.push(`Before exploring: ${before.score}/${before.total}`);
         lines.push(`${before?'After exploring':'Score'}: ${score}/${total}${before?` (${score>=before.score?'+':'−'}${Math.abs(score-before.score)})`:''}`);
         lines.push(was?'Question by question (before → after):':'Question by question:');
-        quiz.forEach((q,i)=>lines.push(`${i+1}. ${q.short.replace(/<[^>]+>/g,'')}: ${was?`${mark(was[i])} → `:''}${mark(answers[i])}`));
+        quiz.forEach((q,i)=>lines.push(`${i+1}. ${q.short.replace(/<[^>]+>/g,'')}: ${q.written?'written answer, marked by hand':`${was?`${mark(was[i])} → `:''}${mark(answers[i])}`}`));
         return lines.join('\n');
       }
-      $('quizCopy').addEventListener('click',async()=>{
-        const note=$('quizCopyNote'),box=$('quizCopyText');
+      async function copyOut(text,note,fallback){ // clipboard, or the text selected in a box to copy by hand
         try{
-          await navigator.clipboard.writeText(resultText);
-          note.textContent='Copied. Paste it wherever you like: nothing is sent anywhere.';box.hidden=true;
+          await navigator.clipboard.writeText(text);
+          note.textContent='Copied. Paste it wherever you like: nothing is sent anywhere.';fallback.hidden=true;
         }catch(e){
-          box.value=resultText;box.hidden=false;box.focus();box.select();
+          fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();
           note.textContent='Your browser blocked copying, so here is the text, already selected: press Ctrl+C (⌘C on a Mac).';
         }
         note.hidden=false;
-      });
+      }
+      $('quizCopy').addEventListener('click',()=>copyOut(resultText,$('quizCopyNote'),$('quizCopyText')));
       $('quizStartBefore').addEventListener('click',()=>start('before'));
       $('quizStart').addEventListener('click',()=>start('after'));
       $('quizRetry').addEventListener('click',()=>start('after'));
       $('quizFirstLink').addEventListener('click',()=>{if(!before)start('before');}); // the link itself opens the Quiz page
-      document.querySelectorAll('.quiz-forget-btn').forEach(button=>button.addEventListener('click',()=>{setBefore(null);show('quizIntro');}));
+      document.querySelectorAll('.quiz-forget-btn').forEach(button=>button.addEventListener('click',()=>{ // the next person starts afresh
+        try{sessionStorage.removeItem(PERSON_KEY);}catch(e){}
+        $('quizName').value='';setBefore(null);show('quizIntro');
+      }));
       // Back on the Quiz page after setting a starting score: offer "Beat my score" rather than the old result.
       document.addEventListener('pagechange',e=>{if(e.detail.page==='quiz'&&mode==='before'&&!$('quizResults').hidden)show('quizIntro');});
       renderBefore();
       $('quizNext').addEventListener('click',next);
       $('quizBack').addEventListener('click',back);
       $('quizOptions').addEventListener('click',e=>{const button=e.target.closest('.quiz-opt');if(button)choose(Number(button.dataset.i));});
-      document.addEventListener('keydown',e=>{ // 1–4 pick, Enter or → goes on, ← goes back (only on this page, mid-question)
-        if(activePage!=='quiz'||$('quizQuestion').hidden||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;
-        const pick='1234'.indexOf(e.key);
-        if(e.key.length===1&&pick>=0&&pick<quiz[index].options.length){e.preventDefault();choose(pick);}
+      $('quizOptions').addEventListener('input',e=>{if(e.target.id==='quizWrite'){picks[index]=e.target.value;renderState();}});
+      document.addEventListener('keydown',e=>{ // 1–4 pick, Enter or → goes on, ← goes back (only on this page, mid-question, not while typing)
+        if(activePage!=='quiz'||$('quizQuestion').hidden||$('quizAdmin').open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;
+        const pick='1234'.indexOf(e.key),options=quiz[index].options;
+        if(e.key.length===1&&options&&pick>=0&&pick<options.length){e.preventDefault();choose(pick);}
         else if(e.key==='ArrowRight'||(e.key==='Enter'&&!e.target.closest('button,a'))){e.preventDefault();next();}
         else if(e.key==='ArrowLeft'){e.preventDefault();back();}
+      });
+
+      /* Quiz responses (Settings, behind the password): every saved person and attempt, the written answers with their
+         mark scheme and model answer, a 0–3 mark for each, Delete per person, and Copy all as text for the report. */
+      const admin=$('quizAdmin'),adminList=$('qaList');
+      const when=at=>new Date(at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+      const schemeOf=key=>QUIZ_QUESTIONS().find(q=>q.short===key)||null;
+      const attemptName=(people,a,i)=>{const n=people.slice(0,i+1).filter(b=>b.kind===a.kind).length;return `${a.kind==='before'?'Before exploring':'After exploring'}${n>1?` (try ${n})`:''}`;};
+      const writtenTotal=a=>{const marked=a.written.filter(w=>Number.isInteger(w.mark));return {got:marked.reduce((sum,w)=>sum+w.mark,0),out:a.written.length*WRITTEN_MARKS,left:a.written.length-marked.length};};
+      function renderAdmin(){
+        const people=readPeople().sort((a,b)=>a.id-b.id);
+        adminList.innerHTML=people.length?people.map(p=>`<section class="qa-person">
+          <div class="qa-person-head"><h3>Person ${p.id}${p.name?` <span>· ${esc(p.name)}</span>`:''}</h3><small>Started ${when(p.started)}</small><button type="button" class="qa-delete" data-person="${p.id}">Delete</button></div>
+          ${p.attempts.length?p.attempts.map((a,i)=>{const w=writtenTotal(a);return `<div class="qa-attempt">
+            <h4>${attemptName(p.attempts,a,i)} <small>${when(a.at)}</small></h4>
+            <p class="qa-sum">Multiple choice <b>${a.score}/${a.total}</b> · Written <b>${w.got}/${w.out}</b>${w.left?` <em>(${w.left} to mark)</em>`:''}</p>
+            <details class="qa-choices"><summary>Multiple-choice answers</summary><ol>${a.choices.map(c=>`<li class="${c.right?'ok':'miss'}"><span>${c.right?'✓':'✗'}</span> ${esc(c.key)}: <i>${esc(c.picked)}</i></li>`).join('')}</ol></details>
+            ${a.written.map((w,j)=>{const q=schemeOf(w.key);return `<div class="qa-written">
+              <p class="qa-q">${esc(w.prompt)}</p>
+              <blockquote>${w.text?esc(w.text):'<i>(left blank)</i>'}</blockquote>
+              ${q?`<details><summary>Mark scheme and model answer</summary><ol>${q.scheme.map(point=>`<li>${point}</li>`).join('')}</ol><p><b>Model answer:</b> ${q.model}</p></details>`:''}
+              <div class="qa-marks" role="group" aria-label="Mark out of ${WRITTEN_MARKS}"><span>Mark</span>${Array.from({length:WRITTEN_MARKS+1},(_,m)=>`<button type="button" data-person="${p.id}" data-attempt="${i}" data-written="${j}" data-mark="${m}" aria-pressed="${w.mark===m}">${m}</button>`).join('')}</div>
+            </div>`;}).join('')}
+          </div>`;}).join(''):'<p class="qa-empty">No finished attempts yet.</p>'}
+        </section>`).join(''):'<p class="qa-empty">No responses saved in this browser yet.</p>';
+      }
+      function adminText(){
+        const lines=['Simulating the Invisible: quiz responses',`Copied ${when(Date.now())}`];
+        readPeople().sort((a,b)=>a.id-b.id).forEach(p=>{
+          lines.push('',`Person ${p.id}${p.name?` (${p.name})`:''}`);
+          p.attempts.forEach((a,i)=>{
+            const w=writtenTotal(a);
+            lines.push(`  ${attemptName(p.attempts,a,i)}, ${when(a.at)}: multiple choice ${a.score}/${a.total}, written ${w.got}/${w.out}${w.left?` (${w.left} unmarked)`:''}`);
+            a.choices.forEach(c=>lines.push(`    ${c.right?'✓':'✗'} ${c.key}: ${c.picked}`));
+            a.written.forEach(x=>lines.push(`    ✎ ${x.key} [${Number.isInteger(x.mark)?`${x.mark}/${WRITTEN_MARKS}`:'unmarked'}]: ${x.text||'(left blank)'}`));
+          });
+        });
+        return lines.join('\n');
+      }
+      adminList.addEventListener('click',e=>{
+        const del=e.target.closest('.qa-delete'),mark=e.target.closest('.qa-marks button');
+        if(del){
+          const id=Number(del.dataset.person);
+          if(!confirm(`Delete Person ${id} and all their answers? This can’t be undone.`))return;
+          writePeople(readPeople().filter(p=>p.id!==id));
+          if(personId()===id){try{sessionStorage.removeItem(PERSON_KEY);}catch(err){}renderBefore();}
+          renderAdmin();
+        }else if(mark){
+          const people=readPeople(),person=people.find(p=>p.id===Number(mark.dataset.person));
+          const answer=person?.attempts[Number(mark.dataset.attempt)]?.written[Number(mark.dataset.written)];
+          if(!answer)return;
+          answer.mark=Number(mark.dataset.mark);writePeople(people);
+          const scroll=admin.scrollTop;renderAdmin();admin.scrollTop=scroll;
+        }
+      });
+      $('qaCopy').addEventListener('click',()=>copyOut(adminText(),$('qaCopyNote'),$('qaCopyText')));
+      $('qaClose').addEventListener('click',()=>admin.close());
+      $('adminShow').addEventListener('click',()=>{$('adminForm').hidden=false;$('adminPass').focus();});
+      $('adminForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        const ok=$('adminPass').value.trim()===ADMIN_PASSWORD;
+        $('adminMsg').hidden=ok;
+        if(!ok)return;
+        $('adminPass').value='';$('adminForm').hidden=true;
+        $('settingsBtn').click(); // close Settings
+        $('qaCopyNote').hidden=true;$('qaCopyText').hidden=true;
+        renderAdmin();admin.showModal();
       });
     })();
 

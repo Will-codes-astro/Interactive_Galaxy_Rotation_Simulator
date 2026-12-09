@@ -69,6 +69,7 @@ TOUR_KEY_LABELS = {"title": "Card title", "text": "Card explanation", "action": 
                    # quiz page (QUIZ_QUESTIONS in the page script)
                    "prompt": "Quiz question", "answer": "Quiz answer (the first is the right one)",
                    "why": "Why (shown after answering)", "short": "Line in the results list",
+                   "model": "Model answer (written question)", "scheme": "Mark scheme point",
                    "linkText": "Link back to the site"}
 PAGE_TITLES = {"head": "Browser tab and search results", "top bar": "Top bar and menu"}
 TOUR_CARD_RE = re.compile(r"\{id:'([\w-]+)'(?:(?!\{id:).)*?\btitle:'((?:[^'\\\n]|\\.)*)'", re.S)

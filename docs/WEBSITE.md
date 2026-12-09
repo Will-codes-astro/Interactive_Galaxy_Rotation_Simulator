@@ -763,27 +763,30 @@ Between the Scorecard and Method (the Scorecard's Next button leads to it; its o
 (`#quizBox`) with three views: an intro (an emblem of two stars orbiting at the same speed, a flat rotation
 curve in miniature, inside a faint halo; visual only), one question at a time, and the results.
 
-- **Ten questions, one per idea a visitor should leave with**, in the site's story order: reading a point on a
-  rotation curve; that a faster orbit means more mass inside; why Neptune is slower than Mercury (the prediction);
-  the curve shape Rubin and colleagues found (four mini graphs as the answers); what fast outer orbits tell
-  astronomers (the missing mass problem); where dark matter would have to be (a halo, not the centre or following
-  the stars); how MOND explains the same orbits; why a closer fit with more tuned values doesn't settle it; what
-  the Bullet Cluster supports; and whether dark matter has been found. 9 Dec 2026 (Will's call): the questions
-  test what an idea means or predicts, not a sum or a recalled fact, so the "how many times more pull" sum was
-  replaced by the missing mass question and the definition question became a graph-reading one. Option lengths are
-  kept similar so the right answer isn't given away by being the longest. Wrong answers are common misconceptions
-  (for example, a heavier star orbiting faster, the x-axis read as time, or a central black hole).
+- **Ten questions, one per idea a visitor should leave with**, in the site's story order, seven multiple choice
+  and three written (9 Dec 2026, Will's call): that a faster orbit means more mass inside the orbit (not more mass
+  in total); why Neptune is slower than Mercury (the prediction); the curve shape Rubin and colleagues found (four
+  mini graphs as the answers); *written:* why fast outer orbits suggest something is missing; *written:* why a
+  central black hole can't explain it; where MOND's boost matters most; *written:* how a dark matter supporter and
+  a MOND supporter would each explain a flat curve; the fairest conclusion when a better fit has more tuned values
+  (AIC); what the Bullet Cluster supports and why; and whether dark matter has been found. The questions test what
+  an idea means or predicts, not a sum or a recalled fact. Wrong answers are near-misses (a half-truth such as
+  "more mass in total", the right idea for the wrong reason, a familiar misconception), each ruled out in the
+  reason. Option lengths are kept similar so the right answer isn't given away by being the longest.
 - **Answering** (9 Dec 2026, Will's request): options are numbered 1–4. A pick can be changed freely until
   "Check answer"; then it shows green for right, red for wrong (with the right one shown), a short reason with
-  its source, and a link to the section that explains it, and that question is settled. A starting-score run has
-  no check, so any pick can be changed until the results. Back and Next move between questions (Next is greyed
-  until something is picked and only goes past an answered question); the progress dot of the current question
-  glows. Keys: 1–4 pick, Enter or → checks then moves on, ← goes back (on this page only). Options are shuffled on
-  every attempt (in the code the first option is the right one).
+  its source, and a link to the section that explains it, and that question is settled. A written question has a
+  text box; "Show a model answer" then shows a model answer and its three key points (gold panel). A starting-score
+  run has no check, so any answer can be changed until the results. Back and Next move between questions (Next is
+  greyed until something is answered and only goes past an answered question); the progress dot of the current
+  question glows. Keys: 1–4 pick, Enter or → checks then moves on, ← goes back (on this page only, never while
+  typing). Options are shuffled on every attempt (in the code the first option is the right one).
+- **Scoring**: the score counts the seven multiple-choice questions only, and the results say so; written answers
+  are marked by hand in Quiz responses (below).
 - **Before and after** (3 Dec 2026, Will's request, so the quiz measures what a visitor learned). The homepage has a
   "Test yourself first" link under the abstract (`.quiz-first`), which opens the Quiz and starts a starting-score
   run. The intro offers "Set my starting score" or "Skip to the quiz with answers". A starting-score run shows no
-  answers or reasons (picked answers turn blue, progress dots plain blue) and ends with "Score to beat: N out of 10"
+  answers or reasons (picked answers turn blue, progress dots plain blue) and ends with "Score to beat: N out of 7"
   and "Start exploring", without the review list, so the same ten questions can be taken again after exploring.
   The score to beat is kept in sessionStorage (`galaxySimQuizBefore`, this tab only) and shown on the homepage
   link, in the intro (gold pill) and as a small gold badge on the Quiz menu entry (hidden on phones). Returning to
@@ -791,10 +794,18 @@ curve in miniature, inside a faint halo; visual only), one question at a time, a
   M" with the change (green up, red down), a sentence saying by how much, and the score to beat as a thin gold
   inner arc in the ring. "New visitor? Clear the score to beat" (intro and results) resets it, for user testing on
   one computer.
-- Results: a ring that fills to the score, a title from four bands (Perfect orbit 10, Stable orbit 7–9, Wobbly
-  orbit 4–6, Drifting off 0–3), every question marked right or wrong with a "Revisit" link for the misses, and
-  Try again. A perfect score sends a few sparks out of the ring (visual only). Only the score to beat (with its
-  answers) is kept, and only in this tab.
+- Results: a ring that fills to the score, a title from four bands by share right (Perfect orbit all, Stable orbit
+  70% or more, Wobbly orbit 40% or more, Drifting off below), every multiple-choice question marked right or wrong
+  with a "Revisit" link for the misses, written ones marked ✎ with a link, and Try again. A perfect score sends a
+  few sparks out of the ring (visual only).
+- **Saved attempts and Quiz responses** (9 Dec 2026, Will's request, for user testing). The intro has an optional
+  first-name box and says answers are saved only in this browser. Each finished attempt (before or after) is saved
+  in localStorage (`galaxySimQuizPeople`) under Person 1, Person 2… with the name if given; the tab remembers who is
+  answering (`galaxySimQuizPerson`, sessionStorage) and "New visitor?" starts the next person. Settings → Quiz
+  responses → password `EPQ` opens a marking screen (`#quizAdmin`): each person with Delete, each attempt with its
+  multiple-choice score and picks, and each written answer with its mark scheme and model answer and 0–3 mark
+  buttons (saved as clicked); "Copy all as text" copies everything for the report. Only attempts taken in that
+  browser appear. The password is in the page's code, so it keeps testers out, nothing more.
 - **Copy my result** (8 Dec 2026, for user testing): on a result with answers, a button copies the scores as plain
   text: the before and after scores with the change, then each question's short title with ✓ or ✗ before → after,
   so a tester can paste them into feedback. Nothing is sent anywhere; the note under the button says so. If the
