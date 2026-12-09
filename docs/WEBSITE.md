@@ -684,7 +684,9 @@ the one-line summary, its schematic (not real data, in the simulator's colours),
 paragraphs. The halo card (`#ideaHalo`): how a halo keeps the outer stars fast (Newton unchanged, the
 halo's mass keeps building outwards), the NFW halo in the simulator (found in simulations of dark
 matter clumping, not fitted to rotation curves; mass M₂₀₀ and scale radius r_s), and that no particle has
-been detected, so dark matter is a hypothesis (Bertone & Hooper 2018). Its folds: "What could dark
+been confirmed (LZ's single 2.6σ event of September 2026 is named as a possible hint that could be a
+fluke, here and wherever the site says no particle is confirmed), so dark matter is a hypothesis
+(Bertone & Hooper 2018; LZ Collaboration 2026). Its folds: "What could dark
 matter be?" (`#dmWhat`: not dim ordinary matter, from microlensing searches and the CMB's one-sixth
 ordinary matter; so most ideas are a new particle), "A known weakness: the cusp–core problem" (de Blok
 2010) and "Show the maths". The MOND card (`#ideaMond`): how MOND keeps the outer stars fast (same as

@@ -237,12 +237,12 @@
   "text": "Question"
  },
  {
-  "id": "276e98d8a1",
+  "id": "7eaca87c07",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>In the dark matter idea, each galaxy sits inside a huge, roughly round cloud of unseen matter that reaches far beyond its stars. It would give out no light, so only its gravity could give it away. None has been detected directly yet. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Short for Modified Newtonian Dynamics. It’s the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
+  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>In the dark matter idea, each galaxy sits inside a huge, roughly round cloud of unseen matter that reaches far beyond its stars. It would give out no light, so only its gravity could give it away. No detection has been confirmed yet. One experiment saw a possible hint in 2026, but it could still be a fluke. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Short for Modified Newtonian Dynamics. It’s the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
  },
  {
   "id": "d2bdadc196",
@@ -462,12 +462,12 @@
   "text": "Two possible answers"
  },
  {
-  "id": "4d642b017b",
+  "id": "e6ecf4b0e7",
   "kind": "html",
   "page": "puzzle",
   "section": "Two possible answers",
   "label": "Paragraph",
-  "text": "Either galaxies hold far more mass than we can see, or gravity stops following Newton’s law when it’s very weak. Neither is proven. Most astronomers favour dark matter, mainly because of evidence beyond single galaxies, but nobody has detected it directly yet (Bertone &amp; Hooper 2018)."
+  "text": "Either galaxies hold far more mass than we can see, or gravity stops following Newton’s law when it’s very weak. Neither is proven. Most astronomers favour dark matter, mainly because of evidence beyond single galaxies, but no direct detection has been confirmed yet (Bertone &amp; Hooper 2018). In September 2026 one detector saw a possible hint, but it’s too weak to rule out a fluke (LZ Collaboration 2026)."
  },
  {
   "id": "9f8addbc6c",
@@ -751,12 +751,12 @@
   "text": "<span class=\"tl-year\">Today</span><span class=\"tl-dot\" aria-hidden=\"true\"></span><span class=\"tl-title\">Still open</span>"
  },
  {
-  "id": "ac64ec2912",
+  "id": "9841b7c5ba",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "No dark matter particle has been confirmed (Bertone &amp; Hooper 2018), and MOND still needs unseen matter in galaxy clusters (Famaey &amp; McGaugh 2012)."
+  "text": "No dark matter particle has been confirmed, only a weak possible hint in 2026 (Bertone &amp; Hooper 2018; LZ Collaboration 2026), and MOND still needs unseen matter in galaxy clusters (Famaey &amp; McGaugh 2012)."
  },
  {
   "id": "06cf74bc10",
@@ -863,12 +863,12 @@
   "text": "<b>The halo in the simulator.</b> The simulator uses an NFW halo, named after Navarro, Frenk and White (1996). They found its shape in computer simulations of dark matter clumping together as the Universe grew, not by fitting rotation curves. It’s dense in the middle and thins out the further you go from the centre. You control it with two sliders, its mass (M<sub>200</sub>) and its scale radius (r<sub>s</sub>), which sets how spread out it is."
  },
  {
-  "id": "7102694da5",
+  "id": "02e567e909",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "<b>Still unproven.</b> No one has detected a dark matter particle yet, so dark matter is a hypothesis that explains a lot of evidence, not a confirmed substance (Bertone &amp; Hooper 2018)."
+  "text": "<b>Not proven yet.</b> No dark matter particle has been confirmed. In September 2026 the LZ detector saw one event it couldn’t explain, which could be a first hint, but at 2.6σ it could easily be a fluke (LZ Collaboration 2026). So for now dark matter is a hypothesis that explains a lot of evidence, not a confirmed substance (Bertone &amp; Hooper 2018)."
  },
  {
   "id": "7d59056802",
@@ -887,12 +887,12 @@
   "text": "<b>Probably not just dim ordinary matter.</b> Cold gas, dead stars or black holes would all show up in other ways. Searches for dark, star-sized objects, which briefly brighten a background star as they pass in front of it, found far too few of them (Bertone &amp; Hooper 2018). The cosmic microwave background (the oldest light in the Universe) also allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
  },
  {
-  "id": "62215a49b2",
+  "id": "b240010e90",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "<b>So most ideas are a new kind of particle</b> that barely interacts with light or ordinary matter. Detectors deep underground have been looking for one for decades, but none has given a confirmed signal yet (Bertone &amp; Hooper 2018)."
+  "text": "<b>So most ideas are a new kind of particle</b> that barely interacts with light or ordinary matter. Detectors deep underground have been looking for one for decades, but none has given a confirmed signal yet (Bertone &amp; Hooper 2018). The closest so far is LZ’s single unexplained event in 2026, still too weak to count as a discovery (LZ Collaboration 2026)."
  },
  {
   "id": "9448c70f7a",
@@ -1473,12 +1473,12 @@
   "text": "Biggest open problem"
  },
  {
-  "id": "efc137b683",
+  "id": "ee2f49335d",
   "kind": "html",
   "page": "background",
   "section": "Side by side",
   "label": "Table cell",
-  "text": "No dark matter particle has been confirmed (Bertone &amp; Hooper 2018)"
+  "text": "No dark matter particle has been confirmed, only a weak possible hint (Bertone &amp; Hooper 2018; LZ Collaboration 2026)"
  },
  {
   "id": "ce20cb9c7a",
@@ -3895,12 +3895,12 @@
   "text": "No confirmed dark matter particle"
  },
  {
-  "id": "dbd8cc2aa9",
+  "id": "bab87ca896",
   "kind": "html",
   "page": "scorecard",
   "section": "No confirmed dark matter particle",
   "label": "Paragraph",
-  "text": "Decades of searches have found none (Bertone &amp; Hooper 2018). In September 2026 the LZ experiment reported one unexplained event, but at 2.6σ it’s far below the 5σ needed to claim a discovery, and it isn’t peer reviewed yet (LZ Collaboration 2026)."
+  "text": "Decades of searches have found nothing certain (Bertone &amp; Hooper 2018). In September 2026 the LZ experiment reported one unexplained event that could be a first hint, but at 2.6σ it’s far below the 5σ needed to claim a discovery, and it isn’t peer reviewed yet (LZ Collaboration 2026)."
  },
  {
   "id": "dd926633af",
