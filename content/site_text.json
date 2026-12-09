@@ -4588,12 +4588,28 @@
   "text": "Why \\(V_\\text{gas}\\lvert V_\\text{gas}\\rvert\\) instead of \\(V_\\text{gas}^2\\)?"
  },
  {
-  "id": "ab47af4ce2",
+  "id": "59434e02d9",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "Much of a galaxy’s gas lies in a ring further out. Inside a flat ring, the near side pulls harder than the far side. So near the centre the gas pulls outwards overall, and SPARC lists \\(V_\\text{gas}\\) as negative there. (Newton’s shell theorem, that only the mass inside you pulls, holds for a round cloud but not for a flat disk.) \\(V_\\text{gas}\\lvert V_\\text{gas}\\rvert\\) keeps the minus sign that squaring would lose, so in those places the gas lowers the total."
+  "text": "A galaxy’s stars are packed towards its middle, but much of its gas lies further out, often thickest in a ring. That matters, because a flat ring pulls differently from a round cloud."
+ },
+ {
+  "id": "60e4f0ce90",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "Imagine floating inside the ring, near the centre. The near side of the ring pulls you outwards and the far side pulls you inwards. Whichever way you look, the far side holds more mass, but it’s further away. In a round shell those two effects cancel exactly, which is Newton’s shell theorem. In a flat ring the far side’s extra mass isn’t enough to make up for the extra distance, so the near side wins and the gas pulls you outwards overall."
+ },
+ {
+  "id": "0b7127c2a6",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "SPARC marks an outward pull by listing \\(V_\\text{gas}\\) as negative. Squaring would turn that negative into a positive, so an outward pull would wrongly count as an inward one. \\(V_\\text{gas}\\lvert V_\\text{gas}\\rvert\\) keeps the minus sign, so in those places the gas lowers the total instead of raising it."
  },
  {
   "id": "cf710eac4c",
@@ -4708,12 +4724,12 @@
   "text": "<span class=\"eq\">\\[M_\\text{halo}(r)=M_{200}\\,\\frac{f(r/r_s)}{f(c)}\\]</span>\n            <span class=\"eq\">\\[f(x)=\\ln(1+x)-\\frac{x}{1+x},\\qquad c=\\frac{r_{200}}{r_s}\\]</span>"
  },
  {
-  "id": "7fc571fa92",
+  "id": "642b3183dd",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Dividing by \\(f(c)\\) makes the mass inside the edge, \\(r_{200}\\), exactly \\(M_{200}\\). A bigger concentration \\(c\\) means the dark matter is packed more towards the centre."
+  "text": "A halo fades out gradually and has no sharp edge, so astronomers use an agreed one, \\(r_{200}\\). It’s the radius inside which the halo’s average density is 200 times the Universe’s critical density (the density that would make the Universe’s geometry exactly flat). That’s tiny, only about five hydrogen atoms’ worth per cubic metre, taking the Hubble constant \\(H_0\\) = 70 km/s/Mpc. Dividing by \\(f(c)\\) makes the mass inside \\(r_{200}\\) exactly \\(M_{200}\\), and the model adds no dark matter beyond it. A bigger concentration \\(c\\) means the dark matter is packed more towards the centre."
  },
  {
   "id": "b15036ac5e",
@@ -4724,68 +4740,156 @@
   "text": "Where the mass formula comes from"
  },
  {
-  "id": "8f3892742b",
+  "id": "095d97ba7f",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Add up thin shells of the NFW density (on The two ideas page). Call the radius of each thin shell \\(r'\\), running from 0 out to \\(r\\), and its thickness \\(dr'\\). Each shell holds a mass \\(4\\pi r'^2\\rho(r')\\,dr'\\), so the mass inside \\(r\\) is"
+  "text": "The idea is to slice the halo like an onion into thin round shells, find the mass of each shell, then add them all up. Adding up infinitely thin slices is exactly what an integral does."
  },
  {
-  "id": "d8c6682c06",
+  "id": "b971325e80",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "<span class=\"eq\">\\[M(r)=\\int_0^r 4\\pi r'^2\\rho(r')\\,dr'\\]</span>"
+  "text": "<b>1. The mass of one shell.</b> Take a shell of radius \\(r'\\) and thickness \\(dr'\\). (The dash keeps the shell’s radius separate from \\(r\\), the radius we’re adding up to.) Its volume is its surface area, \\(4\\pi r'^2\\), times its thickness, and mass is density times volume:"
  },
  {
-  "id": "d72b04819a",
+  "id": "ddda812eec",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Put in the NFW density and change variable to \\(x = r'/r_s\\), so \\(r' = r_s x\\) and \\(dr' = r_s\\,dx\\). Everything that isn’t \\(x\\) comes outside the integral:"
+  "text": "<span class=\"eq\">\\[dM=4\\pi r'^2\\,\\rho(r')\\,dr'\\]</span>"
  },
  {
-  "id": "364e2d065b",
+  "id": "761c1f02c1",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "<span class=\"eq\">\\[M(r)=4\\pi\\rho_s r_s^3\\int_0^{r/r_s}\\frac{x}{(1+x)^2}\\,dx\\]</span>"
+  "text": "<b>2. Add up every shell</b> from the centre out to \\(r\\):"
  },
  {
-  "id": "60be822bda",
+  "id": "6d3586df3d",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Split the fraction with partial fractions, then integrate each part from 0 up to \\(X = r/r_s\\):"
+  "text": "<span class=\"eq\">\\[M(r)=\\int_0^r 4\\pi r'^2\\,\\rho(r')\\,dr'\\]</span>"
  },
  {
-  "id": "96a4dddbfc",
+  "id": "4d62597236",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "<span class=\"eq\">\\[\\frac{x}{(1+x)^2}=\\frac{1}{1+x}-\\frac{1}{(1+x)^2}\\]</span>\n              <span class=\"eq\">\\[\\int_0^{X}\\frac{x\\,dx}{(1+x)^2}=\\Big[\\ln(1+x)+\\frac{1}{1+x}\\Big]_0^{X}=\\ln(1+X)-\\frac{X}{1+X}\\]</span>"
+  "text": "<b>3. Put in the NFW density</b> (from The two ideas page):"
  },
  {
-  "id": "f21872a221",
+  "id": "d2738947df",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "That last expression is \\(f(X)\\), so \\(M(r) = 4\\pi\\rho_s r_s^3 f(r/r_s)\\). At the halo’s edge \\(r = r_{200}\\), so \\(r/r_s = c\\) and \\(M_{200} = 4\\pi\\rho_s r_s^3 f(c)\\). Dividing the first by the second cancels \\(4\\pi\\rho_s r_s^3\\) and gives the formula above. The NFW shape itself comes from cosmological simulations of cold dark matter (Navarro, Frenk &amp; White 1996)."
+  "text": "<span class=\"eq\">\\[M(r)=\\int_0^r \\frac{4\\pi r'^2\\rho_s}{\\dfrac{r'}{r_s}\\left(1+\\dfrac{r'}{r_s}\\right)^2}\\,dr'\\]</span>"
  },
  {
-  "id": "cdade72970",
+  "id": "fc9d76d544",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "<b>r<sub>200</sub></b> is the halo’s conventional edge: inside it, the average density is 200 times the Universe’s critical density. That’s the density that would make the Universe’s geometry exactly flat (with H<sub>0</sub> = 70 km/s/Mpc, about five hydrogen atoms’ worth per cubic metre). The model adds no dark matter beyond it."
+  "text": "<b>4. Tidy it up.</b> The fraction \\(r'/r_s\\) appears twice, so call it \\(x\\). Then \\(r' = r_s x\\), so \\(r'^2 = r_s^2 x^2\\) and \\(dr' = r_s\\,dx\\). The top limit \\(r' = r\\) becomes \\(x = r/r_s\\), which we’ll call \\(X\\). Substituting, one \\(x\\) cancels from the top and bottom, and the constants \\(4\\pi\\rho_s r_s^3\\) come outside the integral:"
+ },
+ {
+  "id": "896ef0ca5a",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[M(r)=4\\pi\\rho_s r_s^3\\int_0^{X}\\frac{x}{(1+x)^2}\\,dx\\]</span>"
+ },
+ {
+  "id": "c1b15a6582",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<b>5. Split the fraction</b> (partial fractions). The trick is to write the top as \\(x = (1+x) - 1\\):"
+ },
+ {
+  "id": "0cafca70e4",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[\\frac{x}{(1+x)^2}=\\frac{(1+x)-1}{(1+x)^2}=\\frac{1}{1+x}-\\frac{1}{(1+x)^2}\\]</span>"
+ },
+ {
+  "id": "b19ba1d1ea",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "Both parts are now standard integrals: \\(\\frac{1}{1+x}\\) integrates to \\(\\ln(1+x)\\), and \\(-\\frac{1}{(1+x)^2}\\) integrates to \\(+\\frac{1}{1+x}\\)."
+ },
+ {
+  "id": "8e28e0c59c",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<b>6. Put in the limits.</b>"
+ },
+ {
+  "id": "00abe5ded2",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[\\int_0^{X}\\frac{x}{(1+x)^2}\\,dx=\\Big[\\ln(1+x)+\\frac{1}{1+x}\\Big]_0^{X}=\\ln(1+X)+\\frac{1}{1+X}-\\big(\\ln 1+1\\big)\\]</span>"
+ },
+ {
+  "id": "a31d2fe311",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "Since \\(\\ln 1 = 0\\) and \\(\\frac{1}{1+X}-1=\\frac{1-(1+X)}{1+X}=-\\frac{X}{1+X}\\), this simplifies to"
+ },
+ {
+  "id": "e7b9213f29",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[\\ln(1+X)-\\frac{X}{1+X}=f(X)\\]</span>"
+ },
+ {
+  "id": "89a3a7587c",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<b>7. Swap the density for the mass.</b> So \\(M(r) = 4\\pi\\rho_s r_s^3 f(r/r_s)\\). Nobody measures \\(\\rho_s\\) directly, but the slider sets \\(M_{200}\\), the mass inside the edge. At the edge \\(r = r_{200}\\) and \\(r_{200}/r_s = c\\), so \\(M_{200} = 4\\pi\\rho_s r_s^3 f(c)\\). Divide the first equation by the second, and \\(4\\pi\\rho_s r_s^3\\) cancels:"
+ },
+ {
+  "id": "c6c8fb1f50",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[\\frac{M(r)}{M_{200}}=\\frac{f(r/r_s)}{f(c)}\\]</span>"
+ },
+ {
+  "id": "36014bdd69",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "Multiply both sides by \\(M_{200}\\) and you have the formula above. The NFW shape itself comes from cosmological simulations of cold dark matter (Navarro, Frenk &amp; White 1996)."
  },
  {
   "id": "e3ffaab590",
