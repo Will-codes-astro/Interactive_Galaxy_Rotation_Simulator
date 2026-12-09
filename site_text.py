@@ -479,7 +479,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     for(const el of root.querySelectorAll('*')){
       if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
       const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
-      if(r.width<=1||r.height<=1||cs.visibility==='hidden'||el.closest('[hidden],[aria-hidden="true"]'))continue;
+      if(r.width<=1||r.height<=1||cs.visibility==='hidden'||el.closest('[hidden],[aria-hidden="true"],.katex-mathml'))continue; // .katex-mathml: KaTeX's hidden screen-reader copy of a formula
       let issue=null;
       if(/hidden|clip/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1)issue='text cut off';
       else if(/hidden|clip/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1)issue='text cut off at the bottom';

@@ -677,25 +677,42 @@ card that explains it (`#evClusters`, `#puzzle`, `#ideaMond`, `#ideaHalo`, `#evB
 `#evRar`, `#evCmb`, `#evOpen`; a link to a closed fold opens it). Its dots pop in one after another when it scrolls into view (not with
 reduced motion or lite visuals).
 
-Then comes a full-width "Side by side" table (`.compare-table`): what each idea
-changes, values tuned to each galaxy with standard values (2 for the halo, 0 for MOND), best evidence for it and its
-biggest open problem, each cited. In each idea's card the schematic comes straight after the one-line
-summary, before the text (picture first). To keep the reading before the simulator short (26 Nov 2026:
-about 925 words showing on arrival before, 665 after, nothing removed), each card then shows only a
-"Show more" fold (`.fold`, content in one `.fold-body` so it animates as a whole) before its maths:
-the halo's holds the NFW paragraph and "A known weakness", followed by a second fold, "What could dark matter be?" (`#dmWhat`, 8 Dec 2026): why it isn't just dim ordinary matter (microlensing searches, the CMB's one-sixth ordinary matter) and that no particle has been detected, so it stays a hypothesis (Bertone & Hooper 2018; Planck Collaboration 2020). Wording across the site presents dark matter as a proposal, not a fact (8 Dec 2026); the homepage's "Two possible answers" says neither is proven and that most astronomers favour dark matter without a direct detection. MOND's holds the boost paragraph, with the
-a₀ explanation beside the boost table. "Where does a₀ come from?" is a fold-out that works as the a₀ explainer. It opens with one line (a₀ is
-measured, and marks the middle of MOND's change, not its start), then two short cards: why gravity is already ×1.6 at a₀ (the ×1 and ×√(a₀/g_N) rules agree at a₀ and
-the formula blends them, ×1.3 to ×1.6 depending on the formula; the card ties ×1.6 to the table's +26% speed, √1.6 ≈ 1.26)
-and what a₀ controls (v⁴ = GMa₀, so measured v and M give a₀). "Find a₀
-yourself" follows, introduced by what the dots and both axes mean: a log-log graph (`#a0Plot`, drawn by `setupA0Explainer`) of the gravity boost the measured
+Then the two idea cards, side by side (stacked at 900 px or narrower). Since 9 Dec 2026 the rule for
+both is: what a visitor needs to understand the idea shows in the card; extras sit in fold-outs (Will's
+request, reversing the 26 Nov choice to fold the explanations away to shorten the page). Each card has
+the one-line summary, its schematic (not real data, in the simulator's colours), then three short bold-led
+paragraphs. The halo card (`#ideaHalo`): how a halo keeps the outer stars fast (Newton unchanged, the
+halo's mass keeps building outwards), the NFW halo in the simulator (found in simulations of dark
+matter clumping, not fitted to rotation curves; mass M₂₀₀ and scale radius r_s), and that no particle has
+been detected, so dark matter is a hypothesis (Bertone & Hooper 2018). Its folds: "What could dark
+matter be?" (`#dmWhat`: not dim ordinary matter, from microlensing searches and the CMB's one-sixth
+ordinary matter; so most ideas are a new particle), "A known weakness: the cusp–core problem" (de Blok
+2010) and "Show the maths". The MOND card (`#ideaMond`): how MOND keeps the outer stars fast (same as
+Newton where gravity is strong, boosted where it is very weak), one number for every galaxy (a₀ =
+1.2 × 10⁻¹⁰ m/s², about 80 billion times weaker than Earth's 9.8 m/s², nothing tuned per galaxy) and
+that MOND still needs unseen matter in clusters (Famaey & McGaugh 2012). Its folds: "How big does
+MOND's boost get?" (the speed boost at five strengths of Newton's pull, 10 a₀ to a₀ ÷ 100, and why
+gravity is already ×1.6 at a₀: the ×1 and ×√(a₀/g_N) rules agree there and the formula blends them,
+×1.3 to ×1.6 depending on the formula, √1.6 ≈ 1.26 being the table's +26%) and "Show the maths".
+Wording across the site presents dark matter as a proposal, not a fact (8 Dec 2026); the homepage's
+"Two possible answers" says neither is proven and that most astronomers favour dark matter without a
+direct detection.
+
+"Find a₀ yourself" (`#findA0`, a full-width card since 9 Dec 2026, no longer inside a fold) follows:
+text on the left, graph on the right (stacked at 900 px or narrower). The text says MOND doesn't predict
+a₀, how it is measured (v⁴ = GMa₀ rearranged to a₀ = v⁴/GM) and what the dots and both axes mean,
+then two cards: the measured value (1.20, 153 galaxies) and the unexplained a₀ ≈ cH₀/2π coincidence.
+The graph is a log-log plot (`#a0Plot`, drawn by `setupA0Explainer`) of the gravity boost the measured
 speed needs, V_obs²/V_bar² (×0.6 to ×20), against the visible pull g_N = V_bar²/R in m/s² (10⁻¹²·³ to 10⁻⁸·⁷),
 with every radius of the SPARC presets as fixed dots (SPARC's standard mass-to-light ratios). A slider sets a₀
 (0.1 to 10 × 10⁻¹⁰ m/s², opening at 0.25) and slides the page's own `mondVelocity` curve, the two dashed rules
 and an a₀ line sideways; a "Measured value" button jumps to 1.20. The one-line readout gives the rms gap between curve and
 dots as a speed and says which way to slide, or that it is the best match for these four galaxies (≈1.11, found
-by scanning the slider's range; within ±0.04 dex counts as best). Two cards follow: the measured value (1.20, 153 galaxies) and the unexplained a₀ ≈ cH₀/2π
-coincidence. A lone last card spans the full width.
+by scanning the slider's range; within ±0.04 dex counts as best).
+
+Last comes the full-width "Side by side" table (`.compare-table`), placed after both ideas are explained
+(9 Dec 2026): what each idea changes, values tuned to each galaxy with standard values (2 for the halo,
+0 for MOND), best evidence for it and its biggest open problem, each cited.
 
 "Beyond rotation curves: the wider evidence" (`#evidence`) is on the Scorecard page, after the
 "Before drawing conclusions" notes (moved there from The two ideas on 26 Nov 2026, Will's decision, so
@@ -704,23 +721,31 @@ point that a close fit doesn't settle which idea is right). The timeline's evide
 "Scorecard: …", and the comparison table's "Best evidence" cell links to it. It is a full-width box: galaxy clusters, the Bullet Cluster, the cosmic microwave background
 and the radial acceleration relation, each with a tag for the idea it points
 to and two short lines, "Seen:" (the observation, with its source) and "Why it
-matters:". Two "Still open" cards follow, folded under "Still open: each idea's unsolved problem"
-(`#evOpen`; the comparison table's last row already names both problems): no confirmed dark matter
+matters:". Two "Still open" cards follow under the heading "Still open: each idea's unsolved problem"
+(`#evOpen`; shown, not folded, since 9 Dec 2026, so both ideas' weak points are always visible): no confirmed dark matter
 particle (including the single LZ candidate event of September 2026, a 2.6σ
 preprint, arXiv:2609.02823) and MOND beyond galaxies.
 
-Back on The two ideas page, the MOND box gives the
-speed boost at five strengths of Newton's pull (10 a₀ to a₀ ÷ 100) as a small
-table, and folds a three-step A-level derivation (g = v²/r, MOND's strong and weak limits,
-v⁴ = GMa₀) under "Show the maths"; the full interpolating formula (the RAR
-function, McGaugh, Lelli & Schombert 2016) appears only in Method, with a "Why this
-formula?" fold-out and a small table of plain MOND's χ²ᵣ for each galaxy with the
-standard and RAR formulas (generated by `mond_formula_table`), and a line that the RAR
-formula was itself fitted to SPARC data, while the halo is fitted per galaxy. The dark matter box has its own "Show the maths": v = √(GM(r)/r)
-with the shell theorem, why visible matter alone gives falling speeds, why a flat
-curve needs density ∝ 1/r², and the NFW density profile (1/r inside r_s, 1/r³
-far outside, about 1/r² near r_s; halo speed peaks near 2.2 r_s); its "Show more" ends with a short "A known weakness" note on the cusp–core problem (de Blok 2010). It also has a matching schematic (not real data) in the simulator's colours:
-the visible matter's share of the speed falls, the halo's grows, and together they stay level. 
+Both "Show the maths" fold-outs work through the rearranging steps one line at a time (9 Dec 2026).
+The halo's: centripetal force = gravity with the shell theorem, rearranged to v = √(GM(r)/r) (the
+star's mass cancels); visible matter alone gives v ∝ 1/√r; rearranged for M(r) = v²r/G ∝ r, a flat
+curve needs ΔM/Δr = 4πr²ρ constant, so ρ ∝ 1/r²; the NFW density and its two limits (1/r inside r_s,
+1/r³ far outside, about 1/r² near r_s; halo speed peaks near 2.2 r_s). MOND's: g = v²/r and g_N = GM/r²,
+the strong and weak rules, then the weak rule with g_N put in, multiplied by r and squared to give
+v⁴ = GMa₀. The full interpolating formula (the RAR function, McGaugh, Lelli & Schombert 2016) appears only
+in Method, with a "Why this formula?" fold-out and a small table of plain MOND's χ²ᵣ for each galaxy
+with the standard and RAR formulas (generated by `mond_formula_table`), and a line that the RAR formula
+was itself fitted to SPARC data, while the halo is fitted per galaxy.
+
+Every equation on the site is written in LaTeX in the generator (`\( \)` inline, `\[ \]` on a line
+of its own) and typeset by KaTeX 0.16.11 (jsDelivr; stylesheet in the head, `katex.min.js` and its
+auto-render deferred after Plotly) once the page has loaded (9 Dec 2026; it replaced hand-written
+MathML, which only covered the displayed equations). KaTeX's own error display is off
+(`throwOnError:false`), so a typo shows the LaTeX in red instead of breaking the page. Live numbers stay
+outside the LaTeX: Method's visible-matter formula uses Υ_disk and Υ_bulge, and the values in use
+(`#methodDisk`, `#methodBulge`, `#methodMlSource`) are plain text under it. Don't put LaTeX in text that
+a script rewrites, since auto-render runs only once.
+
 Method & sources opens with a five-step flow (Measure, Weigh, Explain, Score,
 Animate), each linking to its card below. Each card has a number, a title and a
 one-line summary, then the plain explanation on the left and the maths on the

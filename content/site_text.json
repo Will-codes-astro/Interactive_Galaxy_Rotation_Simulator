@@ -237,12 +237,12 @@
   "text": "Question"
  },
  {
-  "id": "e3e343a43f",
+  "id": "276e98d8a1",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>The dark matter idea: each galaxy sits inside a huge, roughly round cloud of unseen matter reaching far beyond its stars. It would give out no light, so only its gravity could reveal it. None has been detected directly yet. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Modified Newtonian Dynamics: the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
+  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>In the dark matter idea, each galaxy sits inside a huge, roughly round cloud of unseen matter that reaches far beyond its stars. It would give out no light, so only its gravity could give it away. None has been detected directly yet. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Short for Modified Newtonian Dynamics. It’s the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
  },
  {
   "id": "d2bdadc196",
@@ -253,12 +253,12 @@
   "text": "Data"
  },
  {
-  "id": "cbdab4d6e5",
+  "id": "d38431aefb",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Measured orbit speeds of __GALAXY_NAMES__, from <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-sparc\">SPARC</button><span class=\"term-def\" id=\"gl-sparc\" role=\"note\" hidden>Spitzer Photometry and Accurate Rotation Curves: a public catalogue of 175 disk galaxies, each with measured orbit speeds and maps of its stars and gas. <a href=\"#mMeasure\">Where the data comes from</a></span></span>, a public catalogue of real galaxies (Lelli, McGaugh &amp; Schombert 2016)."
+  "text": "Measured orbit speeds of __GALAXY_NAMES__, from <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-sparc\">SPARC</button><span class=\"term-def\" id=\"gl-sparc\" role=\"note\" hidden>Short for Spitzer Photometry and Accurate Rotation Curves, a public catalogue of 175 disk galaxies. Each one has measured orbit speeds and maps of its stars and gas. <a href=\"#mMeasure\">Where the data comes from</a></span></span>, a public catalogue of real galaxies (Lelli, McGaugh &amp; Schombert 2016)."
  },
  {
   "id": "812e94dfdf",
@@ -269,12 +269,12 @@
   "text": "Models"
  },
  {
-  "id": "deeec4d2a2",
+  "id": "6817d6f51e",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Dark matter: an <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-nfw\">NFW</button><span class=\"term-def\" id=\"gl-nfw\" role=\"note\" hidden>The halo shape that computer simulations of dark matter predict: dense in the middle and thinning out further from the centre. It’s named after Navarro, Frenk and White, who found it in those simulations. <a href=\"#ideaHalo\">More on the NFW shape</a></span></span> halo of unseen mass (Navarro, Frenk &amp; White 1996). MOND: gravity that’s stronger where it is very weak (Milgrom 1983). <a href=\"#background\">The two ideas</a>"
+  "text": "Dark matter: an <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-nfw\">NFW</button><span class=\"term-def\" id=\"gl-nfw\" role=\"note\" hidden>The halo shape that computer simulations of dark matter predict, dense in the middle and thinning out away from the centre. It’s named after Navarro, Frenk and White, who found it in those simulations. <a href=\"#ideaHalo\">More on the NFW shape</a></span></span> halo of unseen mass (Navarro, Frenk &amp; White 1996). MOND: gravity that’s stronger where it is very weak (Milgrom 1983). <a href=\"#background\">The two ideas</a>"
  },
  {
   "id": "aa7bbbbbac",
@@ -285,12 +285,12 @@
   "text": "Test"
  },
  {
-  "id": "204d3e07cf",
+  "id": "114d5dcf2d",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "Each idea is scored on how far its curve misses the measured speeds, counted in <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-err\">error bars</button><span class=\"term-def\" id=\"gl-err\" role=\"note\" hidden>How unsure each measurement is. The real speed is probably within one error bar of the measured one (about a 2 in 3 chance). <a href=\"#mMeasure\">How the speeds are measured</a></span></span>: the <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-chi\">reduced χ²</button><span class=\"term-def\" id=\"gl-chi\" role=\"note\" hidden>The score for how far a model’s curve misses the measured speeds: roughly the average squared miss, counted in error bars. About 1 means it misses by no more than the measurements scatter anyway; above 10 is a poor fit. <a href=\"#mScore\">How the score works</a></span></span> score, where about 1 is as close as the data allow. To pick a winner, <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-aic\">AIC</button><span class=\"term-def\" id=\"gl-aic\" role=\"note\" hidden>Akaike Information Criterion: the miss (χ²) plus 2 points for every value a model adjusts to fit. The lower total wins, so a model can’t win just by having more dials to turn. <a href=\"#aicFold\">How AIC picks a winner</a></span></span> (Akaike 1974) adds a penalty for every value an idea adjusts to fit, and the lower total wins. <a href=\"#scorecard\">See the scores</a>"
+  "text": "Each idea is scored on how far its curve misses the measured speeds, counted in <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-err\">error bars</button><span class=\"term-def\" id=\"gl-err\" role=\"note\" hidden>How unsure each measurement is. The real speed is probably within one error bar of the measured one (about a 2 in 3 chance). <a href=\"#mMeasure\">How the speeds are measured</a></span></span>. This is the <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-chi\">reduced χ²</button><span class=\"term-def\" id=\"gl-chi\" role=\"note\" hidden>The score for how far a model’s curve misses the measured speeds. It’s roughly the average squared miss, counted in error bars. About 1 means it misses by no more than the measurements scatter anyway; above 10 is a poor fit. <a href=\"#mScore\">How the score works</a></span></span> score, where about 1 is as close as the data allow. To pick a winner, <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-aic\">AIC</button><span class=\"term-def\" id=\"gl-aic\" role=\"note\" hidden>Short for Akaike Information Criterion. It’s the miss (χ²) plus 2 points for every value a model adjusts to fit. The lower total wins, so a model can’t win just by having more dials to turn. <a href=\"#aicFold\">How AIC picks a winner</a></span></span> (Akaike 1974) adds a penalty for every value an idea adjusts to fit, and the lower total wins. <a href=\"#scorecard\">See the scores</a>"
  },
  {
   "id": "24f8c526db",
@@ -374,12 +374,12 @@
   "text": "A rotation curve is a speed chart"
  },
  {
-  "id": "de5eb31b73",
+  "id": "eccad73562",
   "kind": "html",
   "page": "puzzle",
   "section": "A rotation curve is a speed chart",
   "label": "Paragraph",
-  "text": "Plot how fast a galaxy’s stars and gas orbit against their distance from the centre. Orbit speed works like a weighing scale: the faster something orbits at a given distance, the more mass lies inside its orbit."
+  "text": "It plots how fast a galaxy’s stars and gas orbit against their distance from the centre. Orbit speed works like a weighing scale, because the faster something orbits at a given distance, the more mass there must be inside its orbit pulling on it."
  },
  {
   "id": "f0a406ac4a",
@@ -398,12 +398,12 @@
   "text": "Outer stars should slow down"
  },
  {
-  "id": "910870e1a3",
+  "id": "e0d2ed3753",
   "kind": "html",
   "page": "puzzle",
   "section": "Outer stars should slow down",
   "label": "Paragraph",
-  "text": "Gravity weakens with distance. Mercury orbits the Sun at 47 km/s, Neptune at 5 km/s (Williams 2024). Most of a galaxy’s visible matter sits near its centre, so its outer stars should slow down in the same way: the dashed line."
+  "text": "Gravity weakens with distance, which is why Mercury orbits the Sun at 47 km/s but Neptune at only 5 km/s (Williams 2024). Most of a galaxy’s visible matter sits near its centre, so its outer stars should slow down in the same way. The dashed line on the graph shows this prediction."
  },
  {
   "id": "168ae29401",
@@ -438,12 +438,12 @@
   "text": "How are speeds that far out measured?"
  },
  {
-  "id": "1c7fe577a8",
+  "id": "53fc163e5c",
   "kind": "html",
   "page": "puzzle",
   "section": "They don’t",
   "label": "Paragraph",
-  "text": "From the Doppler shift: gas moving towards us looks slightly bluer, gas moving away slightly redder. Cold hydrogen glows faintly at 21 cm in radio, and it reaches far beyond the stars, so the speeds go further out than starlight does (Lelli, McGaugh &amp; Schombert 2016)."
+  "text": "Using the Doppler shift. Gas moving towards us looks slightly bluer and gas moving away looks slightly redder, and the size of the shift gives the speed. Cold hydrogen gas gives off a faint radio glow at a wavelength of 21 cm, and it reaches far beyond the stars, so speeds can be measured much further out than starlight allows (Lelli, McGaugh &amp; Schombert 2016)."
  },
  {
   "id": "06f1092964",
@@ -510,12 +510,12 @@
   "text": "The two ideas"
  },
  {
-  "id": "af69a06c9b",
+  "id": "18dc82e3b3",
   "kind": "html",
   "page": "background",
   "section": "The two ideas",
   "label": "Paragraph",
-  "text": "Dark matter or MOND: how each explains the fast orbits."
+  "text": "How dark matter and MOND each explain the fast orbits."
  },
  {
   "id": "c29baa3a8e",
@@ -631,12 +631,12 @@
   "text": "<span class=\"tl-year\">1996</span><span class=\"tl-dot\" aria-hidden=\"true\"></span><span class=\"tl-title\">The NFW halo</span>"
  },
  {
-  "id": "6fcafe8f6d",
+  "id": "1b65b94d4a",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "Computer simulations of cold dark matter give halos of every size the same density profile, the NFW shape this site tests (Navarro, Frenk &amp; White 1996)."
+  "text": "Computer simulations of dark matter clumping together give halos of every size the same density profile. This is the NFW shape this site tests (Navarro, Frenk &amp; White 1996)."
  },
  {
   "id": "a9087e769b",
@@ -775,6 +775,584 @@
   "text": "<span class=\"tl-clue\">The problem</span><span class=\"tl-dm\">Dark matter</span><span class=\"tl-mond\">MOND</span><span class=\"tl-data\">Data and open questions</span>"
  },
  {
+  "id": "7d7354d0cc",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Heading",
+  "text": "What is a dark matter halo?"
+ },
+ {
+  "id": "b5690cc989",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "Dark matter is a proposed kind of matter that gives out no light, so we could only ever detect it through its gravity. In this idea, every galaxy sits inside a halo, a huge and roughly round cloud of dark matter that reaches far beyond its stars."
+ },
+ {
+  "id": "fda5292cae",
+  "kind": "attr",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "text": "Schematic: the speed from visible matter falls with radius, the halo’s share grows, and together they stay level"
+ },
+ {
+  "id": "abb5f2a137",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "Together: stays level"
+ },
+ {
+  "id": "63cca0e61a",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "Halo: grows"
+ },
+ {
+  "id": "cb815588d7",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "Visible matter: falls"
+ },
+ {
+  "id": "f50d6ed918",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "radius →"
+ },
+ {
+  "id": "d70ca4d21a",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "speed →"
+ },
+ {
+  "id": "7985653748",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Figure caption",
+  "text": "Schematic, not real data. Further out, the visible matter’s share of the speed (cyan) falls, but the halo’s share (purple) keeps growing, so the total (orange) stays level."
+ },
+ {
+  "id": "bdd8f0f72c",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>How it keeps the outer stars fast.</b> Newton’s gravity stays exactly as it is. There’s just more mass than we can see. The halo’s mass keeps building up as you go outwards, so even a star near the edge has plenty of mass inside its orbit pulling on it, and it doesn’t slow down."
+ },
+ {
+  "id": "fb44bfc281",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>The halo in the simulator.</b> The simulator uses an NFW halo, named after Navarro, Frenk and White (1996). They found its shape in computer simulations of dark matter clumping together as the Universe grew, not by fitting rotation curves. It’s dense in the middle and thins out the further you go from the centre. You control it with two sliders, its mass (M<sub>200</sub>) and its scale radius (r<sub>s</sub>), which sets how spread out it is."
+ },
+ {
+  "id": "7102694da5",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>Still unproven.</b> No one has detected a dark matter particle yet, so dark matter is a hypothesis that explains a lot of evidence, not a confirmed substance (Bertone &amp; Hooper 2018)."
+ },
+ {
+  "id": "7d59056802",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Click-to-open heading",
+  "text": "What could dark matter be?"
+ },
+ {
+  "id": "0ea0130983",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>Probably not just dim ordinary matter.</b> Cold gas, dead stars or black holes would all show up in other ways. Searches for dark, star-sized objects, which briefly brighten a background star as they pass in front of it, found far too few of them (Bertone &amp; Hooper 2018). The cosmic microwave background (the oldest light in the Universe) also allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
+ },
+ {
+  "id": "62215a49b2",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>So most ideas are a new kind of particle</b> that barely interacts with light or ordinary matter. Detectors deep underground have been looking for one for decades, but none has given a confirmed signal yet (Bertone &amp; Hooper 2018)."
+ },
+ {
+  "id": "9448c70f7a",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Click-to-open heading",
+  "text": "A known weakness: the cusp–core problem"
+ },
+ {
+  "id": "c75bd53dd0",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "In many small, faint galaxies the speeds near the centre rise more gently than an NFW halo’s steep, dense middle (its “cusp”) allows. They suggest a flatter middle, or “core”, instead (de Blok 2010). Some astronomers think exploding stars could stir the dark matter enough to flatten its centre, but that’s still debated."
+ },
+ {
+  "id": "b01cc403e5",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Click-to-open heading",
+  "text": "Show the maths (A-level circular motion)"
+ },
+ {
+  "id": "afbedcae56",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>1. Speed from the mass inside.</b> Gravity provides the centripetal force that keeps a star of mass \\(m\\) moving in a circle. For a round cloud of mass, only the mass inside the star’s orbit, \\(M(r)\\), pulls on it overall (Newton’s shell theorem). Set the two forces equal, then rearrange for \\(v\\):"
+ },
+ {
+  "id": "c515d689cc",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[\\begin{aligned}\\frac{mv^2}{r}&=\\frac{GM(r)\\,m}{r^2}\\\\ v^2&=\\frac{GM(r)}{r}\\\\ v&=\\sqrt{\\frac{GM(r)}{r}}\\end{aligned}\\]"
+ },
+ {
+  "id": "3dc2e4cd1a",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "The star’s own mass cancels, so every star at the same radius orbits at the same speed."
+ },
+ {
+  "id": "22068baa4e",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>2. Visible matter alone.</b> Beyond most of the stars, \\(M(r)\\) hardly grows any more, so treat it as a constant \\(M\\). Then"
+ },
+ {
+  "id": "36ce94e994",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[v=\\sqrt{\\frac{GM}{r}}\\;\\propto\\;\\frac{1}{\\sqrt{r}}\\]"
+ },
+ {
+  "id": "7ef5afdb30",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "so the speed should fall as \\(r\\) grows, just like the planets’ speeds in the Solar System."
+ },
+ {
+  "id": "889b8c76e5",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>3. What a flat curve needs.</b> Rearrange step 1 for the mass instead. If \\(v\\) is the same at every radius, then"
+ },
+ {
+  "id": "79d37c140f",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[M(r)=\\frac{v^2\\,r}{G}\\;\\propto\\;r\\]"
+ },
+ {
+  "id": "522ea67a8b",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "so the mass inside each orbit has to grow in step with \\(r\\). A thin shell of radius \\(r\\) and thickness \\(\\Delta r\\) holds a mass \\(\\Delta M = 4\\pi r^2\\rho\\,\\Delta r\\). For every step outwards to add the same mass, the density \\(\\rho\\) has to fall as \\(1/r^2\\):"
+ },
+ {
+  "id": "eac20b5fa5",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[\\frac{\\Delta M}{\\Delta r}=4\\pi r^2\\rho=\\text{constant}\\quad\\Rightarrow\\quad\\rho\\propto\\frac{1}{r^2}\\]"
+ },
+ {
+  "id": "150161a27c",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "<b>4. The NFW density.</b> In an NFW halo the density at radius \\(r\\) is"
+ },
+ {
+  "id": "9949d0b8cc",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[\\rho(r)=\\frac{\\rho_s}{\\dfrac{r}{r_s}\\left(1+\\dfrac{r}{r_s}\\right)^{2}}\\]"
+ },
+ {
+  "id": "4d285c0380",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "where \\(\\rho_s\\) sets how dense the halo is overall and \\(r_s\\) is its scale radius. Look at the two extremes. Close to the centre \\(r/r_s\\) is tiny, so the bracket is about 1. Far out \\(r/r_s\\) is large, so the bracket is about \\(r/r_s\\):"
+ },
+ {
+  "id": "bef190226d",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[r\\ll r_s:\\quad\\rho\\approx\\frac{\\rho_s\\,r_s}{r}\\;\\propto\\;\\frac{1}{r}\\]"
+ },
+ {
+  "id": "2e6e786acc",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Text",
+  "text": "\\[r\\gg r_s:\\quad\\rho\\approx\\frac{\\rho_s\\,r_s^3}{r^3}\\;\\propto\\;\\frac{1}{r^3}\\]"
+ },
+ {
+  "id": "cba5d1f48e",
+  "kind": "html",
+  "page": "background",
+  "section": "What is a dark matter halo?",
+  "label": "Paragraph",
+  "text": "In between, around \\(r_s\\), the density falls roughly as \\(1/r^2\\), which is just what step 3 needs. So over that range the halo’s speed stays nearly level. It peaks at about \\(2.2\\,r_s\\), then falls only slowly (Navarro, Frenk &amp; White 1996). Adding up all the shells gives the halo’s mass formula, which the Method page works through."
+ },
+ {
+  "id": "358fa381a9",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Heading",
+  "text": "What is MOND?"
+ },
+ {
+  "id": "6307d816c4",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "MOND (Modified Newtonian Dynamics) says there’s no dark matter at all. Instead, gravity itself behaves differently when it’s extremely weak (Milgrom 1983)."
+ },
+ {
+  "id": "0a90447f52",
+  "kind": "attr",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "text": "Schematic: Newtonian gravity from visible matter gives falling speeds, but MOND levels off where the acceleration drops below a0"
+ },
+ {
+  "id": "3735a9ba04",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "g ≈ a₀"
+ },
+ {
+  "id": "86fbbe2337",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "MOND: levels off"
+ },
+ {
+  "id": "3f87aab75c",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "Newton, visible matter: falls"
+ },
+ {
+  "id": "0f58a0202d",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "radius →"
+ },
+ {
+  "id": "4e85e73f2f",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "speed →"
+ },
+ {
+  "id": "6c0f73a65d",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Figure caption",
+  "text": "Schematic, not real data. The dotted line marks where gravity has fallen to a₀. Beyond it MOND’s boost grows large, so the speed levels off instead of falling (Milgrom 1983)."
+ },
+ {
+  "id": "34a784fa68",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>How it keeps the outer stars fast.</b> Where gravity is strong, as it is near a galaxy’s centre, MOND gives almost exactly the same answer as Newton. Where gravity is very weak, MOND makes it stronger than Newton’s law says, and the weaker it is, the bigger the boost. Far out in a galaxy gravity is that weak, so the outer stars are pulled harder than the visible matter alone could manage, and they keep moving fast."
+ },
+ {
+  "id": "b7e7e5bd26",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>One number for every galaxy.</b> What counts as “very weak” is set by MOND’s constant, a<sub>0</sub> = 1.2 × 10⁻¹⁰ m/s². That’s a strength of gravity, measured in the same units as the 9.8 m/s² we feel on Earth, but about 80 billion times weaker. Every galaxy uses the same a<sub>0</sub>, so unlike the halo, MOND has nothing to tune to each one."
+ },
+ {
+  "id": "3547d948fc",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>Not the whole story either.</b> MOND works well inside galaxies, but it still needs some unseen matter to explain galaxy clusters (Famaey &amp; McGaugh 2012)."
+ },
+ {
+  "id": "4ddeac4836",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Click-to-open heading",
+  "text": "How big does MOND’s boost get?"
+ },
+ {
+  "id": "26637022b6",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "The boost grows smoothly, with no sudden switch. With the simulator’s formula, this is how much faster a star orbits than Newton’s gravity alone would make it, for different strengths of Newton’s pull, g<sub>N</sub>:"
+ },
+ {
+  "id": "550ef699f6",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Table heading",
+  "text": "Newtonian pull, g<sub>N</sub>"
+ },
+ {
+  "id": "b0941d67cb",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Table heading",
+  "text": "Speed boost"
+ },
+ {
+  "id": "4883e8690c",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>Why is there already a boost at a<sub>0</sub>?</b> MOND has two rules. For strong gravity, leave it alone (×1). For weak gravity, multiply it by \\(\\sqrt{a_0/g_N}\\). The two rules give the same answer right at a<sub>0</sub>, and MOND’s formula blends them smoothly instead of switching sharply. So a<sub>0</sub> marks the middle of the change, where gravity is already 1.6 times Newton’s. That’s the +26% speed in the table, since √1.6 ≈ 1.26. Other blending formulas give 1.3 to 1.6 times (Famaey &amp; McGaugh 2012)."
+ },
+ {
+  "id": "9f2c2c950f",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Click-to-open heading",
+  "text": "Show the maths (A-level circular motion)"
+ },
+ {
+  "id": "e1d7c78fe0",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>1. Two accelerations.</b> A star in a circular orbit has a centripetal acceleration \\(g\\). Newton’s law of gravity gives the pull \\(g_N\\) of the visible mass \\(M\\):"
+ },
+ {
+  "id": "d34b7636df",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "\\[g=\\frac{v^2}{r}\\qquad\\qquad g_N=\\frac{GM}{r^2}\\]"
+ },
+ {
+  "id": "6498786c37",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>2. MOND’s rule.</b> Strong gravity is left almost alone, and weak gravity is boosted:"
+ },
+ {
+  "id": "43aa77f10f",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "\\[g\\approx g_N\\quad\\text{when } g_N\\gg a_0\\]"
+ },
+ {
+  "id": "34334e6a19",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "\\[g\\approx\\sqrt{g_N\\,a_0}\\quad\\text{when } g_N\\ll a_0\\]"
+ },
+ {
+  "id": "224eafa259",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "<b>3. Far out,</b> gravity is weak, so use the second rule and put in both parts of step 1:"
+ },
+ {
+  "id": "572ba56cc0",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "\\[\\frac{v^2}{r}=\\sqrt{\\frac{GM}{r^2}\\,a_0}=\\frac{\\sqrt{GMa_0}}{r}\\]"
+ },
+ {
+  "id": "dadc84c9a0",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "Multiply both sides by \\(r\\), then square both sides:"
+ },
+ {
+  "id": "7b49c03061",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Text",
+  "text": "\\[v^2=\\sqrt{GMa_0}\\quad\\Rightarrow\\quad v^4=GMa_0\\]"
+ },
+ {
+  "id": "57ae317952",
+  "kind": "html",
+  "page": "background",
+  "section": "What is MOND?",
+  "label": "Paragraph",
+  "text": "The \\(r\\) has cancelled, so the speed no longer depends on distance and stops falling. That’s a flat rotation curve, and its height is set by the visible mass alone (Milgrom 1983). Between the two rules the simulator blends smoothly, using a formula fitted to SPARC galaxies (McGaugh, Lelli &amp; Schombert 2016; see the Method page)."
+ },
+ {
+  "id": "d4914b46ee",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Heading",
+  "text": "Find a<sub>0</sub> yourself"
+ },
+ {
+  "id": "4aa22445c5",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Paragraph",
+  "text": "MOND doesn’t predict the value of a<sub>0</sub>. It has to be measured from real galaxies, and you can measure it here."
+ },
+ {
+  "id": "34d98e2374",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Paragraph",
+  "text": "<b>How it’s measured.</b> Far out in a galaxy, MOND says \\(v^4 = GMa_0\\). So if you measure how fast the outer stars move (\\(v\\)) and weigh the visible matter (\\(M\\)), you can rearrange for \\(a_0 = v^4/GM\\). The graph does this for every measured point at once."
+ },
+ {
+  "id": "31c6f18c06",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Paragraph",
+  "text": "<b>Reading the graph.</b> Each dot is one measured point in a real galaxy. Going across shows how strong its visible matter’s pull is. Going up shows how many times stronger gravity has to be there to match the measured speed. The dots are measurements, so they stay put. Slide a<sub>0</sub> to move MOND’s curve until it runs through them."
+ },
+ {
+  "id": "225b0b5078",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Paragraph",
+  "text": "<b>The measured value.</b> Using 153 SPARC galaxies, McGaugh, Lelli &amp; Schombert (2016) found a<sub>0</sub> = 1.20 × 10⁻¹⁰ m/s², with the same value working for every galaxy, just as MOND claims."
+ },
+ {
+  "id": "3a534f1da6",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Paragraph",
+  "text": "<b>A strange coincidence.</b> a<sub>0</sub> is close to \\(cH_0/2\\pi\\), built from the speed of light and the Universe’s expansion rate (Famaey &amp; McGaugh 2012). Nobody knows why."
+ },
+ {
+  "id": "d8db57eb74",
+  "kind": "attr",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "where": "A0plot",
+  "text": "Log-log graph of the gravity boost real galaxies need against the visible matter’s pull, with MOND’s curve for the chosen a0. The curve runs through the dots only when a0 is close to 1.2 × 10⁻¹⁰ m/s²."
+ },
+ {
+  "id": "9d8f773d39",
+  "kind": "attr",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "where": "A0slider",
+  "text": "MOND’s a0, from 0.1 to 10 × 10⁻¹⁰ m/s²"
+ },
+ {
+  "id": "3f5d2c91d2",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Button",
+  "text": "Measured value"
+ },
+ {
+  "id": "360409afa4",
+  "kind": "html",
+  "page": "background",
+  "section": "Find a0 yourself",
+  "label": "Figure caption",
+  "text": "Dots: every radius of the four SPARC galaxies here (Lelli, McGaugh &amp; Schombert 2016). Curve: the simulator’s MOND formula (McGaugh, Lelli &amp; Schombert 2016). One inner NGC 3198 point lies below the graph."
+ },
+ {
   "id": "8858869ae3",
   "kind": "html",
   "page": "background",
@@ -911,444 +1489,10 @@
   "text": "Galaxy clusters and the cosmic microwave background still need unseen matter (Famaey &amp; McGaugh 2012)"
  },
  {
-  "id": "7d7354d0cc",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Heading",
-  "text": "What is a dark matter halo?"
- },
- {
-  "id": "29e0ce9c73",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "Dark matter is a proposed kind of matter that gives out no light, so it could only be detected through its gravity. In this idea, each galaxy sits inside a halo: a huge, roughly round cloud of it reaching far beyond the stars."
- },
- {
-  "id": "fda5292cae",
-  "kind": "attr",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "text": "Schematic: the speed from visible matter falls with radius, the halo’s share grows, and together they stay level"
- },
- {
-  "id": "abb5f2a137",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Text",
-  "text": "Together: stays level"
- },
- {
-  "id": "63cca0e61a",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Text",
-  "text": "Halo: grows"
- },
- {
-  "id": "cb815588d7",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Text",
-  "text": "Visible matter: falls"
- },
- {
-  "id": "f50d6ed918",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Text",
-  "text": "radius →"
- },
- {
-  "id": "d70ca4d21a",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Text",
-  "text": "speed →"
- },
- {
-  "id": "8d2ca486d0",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Figure caption",
-  "text": "Schematic, not real data. The halo’s share (purple) grows as the visible matter’s (cyan) falls, so the total (orange) stays level."
- },
- {
-  "id": "3c1703372a",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Click-to-open heading",
-  "text": "Show more: the NFW shape and a known weakness"
- },
- {
-  "id": "173426795f",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "Newton’s gravity stays as it is; there’s just more mass. The simulator uses an <b>NFW halo</b> (Navarro, Frenk &amp; White 1996). Its shape came out of computer simulations of dark matter clumping as the Universe grew, not from fitting rotation curves: dense in the middle, thinning outwards. Two sliders set it: mass (M<sub>200</sub>) and scale radius (r<sub>s</sub>, how spread out it is)."
- },
- {
-  "id": "90735ea948",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>A known weakness.</b> In many small, faint galaxies the inner speeds rise more gently than NFW’s dense centre allows: the cusp–core problem (de Blok 2010). Whether exploding stars could stir the dark matter enough to flatten it is still debated."
- },
- {
-  "id": "9a2c6cd393",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Click-to-open heading",
-  "text": "Show more: what could dark matter be?"
- },
- {
-  "id": "aaec87f6f3",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>Not just dim ordinary matter.</b> Dark gas, dead stars or black holes would show up in other ways. Searches for dark, star-sized objects that briefly brighten background stars as they pass in front found far too few of them (Bertone &amp; Hooper 2018). And the cosmic microwave background allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
- },
- {
-  "id": "b775a0353e",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>So most ideas are a new kind of particle</b> that barely interacts with light or ordinary matter. Detectors deep underground have looked for decades without a confirmed signal (Bertone &amp; Hooper 2018). Until one is found, dark matter stays a hypothesis that explains a lot of evidence, not a confirmed substance."
- },
- {
-  "id": "b01cc403e5",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Click-to-open heading",
-  "text": "Show the maths (A-level circular motion)"
- },
- {
-  "id": "a1c4d07e3f",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>1. Orbits.</b> Gravity supplies the centripetal acceleration. For a round distribution of mass, only the mass M(r) inside the orbit pulls overall (Newton’s shell theorem):"
- },
- {
-  "id": "9ee7257b09",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>2. Visible matter alone.</b> Beyond most of the stars, M(r) hardly grows, so v ∝ 1/√r: the speed should fall, like the planets’ speeds in the Solar System."
- },
- {
-  "id": "5b79a77289",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>3. What a flat curve needs.</b> For v to stay constant, M(r) must grow in step with r. That happens if the density falls as 1/r²: each thin shell of thickness Δr then holds the same mass, 4πr²ρΔr, so every step outwards adds the same amount."
- },
- {
-  "id": "76b35339ca",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "<b>4. The NFW density.</b> With ρ<sub>s</sub> setting how dense the halo is:"
- },
- {
-  "id": "820e022f24",
-  "kind": "html",
-  "page": "background",
-  "section": "What is a dark matter halo?",
-  "label": "Paragraph",
-  "text": "Well inside r<sub>s</sub> the density falls as 1/r; far outside, as 1/r³. Around r<sub>s</sub> it falls roughly as 1/r², just what step 3 needs, so over that range the halo’s speed stays nearly level. It peaks at about 2.2 r<sub>s</sub>, then falls only slowly (Navarro, Frenk &amp; White 1996). Adding up the shells gives the mass formula used in the simulator (see Method)."
- },
- {
-  "id": "358fa381a9",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Heading",
-  "text": "What is MOND?"
- },
- {
-  "id": "80628cc521",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Paragraph",
-  "text": "MOND (Modified Newtonian Dynamics) says there’s no dark matter. Instead, gravity behaves differently when it’s extremely weak (Milgrom 1983)."
- },
- {
-  "id": "0a90447f52",
-  "kind": "attr",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "text": "Schematic: Newtonian gravity from visible matter gives falling speeds, but MOND levels off where the acceleration drops below a0"
- },
- {
-  "id": "3735a9ba04",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Text",
-  "text": "g ≈ a₀"
- },
- {
-  "id": "86fbbe2337",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Text",
-  "text": "MOND: levels off"
- },
- {
-  "id": "3f87aab75c",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Text",
-  "text": "Newton, visible matter: falls"
- },
- {
-  "id": "0f58a0202d",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Text",
-  "text": "radius →"
- },
- {
-  "id": "4e85e73f2f",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Text",
-  "text": "speed →"
- },
- {
-  "id": "5e51012d31",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Figure caption",
-  "text": "Schematic, not real data. Dotted line: where gravity falls to a₀. Beyond it the boost grows large and the speed levels off (Milgrom 1983)."
- },
- {
-  "id": "e2634caa4d",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Click-to-open heading",
-  "text": "Show more: how big MOND’s boost gets"
- },
- {
-  "id": "d8cad2c574",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Paragraph",
-  "text": "MOND boosts gravity everywhere, by an amount that depends on how strong it already is. Near a galaxy’s centre gravity is strong and the boost is small; far out it is weak and the boost is large, so the outer stars keep moving fast."
- },
- {
-  "id": "81423101d0",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Paragraph",
-  "text": "<b>a<sub>0</sub> sets the scale.</b> MOND’s constant, a<sub>0</sub> = 1.2×10⁻¹⁰ m/s², is about 10¹¹ times weaker than gravity at Earth’s surface. It’s a turning point, not a switch. With the simulator’s formula, a star speeds up by:"
- },
- {
-  "id": "550ef699f6",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Table heading",
-  "text": "Newtonian pull, g<sub>N</sub>"
- },
- {
-  "id": "b0941d67cb",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Table heading",
-  "text": "Speed boost"
- },
- {
-  "id": "bf84bc4941",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Click-to-open heading",
-  "text": "Where does a<sub>0</sub> come from?"
- },
- {
-  "id": "e00a1d94a9",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Paragraph",
-  "text": "a<sub>0</sub> is <b>measured from real galaxies</b>, not predicted. It marks the middle of MOND’s change from normal gravity to boosted gravity, not where the boost starts."
- },
- {
-  "id": "ae39782e71",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Paragraph",
-  "text": "<b>Why is gravity already boosted at a<sub>0</sub>?</b> MOND has two rules: for strong gravity, leave it alone (×1); for weak gravity, multiply it by √(a<sub>0</sub> ÷ g<sub>N</sub>). The two rules give the same answer at a<sub>0</sub>. MOND’s formula blends them smoothly instead of switching sharply, so at a<sub>0</sub> gravity is 1.6 times Newton’s. That is the +26% speed in the table above (√1.6 ≈ 1.26). Other blending formulas give 1.3 to 1.6 times (Famaey &amp; McGaugh 2012)."
- },
- {
-  "id": "8f46913d1f",
-  "kind": "html",
-  "page": "background",
-  "section": "What is MOND?",
-  "label": "Paragraph",
-  "text": "<b>What a<sub>0</sub> controls.</b> Far out, MOND says a galaxy’s speed depends only on its visible mass M and a<sub>0</sub>: v⁴ = G M a<sub>0</sub> (Milgrom 1983). Measure v and M, and you can work out a<sub>0</sub>."
- },
- {
-  "id": "d4914b46ee",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Heading",
-  "text": "Find a<sub>0</sub> yourself"
- },
- {
-  "id": "2753ca27af",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "Each dot is one point in a real galaxy. Across: how strong its visible matter’s pull is. Up: how many times stronger gravity must be there to match the measured speed. The dots are measurements, so they stay put. Slide a<sub>0</sub> to move MOND’s curve until it runs through them."
- },
- {
-  "id": "d8db57eb74",
-  "kind": "attr",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "where": "A0plot",
-  "text": "Log-log graph of the gravity boost real galaxies need against the visible matter’s pull, with MOND’s curve for the chosen a0. The curve runs through the dots only when a0 is close to 1.2 × 10⁻¹⁰ m/s²."
- },
- {
-  "id": "9d8f773d39",
-  "kind": "attr",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "where": "A0slider",
-  "text": "MOND’s a0, from 0.1 to 10 × 10⁻¹⁰ m/s²"
- },
- {
-  "id": "3f5d2c91d2",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Button",
-  "text": "Measured value"
- },
- {
-  "id": "360409afa4",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Figure caption",
-  "text": "Dots: every radius of the four SPARC galaxies here (Lelli, McGaugh &amp; Schombert 2016). Curve: the simulator’s MOND formula (McGaugh, Lelli &amp; Schombert 2016). One inner NGC 3198 point lies below the graph."
- },
- {
-  "id": "e78a98e9b9",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "<b>The measured value.</b> 153 SPARC galaxies give a<sub>0</sub> = 1.20 × 10⁻¹⁰ m/s², the same for every galaxy, just as MOND claims (McGaugh, Lelli &amp; Schombert 2016)."
- },
- {
-  "id": "32fc2a9178",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "<b>A strange coincidence.</b> a<sub>0</sub> is close to c × H<sub>0</sub> ÷ 2π, built from the speed of light and the Universe’s expansion rate (Famaey &amp; McGaugh 2012). No one knows why."
- },
- {
-  "id": "9f2c2c950f",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Click-to-open heading",
-  "text": "Show the maths (A-level circular motion)"
- },
- {
-  "id": "2bda72e11c",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "<b>1. Orbits.</b> Gravity supplies the centripetal acceleration, and Newton gives the pull g<sub>N</sub> of the visible mass M:"
- },
- {
-  "id": "74e70f5dbc",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "<b>2. MOND’s rule.</b> Strong gravity is almost unchanged; weak gravity is boosted:"
- },
- {
-  "id": "d4eebc6d23",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Text",
-  "text": "&#8195;if&#8194;"
- },
- {
-  "id": "88e554256a",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Text",
-  "text": "&#8195;if&#8194;"
- },
- {
-  "id": "f8c55b6eb6",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "<b>3. Far out,</b> put the weak rule into step 1:"
- },
- {
-  "id": "744cf58d72",
-  "kind": "html",
-  "page": "background",
-  "section": "Find a0 yourself",
-  "label": "Paragraph",
-  "text": "r cancels, so the speed stops falling: a flat rotation curve set by the visible mass alone (Milgrom 1983). Between the two limits the simulator blends smoothly, using a formula fitted to SPARC galaxies (McGaugh, Lelli &amp; Schombert 2016; see Method)."
- },
- {
   "id": "2646285a6f",
   "kind": "attr",
   "page": "background",
-  "section": "Find a0 yourself",
+  "section": "Side by side",
   "label": "Screen-reader label (read aloud, not shown)",
   "text": "Next page"
  },
@@ -1356,7 +1500,7 @@
   "id": "ccc6a50b6f",
   "kind": "html",
   "page": "background",
-  "section": "Find a0 yourself",
+  "section": "Side by side",
   "label": "Text",
   "text": "<span class=\"tour-cta-eyebrow\">Now test them</span>"
  },
@@ -1364,7 +1508,7 @@
   "id": "896f82e352",
   "kind": "html",
   "page": "background",
-  "section": "Find a0 yourself",
+  "section": "Side by side",
   "label": "Paragraph",
   "text": "Put both ideas to work on real galaxies: follow the guided tour, or explore the simulator on your own."
  },
@@ -1372,7 +1516,7 @@
   "id": "8c23075f42",
   "kind": "html",
   "page": "background",
-  "section": "Find a0 yourself",
+  "section": "Side by side",
   "label": "Text",
   "text": "<span class=\"tour-go-text\"><b>Take the full guided tour</b><small>The simulator, the sandbox, then the scores</small></span><span class=\"tour-go-arrow\" aria-hidden=\"true\">→</span>"
  },
@@ -1380,7 +1524,7 @@
   "id": "924e6913b2",
   "kind": "html",
   "page": "background",
-  "section": "Find a0 yourself",
+  "section": "Side by side",
   "label": "Text",
   "text": "<a class=\"next-link\" href=\"#simulator\" id=\"exploreAlone\">Explore on my own <span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
  },
@@ -1550,12 +1694,12 @@
   "text": "What are test stars?"
  },
  {
-  "id": "7cbea07c53",
+  "id": "7cb73d84be",
   "kind": "html",
   "page": "simulator",
   "section": "What are test stars?",
   "label": "Paragraph",
-  "text": "The dots in the 3D view are <b>test stars</b>: they feel the model’s gravity but don’t pull on each other. So each one shows how that gravity alone moves a star."
+  "text": "The dots in the 3D view are <b>test stars</b>. Each one feels the model’s gravity but doesn’t pull on the others, so it shows how that gravity alone would move a star."
  },
  {
   "id": "e8810a4652",
@@ -1566,20 +1710,20 @@
   "text": "<b>They start on balanced orbits</b>, set by the starting galaxy’s gravity (for a real galaxy, its measured speeds)."
  },
  {
-  "id": "5a342afd59",
+  "id": "e2bfd4d22a",
   "kind": "html",
   "page": "simulator",
   "section": "What are test stars?",
   "label": "List item",
-  "text": "<b>Change the gravity and they respond.</b> Too little pull and they drift outwards; beyond 1.5 × the galaxy’s visible edge they count as ejected."
+  "text": "<b>Change the gravity and they respond.</b> With too little pull they drift outwards, and once they pass 1.5 times the galaxy’s visible edge they count as ejected."
  },
  {
-  "id": "a6f5855cb4",
+  "id": "433004aec0",
   "kind": "html",
   "page": "simulator",
   "section": "What are test stars?",
   "label": "Paragraph",
-  "text": "The number is a display choice: 800 for NGC 3198, scaled with visible mass (200 to 2400). A real galaxy has billions."
+  "text": "How many there are is just a display choice. NGC 3198 gets 800, and other galaxies get more or fewer depending on their visible mass (200 to 2400). A real galaxy has billions."
  },
  {
   "id": "8cfe8f56aa",
@@ -1699,12 +1843,12 @@
   "text": "What is a mass-to-light ratio?"
  },
  {
-  "id": "2f2a75b531",
+  "id": "4b2617b381",
   "kind": "html",
   "page": "simulator",
   "section": "What is a mass-to-light ratio?",
   "label": "Paragraph",
-  "text": "Telescopes measure a galaxy's <b>light</b>, not its mass. The mass-to-light ratio (M/L) converts one into the other: Suns' worth of mass per Sun's worth of light."
+  "text": "Telescopes measure a galaxy's <b>light</b>, not its mass. The mass-to-light ratio (M/L) turns one into the other. It’s how many Suns’ worth of mass there is for each Sun’s worth of light, so multiplying the light by M/L gives the mass."
  },
  {
   "id": "15a07865e2",
@@ -1723,12 +1867,12 @@
   "text": "<b>High M/L means old stars.</b> Old populations are mostly small, dim red stars: lots of mass, not much light."
  },
  {
-  "id": "44e6bce758",
+  "id": "8a9169e394",
   "kind": "html",
   "page": "simulator",
   "section": "What is a mass-to-light ratio?",
   "label": "Paragraph",
-  "text": "SPARC’s standard values (3.6 μm infrared) are <b>0.5 for the disk</b> and <b>0.7 for the older bulge</b>: averages, so each galaxy differs a little. A higher M/L lifts the visible-matter curve and leaves less for dark matter."
+  "text": "SPARC’s standard values, for infrared light at 3.6 μm, are <b>0.5 for the disk</b> and <b>0.7 for the older bulge</b>. These are averages, so each real galaxy will differ a little. A higher M/L lifts the visible-matter curve and leaves less for dark matter to do."
  },
  {
   "id": "7ebd167502",
@@ -1764,12 +1908,12 @@
   "text": "What is the tilt?"
  },
  {
-  "id": "3d66fa2f1f",
+  "id": "5b1cf9b0a4",
   "kind": "html",
   "page": "simulator",
   "section": "What is the tilt?",
   "label": "Paragraph",
-  "text": "We see every galaxy at an angle. The <b>tilt</b> (or <b>inclination</b>, i) is that angle: 0° is face-on, 90° is edge-on."
+  "text": "We see every galaxy at some angle. The <b>tilt</b> (or <b>inclination</b>, i) is that angle, where 0° means we see it face-on and 90° edge-on."
  },
  {
   "id": "9f0c38df0f",
@@ -1780,20 +1924,20 @@
   "text": "<b>Telescopes only see motion towards or away from us</b> (the Doppler shift), not sideways."
  },
  {
-  "id": "9cccf52a25",
+  "id": "7352bdf3b9",
   "kind": "html",
   "page": "simulator",
   "section": "What is the tilt?",
   "label": "List item",
-  "text": "<b>So a tilted disk looks slower than it really spins.</b> True speed = measured speed ÷ sin i."
+  "text": "<b>So a tilted disk looks slower than it really spins.</b> The true speed is \\(V_\\text{true} = V_\\text{measured}/\\sin i\\)."
  },
  {
-  "id": "f3422d1d25",
+  "id": "37e4f75455",
   "kind": "html",
   "page": "simulator",
   "section": "What is the tilt?",
   "label": "Paragraph",
-  "text": "SPARC’s speeds are already corrected, but its tilt has an error of a few degrees. Nearly face-on galaxies are the most sensitive."
+  "text": "SPARC’s speeds are already corrected, but each tilt has an error of a few degrees. Nearly face-on galaxies are the most sensitive to it."
  },
  {
   "id": "44d05fc651",
@@ -2165,12 +2309,12 @@
   "text": "Or try MOND: change gravity instead of adding mass."
  },
  {
-  "id": "0ac32eedfa",
+  "id": "f7cb2d410a",
   "kind": "html",
   "page": "simulator",
   "section": "Stats",
   "label": "Paragraph",
-  "text": "MOND on: no dark matter. MOND boosts gravity everywhere: a little where it’s strong, a lot where it’s weaker than a<sub>0</sub> = <span id=\"mondA0Text\">1.2×10⁻¹⁰</span> m/s².<span id=\"mondZoneNote\" hidden> On the graph, the gold is in proportion to the boost: faint gold is a small boost, deep gold a big one.</span>"
+  "text": "MOND is on, so there’s no dark matter. MOND boosts gravity a little where it’s strong and a lot where it’s weaker than a<sub>0</sub> = <span id=\"mondA0Text\">1.2×10⁻¹⁰</span> m/s².<span id=\"mondZoneNote\" hidden> On the graph, the gold is in proportion to the boost: faint gold is a small boost, deep gold a big one.</span>"
  },
  {
   "id": "2803f0670a",
@@ -2793,12 +2937,12 @@
   "text": "Halo radius, r<sub>200</sub><span class=\"info-icon\" aria-hidden=\"true\">ⓘ</span><span class=\"metric-value\" id=\"haloRadius\">—</span>"
  },
  {
-  "id": "da4360c8c7",
+  "id": "5f97f65fef",
   "kind": "html",
   "page": "simulator",
   "section": "Your NFW halo",
   "label": "Description",
-  "text": "<span><span>The usual way to mark a halo’s edge, since halos fade out gradually: inside it, the dark matter’s average density is 200 times the Universe’s critical density.</span></span>"
+  "text": "<span><span>Halos fade out gradually, so this is the usual way to mark where one ends. Inside it, the dark matter’s average density is 200 times the Universe’s critical density (about five hydrogen atoms’ worth per cubic metre).</span></span>"
  },
  {
   "id": "44830dd7fe",
@@ -2965,12 +3109,12 @@
   "text": "What do χ² and χ<sup>2</sup><sub>r</sub> mean?"
  },
  {
-  "id": "da7f9ad94b",
+  "id": "fd3cb84edd",
   "kind": "html",
   "page": "simulator",
   "section": "What do χ² and χ2r mean?",
   "label": "Paragraph",
-  "text": "At each point, divide the gap between model and measurement by the error bar and square it; χ² is the total. χ<sup>2</sup><sub>r</sub> divides that by the number of points minus the values tuned, so galaxies and models compare fairly. Missing every point by one error bar gives about 1; by three, about 9."
+  "text": "At each point, take the gap between the model and the measurement, divide it by the error bar and square it. χ² is the total of these. χ<sup>2</sup><sub>r</sub> divides that total by the number of points minus the number of values tuned, so different galaxies and models can be compared fairly. Missing every point by one error bar gives about 1, and missing by three gives about 9."
  },
  {
   "id": "ac65ec14d1",
@@ -3045,12 +3189,12 @@
   "text": "Fit scores for every preset galaxy"
  },
  {
-  "id": "ddd030dd14",
+  "id": "99bdd4b068",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "One score per galaxy and idea: χ<sup>2</sup><sub>r</sub> (reduced chi-squared), how far the model misses the measured speeds, in error bars. Lower is better; about 1 is as close as the data allow."
+  "text": "Each galaxy gets one score per idea, χ<sup>2</sup><sub>r</sub> (reduced chi-squared), which measures how far the model misses the measured speeds, counted in error bars. Lower is better, and about 1 is as close as the data allow."
  },
  {
   "id": "680be6ea79",
@@ -3222,12 +3366,12 @@
   "text": "Which idea wins on each galaxy?"
  },
  {
-  "id": "aee9074e6d",
+  "id": "d578bd5ea5",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "AIC (Akaike 1974) = how far the model misses (χ²) + 2 points for every value it tunes. Lower wins; a gap over 10 is decisive."
+  "text": "To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \\(\\text{AIC} = \\chi^2 + 2k\\), where \\(k\\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive."
  },
  {
   "id": "94363b0c50",
@@ -3302,28 +3446,28 @@
   "text": "<b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower."
  },
  {
-  "id": "f3c2890d2c",
+  "id": "9bde727902",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Only the gap matters:</b> under 2 points is too close to call; 10 points behind is about 150 times less likely (Burnham &amp; Anderson 2004)."
+  "text": "<b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004)."
  },
  {
-  "id": "938f440d58",
+  "id": "1b8525bc05",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but isn’t valid for choosing between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010)."
+  "text": "<b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010)."
  },
  {
-  "id": "5d31dd18f8",
+  "id": "86c08e4c9d",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Limits:</b> AIC trusts the error bars, and a value stopped at a realistic limit wasn’t fully free."
+  "text": "<b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move."
  },
  {
   "id": "88aaa9c52c",
@@ -3422,36 +3566,36 @@
   "text": "What the small ± numbers mean"
  },
  {
-  "id": "bfbd04a5f5",
+  "id": "d31f71a88d",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Each fitted value is followed by its likely range (1σ): how far it could move and still fit about as well. Point at a range to see its two ends."
+  "text": "Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends."
  },
  {
-  "id": "ef1483b215",
+  "id": "17e25fcacd",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>How it is found:</b> hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976)."
+  "text": "<b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976)."
  },
  {
-  "id": "c3bae75950",
+  "id": "9c12495ebe",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Poor fits:</b> if a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide."
+  "text": "<b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide."
  },
  {
-  "id": "b6ebd1b70e",
+  "id": "4970deead3",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Limits:</b> a range never goes past a realistic limit, so it can be one-sided. Ending at a limit means the data alone would allow more."
+  "text": "<b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more."
  },
  {
   "id": "31e6ccb97e",
@@ -3655,12 +3799,12 @@
   "text": "The Bullet Cluster"
  },
  {
-  "id": "93a27105b3",
+  "id": "eea664c10b",
   "kind": "html",
   "page": "scorecard",
   "section": "The Bullet Cluster",
   "label": "Paragraph",
-  "text": "<b>Seen:</b> two clusters collided. Their hot gas, most of the visible matter, slowed down in the middle, but the bending of background light shows most of the mass carried on with the galaxies (Clowe et al. 2006)."
+  "text": "<b>Seen:</b> two clusters collided. Their hot gas, which is most of the visible matter, slowed down in the middle. But the way the mass bends light from galaxies behind shows most of the mass carried on with the galaxies (Clowe et al. 2006)."
  },
  {
   "id": "b1b16226c7",
@@ -3735,11 +3879,11 @@
   "text": "<b>Why it matters:</b> MOND predicts exactly this. Dark matter can match it only if every halo is closely tied to its galaxy’s visible matter, which still needs explaining."
  },
  {
-  "id": "310e68f336",
+  "id": "502b699109",
   "kind": "html",
   "page": "scorecard",
-  "section": "Visible matter predicts the pull",
-  "label": "Click-to-open heading",
+  "section": "Still open: each idea’s unsolved problem",
+  "label": "Heading",
   "text": "Still open: each idea’s unsolved problem"
  },
  {
@@ -3751,12 +3895,12 @@
   "text": "No confirmed dark matter particle"
  },
  {
-  "id": "74df66e98b",
+  "id": "dbd8cc2aa9",
   "kind": "html",
   "page": "scorecard",
   "section": "No confirmed dark matter particle",
   "label": "Paragraph",
-  "text": "Decades of searches have found none (Bertone &amp; Hooper 2018). In September 2026 the LZ experiment reported one unexplained event. At 2.6σ, though, it’s far below the 5σ needed to claim a discovery, and it isn’t peer reviewed yet (LZ Collaboration 2026)."
+  "text": "Decades of searches have found none (Bertone &amp; Hooper 2018). In September 2026 the LZ experiment reported one unexplained event, but at 2.6σ it’s far below the 5σ needed to claim a discovery, and it isn’t peer reviewed yet (LZ Collaboration 2026)."
  },
  {
   "id": "dd926633af",
@@ -4204,12 +4348,12 @@
   "text": "For each galaxy, SPARC picks a series of distances from the centre, r, and lists at each one:"
  },
  {
-  "id": "5f89b4a49c",
+  "id": "91a94eb27d",
   "kind": "html",
   "page": "method",
   "section": "Start from real measurements",
   "label": "List item",
-  "text": "<b>The measured orbit speed</b>, V<sub>obs</sub>, with its error bar, ±σ: the one-standard-deviation uncertainty in that speed."
+  "text": "<b>The measured orbit speed</b>, V<sub>obs</sub>, with its error bar, ±σ (the one-standard-deviation uncertainty in that speed)."
  },
  {
   "id": "45c12c32c4",
@@ -4236,12 +4380,36 @@
   "text": "Correcting for tilt"
  },
  {
-  "id": "39e27e0966",
+  "id": "59c64e0af3",
   "kind": "html",
   "page": "method",
   "section": "Correcting for tilt",
   "label": "Paragraph",
-  "text": "A telescope only sees motion towards or away from us (the Doppler shift), so a tilted disk looks slower than it really spins. SPARC divides by sin i, where the tilt i is 0° face-on and 90° edge-on:"
+  "text": "A telescope only sees motion towards or away from us (the Doppler shift). When a disk is tilted at an angle \\(i\\), where 0° is face-on and 90° edge-on, only part of each star’s speed \\(V\\) points along our line of sight:"
+ },
+ {
+  "id": "7e01514050",
+  "kind": "html",
+  "page": "method",
+  "section": "Correcting for tilt",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[V_\\text{line of sight}=V\\sin i\\]</span>"
+ },
+ {
+  "id": "0f98922d71",
+  "kind": "html",
+  "page": "method",
+  "section": "Correcting for tilt",
+  "label": "Paragraph",
+  "text": "So a tilted disk looks slower than it really spins, and SPARC divides by \\(\\sin i\\) to get the true orbit speed:"
+ },
+ {
+  "id": "00e5abd8ba",
+  "kind": "html",
+  "page": "method",
+  "section": "Correcting for tilt",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[V_\\text{obs}=\\frac{V_\\text{line of sight}}{\\sin i}\\]</span>"
  },
  {
   "id": "0fcb5edb27",
@@ -4252,28 +4420,36 @@
   "text": "What if SPARC’s tilt is slightly off?"
  },
  {
-  "id": "e258e69ad2",
+  "id": "8ab9336d3e",
   "kind": "html",
   "page": "method",
   "section": "Correcting for tilt",
   "label": "Paragraph",
-  "text": "SPARC’s tilt, i<sub>SPARC</sub>, has an error of a few degrees. If the true tilt is i, every speed changes by the same factor (Li et al. 2018, eq. 5):"
+  "text": "SPARC’s tilt, \\(i_\\text{SPARC}\\), has an error of a few degrees. If the true tilt is \\(i\\), the true speed is \\(V_\\text{line of sight}/\\sin i\\) instead of SPARC’s \\(V_\\text{line of sight}/\\sin i_\\text{SPARC}\\). Dividing one by the other, \\(V_\\text{line of sight}\\) cancels, so every speed changes by the same factor (Li et al. 2018, eq. 5):"
  },
  {
-  "id": "1bd1bb441e",
+  "id": "3a2ca7137b",
   "kind": "html",
   "page": "method",
   "section": "Correcting for tilt",
   "label": "Paragraph",
-  "text": "<b>Example:</b> SPARC says 60° but the truth is 55°: s = 0.866 / 0.819 ≈ 1.06, so the real speeds are 6% higher. At 30° instead of 25°, s ≈ 1.18. Nearly face-on galaxies are far more sensitive."
+  "text": "<span class=\"eq\">\\[s=\\frac{V_\\text{true}}{V_\\text{obs}}=\\frac{\\sin i_\\text{SPARC}}{\\sin i}\\]</span>"
  },
  {
-  "id": "61abd4f1b0",
+  "id": "c08c375df9",
   "kind": "html",
   "page": "method",
   "section": "Correcting for tilt",
   "label": "Paragraph",
-  "text": "With Best realistic fits on, each model may change i by up to __FIT_LIMIT_SIGMA__× SPARC’s error (never past 90°). The page leaves the points where SPARC put them and divides the model by s instead, which gives the same score."
+  "text": "<b>Example.</b> If SPARC says 60° but the truth is 55°, then \\(s = 0.866/0.819 \\approx 1.06\\), so the real speeds are 6% higher. At 25° instead of 30°, \\(s \\approx 1.18\\). Nearly face-on galaxies are far more sensitive."
+ },
+ {
+  "id": "e818c333f5",
+  "kind": "html",
+  "page": "method",
+  "section": "Correcting for tilt",
+  "label": "Paragraph",
+  "text": "With Best realistic fits on, each model may change \\(i\\) by up to __FIT_LIMIT_SIGMA__× SPARC’s error (never past 90°). The page leaves the points where SPARC put them and divides the model by \\(s\\) instead, which gives the same score."
  },
  {
   "id": "b6acda45b5",
@@ -4292,28 +4468,60 @@
   "text": "How fast things would orbit if only the visible stars and gas pulled: the cyan dashed line."
  },
  {
-  "id": "54f66c9643",
+  "id": "99f4552f40",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "<b>Why add squares?</b> For a circular orbit, the pull is g = V²/r, so V² = gr. The pulls of the gas, disk and bulge add up, so their V² values add too. The square root at the end turns the total back into a speed."
+  "text": "<b>Why add squares?</b> For a circular orbit the pull is \\(g = V^2/r\\), so \\(V^2 = gr\\). The pulls of the gas, disk and bulge simply add together, so their \\(V^2\\) values add too. The square root at the end turns the total back into a speed."
  },
  {
-  "id": "b4b85bea80",
+  "id": "808ee52b61",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "<b>Turning starlight into mass.</b> Telescopes measure starlight, not mass. The two numbers in the formula are mass-to-light ratios: Suns’ worth of mass per Sun’s worth of infrared light. SPARC’s standard 0.50 (disk) and 0.70 (older bulge) come from models of how ageing stars change in light and mass (McGaugh &amp; Schombert 2014). In use now: <b id=\"methodMlSource\">standard SPARC values</b>."
+  "text": "<b>Turning starlight into mass.</b> Telescopes measure starlight, not mass. So the formula multiplies the disk and the bulge by a mass-to-light ratio, \\(\\Upsilon\\) (upsilon): the number of Suns’ worth of mass for each Sun’s worth of infrared light. SPARC’s standard 0.50 for the disk and 0.70 for the older bulge come from models of how ageing stars change in brightness and mass (McGaugh &amp; Schombert 2014)."
  },
  {
-  "id": "36cd037dc5",
+  "id": "54e70dfd78",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "V<sub>bar</sub> is the speed a star would have if only the visible matter pulled on it."
+  "text": "Since \\(g = V^2/r\\) and the pulls add,"
+ },
+ {
+  "id": "a500ebbe8b",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[\\frac{V_\\text{bar}^2}{r}=\\frac{V_\\text{gas}^2}{r}+\\frac{V_\\text{disk}^2}{r}+\\frac{V_\\text{bulge}^2}{r}\\]</span>"
+ },
+ {
+  "id": "ca5e594449",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "Multiply by \\(r\\), put in the mass-to-light ratios and take the square root:"
+ },
+ {
+  "id": "0fa869d015",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[V_\\text{bar}=\\sqrt{V_\\text{gas}\\lvert V_\\text{gas}\\rvert+\\Upsilon_\\text{disk}V_\\text{disk}^2+\\Upsilon_\\text{bulge}V_\\text{bulge}^2}\\]</span>"
+ },
+ {
+  "id": "c86f02e923",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Paragraph",
+  "text": "\\(V_\\text{bar}\\) is the speed a star would have if only the visible matter pulled on it. In use now: \\(\\Upsilon_\\text{disk}\\) = <b id=\"methodDisk\">0.50</b> and \\(\\Upsilon_\\text{bulge}\\) = <b id=\"methodBulge\">0.70</b>, <span id=\"methodMlSource\">standard SPARC values</span>."
  },
  {
   "id": "bad0e1cd85",
@@ -4324,28 +4532,28 @@
   "text": "Why multiply by the mass-to-light ratio?"
  },
  {
-  "id": "0d0821cb6f",
+  "id": "6411bc1fbd",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "SPARC gives V<sub>disk</sub> and V<sub>bulge</sub> for a ratio of 1. V² is proportional to mass, so doubling the ratio doubles the stars’ mass and doubles their V²."
+  "text": "SPARC lists \\(V_\\text{disk}\\) and \\(V_\\text{bulge}\\) for a ratio of 1. \\(V^2\\) is proportional to mass (as in \\(V^2 = GM/r\\)), so doubling \\(\\Upsilon\\) doubles the stars’ mass and doubles their \\(V^2\\). That’s why \\(\\Upsilon\\) multiplies \\(V^2\\), not \\(V\\)."
  },
  {
-  "id": "44c0737e57",
+  "id": "7c692c364c",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Click-to-open heading",
-  "text": "Why V<sub>gas</sub>|V<sub>gas</sub>| instead of V<sub>gas</sub>²?"
+  "text": "Why \\(V_\\text{gas}\\lvert V_\\text{gas}\\rvert\\) instead of \\(V_\\text{gas}^2\\)?"
  },
  {
-  "id": "e61649c739",
+  "id": "ab47af4ce2",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "Much of a galaxy’s gas lies in a ring further out. Inside a flat ring, the near side pulls harder than the far side. So near the centre the gas pulls outwards overall, and SPARC lists V<sub>gas</sub> as negative. (Newton’s shell theorem, that only the mass inside you pulls, holds for a round cloud but not for a flat disk.) V<sub>gas</sub>|V<sub>gas</sub>| keeps the minus sign that squaring would lose, so there the gas lowers the total."
+  "text": "Much of a galaxy’s gas lies in a ring further out. Inside a flat ring, the near side pulls harder than the far side. So near the centre the gas pulls outwards overall, and SPARC lists \\(V_\\text{gas}\\) as negative there. (Newton’s shell theorem, that only the mass inside you pulls, holds for a round cloud but not for a flat disk.) \\(V_\\text{gas}\\lvert V_\\text{gas}\\rvert\\) keeps the minus sign that squaring would lose, so in those places the gas lowers the total."
  },
  {
   "id": "cf710eac4c",
@@ -4356,12 +4564,20 @@
   "text": "In the Custom Sandbox you set the masses yourself, so nothing needs converting from light. The stars and the gas are flat disks that fade steadily outwards (exponential disks), and the bulge is a ball of stars (a Hernquist profile)."
  },
  {
-  "id": "9007ab95da",
+  "id": "fce712b0bd",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "Their speeds add as squares, for the same reason as in a real galaxy: V² = gr, and pulls add."
+  "text": "Their speeds add as squares, for the same reason as in a real galaxy: \\(V^2 = gr\\), and pulls add."
+ },
+ {
+  "id": "2d13753576",
+  "kind": "html",
+  "page": "method",
+  "section": "Add up the visible matter",
+  "label": "Text",
+  "text": "<span class=\"eq\">\\[V_\\text{bar}=\\sqrt{V_\\text{disk}^2+V_\\text{bulge}^2+V_\\text{gas}^2}\\]</span>"
  },
  {
   "id": "d4e2dcdb3c",
@@ -4396,36 +4612,124 @@
   "text": "Answer A: a dark matter halo"
  },
  {
-  "id": "f69fdd7e75",
+  "id": "5943f0c2bf",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "Keep Newton’s gravity and add unseen mass. The halo’s speed is worked out like any orbit, from the mass inside it, then added to the visible matter’s as squares:"
+  "text": "Keep Newton’s gravity and add unseen mass. The halo’s speed is worked out like any orbit, from the mass inside it:"
  },
  {
-  "id": "22d8defba2",
+  "id": "0a760744d7",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "M<sub>halo</sub>(r) is the dark matter inside radius r. For a round cloud, only that mass pulls overall (Newton’s shell theorem). The two halo sliders set the halo’s mass, M<sub>200</sub>, and its scale radius, r<sub>s</sub>."
+  "text": "<span class=\"eq\">\\[V_\\text{halo}=\\sqrt{\\frac{GM_\\text{halo}(r)}{r}}\\]</span>"
  },
  {
-  "id": "42b7d8d009",
+  "id": "745ef4660e",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "Its pull adds to the visible matter’s, so the speeds add as squares, for the same reason as in step 2:"
+ },
+ {
+  "id": "6e3f9e7636",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[V_\\text{model}=\\sqrt{V_\\text{bar}^2+V_\\text{halo}^2}\\]</span>"
+ },
+ {
+  "id": "bc5b09d36d",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "\\(M_\\text{halo}(r)\\) is the dark matter inside radius \\(r\\). For a round cloud, only that mass pulls overall (Newton’s shell theorem). In an NFW halo it is"
+ },
+ {
+  "id": "7334ddec62",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[M_\\text{halo}(r)=M_{200}\\,\\frac{f(r/r_s)}{f(c)}\\]</span>\n            <span class=\"eq\">\\[f(x)=\\ln(1+x)-\\frac{x}{1+x},\\qquad c=\\frac{r_{200}}{r_s}\\]</span>"
+ },
+ {
+  "id": "770c0e2132",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "The two halo sliders set the halo’s mass, \\(M_{200}\\), and its scale radius, \\(r_s\\). Their ratio to the halo’s edge, \\(c\\), is its concentration."
+ },
+ {
+  "id": "b15036ac5e",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Click-to-open heading",
-  "text": "The NFW mass formula"
+  "text": "Where the mass formula comes from"
  },
  {
-  "id": "752bb5edb7",
+  "id": "5f8fd353f8",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "f describes how the mass builds up with radius in an NFW halo, the profile that cosmological N-body simulations of cold dark matter produce (Navarro, Frenk &amp; White 1996). Dividing by f(c) makes the mass inside r<sub>200</sub> exactly M<sub>200</sub>."
+  "text": "Add up thin shells of the NFW density (on The two ideas page). A shell of radius \\(r'\\) and thickness \\(dr'\\) holds a mass \\(4\\pi r'^2\\rho(r')\\,dr'\\), so the mass inside \\(r\\) is"
+ },
+ {
+  "id": "d8c6682c06",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[M(r)=\\int_0^r 4\\pi r'^2\\rho(r')\\,dr'\\]</span>"
+ },
+ {
+  "id": "d72b04819a",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "Put in the NFW density and change variable to \\(x = r'/r_s\\), so \\(r' = r_s x\\) and \\(dr' = r_s\\,dx\\). Everything that isn’t \\(x\\) comes outside the integral:"
+ },
+ {
+  "id": "364e2d065b",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[M(r)=4\\pi\\rho_s r_s^3\\int_0^{r/r_s}\\frac{x}{(1+x)^2}\\,dx\\]</span>"
+ },
+ {
+  "id": "1778b80e79",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "Split the fraction with partial fractions, then integrate each part:"
+ },
+ {
+  "id": "96a4dddbfc",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[\\frac{x}{(1+x)^2}=\\frac{1}{1+x}-\\frac{1}{(1+x)^2}\\]</span>\n              <span class=\"eq\">\\[\\int_0^{X}\\frac{x\\,dx}{(1+x)^2}=\\Big[\\ln(1+x)+\\frac{1}{1+x}\\Big]_0^{X}=\\ln(1+X)-\\frac{X}{1+X}\\]</span>"
+ },
+ {
+  "id": "f21872a221",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer A: a dark matter halo",
+  "label": "Paragraph",
+  "text": "That last expression is \\(f(X)\\), so \\(M(r) = 4\\pi\\rho_s r_s^3 f(r/r_s)\\). At the halo’s edge \\(r = r_{200}\\), so \\(r/r_s = c\\) and \\(M_{200} = 4\\pi\\rho_s r_s^3 f(c)\\). Dividing the first by the second cancels \\(4\\pi\\rho_s r_s^3\\) and gives the formula above. The NFW shape itself comes from cosmological simulations of cold dark matter (Navarro, Frenk &amp; White 1996)."
  },
  {
   "id": "cdade72970",
@@ -4444,44 +4748,60 @@
   "text": "Answer B: MOND"
  },
  {
-  "id": "10b0589691",
+  "id": "a63dcdbc64",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "Paragraph",
-  "text": "Keep only the visible matter and change the law of gravity instead (Milgrom 1983). Three steps, with a<sub>0</sub> = 1.2×10⁻¹⁰ m/s²:"
+  "text": "Keep only the visible matter and change the law of gravity instead (Milgrom 1983). The page does this in three steps, with \\(a_0 = 1.2\\times10^{-10}\\ \\text{m/s}^2\\):"
  },
  {
-  "id": "1f65268150",
+  "id": "3c98f48ec4",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "List item",
-  "text": "<b>Newton’s pull</b> from the visible matter:"
+  "text": "<b>Newton’s pull</b> from the visible matter:<span class=\"eq\">\\[g_N=\\frac{V_\\text{bar}^2}{r}\\]</span>"
  },
  {
-  "id": "240f042200",
+  "id": "bc5cd8a8cd",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "List item",
-  "text": "<b>MOND’s boost:</b>"
+  "text": "<b>MOND’s boost</b> turns it into the actual pull:<span class=\"eq\">\\[g=\\frac{g_N}{1-e^{-\\sqrt{g_N/a_0}}}\\]</span>"
  },
  {
-  "id": "0f95cb46a7",
+  "id": "9516719b51",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "List item",
-  "text": "<b>Back to a speed</b>, since g = V²/r:"
+  "text": "<b>Back to a speed</b>, since \\(g = V^2/r\\):<span class=\"eq\">\\[V_\\text{model}=\\sqrt{gr}\\]</span>"
  },
  {
-  "id": "78b01199a2",
+  "id": "84b472b872",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "Paragraph",
-  "text": "<b>What the boost does.</b> When g<sub>N</sub> is much bigger than a<sub>0</sub>, the bottom of the fraction is almost 1, so gravity is plain Newton. When g<sub>N</sub> is much smaller, write x = √(g<sub>N</sub>/a<sub>0</sub>). Then 1 − e<sup>−x</sup> ≈ x, which gives g ≈ √(g<sub>N</sub>a<sub>0</sub>): a stronger pull that keeps the curve flat."
+  "text": "<b>What the boost does.</b> When \\(g_N\\) is much bigger than \\(a_0\\), the exponential is tiny, so the bottom of the fraction is almost 1 and \\(g \\approx g_N\\), which is plain Newton. When \\(g_N\\) is much smaller than \\(a_0\\), write \\(x=\\sqrt{g_N/a_0}\\), which is small. For small \\(x\\), \\(e^{-x}\\approx 1-x\\), so"
+ },
+ {
+  "id": "3b03b7044a",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer B: MOND",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[g\\approx\\frac{g_N}{1-(1-x)}=\\frac{g_N}{x}=g_N\\sqrt{\\frac{a_0}{g_N}}=\\sqrt{g_N\\,a_0}\\]</span>"
+ },
+ {
+  "id": "64bb648e60",
+  "kind": "html",
+  "page": "method",
+  "section": "Answer B: MOND",
+  "label": "Paragraph",
+  "text": "This is MOND’s weak-gravity rule, the stronger pull that keeps the curve flat far out."
  },
  {
   "id": "b0beaa1fbc",
@@ -4492,12 +4812,12 @@
   "text": "Why this formula?"
  },
  {
-  "id": "343d935922",
+  "id": "7d663dae83",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
   "label": "Paragraph",
-  "text": "MOND fixes how gravity behaves when it’s strong and when it’s very weak, but not the blend in between. This site uses the radial acceleration relation’s formula (McGaugh, Lelli &amp; Schombert 2016, eq. 4), because a<sub>0</sub> was measured with it from the same SPARC data, and Li et al. (2018), whose fit limits the site follows, use it too. Older work often used the “standard” formula, μ(x) = x/√(1+x²) (Famaey &amp; McGaugh 2012)."
+  "text": "MOND fixes how gravity behaves when it’s strong and when it’s very weak, but not the blend in between. This site uses the radial acceleration relation’s formula (McGaugh, Lelli &amp; Schombert 2016, eq. 4), because a<sub>0</sub> was measured with it from the same SPARC data, and Li et al. (2018), whose fit limits the site follows, use it too. Older work often used the “standard” formula, \\(\\mu(x) = x/\\sqrt{1+x^2}\\) (Famaey &amp; McGaugh 2012)."
  },
  {
   "id": "ccc5b4723e",
@@ -4572,12 +4892,12 @@
   "text": "<b>For each point,</b> find the gap between the model and the measurement, divide it by that point’s error bar and square it. Add these up to get χ² (“chi-squared”). Squaring means misses above and below both count, and big misses count far more than small ones."
  },
  {
-  "id": "a8fbe455f9",
+  "id": "91ea6cf021",
   "kind": "html",
   "page": "method",
   "section": "Score the fit",
   "label": "Paragraph",
-  "text": "<b>Then divide by N − k,</b> the number of points minus the number of values tuned to fit this galaxy. The result, χ<sup>2</sup><sub>r</sub>, is roughly the squared miss per point. About 1 means the curve misses by about one error bar: as close as the measurements allow."
+  "text": "<b>Then divide by \\(N - k\\),</b> the number of points minus the number of values tuned to fit this galaxy. The result, χ<sup>2</sup><sub>r</sub>, is roughly the squared miss per point. About 1 means the curve misses by about one error bar: as close as the measurements allow."
  },
  {
   "id": "cf82f0331e",
@@ -4594,6 +4914,22 @@
   "section": "Score the fit",
   "label": "Paragraph",
   "text": "<b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard."
+ },
+ {
+  "id": "56889e301a",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Text",
+  "text": "<span class=\"eq\">\\[\\chi^2=\\sum_{\\text{points}}\\left(\\frac{V_\\text{obs}-V_\\text{model}}{\\sigma}\\right)^2\\]</span>\n            <span class=\"eq\">\\[\\chi^2_r=\\frac{\\chi^2}{N-k}\\]</span>"
+ },
+ {
+  "id": "014477c3ff",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
+  "text": "<b>Example.</b> Twenty points, each missed by exactly one error bar, give \\(\\chi^2 = 20\\). With the halo’s two tuned values, \\(\\chi^2_r = 20/(20-2) \\approx 1.1\\)."
  },
  {
   "id": "5528d63390",
@@ -4756,12 +5092,12 @@
   "text": "<b>They start in balance.</b> Disk stars start on circular orbits at the measured speeds; bulge stars get random motions (a velocity dispersion) that hold the bulge up, much as pressure holds up a gas. With too little pull they drift outwards, and past 1.5 × the visible edge they count as ejected."
  },
  {
-  "id": "8ca9ceff5e",
+  "id": "cbd78b70e5",
   "kind": "html",
   "page": "method",
   "section": "Watch stars move under that gravity",
   "label": "Paragraph",
-  "text": "<b>The pull on each star</b> gives it an acceleration a = V<sub>model</sub>(r)²/r towards the centre."
+  "text": "<b>The pull on each star</b> gives it an acceleration \\(a = V_\\text{model}(r)^2/r\\) towards the centre, the same centripetal acceleration as in step 2."
  },
  {
   "id": "451b3e0137",
@@ -4772,20 +5108,36 @@
   "text": "One small step at a time"
  },
  {
-  "id": "1c86127e97",
+  "id": "0e44e10485",
   "kind": "html",
   "page": "method",
   "section": "One small step at a time",
   "label": "Paragraph",
-  "text": "An orbit cannot be solved in one go, so the computer moves each star in small steps of Δt = 0.5 Myr, 2000 times over 1 Gyr (the velocity-Verlet method). First the position, as in SUVAT’s s = ut + ½at²:"
+  "text": "An orbit can’t be solved in one go, so the computer moves each star in small steps of \\(\\Delta t = 0.5\\) Myr, 2000 times over 1 Gyr (the velocity-Verlet method). First it moves the star, using SUVAT’s \\(s = ut + \\tfrac12 at^2\\) with \\(u = v\\) and \\(t = \\Delta t\\):"
  },
  {
-  "id": "dbc90c81c1",
+  "id": "927bffdf43",
   "kind": "html",
   "page": "method",
   "section": "One small step at a time",
   "label": "Paragraph",
-  "text": "Then it finds the acceleration at the new position, a<sub>new</sub>, and updates the velocity with the average of the old and new accelerations:"
+  "text": "<span class=\"eq\">\\[x_\\text{new}=x+v\\,\\Delta t+\\tfrac12 a\\,\\Delta t^2\\]</span>"
+ },
+ {
+  "id": "dc9cafb2c3",
+  "kind": "html",
+  "page": "method",
+  "section": "One small step at a time",
+  "label": "Paragraph",
+  "text": "Then it works out the acceleration at the new position, \\(a_\\text{new}\\), and updates the velocity using the average of the old and new accelerations, as in \\(v = u + at\\):"
+ },
+ {
+  "id": "27a1cb3d9d",
+  "kind": "html",
+  "page": "method",
+  "section": "One small step at a time",
+  "label": "Paragraph",
+  "text": "<span class=\"eq\">\\[v_\\text{new}=v+\\frac{a+a_\\text{new}}{2}\\,\\Delta t\\]</span>"
  },
  {
   "id": "9a9ddeac73",
@@ -4796,12 +5148,12 @@
   "text": "Why this method?"
  },
  {
-  "id": "602572932e",
+  "id": "c401e2cde7",
   "kind": "html",
   "page": "method",
   "section": "One small step at a time",
   "label": "Paragraph",
-  "text": "Using only the old acceleration (Euler’s method) makes each step slightly wrong in a way that builds up, so the orbit’s energy drifts and stars slowly spiral in or out. Velocity-Verlet is symplectic: its energy error stays small and bounded instead of growing, so a star that leaves does so because of the physics, not the size of the step."
+  "text": "Using only the old acceleration (Euler’s method) makes each step slightly wrong in a way that builds up, so the orbit’s energy drifts and stars slowly spiral in or out. Velocity-Verlet is symplectic, which means its energy error stays small and bounded instead of growing. So a star that leaves does so because of the physics, not the size of the step."
  },
  {
   "id": "2e0869ea11",
@@ -5648,12 +6000,12 @@
   "text": "Faint, spread-out disk"
  },
  {
-  "id": "aebd9dd1c5",
+  "id": "9630fe1d8c",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "Every dial turned up. This is heavier than almost any spiral known: a bright, gas-stuffed giant that would need a huge halo to keep its outer stars from flying off."
+  "text": "Every dial turned up. This is heavier than almost any spiral known, a bright, gas-stuffed giant that would need a huge halo to keep its outer stars from flying off."
  },
  {
   "id": "a8bd6000b8",
@@ -5712,12 +6064,12 @@
   "text": "Low surface brightness galaxy"
  },
  {
-  "id": "78c9a820dc",
+  "id": "5aa8cbd5b7",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A ghostly disk: its stars are spread so thinly that it barely shows up against the night sky. Their stars give so little pull that nearly all of it must come from dark matter, or from MOND’s boost."
+  "text": "A ghostly disk, with its stars spread so thinly that it barely shows up against the night sky. They give so little pull that nearly all of it must come from dark matter, or from MOND’s boost."
  },
  {
   "id": "70732d7121",
@@ -5728,12 +6080,12 @@
   "text": "Real examples: UGC 128, and the giant Malin 1."
  },
  {
-  "id": "dc583aa8d3",
+  "id": "cee5d3aa37",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A big, bright bulge with a smooth disk and almost no gas left. With no fuel, it has stopped making new stars: halfway between a spiral and an elliptical."
+  "text": "A big, bright bulge with a smooth disk and almost no gas left. With no fuel left, it has stopped making new stars, so it sits halfway between a spiral and an elliptical."
  },
  {
   "id": "b6b5342a01",
@@ -5776,12 +6128,12 @@
   "text": "Spiral with a bright bulge (Sb)"
  },
  {
-  "id": "9d94ed8dcd",
+  "id": "eb3f164663",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A classic grand spiral: a glowing central bulge wrapped in a disk of stars and gas. The bulge makes the inner stars orbit fast, so the curve rises steeply."
+  "text": "A classic grand spiral, with a glowing central bulge wrapped in a disk of stars and gas. The bulge makes the inner stars orbit fast, so the curve rises steeply."
  },
  {
   "id": "b4470b2b13",
@@ -5888,20 +6240,20 @@
   "text": "With the halo mass at zero, there’s no halo to check. Raise it to see its concentration."
  },
  {
-  "id": "576f2456ae",
+  "id": "7c9be598de",
   "kind": "js",
   "page": "messages",
   "section": "Stability report",
   "label": "Message",
-  "text": "c is below ${STABLE_C_MIN}: this halo is far more spread out than typical NFW halos, whose concentrations mostly lie between ${range} (a rough guide, not a strict limit). You can still run the simulation to see how the galaxy behaves."
+  "text": "c is below ${STABLE_C_MIN}, so this halo is far more spread out than typical NFW halos, whose concentrations mostly lie between ${range} (a rough guide, not a strict limit). You can still run the simulation to see how the galaxy behaves."
  },
  {
-  "id": "f7387e6cc8",
+  "id": "083b783ada",
   "kind": "js",
   "page": "messages",
   "section": "Stability report",
   "label": "Message",
-  "text": "c is above ${STABLE_C_MAX}: this halo packs its mass into an extremely dense centre, beyond typical NFW halos, whose concentrations mostly lie between ${range} (a rough guide, not a strict limit). You can still run the simulation to see how the galaxy behaves."
+  "text": "c is above ${STABLE_C_MAX}, so this halo packs its mass into an extremely dense centre, beyond typical NFW halos, whose concentrations mostly lie between ${range} (a rough guide, not a strict limit). You can still run the simulation to see how the galaxy behaves."
  },
  {
   "id": "8a61580542",
@@ -7808,12 +8160,12 @@
   "text": "Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation."
  },
  {
-  "id": "872871f17e",
+  "id": "f75b7c25f6",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "Card explanation",
-  "text": "Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone: the stars and gas."
+  "text": "Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas)."
  },
  {
   "id": "84f82a7e35",
@@ -8072,12 +8424,12 @@
   "text": "Fitted by hand: your halo now reproduces the measured speeds closely."
  },
  {
-  "id": "18e087fff6",
+  "id": "023db4725f",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Score your fit",
   "label": "Card explanation",
-  "text": "χ² (yellow box) scores the fit: it adds up the squared gaps between the orange line and the white points, each measured in error bars. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow."
+  "text": "χ² (yellow box) scores the fit. It adds up the squared gaps between the orange line and the white points, each measured in error bars. The badge shows χ²ᵣ, which is roughly that total per point, and about 1 is as close as the error bars allow."
  },
  {
   "id": "aadea5be60",
@@ -8112,12 +8464,12 @@
   "text": "Test a rival idea"
  },
  {
-  "id": "27aefc2b6e",
+  "id": "f27341a551",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Test a rival idea",
   "label": "Card explanation",
-  "text": "MOND (Modified Newtonian Dynamics) has no dark matter at all: it changes the law of gravity instead. Its boost is small where gravity is strong and grows as gravity weakens; deeper gold on the graph means a bigger boost."
+  "text": "MOND (Modified Newtonian Dynamics) has no dark matter at all. It changes the law of gravity instead, with a boost that’s small where gravity is strong and grows as gravity weakens. Deeper gold on the graph means a bigger boost."
  },
  {
   "id": "fd5423f7d6",
@@ -8152,12 +8504,12 @@
   "text": "Faint gold means a small boost; deep gold means MOND supplies most of the pull there."
  },
  {
-  "id": "4f9c045612",
+  "id": "a798960be8",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: See where MOND acts",
   "label": "Card explanation",
-  "text": "The graph’s gold, laid on the galaxy itself: faint near the centre, where gravity is strong and MOND changes little, and deeper further out, always in proportion to the boost."
+  "text": "This puts the graph’s gold onto the galaxy itself. It’s faint near the centre, where gravity is strong and MOND changes little, and deeper further out, always in proportion to the boost."
  },
  {
   "id": "0f7f06c169",
@@ -8232,12 +8584,12 @@
   "text": "Stay the same"
  },
  {
-  "id": "af13597f21",
+  "id": "f4ce7da692",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: MOND’s one dial",
   "label": "Card explanation",
-  "text": "MOND has a single constant, a₀: the strength of gravity below which its boost grows large. It’s measured from real galaxies, and MOND says every galaxy shares the same value."
+  "text": "MOND has a single constant, a₀, the strength of gravity below which its boost grows large. It’s measured from real galaxies, and MOND says every galaxy shares the same value."
  },
  {
   "id": "c64e7072aa",
@@ -8440,12 +8792,12 @@
   "text": "Look down on the disk"
  },
  {
-  "id": "6cd15cf4dc",
+  "id": "aa2b4c94fe",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Look down on the disk",
   "label": "Card explanation",
-  "text": "Face-on, you look straight down on the disk. Each line traces one star’s path: near-perfect circles, because each star starts with exactly the speed the gravity at its radius requires."
+  "text": "Face-on, you look straight down on the disk. Each line traces one star’s path, and they’re near-perfect circles because each star starts with exactly the speed the gravity at its radius needs."
  },
  {
   "id": "130fb4e1e9",
@@ -8896,12 +9248,12 @@
   "text": "What this does and doesn’t show"
  },
  {
-  "id": "225060e52d",
+  "id": "75b3109cf0",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: What this does and doesn’t show",
   "label": "Card explanation",
-  "text": "A close fit is consistent with an idea but doesn’t prove it: both models are simplified, and the rest of the evidence matters too (summed up below these notes). These notes say what limits this comparison."
+  "text": "A close fit is consistent with an idea but doesn’t prove it, because both models are simplified and the rest of the evidence matters too (summed up below these notes). These notes say what limits this comparison."
  },
  {
   "id": "55a2b032ed",
@@ -9240,12 +9592,12 @@
   "text": "Dim in the middle, where your disk pulls hard, and deeper gold outwards, where MOND takes over."
  },
  {
-  "id": "2d69edf3fd",
+  "id": "b9a4f5d020",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: MOND in your galaxy",
   "label": "Card explanation",
-  "text": "The graph’s gold, laid on your galaxy: the deeper the gold, the more MOND boosts gravity there."
+  "text": "This puts the graph’s gold onto your galaxy. The deeper the gold, the more MOND boosts gravity there."
  },
  {
   "id": "0e844797c0",
@@ -9480,12 +9832,12 @@
   "text": "Two kinds of orbit"
  },
  {
-  "id": "7423eede2b",
+  "id": "61ba31e0b5",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Two kinds of orbit",
   "label": "Card explanation",
-  "text": "Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops: their random motions, not rotation, hold the bulge up."
+  "text": "Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation."
  },
  {
   "id": "45e01af145",
