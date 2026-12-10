@@ -6338,7 +6338,7 @@ __GALAXIES_JS__
         if(!next)return;
         const button=document.createElement('button');
         button.type='button';button.className='ms-next';
-        button.innerHTML=`Next: <b>${next.querySelector('b').textContent}</b> <span aria-hidden="true">→</span>`;
+        button.innerHTML=`<span>Next: <b>${next.querySelector('b').textContent}</b></span><span aria-hidden="true">→</span>`;
         button.addEventListener('click',()=>choose(next,{focus:true,scroll:true}));
         document.getElementById(tab.getAttribute('aria-controls')).append(button);
       });
