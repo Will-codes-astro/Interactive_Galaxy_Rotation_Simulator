@@ -63,21 +63,23 @@ def score_galaxy(name):
     n = len(rotation['radius_kpc'])
     standard = [lo for lo, _ in site._standard_settings(info)]
     a0 = site.MOND_A0_MEASURED_MS2
-    nfw_standard = site.fit_nfw(rotation, info, site._standard_settings(info))
-    nfw = site.fit_nfw(rotation, info)
+    # Never shown on the sliders, so the halo search is the wider published one and nothing is snapped.
+    nfw_standard = site.fit_nfw(rotation, info, site._standard_settings(info), display=False)
+    nfw = site.fit_nfw(rotation, info, display=False)
     mond = site.fit_mond(rotation, info)
     fits = {
-        'visible': (site._chi_squared(rotation, info, standard, lambda v, r: v), site.MODEL_TUNED_VALUES['visible'], {}),
+        'visible': (site._chi_squared(rotation, info, standard, lambda v, r: v), site.MODEL_TUNED_VALUES['visible'], {}, 0.0),
         'mond_plain': (site._chi_squared(rotation, info, standard, lambda v, r: site._mond_velocity(v, r, a0)),
-                       site.MODEL_TUNED_VALUES['mond'], {}),
-        'nfw_standard': (nfw_standard['chi2'], site.MODEL_TUNED_VALUES['nfw'], nfw_standard['at_limit']),
-        'nfw': (nfw['chi2'], site.MODEL_TUNED_VALUES['nfw'] + nfw['tuned_settings'], nfw['at_limit']),
-        'mond': (mond['chi2'], site.MODEL_TUNED_VALUES['mondBest'] + mond['tuned_settings'], mond['at_limit']),
+                       site.MODEL_TUNED_VALUES['mond'], {}, 0.0),
+        'nfw_standard': (nfw_standard['chi2'], site.MODEL_TUNED_VALUES['nfw'], nfw_standard['at_limit'], nfw_standard['penalty']),
+        'nfw': (nfw['chi2'], site.MODEL_TUNED_VALUES['nfw'] + nfw['tuned_settings'], nfw['at_limit'], nfw['penalty']),
+        'mond': (mond['chi2'], site.MODEL_TUNED_VALUES['mondBest'] + mond['tuned_settings'], mond['at_limit'], mond['penalty']),
     }
     scores = {}
-    for model, (chi2, k, at_limit) in fits.items():
+    for model, (chi2, k, at_limit, penalty) in fits.items():
         scores[model] = {
             'chi2': round(chi2, 3),
+            'penalty': round(penalty, 3),  # points paid for moving values from their typical ones (added to AIC)
             'k': k,
             'chi2_r': round(chi2 / (n - k), 4) if n > k else None,
             'at_limit': sorted(at_limit),
@@ -132,8 +134,7 @@ def main():
         'about': 'Every SPARC galaxy scored with the site\'s models and fits. Made by analysis/fit_all_sparc.py; '
                  'model results, not measurements. See docs/PHYSICS.md.',
         'settings': {
-            'fit_limit_sigma': site.FIT_LIMIT_SIGMA,
-            'a0_range_ms2': list(site.MOND_A0_RANGE_MS2),
+            'method': site.FIT_METHOD,
             'close_below': CLOSE_BELOW,
             'poor_above': POOR_ABOVE,
             'stellar_ml': STELLAR_ML,

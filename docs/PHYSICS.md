@@ -73,33 +73,47 @@ settings. With the switch **off** (the default), visible matter only, the NFW
 halo and MOND all use SPARC's standard Υ_disk = 0.50, Υ_bulge = 0.70, distance
 and inclination, so the visible-matter curve is identical in every mode. The
 halo fit then tunes only M₂₀₀ and r_s (`best_fit.nfw_standard`, from `fit_nfw`
-with `_standard_settings`, still within the concentration limit below), and
+with `_standard_settings`, paying for its concentration as below), and
 MOND tunes nothing. With the switch **on**, the NFW and MOND best fits below
-also tune Υ, D and i within the same limits (and a₀ for MOND). This replaced
+also tune Υ, D and i under the same rules; MOND keeps a₀ at 1.20 × 10⁻¹⁰. This replaced
 a set-up where NFW opened at its best fit but MOND at its plain prediction,
 which compared NFW's best case with MOND's untuned one.
 
 ### Best realistic fits
 
-Will's choice (15 Nov 2026): each best fit is the lowest χ² a model can reach
-using only physically realistic values. It replaces the old starting fit (fixed
+Will's choice (15 Nov 2026): each best fit is the closest fit a model can reach
+using only physically realistic values. It replaced the old starting fit (fixed
 Υ, a 1 km/s error floor) and the page's MOND grid search (Υ_disk up to 1.5,
-a₀ from 0.3 to 4 × 10⁻¹⁰). Every limit is `FIT_LIMIT_SIGMA` = 2 times the
-published uncertainty either side of the typical value:
+a₀ from 0.3 to 4 × 10⁻¹⁰).
 
-| Value | Limits | Source |
-|---|---|---|
-| Υ_disk | 0.5 × 10^(±0.2): 0.32 to 0.79 | 0.5 at 3.6 μm (McGaugh & Schombert 2014); 0.1 dex scatter, the prior width in Li et al. (2018, §2) |
-| Υ_bulge (only galaxies with a bulge) | 0.7 × 10^(±0.2): 0.44 to 1.11 | as above |
-| Distance D | D_SPARC ± 2 e_D | SPARC Table 1 (`table1.mrt`) |
-| Inclination i | i_SPARC ± 2 e_i, at most 90° | SPARC Table 1 |
-| NFW concentration c = r₂₀₀/r_s | c(M₂₀₀) × 10^(±0.22) | Dutton & Macciò (2014), eq. 8, intrinsic scatter 0.11 dex (§4.1) |
-| NFW M₂₀₀ | 10¹⁰ to 10¹³ M☉, with r_s inside the slider's 5 to 60 kpc | search range only |
-| MOND a₀ | 1.20 ± 2 × 0.02: 1.16 to 1.24 × 10⁻¹⁰ m/s² | 1.20 ± 0.02 (random, 1σ) (McGaugh, Lelli & Schombert 2016, §III; `MOND_A0_RANDOM_ERROR_MS2`), the prior Li et al. (2018, §5) use. Their ±0.24 systematic is the M/L normalisation, which Υ already covers, so it is left out (open question 8). Will's choice (15 Nov 2026), replacing first ±1 × 0.24 (0.96 to 1.44), then ±2 × 0.24 (0.72 to 1.68) |
+**The published method (Will's choice, 10 Dec 2026).** Until then every value
+had a hard limit at 2σ and a₀ could move within 1.20 ± 2 × 0.02. A fairness
+check across all 175 galaxies (open question 10) found that hard walls held MOND
+back more than the halo, so both models now follow the method Li et al. use for
+SPARC (2018 for the RAR/MOND, 2020 for halos): each uncertain value x has a
+Gaussian prior about its typical value x₀, and the fit minimises χ² + P, with
 
-This follows Li et al. (2018), who fit each SPARC galaxy within "a realistic
-region of the parameter space", except that they use Gaussian priors where this
-site uses hard limits.
+P = Σ ((x − x₀) / σₓ)²
+
+over the values it tunes (in dex for Υ and c; `_prior_penalty`, plus the
+concentration term in `fit_nfw`). One σ away costs 1, two cost 4, three cost 9.
+Hard walls at `FIT_LIMIT_SIGMA` = 3σ keep every value realistic: Li et al. use
+the priors alone, so the walls are this site's addition. P is stored as each
+fit's `penalty` and counted in AIC (Model comparison: AIC).
+
+| Value | Prior (1σ) | Walls (3σ) | Source |
+|---|---|---|---|
+| Υ_disk | 0.50, 0.1 dex | 0.25 to 1.00 | 0.5 at 3.6 μm (McGaugh & Schombert 2014); 0.1 dex, the prior width in Li et al. (2018, §2) |
+| Υ_bulge (only galaxies with a bulge) | 0.70, 0.1 dex | 0.35 to 1.40 | as above |
+| Distance D | D_SPARC ± e_D | D_SPARC ± 3 e_D | SPARC Table 1 (`table1.mrt`); Li et al. (2018) |
+| Inclination i | i_SPARC ± e_i | i_SPARC ± 3 e_i, at most 90° | SPARC Table 1; Li et al. (2018) |
+| NFW concentration c = r₂₀₀/r_s | c(M₂₀₀), 0.11 dex | c(M₂₀₀) × 10^(±0.33): 0.47 to 2.1 × | Dutton & Macciò (2014), eq. 8, intrinsic scatter 0.11 dex (§4.1); Li et al. (2020) use 0.11 dex about Macciò et al. (2008) |
+| NFW M₂₀₀ | none (flat) | presets: 10¹⁰ to 10¹³ M☉ with r_s in the slider's 5 to 60 kpc; all 175: V₂₀₀ 10 to 500 km/s (3 × 10⁸ to 4 × 10¹³ M☉) | Li et al. (2020), flat prior 10 < V₂₀₀ < 500 km/s |
+| MOND a₀ | fixed at 1.20 × 10⁻¹⁰ m/s² | – | McGaugh, Lelli & Schombert (2016, §III); Li et al. (2018) fix g† = 1.20 in their main fits: "Allowing g† to vary from galaxy to galaxy does not improve the fits." (§5) |
+
+Not adopted (Will chose the plain priors, 10 Dec 2026): Li et al. (2020)'s
+stricter ΛCDM test, which also ties a halo's mass to its stars (Moster et al.
+2013, 0.15 dex). In the fairness check it moved the count to 95 halo, 55 MOND.
 
 - **Distance and tilt.** A distance D scales every radius by f = D/D_SPARC and
   every squared visible-matter speed by f (mass ∝ D², radius ∝ D). An
@@ -107,40 +121,47 @@ site uses hard limits.
   s = sin i_SPARC / sin i (Li et al. 2018, eq. 5). Dividing the model by s
   instead gives the same χ², so the page leaves SPARC's points where they are
   and draws the model as V_model(r·f)/s (`frameOf`, `fitFrame`, `mondModelVelocity`).
-- **Search** (`_minimise_in_box`): a grid of 5 values per parameter, then a
-  pattern search from the 4 best grid points. On 15 Nov 2026 this matched a
+- **Search** (`_minimise_in_box`, on χ² + P): a grid of 5 values per parameter,
+  then a pattern search from the 4 best grid points. On 15 Nov 2026 this matched a
   25⁴ brute-force grid for the MOND fits of UGC 128, NGC 3198 and NGC 2403 to
-  within 0.1 in χ². D and i are partly degenerate, so their fitted values are
-  less certain than the χ².
-- **Snapping.** The NFW halo is snapped to the slider steps (10¹⁰ M☉, 0.5 kpc)
+  within 0.1 in χ². On 10 Dec 2026, against the global minimum of χ² + P that
+  `analysis/fit_uncertainties.py` finds with differential evolution: the MOND
+  fits are within 0.05 except UGC 128 (1.3); the NFW fits, snapped to the
+  sliders, are up to 5.3 above (NGC 2403's best fit). NGC 3109's NFW best fit,
+  on two walls, came out 0.5 below the global search, so its ranges are slightly
+  wide. None of this changes a winner. D and i are partly degenerate, so their
+  fitted values are less certain than the χ².
+- **Snapping (presets only).** The NFW halo is snapped to the slider steps (10¹⁰ M☉, 0.5 kpc)
   and Υ, D and i are then refitted with the halo fixed, so the page shows the
   fit exactly. The physics checks confirm that the page's χ² matches the
-  generator's (`chi2` in `galaxies.js`).
+  generator's (`chi2` in `galaxies.js`). The all-SPARC scores use
+  `fit_nfw(display=False)`: no snapping and the wider mass range.
 - **On the page.** Fit halo to data (and loading a preset) applies the halo
   fit for the switch's state (`nfwFitOf`): the standard-values halo, or the NFW
   best fit's halo, Υ, D and i. They stay while the halo sliders move, until
   Visible matter only returns to SPARC's standard values. Turning the switch on
   in MOND mode applies the MOND best fit. Visible matter only always uses
   SPARC's values.
-- **At a limit.** A fitted value within `LIMIT_TOLERANCE` (0.1 %) of its range
-  from a limit is recorded in the fit's `at_limit` (`_limits_hit`), and the
+- **At a wall.** A fitted value within `LIMIT_TOLERANCE` (0.1 %) of its range
+  from a wall is recorded in the fit's `at_limit` (`_limits_hit`), and the
   Scorecard marks it "at limit". The NFW halo is checked after snapping, which
   can move it a little past a limit (NGC 2403's concentration is 0.004 dex over).
-- Implemented in: `fit_nfw`, `fit_mond`, `_realistic_settings`, `_chi_squared`
-  (generator); `activeFit`, `applyBaryonState`, `scoreGalaxy` (page JS).
+- Implemented in: `fit_nfw`, `fit_mond`, `_realistic_settings`, `_prior_penalty`,
+  `_chi_squared` (generator; `FIT_METHOD` records the rules in both results files); `activeFit`, `applyBaryonState`, `scoreGalaxy` (page JS).
 
 ### Uncertainty of the fitted values
 
-Will's choice (27 Nov 2026): each value a best fit tunes (M₂₀₀, c, a₀, Υ, D, i) gets
-a 1σ range from the **profile χ²**. The value is held at a trial value and every
-other tuned value is refitted; the range is where the refitted χ² has risen by
+Will's choice (27 Nov 2026): each value a best fit tunes (M₂₀₀, c, Υ, D, i; a₀ too
+until 10 Dec 2026) gets a 1σ range from the **profile χ²**, since 10 Dec 2026 of
+χ² + P. The value is held at a trial value and every other tuned value is
+refitted; the range is where the refitted total has risen by
 Δχ² = max(1, χ²_ν) above the minimum (χ²_ν = χ²_min/(N − k), k as below). Δχ² = 1 is
 the textbook 1σ range for one value (Avni 1976, ApJ 210, 642); multiplying by χ²_ν is the same as scaling
 every error bar by √χ²_ν, the usual correction when a model does not fit to within
 the errors, which otherwise gives misleadingly narrow ranges. A range that reaches
-a realistic limit stops there (`uncertainty_cut`), so it is the range within the
-limits, not the full statistical one. The halo is profiled in log M₂₀₀ and log c.
-Its limits (c within 2× the scatter of the Dutton & Macciò value for its mass, and
+a wall stops there (`uncertainty_cut`), so it is the range within the
+walls, not the full statistical one. The halo is profiled in log M₂₀₀ and log c.
+Its limits (c within 3× the scatter of the Dutton & Macciò value for its mass, and
 r_s within the slider's range) tie M₂₀₀ and c together, so they are not ends of
 either value's own range: a halo end where the fully refitted halo sits within 1 %
 of one of them is recorded in `uncertainty_halo_limit` (added 27 Nov 2026, after a
@@ -179,9 +200,11 @@ the range could reach further without that limit.
 Added 3 Dec 2026 at Will's request. `analysis/fit_all_sparc.py` runs the generator's own
 `fit_nfw`, `fit_mond` and `_chi_squared`, unchanged, on all 175 SPARC galaxies: visible
 matter only and plain MOND (k = 0), the standard-values halo fit (k = 2) and both best
-realistic fits (k as above). It changes no model, constant or limit, and the five presets
-come out with exactly the χ² the site shows (the generator checks this). χ²_ν is left out
-when N ≤ k (10 galaxies for the NFW best fit, 4 for MOND's). These galaxies are scored
+realistic fits (k as above). It changes no model or constant. Since 10 Dec 2026 its halo
+fits use the wider, unsnapped search (`fit_nfw(display=False)`, as Li et al. 2020), so a
+preset's halo χ² there can be a little lower than the site's; its MOND fits are the site's
+own, and the generator stops if they or `FIT_METHOD` no longer match. χ²_ν is left out
+when N ≤ k (10 galaxies for the NFW best fit). These galaxies are scored
 only; none is in the simulator or the 3D view.
 
 - **Summary statistic: the median** χ²_ν per model, with counts of close / rough / poor
@@ -191,8 +214,11 @@ only; none is in the simulator or the 3D view.
   stellar mass 0.5 × L[3.6] (the profile card's rough estimate) cut at 0.5, 5 and 50 × 10⁹ M☉.
 - **Quality**: the summary is repeated without SPARC's 12 Q = 3 galaxies. McGaugh, Lelli &
   Schombert (2016) also drop i < 30° for their 153-galaxy sample; that cut is not applied here.
-- Results (3 Dec 2026), median χ²_ν, all 175: visible 85.2, plain MOND 10.5, NFW standard
-  2.19, NFW best 1.59, MOND best 2.65. Close fits: 5, 20, 81, 93 (of 165), 70 (of 171).
+- Results (10 Dec 2026, published method), median χ²_ν, all 175: visible 85.2, plain MOND
+  10.5, NFW standard 1.66, NFW best 1.82, MOND best 2.18. Close fits: 5, 20, 94, 89 (of 165),
+  84. A value at a wall: 36 NFW standard fits (mostly c), 38 NFW best, 56 MOND best (Υ_disk in 39).
+- Before (3 Dec 2026, hard 2σ limits): NFW standard 2.19, NFW best 1.59, MOND best 2.65;
+  close fits 81, 93 (of 165), 70 (of 171).
 
 **Halo stability band**: in the sandbox, a warning shows when c is outside 3–25
 (`STABLE_CONCENTRATION`). This range is a rule of thumb, not a published cut.
@@ -215,7 +241,7 @@ This is the radial acceleration relation's interpolating function (McGaugh, Lell
 Schombert 2016, eq. 4). **Will's choice (17 Nov 2026)**, replacing the "standard"
 μ(x) = x/√(1 + x²) (Famaey & McGaugh 2012), because a₀ = 1.20 ± 0.02 was measured
 with this function on the same SPARC data, and Li et al. (2018), whose realistic
-fit limits the site follows, fit with it too. In the transition it is close to the
+fitting method the site follows, fit with it too. In the transition it is close to the
 "simple" μ(x) = x/(1 + x) (Famaey & Binney 2005), and at high g_N its boost dies away
 exponentially, like the standard μ. The code uses −expm1(−x) for 1 − e^(−x) so tiny
 g_N keeps full precision. Method shows plain MOND's χ²_ν with both functions
@@ -227,7 +253,7 @@ median χ²/N barely moves (9.9 → 10.5).
 - No halo is used in MOND mode (M₂₀₀ = 0).
 - The limits are checked by the physics checks: g → g_N when g_N ≫ a₀, and
   V⁴ → G M a₀ when g_N ≪ a₀.
-- **MOND best fit** (Best realistic fits on): `fit_mond` (generator), within the realistic limits above.
+- **MOND best fit** (Best realistic fits on): `fit_mond` (generator), a₀ fixed at 1.20 × 10⁻¹⁰ and Υ, D, i under the priors and walls above.
 - Implemented in `mondVelocity`, `mondModelVelocity` and `extraVelocityModel`
   (page JS), and `_mond_velocity` (generator, used only by the fit).
 - **MOND boost shading (display only):** with MOND on, for every galaxy (preset
@@ -266,13 +292,14 @@ their fitted one. The physics check "MOND a0 slider moves the stars" guards it
 
 k is the number of values tuned to the galaxy (`MODEL_TUNED_VALUES` in the
 generator, read by `tunedCount` and `reducedChi` in page JS, and by
-`tuned_count_text` for the k values quoted on the page): 2 for the NFW halo (M₂₀₀, r_s) or 1 for the MOND best fit (a₀), plus
+`tuned_count_text` for the k values quoted on the page): 2 for the NFW halo (M₂₀₀, r_s) or 0 for the MOND best fit (a₀ is fixed since 10 Dec 2026), plus
 the galaxy settings a best fit tunes (`tuned_settings`: Υ_disk, D, i, and
 Υ_bulge where there is a bulge). Visible matter only and MOND at the default a₀
 use SPARC's values, so k = 0, and the standard-values halo fit k = 2. MOND with a₀ set by hand on
 the simulator's slider (`mondTuned`, 25 Nov 2026) has k = 1, as the halo's two sliders count 2; with
-Best realistic fits on, a hand-set a₀ replaces the fit's and k stays the MOND best fit's. So the NFW best fit has k = 5 (6 with a bulge) and
-the MOND best fit k = 4 (5). Will chose this rule on 14 Nov 2026 so that the two
+Best realistic fits on, a hand-set a₀ adds 1 to the MOND best fit's k (`updateChi`). So the NFW best fit has k = 5 (6 with a bulge) and
+the MOND best fit k = 3 (4). Υ, D and i count fully here even though their priors
+hold them near SPARC's values; both best fits are counted the same way. Will chose this rule on 14 Nov 2026 so that the two
 models are compared fairly; before that the page used N − 2 in every mode. A
 halo set by hand with the sliders still counts its 2, plus the fit's settings
 while they are applied.
@@ -282,22 +309,30 @@ This is calculated only at measured SPARC radii and only for preset galaxies
 
 ### Model comparison: AIC
 
-AIC = χ² + 2k (Akaike 1974; the Gaussian-likelihood form, dropping a constant
-that is the same for every model on a galaxy), with the same χ² and k as above.
+AIC = χ² + P + 2k (Akaike 1974; the Gaussian-likelihood form, dropping a constant
+that is the same for every model on a galaxy, with P the prior points above as part
+of the fit's cost). Here k counts only the values an idea tunes for itself
+(`AIC_OWN_VALUES`): 2 for the halo (M₂₀₀, c) and 0 for MOND. The inputs both ideas
+share (Υ, D, i) are charged through P instead; counting them in k as well would charge
+them twice, and that costs MOND more, because MOND has no halo to adjust and needs
+its best fit more often (Will's choice of method, 10 Dec 2026: the counting of the
+fairness test he chose from; open question 13).
 The Scorecard's "Which idea wins on each galaxy?" table (`aicOf`,
 `aicRowHtml`; Will's decision, 3 Dec 2026, in answer to open question 9) takes,
 for each idea, the lower AIC of its standard values and best realistic fit
 (`AIC_IDEA_FITS`), and names the winner by the gap ΔAIC = AIC_MOND − AIC_halo
 (`aicWinner`): under `AIC_TIE_GAP` = 2 too close to call, under `AIC_STRONG_GAP`
 = 10 "narrowly", following Burnham & Anderson (2004). The same rule over all 175
-SPARC galaxies (`all_sparc_scores`, from `results/sparc_all_fits.json`'s χ² and k)
-gives the Scorecard's overall verdict: halo favoured in 127, MOND in 29, 19 too
-close (decisively 79 and 10); with SPARC's quality-3 curves left out, 118, 27 and 18.
+SPARC galaxies (`all_sparc_scores`, from `results/sparc_all_fits.json`'s χ² and P)
+gives the Scorecard's overall verdict: halo favoured in 97, MOND in 51, 27 too
+close (decisively 69 and 13); with SPARC's quality-3 curves left out, 91, 48 and 24.
+Under the hard 2σ limits before 10 Dec 2026 it was 127, 29 and 19 (decisively 79
+and 10).
 χ²ᵣ is still the "how close" score everywhere else.
 AIC assumes the error bars are right and Gaussian and that each tuned value is
-free; a value stopped at a realistic limit is not fully free, and with tens of
-points per galaxy the small-sample AICc (+2k(k+1)/(N−k−1)) would penalise each
-value more. Plain AIC was Will's choice; AICc is open question 11.
+free; a value stopped at a wall is not fully free, and the small-sample AICc
+(+2k(k+1)/(N−k−1)) would charge the halo a little more (12/(N − 3), under 1 point
+once N > 15). Plain AIC was Will's choice; AICc is open question 11.
 `analysis/baryonic_baseline.py` also uses dof = N for its baryonic-only model.
 
 **Fit verdict**: the words "Close fit" (χ²_ν < 2), "Rough fit" (2–10) and "Poor
@@ -357,8 +392,8 @@ MOND numbers in 7 and 8 were found with the standard μ, before the switch to th
 RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.mond`).
 
 1. Resolved 15 Nov 2026: the NFW fit no longer uses a 1 km/s error floor or
-   fixed Υ (see Best realistic fits). It still stays inside the scale-radius
-   slider's range.
+   fixed Υ (see Best realistic fits). The presets' halo fits still stay inside the
+   scale-radius slider's range; the all-SPARC fits do not (10 Dec 2026).
 2. The halo mass is truncated at r₂₀₀ (see NFW above).
 3. Resolved 27 Nov 2026: in MOND mode the site's CSV export names the MOND
    boost column `V_mond_boost` (it was labelled `V_nfw_halo`).
@@ -388,7 +423,9 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    so each of those points adds about 25 to 480 to χ². Raising M/L lifts the inner curve but
    also the outer one, so the fit lowers a₀ to compensate and both stop at
    their limits. NGC 2403's plain MOND χ²_ν ≈ 338 was checked the same way. "Low surface brightness" is cited on the page to de Blok
-   & McGaugh (1996), who use 60 Mpc for it.
+   & McGaugh (1996), who use 60 Mpc for it. With the published method (10 Dec
+   2026; a₀ fixed, priors, walls at 3σ): MOND best fit χ² 701.1 + P 10.9, Υ_disk at
+   its wall (1.00); NFW best fit χ² 60.8 + P 1.1. The conclusion is unchanged.
 8. Several best fits sit at a limit (17 values on 15 Nov 2026, listed in each
    fit's `at_limit` and marked on the Scorecard), including the MOND a₀ for
    all four presets (NGC 2403 and NGC 7331 at the top, NGC 3198 and UGC 128 at
@@ -404,10 +441,8 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    NGC 7331, UGC 128): ±2 × 0.02 (adopted) 198.8, 920.8, 40.4, 1277.1;
    ±2 × 0.24 (live briefly) 131.7, 813.7, 34.5, 1239.3; ±1 × 0.24 (before)
    158.7, 864.7, 37.2, 1264.2; a₀ fixed at 1.20 207.0, 934.0, 41.6, 1279.2.
-   The limits are hard
-   edges; Li et al. (2018) use Gaussian priors, which would let a value move
-   further at a cost in χ². A different FIT_LIMIT_SIGMA would change the
-   scores, so it is Will's decision.
+   Superseded 10 Dec 2026: a₀ is fixed at 1.20, as in Li et al. (2018)'s main
+   fits, and the hard limits became priors with walls at 3σ (open question 10).
 9. **χ²_ν as the score (Will's decision, 3 Dec 2026: keep it, discuss it as a
    limitation in the report).** Andrae, Schulze-Hartung & Melchior (2010,
    arXiv:1012.3754, abstract; a preprint) argue that reduced χ² "must not be
@@ -427,11 +462,22 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    (concentration in 39). The slider ranges were chosen for the four presets; small
    dwarfs may want r_s < 5 kpc. Widening them for the all-galaxy fits only, or using
    Gaussian priors as Li et al. (2018) do, would change the scores, so it is Will's call.
+   **Decided 10 Dec 2026 (Will: "use the published method").** Asked whether the
+   comparison was fair, Claude refitted all 175 galaxies in a scratch script that first
+   reproduced the site's 127 / 29 / 19. Halo / MOND / too close (decisive in brackets):
+   hard 2σ walls 127 (79) / 29 (10) / 19; Li et al.'s priors with a₀ fixed 95 (66) /
+   51 (16) / 29; the same with 3σ walls 97 (68) / 50 (15) / 28 (chosen); also tying the
+   halo mass to the stars (Moster et al. 2013) 95 (59) / 55 (22) / 25. Under the hard
+   walls 27 of the halo's wins but only 12 of MOND's needed a value beyond 2σ, and the
+   halo can reshape itself where MOND cannot, which is why the walls favoured the halo.
+   The site now gives 97 (69) / 51 (13) / 27. MOND does relatively well in small
+   galaxies and badly in giants. Li et al. (2020) also find cored halos fit SPARC better
+   than NFW, so "the NFW halo beats MOND" is not the same as "dark matter beats MOND".
 11. **AIC or AICc (3 Dec 2026, for Will to decide).** The Scorecard uses plain
-   AIC = χ² + 2k. With tens of points per galaxy and k up to 6, Burnham &
-   Anderson (2004) recommend the small-sample AICc, which adds 2k(k+1)/(N−k−1)
-   and so charges the best fits more. Switching would change the AIC gaps, not
-   χ²ᵣ.
+   AIC. With tens of points per galaxy, Burnham & Anderson (2004) recommend the
+   small-sample AICc, which adds 2k(k+1)/(N−k−1). Since 10 Dec 2026 k in AIC is
+   only 2 (halo) or 0 (MOND), so the change would be under 1 point for N > 15.
+   Switching would change the AIC gaps, not χ²ᵣ.
 12. **NGC 3109 (added 10 Dec 2026, Will's choice from a shortlist).** The four
    earlier presets all favour the halo on AIC, so Will added a galaxy where MOND
    wins, picked from the SPARC galaxies with Q = 1 where `analysis/fit_all_sparc.py`
@@ -441,9 +487,20 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    NFW standard values χ² 416.1 (χ²_ν 18.1), with the concentration at its low limit;
    NFW best fit 330.1 (16.5), with c, Υ_disk, distance and tilt all at their low
    limits; plain MOND 134 (5.4); MOND best fit 99.0 (4.7), with a₀ and Υ_disk at
-   their low limits and the tilt at its high limit. AIC favours MOND by 233. The
-   halo fit wants a less concentrated halo than the Dutton & Macciò (2014) range
+   their low limits and the tilt at its high limit. AIC favours MOND by 233. With
+   the published method (10 Dec 2026): NFW standard χ² 309.8 + P 8.9 (χ²_ν 13.5,
+   c 3σ low); NFW best fit 245.8 + P 27.2 (χ²_ν 12.3), with c and the tilt on their
+   low walls and M₂₀₀ = 1.1 × 10¹² M☉, a big halo for a dwarf; MOND best fit
+   89.3 + P 13.0 (χ²_ν 4.1), Υ_disk on its low wall (0.25). AIC favours MOND by 175.
+   The halo fit wants a less concentrated halo than the Dutton & Macciò (2014) range
    allows. This is Claude's reading, not a published result for this fit: it is
    the pattern the cusp–core problem describes in dwarfs (de Blok 2010), a centre
    flatter than NFW's. A cored halo would test it; that would be a model change, so
    it is Will's call.
+13. **How AIC counts inputs held by priors (10 Dec 2026, for Will to note).** AIC
+   charges 2 per value only for each idea's own values (halo 2, MOND 0); Υ, D and i
+   pay through P. Counting them in k as well (halo 5, MOND 3, as χ²_ν does) gives
+   117 / 39 / 19 (decisive 82 / 12) instead of 97 / 51 / 27. A value held by a prior
+   is neither fully free nor fixed: its effective cost lies between 0 and 1 parameter
+   (the idea behind the effective number of parameters, p_D, in Spiegelhalter et al.
+   2002). The halo leads under both counts.

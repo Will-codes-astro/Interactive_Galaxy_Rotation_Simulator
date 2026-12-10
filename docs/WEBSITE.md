@@ -268,7 +268,7 @@ The Tilt tile beside it shows the inclination in use (SPARC's, or the best
 fit's with SPARC's in brackets) and has the same kind of "?" explainer: what
 inclination is, that telescopes only see line-of-sight motion so true speed =
 measured ÷ sin i, that near face-on galaxies are the most sensitive, and that
-Best realistic fits may move it within twice SPARC's error (Lelli, McGaugh &
+Best realistic fits may move it, paying points for each step and never past 3 × SPARC's error (Lelli, McGaugh &
 Schombert 2016; Li et al. 2018). Method's first step has a matching "Correcting
 for tilt" box, with the s = sin i_SPARC / sin i factor and a worked example in a
 fold-out.
@@ -511,8 +511,9 @@ while the halo mass is zero.
 Best realistic fits switch (header, beside the M/L tile; presets only): off by
 default, so every model uses SPARC's standard M/L, distance and tilt and the
 cyan visible-matter curve is the same in NFW and MOND mode. On, the NFW and
-MOND best fits each tune those within the same realistic limits (MOND also
-a₀); see PHYSICS.md. It replaced the MOND-only "MOND best fit" switch.
+MOND best fits each tune those under the same rules (since 10 Dec 2026 Li et al.'s
+published method: points for each step from the usual value, walls at 3σ, MOND's a₀
+kept at 1.20); see PHYSICS.md. It replaced the MOND-only "MOND best fit" switch.
 In NFW mode, Visible matter only sets the halo mass to zero without changing
 the scale radius and returns to SPARC's standard M/L, distance and tilt.
 Dragging the halo mass to zero does the same, and dragging it back up
@@ -606,10 +607,11 @@ cannot drift from the page's maths.
 The Scorecard was reorganised on 10 Dec 2026 (Will's request: it had "too much info", and a visitor should see
 the answer at a glance). It opens with the "Short answer" (`#scoreAnswer`, 3 Dec 2026), written by `renderScorecard`
 from the AIC winners on the preset galaxies (`aicCompare`) and `DATA.all_sparc.aic`, so its numbers cannot drift: the
-halo fits best on 4 of the 5 here (MOND on NGC 3109, named in brackets when MOND wins any) and 127 of 175 in SPARC,
-MOND on 29. Its second line (`.score-caveat`; Will's request of 8 Dec 2026, for scientific balance) says in bold that
-this depends on the site's limits, and that with softer ones Li et al. (2018) found MOND fits most of SPARC
-acceptably too, linking to "Before drawing conclusions" in Method's Score tab ("Why the limits matter").
+halo fits best on 4 of the 5 here (MOND on NGC 3109, named in brackets when MOND wins any) and 97 of 175 in SPARC,
+MOND on 51. Its second line (`.score-caveat`; Will's request of 8 Dec 2026, for scientific balance; reworded
+10 Dec 2026 with the published method) says in bold that how big the lead is depends on how the fits are done, that
+both ideas follow the same published rules (Li et al. 2018, 2020), and that under the hard limits used before
+10 Dec 2026 the lead looked about twice as big, linking to "Before drawing conclusions" in Method's Score tab.
 
 Then one chart, "The galaxies in the simulator" (`renderScoreChart`), under a one-line intro: every galaxy's χ²ᵣ on a
 log scale (0.5 up to the next power of ten above the worst score), one row per galaxy and one lane per model (visible
@@ -624,8 +626,8 @@ axis reads 1k and 10k and each winner sits under its galaxy's name.
 
 Then "All 175 SPARC galaxies" (`#allGalaxies`, 3 Dec 2026, Will's request): every SPARC galaxy scored with the site's
 own fits by `analysis/fit_all_sparc.py` (`DATA.all_sparc`; numbers only, none of them is in the simulator), shown as
-one sentence (`#allVerdict`: under this site's limits the halo describes SPARC best; AIC favours it in 127 of 175,
-decisively in 79; MOND in 29, decisively in 10; 19 too close to call) and one bar in the ideas' colours (`#allAic`),
+one sentence (`#allVerdict`: under the same published rules for both, the halo describes SPARC best; AIC favours it in 97 of
+175, decisively in 69; MOND in 51, decisively in 13; 27 too close to call) and one bar in the ideas' colours (`#allAic`),
 counted by `all_sparc_scores` in the generator.
 
 Everything else is in one closed fold, "All the numbers" (`#scoreDetails`, a pill-shaped button):
@@ -636,9 +638,10 @@ Everything else is in one closed fold, "All the numbers" (`#scoreDetails`, a pil
   and MOND at the default a₀. "Best realistic fits": the NFW and MOND best fits. Each cell gives χ²ᵣ with its verdict
   and the root-mean-square gap in plain words ("about 1.2 error bars off", √(χ²/N)), χ² in the tooltip; the halo and
   best-fit cells list how many values were tuned and what they are, each followed by its 1σ range as +up/−down
-  (`withRange`, 27 Nov 2026; its tooltip says whether it stops at a realistic limit, at the halo's concentration or
-  scale radius limit, and "only a rough guide" on poor fits) and an "at limit" tag where it stopped at a realistic
-  limit. "Show in simulator" loads that galaxy (leaving the sandbox if needed). On phones (640 px or narrower) it
+  (`withRange`, 27 Nov 2026; its tooltip says whether it stops at a wall, at the halo's concentration or
+  scale radius limit, and "only a rough guide" on poor fits) and an "at limit" tag where it reached its 3σ
+  wall. MOND's best-fit cell says a₀ was kept at 1.20, and each AIC cell's tooltip shows χ², the points paid (P)
+  and 2k. "Show in simulator" loads that galaxy (leaving the sandbox if needed). On phones (640 px or narrower) it
   becomes one stacked card per galaxy, with each score labelled by its column;
 - "How close is each fit, across all 175?": a switch (Standard values or Best realistic fits) and one bar per model
   split into close, rough and poor (`fitVerdict`'s cut-offs; percentages on sections of 6% or more, counts in the
@@ -761,8 +764,9 @@ one-line summaries. Each step card has a number, a title and a one-line summary,
 left and the maths on the right (stacked at 900 px or narrower), with deeper detail in fold-outs: 1, SPARC's data and
 the tilt correction; 2, the visible-matter formula (live M/L values, and the sandbox's own formula in the sandbox;
 `visiblePreset`, `visibleCustom`); 3, the two answers side by side, the NFW halo (purple) and MOND (orange); 4, χ²,
-χ²ᵣ, k, the verdict cut-offs, how AIC picks a winner ("How AIC works"), a table of the best fits' realistic limits
-(written by the generator from the fit constants) and "What the small ± numbers mean", then the "Before drawing
+χ²ᵣ, k, the verdict cut-offs, how AIC picks a winner (AIC = χ² + P + 2k, "How AIC works"), "Best realistic fits": the points rule and a table of
+each input's usual value, spread and walls (written by the generator from the fit constants), with a "Where the rules
+come from" fold that also says why points replaced hard limits and "What the small ± numbers mean", then the "Before drawing
 conclusions" cards (A fair test; Only realistic values; Why MOND often scores badly here); 5, test stars and
 velocity-Verlet. "Leaves out" is the "What this model leaves out" card, listing the main simplifications, including
 what is drawn but not calculated. "Sources" is a Harvard reference list of every source cited on the site, each linked

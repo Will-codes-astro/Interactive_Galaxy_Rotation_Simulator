@@ -34,8 +34,9 @@ FIT_UNCERTAINTY_PATH = BASE_DIR / "results" / "fit_uncertainties.json"
 ALL_SPARC_FITS_PATH = BASE_DIR / "results" / "sparc_all_fits.json"
 ALL_SPARC_MODELS = ("visible", "nfw_standard", "mond_plain", "nfw", "mond")  # the order of each galaxy's scores on the page
 SPARC_NAME_SPACING = re.compile(r"^(NGC|UGCA|UGC|IC|DDO)0*(\d)")  # "UGC00128" -> "UGC 128" for display
-# AIC = chi2 + 2k (Akaike 1974). Gaps between two models on one galaxy: under AIC_TIE_GAP too close to call, over
-# AIC_STRONG_GAP strong evidence (Burnham & Anderson 2004). The page reads both from DATA.aic_gaps.
+# AIC = chi2 + P + 2k (Akaike 1974), with P and k as in AIC_OWN_VALUES below. Gaps between two models on one galaxy:
+# under AIC_TIE_GAP too close to call, over AIC_STRONG_GAP strong evidence (Burnham & Anderson 2004). The page reads
+# both from DATA.aic_gaps.
 AIC_TIE_GAP = 2
 AIC_STRONG_GAP = 10
 # Each idea's two fits on the Scorecard: AIC takes whichever is lower.
@@ -47,24 +48,33 @@ UPSILON_DISK = 0.50
 UPSILON_BULGE = 0.70
 M_PER_KPC = 3.08567758e19
 
-# Best fits only use physically realistic values (Will's choice, 15 Nov 2026). Each limit is FIT_LIMIT_SIGMA
-# times the published uncertainty either side of the typical value:
+# Best fits follow the published method for SPARC galaxies, the same for both ideas (Will's choice, 10 Dec 2026,
+# replacing hard limits at 2 uncertainties; Li et al. 2018 for MOND, Li et al. 2020 for dark matter halos). A galaxy
+# setting may move from its typical value, but every step costs points: ((value - typical) / uncertainty)^2 is added
+# to chi-squared (a Gaussian prior; M/L and concentration in dex), so a value only moves if the data pay for it. A hard
+# wall at FIT_LIMIT_SIGMA uncertainties keeps every fitted value realistic. The uncertainties:
 # - disk and bulge M/L: stellar-population models predict 0.5 and 0.7 at 3.6 um with about 0.1 dex scatter
-#   (McGaugh & Schombert 2014; the prior width used by Li et al. 2018);
+#   (McGaugh & Schombert 2014; the prior width used by Li et al. 2018, 2020);
 # - distance and inclination: SPARC Table 1's own errors (Lelli, McGaugh & Schombert 2016);
-# - NFW concentration: the Dutton & Maccio (2014) relation, whose scatter is 0.11 dex;
-# - MOND a0: the measured 1.20 +/- 0.02 (random, 1 sigma) x 10^-10 m/s^2 (McGaugh, Lelli & Schombert 2016, sec. III).
-#   Their further +/-0.24 systematic is the 20% normalisation uncertainty in M/L, which the fits already vary,
-#   so it is left out to avoid counting it twice; Li et al. (2018, sec. 5) use the same 1.20 +/- 0.02 (Will's choice, 15 Nov 2026).
-FIT_LIMIT_SIGMA = 2.0
+# - NFW concentration: the Dutton & Maccio (2014) relation, whose scatter is 0.11 dex (Li et al. 2020 use the same
+#   scatter about Maccio et al. 2008);
+# - MOND a0: fixed at the measured 1.20 x 10^-10 m/s^2 (McGaugh, Lelli & Schombert 2016, sec. III), as in Li et al.'s
+#   (2018) main fits: MOND says it is the same in every galaxy, and letting it vary per galaxy did not improve their
+#   fits (sec. 5). Its +/-0.02 random error is kept for the Method text.
+FIT_LIMIT_SIGMA = 3.0
 UPSILON_SCATTER_DEX = 0.1
 HALO_CONCENTRATION_SCATTER_DEX = 0.11
 MOND_A0_MEASURED_MS2 = 1.20e-10
 MOND_A0_RANDOM_ERROR_MS2 = 0.02e-10
-MOND_A0_RANGE_MS2 = (MOND_A0_MEASURED_MS2 - FIT_LIMIT_SIGMA * MOND_A0_RANDOM_ERROR_MS2,
-                     MOND_A0_MEASURED_MS2 + FIT_LIMIT_SIGMA * MOND_A0_RANDOM_ERROR_MS2)
 HALO_MASS_RANGE_MSUN = (1e10, 1e13)
 HALO_SCALE_RANGE_KPC = (5.0, 60.0)  # the scale-radius slider's range
+# The scores of all 175 SPARC galaxies are never shown on the sliders, so their halo search is wider: V200 from 10 to
+# 500 km/s, the range Li et al. (2020, sec. 2.3) search, with M200 = V200^3 / (10 G H0) and no scale-radius limit.
+HALO_FIT_V200_RANGE_KMS = (10.0, 500.0)
+# Written into results/sparc_all_fits.json and fit_uncertainties.json by the analysis scripts: the build stops if a
+# file was made with different fitting rules.
+FIT_METHOD = (f"priors: M/L {UPSILON_SCATTER_DEX} dex, D and i SPARC errors, c {HALO_CONCENTRATION_SCATTER_DEX} dex; "
+              f"walls {FIT_LIMIT_SIGMA:g} sigma; a0 fixed {MOND_A0_MEASURED_MS2:.3g}; V200 {HALO_FIT_V200_RANGE_KMS}")
 # Fit search: a grid of FIT_GRID_POINTS per value, then a pattern search from the best FIT_STARTS grid points,
 # stopping when every step is below FIT_TOLERANCE of its range.
 FIT_GRID_POINTS = 5
@@ -74,8 +84,15 @@ FIT_TOLERANCE = 1e-4
 LIMIT_TOLERANCE = 1e-3
 SETTING_NAMES = ("upsilon_disk", "upsilon_bulge", "distance_mpc", "inclination_deg")
 # Values each model tunes to a galaxy, before the galaxy settings a best fit also tunes (its fit record's
-# tuned_settings). k in chi2_r = chi2 / (N - k). The page's chi2_r and the Method text both come from this.
-MODEL_TUNED_VALUES = {"visible": 0, "nfw": 2, "mond": 0, "mondTuned": 1, "mondBest": 1}  # mondTuned: a0 set by hand
+# tuned_settings). k in chi2_r = chi2 / (N - k) and in AIC. The page's chi2_r and the Method text both come from this.
+# The MOND best fit keeps a0 at the measured value, so it tunes only the settings.
+MODEL_TUNED_VALUES = {"visible": 0, "nfw": 2, "mond": 0, "mondTuned": 1, "mondBest": 0}  # mondTuned: a0 set by hand
+# k in AIC counts only the values an idea tunes for itself: the halo's mass and concentration, none for MOND. The
+# inputs both ideas share (M/L, distance, tilt) are charged through P, the points a fit pays for moving them from
+# their typical values; counting them in k as well would charge them twice, which costs MOND more, as it has no halo
+# to adjust. This is the counting of the 10 Dec 2026 fairness test Will chose the method from (PHYSICS.md, question 13).
+AIC_OWN_VALUES = {"nfw_standard": MODEL_TUNED_VALUES["nfw"], "nfw": MODEL_TUNED_VALUES["nfw"],
+                  "mond_plain": MODEL_TUNED_VALUES["mond"], "mond": MODEL_TUNED_VALUES["mondBest"]}
 
 
 class GalaxyPreset(NamedTuple):
@@ -230,7 +247,7 @@ def _minimise_in_box(cost, bounds) -> tuple[float, list[float]]:
 
 
 def _realistic_settings(rotation: dict[str, list[float]], info: GalaxyInfo) -> list[tuple[float, float]]:
-    """Limits for the galaxy's own settings: disk M/L, bulge M/L (only with a bulge), distance and inclination."""
+    """Walls for the galaxy's own settings: disk M/L, bulge M/L (only with a bulge), distance and inclination."""
     def ml_limits(typical: float) -> tuple[float, float]:
         spread = 10 ** (FIT_LIMIT_SIGMA * UPSILON_SCATTER_DEX)
         return typical / spread, typical * spread
@@ -261,6 +278,20 @@ def _chi_squared(rotation: dict[str, list[float]], info: GalaxyInfo, settings: l
         v_model = model(math.sqrt(max(0.0, v_bar_sq)), radius * f) / s
         total += ((observed - v_model) / error) ** 2
     return total
+
+
+def _prior_penalty(info: GalaxyInfo, settings: list[float], bounds) -> float:
+    """Points a fit pays for moving the galaxy's settings from SPARC's typical values: the sum of
+    ((value - typical) / uncertainty)^2, M/L in dex (Gaussian priors, as in Li et al. 2018, 2020). A value held fixed
+    (no range) costs nothing."""
+    disk_ml, bulge_ml, distance_mpc, inclination_deg = settings
+    steps = (
+        lambda: math.log10(disk_ml / UPSILON_DISK) / UPSILON_SCATTER_DEX,
+        lambda: math.log10(bulge_ml / UPSILON_BULGE) / UPSILON_SCATTER_DEX,
+        lambda: (distance_mpc - info.dist_mpc) / info.e_dist_mpc,
+        lambda: (inclination_deg - info.inc_deg) / info.e_inc_deg,
+    )
+    return sum(step() ** 2 for step, (lo, hi) in zip(steps, bounds) if hi > lo)
 
 
 def _limits_hit(names, values, bounds) -> dict[str, str]:
@@ -295,16 +326,23 @@ def _standard_settings(info: GalaxyInfo) -> list[tuple[float, float]]:
     return [(v, v) for v in (UPSILON_DISK, UPSILON_BULGE, info.dist_mpc, info.inc_deg)]
 
 
-def fit_nfw(rotation: dict[str, list[float]], info: GalaxyInfo, settings_bounds=None) -> dict[str, Any]:
+def fit_nfw(rotation: dict[str, list[float]], info: GalaxyInfo, settings_bounds=None, display: bool = True) -> dict[str, Any]:
     """Best NFW halo: Fit halo to data and the scorecard's halo columns.
 
     Fitted: log M200, the concentration's offset from the typical value, and the galaxy's settings within
-    settings_bounds (realistic limits by default; _standard_settings fixes them at SPARC's values, so only the halo
-    is tuned). The halo is then snapped to the sliders' resolution and the settings refitted, so the page shows the
-    result exactly.
+    settings_bounds (realistic walls by default; _standard_settings fixes them at SPARC's values, so only the halo is
+    tuned). The cost is chi-squared plus the points paid for moving the concentration and the settings from their
+    typical values (_prior_penalty). For the page (display) the halo stays within the sliders' ranges and is snapped to
+    their resolution, and the settings are refitted, so the page shows the result exactly. Without display (the scores
+    of all 175 SPARC galaxies) the halo search is HALO_FIT_V200_RANGE_KMS wide and nothing is snapped.
     """
     settings_bounds = settings_bounds or _realistic_settings(rotation, info)
     log_c_limit = FIT_LIMIT_SIGMA * HALO_CONCENTRATION_SCATTER_DEX
+    if display:
+        mass_range, scale_range = HALO_MASS_RANGE_MSUN, HALO_SCALE_RANGE_KPC
+    else:
+        mass_range = tuple(v**3 / (10.0 * G_KPC_KMS2_PER_MSUN * H0_KMS_PER_KPC) for v in HALO_FIT_V200_RANGE_KMS)
+        scale_range = (0.0, math.inf)
 
     def halo_model(m200_msun: float, scale_radius_kpc: float):
         return lambda v_bar, radius: math.hypot(v_bar, _nfw_velocity(radius, m200_msun, scale_radius_kpc))
@@ -313,47 +351,65 @@ def fit_nfw(rotation: dict[str, list[float]], info: GalaxyInfo, settings_bounds=
         m200 = 10**log_m200
         return _r200_kpc(m200) / (_halo_concentration(m200) * 10**log_c_offset)
 
+    def concentration_cost(log_c_offset: float) -> float:
+        return (log_c_offset / HALO_CONCENTRATION_SCATTER_DEX) ** 2
+
     def cost(p: list[float]) -> float:
         rs = scale_radius(p[0], p[1])
-        if not HALO_SCALE_RANGE_KPC[0] <= rs <= HALO_SCALE_RANGE_KPC[1]:
+        if not scale_range[0] <= rs <= scale_range[1]:
             return math.inf
-        return _chi_squared(rotation, info, p[2:], halo_model(10 ** p[0], rs))
+        return (_chi_squared(rotation, info, p[2:], halo_model(10 ** p[0], rs)) + concentration_cost(p[1])
+                + _prior_penalty(info, p[2:], settings_bounds))
 
-    bounds = [tuple(math.log10(m) for m in HALO_MASS_RANGE_MSUN), (-log_c_limit, log_c_limit), *settings_bounds]
-    _, best = _minimise_in_box(cost, bounds)
-    m200 = round(10 ** best[0] / HALO_MASS_STEP_MSUN) * HALO_MASS_STEP_MSUN
-    rs = round(scale_radius(best[0], best[1]) / HALO_SCALE_STEP_KPC) * HALO_SCALE_STEP_KPC
-    chi, settings = _pattern_search(
-        lambda p: _chi_squared(rotation, info, p, halo_model(m200, rs)),
-        best[2:], _chi_squared(rotation, info, best[2:], halo_model(m200, rs)), settings_bounds, [(hi - lo) / 8.0 for lo, hi in settings_bounds],
-    )
+    bounds = [tuple(math.log10(m) for m in mass_range), (-log_c_limit, log_c_limit), *settings_bounds]
+    total, best = _minimise_in_box(cost, bounds)
+    settings = best[2:]
+    if display:
+        m200 = round(10 ** best[0] / HALO_MASS_STEP_MSUN) * HALO_MASS_STEP_MSUN
+        rs = round(scale_radius(best[0], best[1]) / HALO_SCALE_STEP_KPC) * HALO_SCALE_STEP_KPC
+        log_c_offset = math.log10(_r200_kpc(m200) / rs / _halo_concentration(m200))
+        snapped = halo_model(m200, rs)
+
+        def settings_cost(p: list[float]) -> float:
+            return _chi_squared(rotation, info, p, snapped) + _prior_penalty(info, p, settings_bounds)
+
+        total, settings = _pattern_search(settings_cost, settings, settings_cost(settings), settings_bounds,
+                                          [(hi - lo) / 8.0 for lo, hi in settings_bounds])
+        total += concentration_cost(log_c_offset)
+    else:
+        m200, log_c_offset = 10 ** best[0], best[1]
+        rs = scale_radius(best[0], best[1])
+    chi = _chi_squared(rotation, info, settings, halo_model(m200, rs))
     record = _settings_record(settings, settings_bounds)
     # The halo is checked as shown, after snapping (which can move it slightly past a limit).
-    halo_values = [math.log10(m200), math.log10(_r200_kpc(m200) / rs / _halo_concentration(m200)), rs]
-    halo_bounds = [bounds[0], bounds[1], HALO_SCALE_RANGE_KPC]
-    record["at_limit"] = {**_limits_hit(("m200_msun", "concentration", "scale_radius_kpc"), halo_values, halo_bounds), **record["at_limit"]}
+    halo_names, halo_values, halo_bounds = ("m200_msun", "concentration"), [math.log10(m200), log_c_offset], bounds[:2]
+    if display:
+        halo_names, halo_values, halo_bounds = (*halo_names, "scale_radius_kpc"), [*halo_values, rs], [*halo_bounds, scale_range]
+    record["at_limit"] = {**_limits_hit(halo_names, halo_values, halo_bounds), **record["at_limit"]}
     return {
-        "m200_msun": m200,
-        "scale_radius_kpc": rs,
+        "m200_msun": m200 if display else float(f"{m200:.4g}"),
+        "scale_radius_kpc": rs if display else round(rs, 3),
         "concentration": round(_r200_kpc(m200) / rs, 3),
         **record,
         "chi2": round(chi, 3),
+        # Points paid for moving the concentration and the settings from their typical values (added to AIC).
+        "penalty": round(total - chi, 3),
     }
 
 
 def fit_mond(rotation: dict[str, list[float]], info: GalaxyInfo) -> dict[str, Any]:
-    """Best MOND fit with realistic settings and a0 within its measured uncertainty: the Best realistic fits switch."""
+    """Best MOND fit, the Best realistic fits switch: a0 stays at the measured value, and the galaxy's settings move
+    within their walls at a cost (_prior_penalty), minimising chi-squared plus that cost."""
     settings_bounds = _realistic_settings(rotation, info)
 
-    def cost(p: list[float]) -> float:
-        a0 = p[0] * 1e-10
-        return _chi_squared(rotation, info, p[1:], lambda v_bar, radius: _mond_velocity(v_bar, radius, a0))
+    def model(v_bar: float, radius: float) -> float:
+        return _mond_velocity(v_bar, radius, MOND_A0_MEASURED_MS2)
 
-    bounds = [tuple(a / 1e-10 for a in MOND_A0_RANGE_MS2), *settings_bounds]
-    chi, best = _minimise_in_box(cost, bounds)
-    record = _settings_record(best[1:], settings_bounds)
-    record["at_limit"] = {**_limits_hit(("a0_ms2",), best[:1], bounds[:1]), **record["at_limit"]}
-    return {"a0_ms2": round(best[0], 4) * 1e-10, **record, "chi2": round(chi, 3)}
+    total, best = _minimise_in_box(
+        lambda p: _chi_squared(rotation, info, p, model) + _prior_penalty(info, p, settings_bounds), settings_bounds)
+    chi = _chi_squared(rotation, info, best, model)
+    return {"a0_ms2": MOND_A0_MEASURED_MS2, **_settings_record(best, settings_bounds), "chi2": round(chi, 3),
+            "penalty": round(total - chi, 3)}
 
 
 def build_galaxy_record(preset: GalaxyPreset, galaxy_info: dict[str, GalaxyInfo]) -> dict[str, Any]:
@@ -389,10 +445,11 @@ def with_uncertainties(sparc_id: str, fits: dict[str, dict[str, Any]]) -> dict[s
     """Add each fit's 1-sigma ranges from FIT_UNCERTAINTY_PATH (made by analysis/fit_uncertainties.py, Will's choice of
     method, 27 Nov 2026). They are only valid for the fits they were measured on, so a file that no longer matches a
     fit's chi-squared stops the build."""
-    stored = json.loads(FIT_UNCERTAINTY_PATH.read_text(encoding="utf-8"))["galaxies"].get(sparc_id, {})
+    stored_file = json.loads(FIT_UNCERTAINTY_PATH.read_text(encoding="utf-8"))
+    stored = stored_file["galaxies"].get(sparc_id, {})
     for kind, fit in fits.items():
         record = stored.get(kind)
-        if record is None or record["fit_chi2"] != fit["chi2"]:
+        if record is None or record["fit_chi2"] != fit["chi2"] or stored_file.get("fit_method") != FIT_METHOD:
             raise RuntimeError(f"{FIT_UNCERTAINTY_PATH.name} does not match the {sparc_id} {kind} fit: "
                                "run python analysis/fit_uncertainties.py, then this script again")
         fit.update(uncertainty=record["uncertainty"], uncertainty_cut=record["uncertainty_cut"],
@@ -406,14 +463,17 @@ def all_sparc_scores(galaxies: list[dict[str, Any]]) -> dict[str, Any]:
     build stops. Each galaxy is sent as [display name, SPARC id, chi2_r for each of ALL_SPARC_MODELS (null: N <= k)]."""
     stored = json.loads(ALL_SPARC_FITS_PATH.read_text(encoding="utf-8"))
     by_id = {g["name"].upper(): g for g in stored["galaxies"]}
-    for galaxy in galaxies:
-        for kind in ("nfw_standard", "nfw", "mond"):
-            if by_id[galaxy["id"].upper()]["scores"][kind]["chi2"] != galaxy["best_fit"][kind]["chi2"]:
-                raise RuntimeError(f"{ALL_SPARC_FITS_PATH.name} does not match the {galaxy['id']} {kind} fit: "
-                                   "run python analysis/fit_all_sparc.py, then this script again")
-    # Halo vs MOND by AIC on every galaxy: each idea's lower AIC of its two fits (a fit with N <= k is skipped).
+    # The halo fits there use the wider, unsnapped search (fit_nfw without display), so only the MOND fits can match the
+    # presets exactly; the method fingerprint covers the rest.
+    stale = stored["settings"].get("method") != FIT_METHOD or any(
+        by_id[g["id"].upper()]["scores"]["mond"]["chi2"] != g["best_fit"]["mond"]["chi2"] for g in galaxies)
+    if stale:
+        raise RuntimeError(f"{ALL_SPARC_FITS_PATH.name} was made with other fits: "
+                           "run python analysis/fit_all_sparc.py, then this script again")
+    # Halo vs MOND by AIC on every galaxy: each idea's lower AIC of its two fits (a fit with N <= k is skipped), with
+    # AIC = chi-squared + the points paid for moving values from their typical ones + 2 per value the idea tunes itself.
     def idea_aic(scores: dict[str, Any], idea: str) -> float | None:
-        options = [scores[m]["chi2"] + 2 * scores[m]["k"] for m in AIC_IDEA_FITS[idea] if scores[m]["chi2_r"] is not None]
+        options = [scores[m]["chi2"] + scores[m]["penalty"] + 2 * AIC_OWN_VALUES[m] for m in AIC_IDEA_FITS[idea] if scores[m]["chi2_r"] is not None]
         return min(options) if options else None
     gaps = []  # MOND's AIC minus the halo's: positive favours the halo
     for g in stored["galaxies"]:
@@ -2397,11 +2457,11 @@ HTML_TEMPLATE = r"""<!doctype html>
             <li><b>So a tilted disk looks slower than it really spins.</b> The true speed is \(V_\text{true} = V_\text{measured}/\sin i\).</li>
           </ul>
           <p>SPARC’s speeds are already corrected, but each tilt has an error of a few degrees. Nearly face-on galaxies are the most sensitive to it.</p>
-          <p><b>Best realistic fits</b> may change the tilt within twice SPARC’s error.</p>
+          <p><b>Best realistic fits</b> may change the tilt, but each step away from SPARC’s value costs points, and it never goes past 3 × SPARC’s error.</p>
           <p class="ml-source">Source: Lelli, McGaugh &amp; Schombert (2016), SPARC; Li et al. (2018).</p>
         </div>
       </div>
-        <label class="fit-toggle" id="bestFitWrap" title="Off: every model uses SPARC’s standard M/L, distance and tilt. On: the halo and MOND each tune them within the same realistic limits (and MOND its a₀) for their lowest χ²."><span class="fit-label">Best realistic fits</span><input type="checkbox" id="bestFitToggle" autocomplete="off"><span class="track" aria-hidden="true"></span></label>
+        <label class="fit-toggle" id="bestFitWrap" title="Off: every model uses SPARC’s standard M/L, distance and tilt. On: the halo and MOND may each move them under the same rules, paying points for every step away from SPARC’s values."><span class="fit-label">Best realistic fits</span><input type="checkbox" id="bestFitToggle" autocomplete="off"><span class="track" aria-hidden="true"></span></label>
     </div>
     </div>
     <div class="sim-stage" id="simStage">
@@ -2486,7 +2546,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <h3>Why not 0?</h3>
             <p>Measurements are noisy, so even a correct model misses by about one error bar.</p>
             <h3>Why count tuned values?</h3>
-            <p>More dials can always bend a model closer to the data. With standard values the halo tunes 2 (mass and size) and MOND none, or 1 once you move its a<sub>0</sub> slider. Best realistic fits also tune M/L, distance and tilt (and MOND’s a<sub>0</sub>): 4 to 6 in total.</p>
+            <p>More dials can always bend a model closer to the data. With standard values the halo tunes 2 (mass and size) and MOND none, or 1 once you move its a<sub>0</sub> slider. Best realistic fits also tune M/L, distance and tilt, paying points for each step (MOND keeps a<sub>0</sub> at 1.20): 3 to 6 in total.</p>
             </div>
           </div>
         </details>
@@ -2504,7 +2564,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <p class="score-intro">Each dot shows how far an idea’s curve misses a galaxy’s measured speeds, counted in error bars (χ<sup>2</sup><sub>r</sub>, reduced chi-squared). Further left is closer, and about 1 is as close as the data allow.</p>
         <ul class="sc-key" aria-hidden="true"><li><i class="sc-dot sc-visible"></i>Visible matter only</li><li><i class="sc-dot sc-nfw"></i>Dark matter halo (NFW)</li><li><i class="sc-dot sc-mond"></i>MOND</li><li class="sc-key-gap"><i class="sc-dot"></i>standard values</li><li><i class="sc-dot ring"></i>best realistic fit</li></ul>
         <div class="sc-plot" id="scoreChartRows" role="group" aria-label="Calculating the scores…"></div>
-        <figcaption>Log scale: each grid line is ten times the one before. <b>Fits best</b> adds 2 points to an idea’s miss for every value it tunes, and the lower total wins (AIC, <a href="#aicFold">how it works</a>). Select a galaxy to open it in the simulator.</figcaption>
+        <figcaption>Log scale: each grid line is ten times the one before. <b>Fits best</b> adds to an idea’s miss 2 points for each value it tunes for itself and the points it paid for moving uncertain inputs, and the lower total wins (AIC, <a href="#aicFold">how it works</a>). Select a galaxy to open it in the simulator.</figcaption>
       </figure>
       <div class="all-sparc" id="allGalaxies">
         <p class="score-notes-title">All 175 SPARC galaxies</p>
@@ -2529,7 +2589,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <tbody id="scoreBody"><tr><td colspan="6">Calculating the scores…</td></tr></tbody>
           </table>
         </div>
-        <p class="glance-note">The small ± numbers are each fitted value’s likely range (<a href="#rangeFold">what they mean</a>), and <span class="at-limit">at limit</span> marks a value that stopped at its realistic limit.</p>
+        <p class="glance-note">The small ± numbers are each fitted value’s likely range (<a href="#rangeFold">what they mean</a>), and <span class="at-limit">at limit</span> marks a value that reached its wall, 3 uncertainties from its usual value.</p>
         <p class="as-subtitle">How close is each fit, across all 175?</p>
         <div class="as-switch" role="group" aria-label="Values the models use"><button type="button" data-set="standard" aria-pressed="true">Standard values</button><button type="button" data-set="best" aria-pressed="false">Best realistic fits</button></div>
         <div class="as-plot" id="allRows" role="group" aria-label="Scores for every SPARC galaxy"></div>
@@ -2657,7 +2717,7 @@ HTML_TEMPLATE = r"""<!doctype html>
               <span class="eq">\[s=\frac{V_\text{true}}{V_\text{obs}}=\frac{\sin i_\text{SPARC}}{\sin i}\]</span>
               <p class="eq-key"><b>Key:</b> \(s\) = the speed correction factor: the true speeds are \(s\) times SPARC’s; \(i_\text{SPARC}\) = the tilt SPARC used; \(i\) = the true tilt; \(V_\text{obs}\) = SPARC’s speed; \(V_\text{true}\) = the speed with the true tilt.</p>
               <p><b>Example.</b> If SPARC says 60° but the truth is 55°, then \(s = 0.866/0.819 \approx 1.06\), so the real speeds are 6% higher. At 25° instead of 30°, \(s \approx 1.18\). Nearly face-on galaxies are far more sensitive.</p>
-              <p>With Best realistic fits on, each model may change \(i\) by up to __FIT_LIMIT_SIGMA__× SPARC’s error (never past 90°). The page leaves the points where SPARC put them and divides the model by \(s\) instead, which gives the same score.</p>
+              <p>With Best realistic fits on, each model may change \(i\), paying points for each step and never past __FIT_LIMIT_SIGMA__× SPARC’s error (or 90°). The page leaves the points where SPARC put them and divides the model by \(s\) instead, which gives the same score.</p>
             </details>
           </div>
         </div>
@@ -2761,12 +2821,12 @@ HTML_TEMPLATE = r"""<!doctype html>
             <p><b>Then divide by \(N - k\),</b> the number of points minus the number of values tuned to fit this galaxy. The result, χ<sup>2</sup><sub>r</sub>, is roughly the squared miss per point. About 1 means the curve misses by about one error bar: as close as the measurements allow.</p>
             <p><b>Why subtract k?</b> A model with more dials can always be bent closer to the data, so each dial counts against it. With standard values, k = 0 for visible matter only and for MOND at the measured a<sub>0</sub> (1 if you set a<sub>0</sub> yourself). It’s 2 for the halo (its mass and scale radius, even when set by hand). Best realistic fits tune more: k = __K_NFW_FIT__ for the halo and __K_MOND_FIT__ for MOND.</p>
             <p><b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard.</p>
-            <p><b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \(\text{AIC} = \chi^2 + 2k\): each tuned value costs 2 points, and the lower total wins. A gap of more than 10 points is decisive.</p>
+            <p><b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \(\text{AIC} = \chi^2 + P + 2k\): each value an idea tunes for itself costs 2 points (\(k\) is 2 for the halo, 0 for MOND), \(P\) is what a best fit paid for moving uncertain inputs (below), and the lower total wins. A gap of more than 10 points is decisive.</p>
             <details class="fold" id="aicFold"><summary>How AIC works</summary><div class="fold-body">
-              <p><b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower.</p>
+              <p><b>Each value an idea tunes for itself costs 2 points,</b> so the halo, with its mass and concentration, starts 4 behind MOND. The inputs both ideas share (mass-to-light, distance, tilt) cost \(P\) instead, so they aren’t charged twice. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower.</p>
               <p><b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004).</p>
               <p><b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010).</p>
-              <p><b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move.</p>
+              <p><b>Limits.</b> AIC assumes the error bars are right. A value that reached its wall wasn’t fully free to move.</p>
             </div></details>
           </div>
           <div class="ms-maths">
@@ -2775,32 +2835,33 @@ HTML_TEMPLATE = r"""<!doctype html>
             <span class="eq">\[\chi^2_r=\frac{\chi^2}{N-k}\]</span>
             <p><b>Example.</b> Twenty points, each missed by exactly one error bar, give \(\chi^2 = 20\). With the halo’s two tuned values, \(\chi^2_r = 20/(20-2) \approx 1.1\).</p>
             <h4>Best realistic fits</h4>
-            <p>Some inputs are uncertain for every galaxy. With the switch on, each model may adjust them for its lowest χ², within the same limits, each twice the published uncertainty:</p>
+            <p>Some inputs are uncertain for every galaxy. With the switch on, each model may move them away from their usual values to fit better, but every step costs points: one uncertainty away costs 1, two cost 4, three cost 9. Those points (\(P\)) count in AIC, so a value only moves if the better fit is worth it, and nothing goes past 3 uncertainties. Both ideas follow the same rules, the method published for SPARC (Li et al. 2018, 2020):</p>
             <table class="mini-table limits-table"><tbody>
-              <tr><th scope="row">Disk mass-to-light</th><td>__ML_DISK_RANGE__</td></tr>
-              <tr><th scope="row">Bulge mass-to-light</th><td>__ML_BULGE_RANGE__</td></tr>
-              <tr><th scope="row">Distance and tilt</th><td>SPARC’s value ± 2 errors</td></tr>
-              <tr><th scope="row">MOND’s a<sub>0</sub></th><td>__A0_MIN__ to __A0_MAX__ ×10⁻¹⁰ m/s²</td></tr>
-              <tr><th scope="row">Halo concentration</th><td>__C_RANGE__ × typical for its mass</td></tr>
+              <tr><th scope="row">Disk mass-to-light</th><td>0.50 ± 0.1 dex (walls __ML_DISK_RANGE__)</td></tr>
+              <tr><th scope="row">Bulge mass-to-light</th><td>0.70 ± 0.1 dex (walls __ML_BULGE_RANGE__)</td></tr>
+              <tr><th scope="row">Distance and tilt</th><td>SPARC’s value ± its error (walls at 3 errors)</td></tr>
+              <tr><th scope="row">Halo concentration</th><td>typical for its mass ± 0.11 dex (walls __C_RANGE__ × typical)</td></tr>
+              <tr><th scope="row">MOND’s a<sub>0</sub></th><td>kept at 1.20 ×10⁻¹⁰ m/s²</td></tr>
             </tbody></table>
-            <details class="fold"><summary>Where the limits come from</summary>
-              <p><b>Mass-to-light:</b> 0.1 dex of scatter around SPARC’s standard values (McGaugh &amp; Schombert 2014; Li et al. 2018). <b>Distance and tilt:</b> SPARC’s own errors. <b>Concentration:</b> the scatter of simulated halos (Dutton &amp; Macciò 2014).</p>
-              <p><b>a<sub>0</sub>:</b> measured as 1.20 ± 0.02 (McGaugh, Lelli &amp; Schombert 2016). They also quote a wider ±0.24, but that comes from the stars’ mass-to-light ratio, which the fits already vary, so using it would count the same uncertainty twice.</p>
+            <details class="fold"><summary>Where the rules come from</summary>
+              <p><b>Mass-to-light:</b> 0.1 dex of scatter around SPARC’s standard values (McGaugh &amp; Schombert 2014; Li et al. 2018). <b>Distance and tilt:</b> SPARC’s own errors. <b>Concentration:</b> the scatter of simulated halos (Dutton &amp; Macciò 2014). A dex is a factor of 10, so 0.1 dex is about 26%.</p>
+              <p><b>a<sub>0</sub>:</b> measured as 1.20 ± 0.02 (McGaugh, Lelli &amp; Schombert 2016). MOND says it’s the same in every galaxy, so the fits keep it there, as Li et al. (2018) do; they found that letting it change from galaxy to galaxy didn’t improve the fits.</p>
+              <p><b>Why points, not hard limits?</b> Until 10 Dec 2026 each input could move 2 uncertainties and then stopped dead. That held MOND back more than the halo, because MOND has no halo to reshape when a galaxy needs a value just past the limit. Points let either idea go further if the data really need it, and the cost shows in its score.</p>
               <p><b>Distance</b> matters because a galaxy twice as far away as thought must be twice as wide and four times as bright to look the same. So every radius and every visible-matter V² changes with it.</p>
             </details>
             <details class="fold" id="rangeFold"><summary>What the small ± numbers mean</summary><div class="fold-body">
               <p>Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends.</p>
-              <p><b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976).</p>
+              <p><b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse the fit’s total (χ² plus the points paid) gets. The range ends where it has risen by 1, the standard rule for one value (Avni 1976).</p>
               <p><b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide.</p>
-              <p><b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more.</p>
+              <p><b>Walls.</b> A range never goes past a wall, so it can be one-sided. A range that ends at a wall means the data alone would allow more.</p>
             </div></details>
           </div>
         </div>
         <p class="score-notes-title" id="scoreNotes">Before drawing conclusions</p>
         <ul class="score-notes">
           <li><b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free.</li>
-          <li><b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class="at-limit">at limit</span> means the fit wanted more. The limits are in the table above.</li>
-          <li><b>Why MOND often scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018).</li>
+          <li><b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), SPARC’s distances and tilts, and a typical halo (Dutton &amp; Macciò 2014). A fit can move them only by paying points, and never past 3 uncertainties; <span class="at-limit">at limit</span> means it reached that wall. MOND’s a<sub>0</sub> stays at the measured 1.20 × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016).</li>
+          <li><b>Why MOND often scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up fast. MOND has no halo to reshape, so it can only close a gap by moving the uncertain inputs, and that costs points. The halo here is also just one shape (NFW); cored halos fit SPARC better still (Li et al. 2020).</li>
         </ul>
       </article>
       <article class="method-step" id="mOrbits" role="tabpanel" aria-labelledby="tab-mOrbits" hidden>
@@ -3004,7 +3065,7 @@ __GALAXIES_JS__
     const DATA = __DATA_JSON__;
     // GALAXIES (the inlined galaxies.js above) holds one SPARC rotation curve per preset galaxy.
     // Best realistic fits switch: off, every model uses SPARC's standard values (the halo fit tunes only the halo);
-    // on, the NFW and MOND best fits also tune M/L, distance and tilt within the same realistic limits.
+    // on, the NFW and MOND best fits also tune M/L, distance and tilt under the same rules (points for each step, walls at 3σ).
     let bestFits = false;
     const nfwFitOf = galaxy => galaxy.best_fit[bestFits ? 'nfw' : 'nfw_standard'];
     const haloDefaultsOf = galaxy => ({massT: nfwFitOf(galaxy).m200_msun / 1e12, scaleRadius: nfwFitOf(galaxy).scale_radius_kpc});
@@ -4749,8 +4810,9 @@ __GALAXIES_JS__
     // Plain-language verdict for a reduced chi-squared. The cut-offs are this site's rule of thumb, not a published standard.
     const CLOSE_FIT_RED_CHI=2,ROUGH_FIT_RED_CHI=10;
     const fitVerdict=red=>red<CLOSE_FIT_RED_CHI?{cls:'good',word:'Close fit'}:red<ROUGH_FIT_RED_CHI?{cls:'ok',word:'Rough fit'}:{cls:'poor',word:'Poor fit'};
-    // Akaike information criterion (Akaike 1974). With Gaussian error bars AIC = χ² + 2k: the total miss plus 2 points
-    // for every value tuned. Only the gap between models scored on the same speeds means anything; the gap words
+    // Akaike information criterion (Akaike 1974). With Gaussian error bars AIC = χ² + P + 2k: the total miss, plus the
+    // points a fit paid for moving uncertain inputs (fit.penalty), plus 2 for every value the idea tunes for itself
+    // (AIC_OWN_VALUES in the generator: the halo's 2, none for MOND). Only the gap between models scored on the same speeds means anything; the gap words
     // follow Burnham & Anderson (2004): under 2 too close to call, over 10 strong evidence against the trailing model.
     const [AIC_TIE_GAP,AIC_STRONG_GAP]=DATA.aic_gaps; // AIC_TIE_GAP and AIC_STRONG_GAP in the generator
     const aicOf=(chi,k)=>chi+2*k;
@@ -4774,7 +4836,8 @@ __GALAXIES_JS__
       const b=document.getElementById('chiBadge');
       b.hidden=customActive;document.getElementById('chiFit').hidden=customActive;document.getElementById('tmChiRow').hidden=customActive;
       if(customActive)return;
-      const model=activeFitModel(),k=tunedCount(model,activeFit());
+      // A hand-set a0 counts as one more tuned value, also on top of the MOND best fit (which keeps a0 at the measured value).
+      const model=activeFitModel(),k=tunedCount(model,activeFit())+(model==='mondBest'&&a0Manual!==null?MODEL_VALUES.mondTuned:0);
       const chi=obsV.reduce((s,v,i)=>s+((v-total[i])/obsErr[i])**2,0),red=reducedChi(chi,obsV.length,k),verdict=fitVerdict(red);
       shownRedChi=red;shownModelKms=total;
       const miss=Math.sqrt(chi/obsV.length); // root-mean-square gap in error bars, as on the Scorecard
@@ -5480,7 +5543,7 @@ __GALAXIES_JS__
       const mlSource=fit&&bestFits?(mondMode?'MOND best fit':'NFW best fit'):'standard SPARC values';
       document.getElementById('mlSource').textContent=mlSource;
       document.getElementById('methodMlSource').textContent=mlSource;
-      mlStat.title=`Stellar mass-to-light ratios in use (${mlSource}). Best realistic fits may change them within realistic limits; otherwise SPARC's standard 0.50 and 0.70 apply.`;
+      mlStat.title=`Stellar mass-to-light ratios in use (${mlSource}). Best realistic fits may move them, paying points for each step and never past 3 uncertainties; otherwise SPARC's standard 0.50 and 0.70 apply.`;
       document.getElementById('mondA0Text').textContent=formatA0(MOND_A0);
       syncA0Controls();
       if(!customActive){
@@ -5836,7 +5899,7 @@ __GALAXIES_JS__
 
     /* ---------- Scorecard ----------
        Every preset galaxy scored under each model with the page's own functions. Standard values: visible matter only,
-       the halo fit (halo only tuned) and plain MOND. Best realistic fits: the NFW and MOND best fits (realistic limits,
+       the halo fit (halo only tuned) and plain MOND. Best realistic fits: the NFW and MOND best fits (points and walls,
        from the generator's fit_nfw and fit_mond). The numbers match the fit badge. */
     function scoreGalaxy(galaxy){
       const rows=sparcRowsOf(galaxy),vBar=sparcBaryons(rows,DATA.upsilon_disk,DATA.upsilon_bulge);
@@ -5847,6 +5910,9 @@ __GALAXIES_JS__
       const halo=nfwVelocityModel(nfw.m200_msun,nfw.scale_radius_kpc,nfwFrame);
       return{pointCount:rows.length,
         k:{visible:0,nfwStd:tunedCount('nfw',std),mond:0,nfw:tunedCount('nfw',nfw),mondBest:tunedCount('mondBest',mond)},
+        // Points each best fit paid for moving values from their typical ones (fit.penalty, from the generator); added to AIC.
+        penalty:{visible:0,nfwStd:std.penalty,mond:0,nfw:nfw.penalty,mondBest:mond.penalty},
+        kAic:{nfwStd:MODEL_VALUES.nfw,nfw:MODEL_VALUES.nfw,mond:MODEL_VALUES.mond,mondBest:MODEL_VALUES.mondBest},
         chi:{
         visible:chiOf(vBar),
         nfwStd:chiOf(rows.map((p,i)=>Math.hypot(vBar[i],haloStd(p.radius_kpc)))),
@@ -5855,14 +5921,14 @@ __GALAXIES_JS__
         mondBest:chiOf(rows.map((p,i)=>mondModelVelocity(vBarMond[i],p.radius_kpc,mond.a0_ms2,mondFrame)))}};
     }
     // The galaxy settings a best fit chose, beside SPARC's own values.
-    // A fitted value that stopped at one of its realistic limits (fit.at_limit, recorded by the generator).
+    // A fitted value that reached one of its walls (fit.at_limit, recorded by the generator).
     function limitMark(fit,key){
       const side=fit.at_limit&&fit.at_limit[key];
-      return side?` <abbr class="at-limit" title="At its ${side==='low'?'lower':'upper'} realistic limit: a closer fit would need a value outside the realistic range">at limit</abbr>`:'';
+      return side?` <abbr class="at-limit" title="At its ${side==='low'?'lower':'upper'} wall, 3 uncertainties from its usual value: a closer fit would need a value outside the realistic range">at limit</abbr>`:'';
     }
     // A fitted value with its 1σ range as +up/−down (fit.uncertainty, from analysis/fit_uncertainties.py; see PHYSICS.md).
     // value/scale is shown with at least `digits` decimals, and more if the larger side needs them for 2 significant figures;
-    // a side that is 0 (the value is at a realistic limit) is shown as 0.
+    // a side that is 0 (the value is at a wall) is shown as 0.
     function withRange(fit,key,value,scale,digits){
       const range=fit.uncertainty&&fit.uncertainty[key];
       if(!range)return (value/scale).toFixed(digits);
@@ -5870,7 +5936,7 @@ __GALAXIES_JS__
       const d=larger>0?Math.min(4,Math.max(digits,1-Math.floor(Math.log10(larger)))):digits,side=x=>x>0?x.toFixed(d):'0';
       const cut=fit.uncertainty_cut&&fit.uncertainty_cut[key];
       // The method is explained once, in the "What the small ± numbers mean" fold; the tooltip only says what is special about this value.
-      const stops=cut?` Stops at the ${cut==='both'?'realistic limits':`${cut==='low'?'lower':'upper'} realistic limit`}.`:'';
+      const stops=cut?` Stops at the ${cut==='both'?'walls':`${cut==='low'?'lower':'upper'} wall`}.`:'';
       // Halo ends set by a limit on mass and concentration together (fit.uncertainty_halo_limit), not by this value's own limits.
       const haloLimit={concentration_band:'its concentration limit for that mass',scale_radius:'the end of the scale radius slider'};
       const halo=Object.entries((fit.uncertainty_halo_limit||{})[key]||{}).map(([end,limit])=>` ${end==='low'?'Lower':'Upper'} end: the halo is held at ${haloLimit[limit]}.`).join('');
@@ -5894,7 +5960,7 @@ __GALAXIES_JS__
         return `<td data-label="${SCORE_COLUMNS[model]}"><span class="score ${verdict.cls}" title="χ² = ${score.chi[model].toFixed(0)} over ${score.pointCount} measured speeds, ${score.k[model]} values tuned">${red<100?red.toFixed(2):red.toFixed(0)}</span><small>${verdict.word} · about ${miss<10?miss.toFixed(1):miss.toFixed(0)} error bars off</small>${note}</td>`;
       };
       const nfwTuned=`<small>${score.k.nfw} tuned: ${haloText(nfw)} · ${fitSettingsHtml(galaxy,nfw)}</small>`;
-      const mondTuned=`<small>${score.k.mondBest} tuned: a₀ ${withRange(mond,'a0_ms2',mond.a0_ms2,1e-10,2)} ×10⁻¹⁰${limitMark(mond,'a0_ms2')} (standard ${(MOND_A0_DEFAULT/1e-10).toFixed(2)}) · ${fitSettingsHtml(galaxy,mond)}</small>`;
+      const mondTuned=`<small>${score.k.mondBest} tuned: ${fitSettingsHtml(galaxy,mond)} · a₀ kept at ${(MOND_A0_DEFAULT/1e-10).toFixed(2)} ×10⁻¹⁰</small>`;
       return `<tr><th scope="row">${galaxy.name}<small>${score.pointCount} measured speeds</small><button type="button" class="score-show" data-galaxy="${galaxy.id}">Show in simulator</button></th>${cell('visible')}${cell('nfwStd',stdTuned)}${cell('mond')}${cell('nfw',nfwTuned)}${cell('mondBest',mondTuned)}</tr>`;
     }
     // Which idea wins on each galaxy: each idea's lower AIC of its standard values and best realistic fit (so AIC also
@@ -5903,14 +5969,15 @@ __GALAXIES_JS__
     const AIC_FIT_NAME={nfwStd:'standard values',nfw:'best realistic fit',mond:'standard values',mondBest:'best realistic fit'};
     function aicCompare(galaxy){
       const score=scoreGalaxy(galaxy);
-      const best=idea=>AIC_IDEA_FITS[idea].map(model=>({model,aic:aicOf(score.chi[model],score.k[model])})).reduce((a,b)=>b.aic<a.aic?b:a);
+      const best=idea=>AIC_IDEA_FITS[idea].map(model=>({model,aic:aicOf(score.chi[model]+score.penalty[model],score.kAic[model])})).reduce((a,b)=>b.aic<a.aic?b:a);
       const halo=best('halo'),mond=best('mond');
       return{score,halo,mond,w:aicWinner(mond.aic-halo.aic)};
     }
     function aicRowHtml(galaxy){
       const{score,halo,mond,w}=aicCompare(galaxy);
-      const cell=(label,{model,aic})=>{const k=score.k[model];
-        return `<td data-label="${label} AIC"><span class="aic-value" title="χ² ${aicNum(score.chi[model])} + ${2*k} penalty (${k} values tuned, ${AIC_FIT_NAME[model]}) = ${aicNum(aic)}">${aicNum(aic)}</span></td>`;};
+      const cell=(label,{model,aic})=>{const k=score.kAic[model],paid=score.penalty[model];
+        const points=paid>0?` + ${aicNum(paid)} for moving values from their usual ones`:'';
+        return `<td data-label="${label} AIC"><span class="aic-value" title="${AIC_FIT_NAME[model]}: χ² ${aicNum(score.chi[model])}${points} + ${2*k} for ${k} value${k===1?'':'s'} only this idea tunes = ${aicNum(aic)}">${aicNum(aic)}</span></td>`;};
       return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th>${cell('Dark matter halo',halo)}${cell('MOND',mond)}<td data-label="AIC favours"><span class="score aic-${w.cls}">${w.word}</span></td></tr>`;
     }
     const scoreBody=document.getElementById('scoreBody');
@@ -5922,7 +5989,7 @@ __GALAXIES_JS__
       const here=galaxies.map(g=>aicCompare(g).w.cls),haloHere=here.filter(c=>c==='halo').length,mondHere=here.filter(c=>c==='mond').length,all=DATA.all_sparc&&DATA.all_sparc.aic;
       document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> on this site, once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+(mondHere?` (MOND on ${mondHere})`:'')+
         (all?` and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}.`:'.')+
-        `<span class="score-caveat"><b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href="#scoreNotes">Why the limits matter</a></span>`;
+        `<span class="score-caveat"><b>How big the lead is depends on how the fits are done.</b> Both ideas follow the same published rules here (Li et al. 2018, 2020); with the hard limits this site used before 10 Dec 2026, the halo’s lead looked about twice as big. <a href="#scoreNotes">Before drawing conclusions</a></span>`;
       renderScoreChart(galaxies);
     }
     /* The Scorecard's chart: every galaxy's χ²ᵣ on a log scale, one lane per model, standard values (filled dot)
@@ -6007,8 +6074,8 @@ __GALAXIES_JS__
           `<b>Median, not mean.</b> Scores run from under 0.1 to over 1,000, so a mean is pulled up by the few worst galaxies (the means are ${list(models.map(([model])=>shown(all[model].mean_chi2_r)))} for ${list(models.map(([,,short])=>short))}).`,
           `<b>Data quality.</b> Leaving out SPARC’s ${lowQuality} lowest-quality rotation curves (quality flag 3) gives medians of ${list(models.map(([model])=>shown(hq[model].median_chi2_r)))} for ${list(models.map(([,,short])=>short))}.`,
           set==='standard'?
-            `<b>Halo limits.</b> The halo fit keeps a typical concentration for its mass and stays within the simulator’s sliders (10¹⁰ to 10¹³ M☉, scale radius 5 to 60 kpc). ${limitText(halo)} halo fits stopped at one of these limits.`:
-            `<b>Realistic limits.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits needed a value at a realistic limit. MOND’s a₀ stopped at an end of its __A0_MIN__ to __A0_MAX__ range in ${all[mond].at_limit_by_value.a0_ms2||0}. A galaxy with no more measured speeds than values tuned has no score.`,
+            `<b>Halo rules.</b> The halo fit pays points for moving its concentration away from the typical value for its mass, never past 3 × 0.11 dex. Its mass can be anything from about 3 × 10⁸ to 4 × 10¹³ M☉, the range Li et al. (2020) search. ${limitText(halo)} halo fits reached a wall.`:
+            `<b>Walls.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits had a value reach its wall, 3 uncertainties from its usual value. A galaxy with no more measured speeds than values tuned has no score.`,
           `<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice.`,
           `<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So the caution in “Why MOND often scores badly here” (<a href="#scoreNotes">Method, step 4</a>) applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
         document.getElementById('allNotes').innerHTML=notes.map(note=>`<li>${note}</li>`).join('');
@@ -6016,7 +6083,7 @@ __GALAXIES_JS__
       }
       // The overall verdict: halo vs MOND by AIC on every galaxy (counted in the generator, all_sparc_scores).
       const aic=ALL.aic,share=n=>`${(100*n/aic.scored).toFixed(2)}%`;
-      document.getElementById('allVerdict').innerHTML=`<b>Under this site’s limits, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call.`;
+      document.getElementById('allVerdict').innerHTML=`<b>Under the same published rules for both, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call.`;
       const seg=(cls,n,label,word)=>n?`<span class="as-seg ${cls}" style="--w:${share(n)}" title="${n} galaxies: ${word}">${100*n/aic.scored>=8?`${label} ${n}`:n}</span>`:'';
       const plotAic=document.getElementById('allAic');
       plotAic.innerHTML=seg('halo',aic.halo,'Halo','AIC favours the halo')+seg('tie',aic.tie,'Tie','too close to call')+seg('mond',aic.mond,'MOND','AIC favours MOND');
@@ -7118,7 +7185,7 @@ __GALAXIES_JS__
          action:'1. Drag a₀ all the way to the left. 2. Press Measured value to put it back.',
          doneText:()=>tutorialCalled(0,'with a smaller a₀, gravity must be weaker before MOND boosts it, so the boost shrinks and the orange line sinks towards the cyan line. The measured a₀ comes from 153 SPARC galaxies (McGaugh, Lelli & Schombert 2016).')},
         {id:'bestFit',mond:true,mode:'preset',target:'bestFitWrap',gesture:'click',tag:'Turn on',watch:['chiBadge:Watch χ²','mlStat:M/L','tiltStat:Tilt'],keepWatch:true,title:'Give both their best shot',
-         text:'Three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (their mass per unit of light), the distance and the tilt. This switch lets each model adjust them within twice their published uncertainties.',
+         text:'Three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (their mass per unit of light), the distance and the tilt. This switch lets each model move them, but every step away from the usual value costs points, and none can go past 3 times its published uncertainty.',
          action:'Turn on Best realistic fits (blue box). Watch χ², M/L and tilt change.'},
         // Watching the simulation: these steps run inside fullscreen (fs), where the tour card follows.
         {id:'fsEnter',given:['toggleFullscreen'],nfw:true,viewPanel:true,target:'toggleFullscreen',gesture:'click',tag:'1 · Fullscreen',also:['fsPlay:2 · Play'],freeCamera:true,title:'Now watch it happen',
@@ -7169,7 +7236,7 @@ __GALAXIES_JS__
          text:'Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green, yellow or red band. A filled dot uses standard values and a ring the best realistic fit. The last column says which idea fits best once tuned values are paid for.',
          action:'Read along the rows in the blue box, then press Next.'},
         {id:'finish',closing:true,target:'allGalaxies',gesture:'look',tag:'Read this',title:'What this does and doesn’t show',
-         text:'A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on this site’s limits, and the rest of the evidence matters too (the next page).',
+         text:'A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on how the fits are done, and the rest of the evidence matters too (the next page).',
          action:'Read the bar in the blue box, then press Finish.'}
       ]},
       sandbox:{label:'Sandbox tutorial',steps:[
@@ -8426,7 +8493,7 @@ __GALAXIES_JS__
       tutorialRecheck();
     });
     bestFitToggle.addEventListener('change',()=>{
-      if(bestFitToggle.checked)completeTutorialAction('bestFit','Best fits on: each model has re-tuned the mass-to-light ratio, distance and tilt (and MOND its a₀) within realistic limits.');
+      if(bestFitToggle.checked)completeTutorialAction('bestFit','Best fits on: each model has re-tuned the mass-to-light ratio, distance and tilt, paying points for each step away from SPARC’s values.');
     });
     document.getElementById('tutorialStart').addEventListener('click',()=>startTutorial('main'));
     document.getElementById('tutorialWelcomeSkip').addEventListener('click',()=>tutorialWelcome.close());
@@ -8588,8 +8655,6 @@ def main() -> None:
     html = html.replace("__K_NFW_FIT__", escape(tuned_count_text(galaxies, "nfw", "nfw")))
     html = html.replace("__K_MOND_FIT__", escape(tuned_count_text(galaxies, "mondBest", "mond")))
     html = html.replace("__FIT_LIMIT_SIGMA__", f"{FIT_LIMIT_SIGMA:g}")
-    html = html.replace("__A0_MIN__", f"{MOND_A0_RANGE_MS2[0] / 1e-10:.2f}")
-    html = html.replace("__A0_MAX__", f"{MOND_A0_RANGE_MS2[1] / 1e-10:.2f}")
     # Method's limits table, from the same constants the fits use.
     ml_spread = 10 ** (FIT_LIMIT_SIGMA * UPSILON_SCATTER_DEX)
     c_spread = 10 ** (FIT_LIMIT_SIGMA * HALO_CONCENTRATION_SCATTER_DEX)

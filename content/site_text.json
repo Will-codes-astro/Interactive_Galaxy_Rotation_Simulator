@@ -1956,12 +1956,12 @@
   "text": "SPARC’s speeds are already corrected, but each tilt has an error of a few degrees. Nearly face-on galaxies are the most sensitive to it."
  },
  {
-  "id": "44d05fc651",
+  "id": "26c97a8b49",
   "kind": "html",
   "page": "simulator",
   "section": "What is the tilt?",
   "label": "Paragraph",
-  "text": "<b>Best realistic fits</b> may change the tilt within twice SPARC’s error."
+  "text": "<b>Best realistic fits</b> may change the tilt, but each step away from SPARC’s value costs points, and it never goes past 3 × SPARC’s error."
  },
  {
   "id": "c7b060ec55",
@@ -1972,13 +1972,13 @@
   "text": "Source: Lelli, McGaugh &amp; Schombert (2016), SPARC; Li et al. (2018)."
  },
  {
-  "id": "652b684f38",
+  "id": "5ff8eb688a",
   "kind": "attr",
   "page": "simulator",
   "section": "What is the tilt?",
   "label": "Tooltip (shows on hover)",
   "where": "Best fit wrap",
-  "text": "Off: every model uses SPARC’s standard M/L, distance and tilt. On: the halo and MOND each tune them within the same realistic limits (and MOND its a₀) for their lowest χ²."
+  "text": "Off: every model uses SPARC’s standard M/L, distance and tilt. On: the halo and MOND may each move them under the same rules, paying points for every step away from SPARC’s values."
  },
  {
   "id": "1734fd2f48",
@@ -3157,12 +3157,12 @@
   "text": "Why count tuned values?"
  },
  {
-  "id": "e31294c2cf",
+  "id": "f87560255c",
   "kind": "html",
   "page": "simulator",
   "section": "Why count tuned values?",
   "label": "Paragraph",
-  "text": "More dials can always bend a model closer to the data. With standard values the halo tunes 2 (mass and size) and MOND none, or 1 once you move its a<sub>0</sub> slider. Best realistic fits also tune M/L, distance and tilt (and MOND’s a<sub>0</sub>): 4 to 6 in total."
+  "text": "More dials can always bend a model closer to the data. With standard values the halo tunes 2 (mass and size) and MOND none, or 1 once you move its a<sub>0</sub> slider. Best realistic fits also tune M/L, distance and tilt, paying points for each step (MOND keeps a<sub>0</sub> at 1.20): 3 to 6 in total."
  },
  {
   "id": "2363af5ff2",
@@ -3270,12 +3270,12 @@
   "text": "Calculating the scores…"
  },
  {
-  "id": "dc49813f17",
+  "id": "22c78583ec",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Figure caption",
-  "text": "Log scale: each grid line is ten times the one before. <b>Fits best</b> adds 2 points to an idea’s miss for every value it tunes, and the lower total wins (AIC, <a href=\"#aicFold\">how it works</a>). Select a galaxy to open it in the simulator."
+  "text": "Log scale: each grid line is ten times the one before. <b>Fits best</b> adds to an idea’s miss 2 points for each value it tunes for itself and the points it paid for moving uncertain inputs, and the lower total wins (AIC, <a href=\"#aicFold\">how it works</a>). Select a galaxy to open it in the simulator."
  },
  {
   "id": "31e6ccb97e",
@@ -3446,12 +3446,12 @@
   "text": "Calculating the scores…"
  },
  {
-  "id": "e8527273dc",
+  "id": "b8f61c146a",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "The small ± numbers are each fitted value’s likely range (<a href=\"#rangeFold\">what they mean</a>), and <span class=\"at-limit\">at limit</span> marks a value that stopped at its realistic limit."
+  "text": "The small ± numbers are each fitted value’s likely range (<a href=\"#rangeFold\">what they mean</a>), and <span class=\"at-limit\">at limit</span> marks a value that reached its wall, 3 uncertainties from its usual value."
  },
  {
   "id": "8c5ba636a1",
@@ -4316,12 +4316,12 @@
   "text": "<b>Example.</b> If SPARC says 60° but the truth is 55°, then \\(s = 0.866/0.819 \\approx 1.06\\), so the real speeds are 6% higher. At 25° instead of 30°, \\(s \\approx 1.18\\). Nearly face-on galaxies are far more sensitive."
  },
  {
-  "id": "e818c333f5",
+  "id": "f2bb199de2",
   "kind": "html",
   "page": "method",
   "section": "Correcting for tilt",
   "label": "Paragraph",
-  "text": "With Best realistic fits on, each model may change \\(i\\) by up to __FIT_LIMIT_SIGMA__× SPARC’s error (never past 90°). The page leaves the points where SPARC put them and divides the model by \\(s\\) instead, which gives the same score."
+  "text": "With Best realistic fits on, each model may change \\(i\\), paying points for each step and never past __FIT_LIMIT_SIGMA__× SPARC’s error (or 90°). The page leaves the points where SPARC put them and divides the model by \\(s\\) instead, which gives the same score."
  },
  {
   "id": "b6acda45b5",
@@ -4908,12 +4908,12 @@
   "text": "<b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard."
  },
  {
-  "id": "aa0c106038",
+  "id": "8176edc37f",
   "kind": "html",
   "page": "method",
   "section": "Score the fit",
   "label": "Paragraph",
-  "text": "<b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \\(\\text{AIC} = \\chi^2 + 2k\\): each tuned value costs 2 points, and the lower total wins. A gap of more than 10 points is decisive."
+  "text": "<b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \\(\\text{AIC} = \\chi^2 + P + 2k\\): each value an idea tunes for itself costs 2 points (\\(k\\) is 2 for the halo, 0 for MOND), \\(P\\) is what a best fit paid for moving uncertain inputs (below), and the lower total wins. A gap of more than 10 points is decisive."
  },
  {
   "id": "41d7ffe196",
@@ -4924,12 +4924,12 @@
   "text": "How AIC works"
  },
  {
-  "id": "daad5a68e2",
+  "id": "1087723988",
   "kind": "html",
   "page": "method",
   "section": "Score the fit",
   "label": "Paragraph",
-  "text": "<b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower."
+  "text": "<b>Each value an idea tunes for itself costs 2 points,</b> so the halo, with its mass and concentration, starts 4 behind MOND. The inputs both ideas share (mass-to-light, distance, tilt) cost \\(P\\) instead, so they aren’t charged twice. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower."
  },
  {
   "id": "9bde727902",
@@ -4948,12 +4948,12 @@
   "text": "<b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010)."
  },
  {
-  "id": "86c08e4c9d",
+  "id": "01fb7c3e2f",
   "kind": "html",
   "page": "method",
   "section": "Score the fit",
   "label": "Paragraph",
-  "text": "<b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move."
+  "text": "<b>Limits.</b> AIC assumes the error bars are right. A value that reached its wall wasn’t fully free to move."
  },
  {
   "id": "5947f10881",
@@ -4988,12 +4988,12 @@
   "text": "Best realistic fits"
  },
  {
-  "id": "3683ba6b4c",
+  "id": "3ad4a8456c",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Paragraph",
-  "text": "Some inputs are uncertain for every galaxy. With the switch on, each model may adjust them for its lowest χ², within the same limits, each twice the published uncertainty:"
+  "text": "Some inputs are uncertain for every galaxy. With the switch on, each model may move them away from their usual values to fit better, but every step costs points: one uncertainty away costs 1, two cost 4, three cost 9. Those points (\\(P\\)) count in AIC, so a value only moves if the better fit is worth it, and nothing goes past 3 uncertainties. Both ideas follow the same rules, the method published for SPARC (Li et al. 2018, 2020):"
  },
  {
   "id": "17e0f4d206",
@@ -5004,12 +5004,12 @@
   "text": "Disk mass-to-light"
  },
  {
-  "id": "9224e23433",
+  "id": "1c2c9d1849",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Table cell",
-  "text": "__ML_DISK_RANGE__"
+  "text": "0.50 ± 0.1 dex (walls __ML_DISK_RANGE__)"
  },
  {
   "id": "018cf5cb75",
@@ -5020,12 +5020,12 @@
   "text": "Bulge mass-to-light"
  },
  {
-  "id": "224f1f1de4",
+  "id": "139ff72d2f",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Table cell",
-  "text": "__ML_BULGE_RANGE__"
+  "text": "0.70 ± 0.1 dex (walls __ML_BULGE_RANGE__)"
  },
  {
   "id": "f2ce54da5d",
@@ -5036,28 +5036,12 @@
   "text": "Distance and tilt"
  },
  {
-  "id": "a6f3860a82",
+  "id": "c53404ff91",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Table cell",
-  "text": "SPARC’s value ± 2 errors"
- },
- {
-  "id": "c2101ae527",
-  "kind": "html",
-  "page": "method",
-  "section": "Best realistic fits",
-  "label": "Table heading",
-  "text": "MOND’s a<sub>0</sub>"
- },
- {
-  "id": "1c1f63a475",
-  "kind": "html",
-  "page": "method",
-  "section": "Best realistic fits",
-  "label": "Table cell",
-  "text": "__A0_MIN__ to __A0_MAX__ ×10⁻¹⁰ m/s²"
+  "text": "SPARC’s value ± its error (walls at 3 errors)"
  },
  {
   "id": "8e54ada21c",
@@ -5068,36 +5052,60 @@
   "text": "Halo concentration"
  },
  {
-  "id": "23aff72eb1",
+  "id": "d831dd0a11",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Table cell",
-  "text": "__C_RANGE__ × typical for its mass"
+  "text": "typical for its mass ± 0.11 dex (walls __C_RANGE__ × typical)"
  },
  {
-  "id": "28d37e2e9f",
+  "id": "c2101ae527",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Table heading",
+  "text": "MOND’s a<sub>0</sub>"
+ },
+ {
+  "id": "35faa29dff",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Table cell",
+  "text": "kept at 1.20 ×10⁻¹⁰ m/s²"
+ },
+ {
+  "id": "aacca2d0ea",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Click-to-open heading",
-  "text": "Where the limits come from"
+  "text": "Where the rules come from"
  },
  {
-  "id": "544b90121d",
+  "id": "d27a74f40b",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Paragraph",
-  "text": "<b>Mass-to-light:</b> 0.1 dex of scatter around SPARC’s standard values (McGaugh &amp; Schombert 2014; Li et al. 2018). <b>Distance and tilt:</b> SPARC’s own errors. <b>Concentration:</b> the scatter of simulated halos (Dutton &amp; Macciò 2014)."
+  "text": "<b>Mass-to-light:</b> 0.1 dex of scatter around SPARC’s standard values (McGaugh &amp; Schombert 2014; Li et al. 2018). <b>Distance and tilt:</b> SPARC’s own errors. <b>Concentration:</b> the scatter of simulated halos (Dutton &amp; Macciò 2014). A dex is a factor of 10, so 0.1 dex is about 26%."
  },
  {
-  "id": "fc23250f78",
+  "id": "e9d06b50fd",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Paragraph",
-  "text": "<b>a<sub>0</sub>:</b> measured as 1.20 ± 0.02 (McGaugh, Lelli &amp; Schombert 2016). They also quote a wider ±0.24, but that comes from the stars’ mass-to-light ratio, which the fits already vary, so using it would count the same uncertainty twice."
+  "text": "<b>a<sub>0</sub>:</b> measured as 1.20 ± 0.02 (McGaugh, Lelli &amp; Schombert 2016). MOND says it’s the same in every galaxy, so the fits keep it there, as Li et al. (2018) do; they found that letting it change from galaxy to galaxy didn’t improve the fits."
+ },
+ {
+  "id": "3f09b89f73",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Paragraph",
+  "text": "<b>Why points, not hard limits?</b> Until 10 Dec 2026 each input could move 2 uncertainties and then stopped dead. That held MOND back more than the halo, because MOND has no halo to reshape when a galaxy needs a value just past the limit. Points let either idea go further if the data really need it, and the cost shows in its score."
  },
  {
   "id": "ca51a0c24b",
@@ -5124,12 +5132,12 @@
   "text": "Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends."
  },
  {
-  "id": "17e25fcacd",
+  "id": "ae20fdd48d",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Paragraph",
-  "text": "<b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976)."
+  "text": "<b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse the fit’s total (χ² plus the points paid) gets. The range ends where it has risen by 1, the standard rule for one value (Avni 1976)."
  },
  {
   "id": "9c12495ebe",
@@ -5140,12 +5148,12 @@
   "text": "<b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide."
  },
  {
-  "id": "4970deead3",
+  "id": "018e1696fa",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "Paragraph",
-  "text": "<b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more."
+  "text": "<b>Walls.</b> A range never goes past a wall, so it can be one-sided. A range that ends at a wall means the data alone would allow more."
  },
  {
   "id": "47dc73c38a",
@@ -5164,20 +5172,20 @@
   "text": "<b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free."
  },
  {
-  "id": "2d0c93fe2b",
+  "id": "11ccb0f426",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "List item",
-  "text": "<b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class=\"at-limit\">at limit</span> means the fit wanted more. The limits are in the table above."
+  "text": "<b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), SPARC’s distances and tilts, and a typical halo (Dutton &amp; Macciò 2014). A fit can move them only by paying points, and never past 3 uncertainties; <span class=\"at-limit\">at limit</span> means it reached that wall. MOND’s a<sub>0</sub> stays at the measured 1.20 × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016)."
  },
  {
-  "id": "0339715e6d",
+  "id": "e89054264d",
   "kind": "html",
   "page": "method",
   "section": "Best realistic fits",
   "label": "List item",
-  "text": "<b>Why MOND often scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018)."
+  "text": "<b>Why MOND often scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up fast. MOND has no halo to reshape, so it can only close a gap by moving the uncertain inputs, and that costs points. The halo here is also just one shape (NFW); cored halos fit SPARC better still (Li et al. 2020)."
  },
  {
   "id": "126a839b6a",
@@ -6480,12 +6488,12 @@
   "text": "standard SPARC values"
  },
  {
-  "id": "f0d53427eb",
+  "id": "2d4a567a54",
   "kind": "js",
   "page": "messages",
   "section": "Apply baryon state",
   "label": "Message",
-  "text": "Stellar mass-to-light ratios in use (${mlSource}). Best realistic fits may change them within realistic limits; otherwise SPARC's standard 0.50 and 0.70 apply."
+  "text": "Stellar mass-to-light ratios in use (${mlSource}). Best realistic fits may move them, paying points for each step and never past 3 uncertainties; otherwise SPARC's standard 0.50 and 0.70 apply."
  },
  {
   "id": "6845f65039",
@@ -6800,6 +6808,14 @@
   "text": "MOND, best realistic fit"
  },
  {
+  "id": "7fe0be5d53",
+  "kind": "js",
+  "page": "messages",
+  "section": "Score row html",
+  "label": "Message",
+  "text": "<small>${score.k.mondBest} tuned: ${fitSettingsHtml(galaxy,mond)} · a₀ kept at ${(MOND_A0_DEFAULT/1e-10).toFixed(2)} ×10⁻¹⁰</small>"
+ },
+ {
   "id": "5f115c0a75",
   "kind": "js",
   "page": "messages",
@@ -6824,6 +6840,14 @@
   "text": "best realistic fit"
  },
  {
+  "id": "531e94260f",
+  "kind": "js",
+  "page": "messages",
+  "section": "Aic row html",
+  "label": "Message",
+  "text": " + ${aicNum(paid)} for moving values from their usual ones"
+ },
+ {
   "id": "b851fcbf9a",
   "kind": "js",
   "page": "messages",
@@ -6840,12 +6864,12 @@
   "text": " and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}."
  },
  {
-  "id": "353afe7031",
+  "id": "583c7691e1",
   "kind": "js",
   "page": "messages",
   "section": "Render scorecard",
   "label": "Message",
-  "text": "<span class=\"score-caveat\"><b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href=\"#scoreNotes\">Why the limits matter</a></span>"
+  "text": "<span class=\"score-caveat\"><b>How big the lead is depends on how the fits are done.</b> Both ideas follow the same published rules here (Li et al. 2018, 2020); with the hard limits this site used before 10 Dec 2026, the halo’s lead looked about twice as big. <a href=\"#scoreNotes\">Before drawing conclusions</a></span>"
  },
  {
   "id": "e995c2c1ff",
@@ -6952,20 +6976,20 @@
   "text": "<b>Data quality.</b> Leaving out SPARC’s ${lowQuality} lowest-quality rotation curves (quality flag 3) gives medians of ${list(models.map(([model])=>shown(hq[model].median_chi2_r)))} for ${list(models.map(([,,short])=>short))}."
  },
  {
-  "id": "d606b1de54",
+  "id": "925b68feed",
   "kind": "js",
   "page": "messages",
   "section": "Render",
   "label": "Message",
-  "text": "<b>Halo limits.</b> The halo fit keeps a typical concentration for its mass and stays within the simulator’s sliders (10¹⁰ to 10¹³ M☉, scale radius 5 to 60 kpc). ${limitText(halo)} halo fits stopped at one of these limits."
+  "text": "<b>Halo rules.</b> The halo fit pays points for moving its concentration away from the typical value for its mass, never past 3 × 0.11 dex. Its mass can be anything from about 3 × 10⁸ to 4 × 10¹³ M☉, the range Li et al. (2020) search. ${limitText(halo)} halo fits reached a wall."
  },
  {
-  "id": "38c6b82c17",
+  "id": "6cacb009b4",
   "kind": "js",
   "page": "messages",
   "section": "Render",
   "label": "Message",
-  "text": "<b>Realistic limits.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits needed a value at a realistic limit. MOND’s a₀ stopped at an end of its __A0_MIN__ to __A0_MAX__ range in ${all[mond].at_limit_by_value.a0_ms2||0}. A galaxy with no more measured speeds than values tuned has no score."
+  "text": "<b>Walls.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits had a value reach its wall, 3 uncertainties from its usual value. A galaxy with no more measured speeds than values tuned has no score."
  },
  {
   "id": "d426057b25",
@@ -6984,12 +7008,12 @@
   "text": "<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So the caution in “Why MOND often scores badly here” (<a href=\"#scoreNotes\">Method, step 4</a>) applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
  },
  {
-  "id": "cdd7df1050",
+  "id": "a45a533b07",
   "kind": "js",
   "page": "messages",
   "section": "Render",
   "label": "Message",
-  "text": "<b>Under this site’s limits, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call."
+  "text": "<b>Under the same published rules for both, the dark matter halo describes SPARC best.</b> AIC favours it in ${aic.halo} of ${aic.scored} galaxies (decisively in ${aic.halo_strong}), and MOND in ${aic.mond} (decisively in ${aic.mond_strong}). ${aic.tie} are too close to call."
  },
  {
   "id": "1d8d1e4334",
@@ -8792,12 +8816,12 @@
   "text": "Give both their best shot"
  },
  {
-  "id": "53a74cec73",
+  "id": "f5ab61a490",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Give both their best shot",
   "label": "Card explanation",
-  "text": "Three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (their mass per unit of light), the distance and the tilt. This switch lets each model adjust them within twice their published uncertainties."
+  "text": "Three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (their mass per unit of light), the distance and the tilt. This switch lets each model move them, but every step away from the usual value costs points, and none can go past 3 times its published uncertainty."
  },
  {
   "id": "c6bf7b4fa8",
@@ -9392,12 +9416,12 @@
   "text": "What this does and doesn’t show"
  },
  {
-  "id": "dfc2edc78a",
+  "id": "da36252219",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: What this does and doesn’t show",
   "label": "Card explanation",
-  "text": "A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on this site’s limits, and the rest of the evidence matters too (the next page)."
+  "text": "A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on how the fits are done, and the rest of the evidence matters too (the next page)."
  },
  {
   "id": "ebe2240c4b",
@@ -10360,11 +10384,11 @@
   "text": "MOND selected: no halo, modified gravity instead."
  },
  {
-  "id": "bffee5cc86",
+  "id": "4bc7bfd776",
   "kind": "js",
   "page": "messages",
   "section": "Sandbox step feedback",
   "label": "Message",
-  "text": "Best fits on: each model has re-tuned the mass-to-light ratio, distance and tilt (and MOND its a₀) within realistic limits."
+  "text": "Best fits on: each model has re-tuned the mass-to-light ratio, distance and tilt, paying points for each step away from SPARC’s values."
  }
 ]

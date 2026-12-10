@@ -1,11 +1,7 @@
 {
  "about": "Every SPARC galaxy scored with the site's models and fits. Made by analysis/fit_all_sparc.py; model results, not measurements. See docs/PHYSICS.md.",
  "settings": {
-  "fit_limit_sigma": 2.0,
-  "a0_range_ms2": [
-   1.16e-10,
-   1.24e-10
-  ],
+  "method": "priors: M/L 0.1 dex, D and i SPARC errors, c 0.11 dex; walls 3 sigma; a0 fixed 1.2e-10; V200 (10.0, 500.0)",
   "close_below": 2.0,
   "poor_above": 10.0,
   "stellar_ml": 0.5
@@ -39,56 +35,53 @@
    },
    "nfw_standard": {
     "scored": 175,
-    "median_chi2_r": 2.188,
-    "mean_chi2_r": 7.877,
+    "median_chi2_r": 1.661,
+    "mean_chi2_r": 5.769,
     "counts": {
-     "close": 81,
-     "rough": 62,
-     "poor": 32
+     "close": 94,
+     "rough": 59,
+     "poor": 22
     },
-    "any_at_limit": 76,
+    "any_at_limit": 36,
     "at_limit_by_value": {
-     "concentration": 39,
-     "m200_msun": 21,
-     "scale_radius_kpc": 19
+     "concentration": 31,
+     "m200_msun": 6
     }
    },
    "nfw": {
     "scored": 165,
-    "median_chi2_r": 1.594,
-    "mean_chi2_r": 5.214,
+    "median_chi2_r": 1.822,
+    "mean_chi2_r": 3.886,
     "counts": {
-     "close": 93,
-     "rough": 56,
-     "poor": 16
+     "close": 89,
+     "rough": 62,
+     "poor": 14
     },
-    "any_at_limit": 173,
+    "any_at_limit": 38,
     "at_limit_by_value": {
-     "concentration": 53,
-     "distance_mpc": 84,
-     "inclination_deg": 98,
-     "m200_msun": 17,
-     "scale_radius_kpc": 40,
-     "upsilon_bulge": 18,
-     "upsilon_disk": 127
+     "concentration": 14,
+     "distance_mpc": 4,
+     "inclination_deg": 17,
+     "m200_msun": 9,
+     "upsilon_bulge": 4,
+     "upsilon_disk": 6
     }
    },
    "mond": {
-    "scored": 171,
-    "median_chi2_r": 2.655,
-    "mean_chi2_r": 7.712,
+    "scored": 175,
+    "median_chi2_r": 2.184,
+    "mean_chi2_r": 5.325,
     "counts": {
-     "close": 70,
-     "rough": 68,
-     "poor": 33
+     "close": 84,
+     "rough": 66,
+     "poor": 25
     },
-    "any_at_limit": 173,
+    "any_at_limit": 56,
     "at_limit_by_value": {
-     "a0_ms2": 166,
-     "distance_mpc": 54,
-     "inclination_deg": 60,
-     "upsilon_bulge": 16,
-     "upsilon_disk": 118
+     "distance_mpc": 11,
+     "inclination_deg": 21,
+     "upsilon_bulge": 7,
+     "upsilon_disk": 39
     }
    }
   },
@@ -120,56 +113,53 @@
    },
    "nfw_standard": {
     "scored": 163,
-    "median_chi2_r": 2.121,
-    "mean_chi2_r": 6.768,
+    "median_chi2_r": 1.661,
+    "mean_chi2_r": 5.193,
     "counts": {
-     "close": 77,
-     "rough": 58,
-     "poor": 28
+     "close": 87,
+     "rough": 57,
+     "poor": 19
     },
-    "any_at_limit": 67,
+    "any_at_limit": 30,
     "at_limit_by_value": {
-     "concentration": 38,
-     "m200_msun": 14,
-     "scale_radius_kpc": 18
+     "concentration": 29,
+     "m200_msun": 2
     }
    },
    "nfw": {
     "scored": 155,
-    "median_chi2_r": 1.592,
-    "mean_chi2_r": 4.476,
+    "median_chi2_r": 1.799,
+    "mean_chi2_r": 3.824,
     "counts": {
-     "close": 88,
-     "rough": 53,
-     "poor": 14
+     "close": 84,
+     "rough": 58,
+     "poor": 13
     },
-    "any_at_limit": 161,
+    "any_at_limit": 32,
     "at_limit_by_value": {
-     "concentration": 52,
-     "distance_mpc": 76,
-     "inclination_deg": 91,
-     "m200_msun": 13,
-     "scale_radius_kpc": 36,
-     "upsilon_bulge": 17,
-     "upsilon_disk": 115
+     "concentration": 13,
+     "distance_mpc": 3,
+     "inclination_deg": 17,
+     "m200_msun": 4,
+     "upsilon_bulge": 4,
+     "upsilon_disk": 6
     }
    },
    "mond": {
-    "scored": 159,
-    "median_chi2_r": 2.589,
-    "mean_chi2_r": 6.858,
+    "scored": 163,
+    "median_chi2_r": 2.184,
+    "mean_chi2_r": 5.057,
     "counts": {
-     "close": 68,
-     "rough": 61,
-     "poor": 30
+     "close": 78,
+     "rough": 62,
+     "poor": 23
     },
-    "any_at_limit": 161,
+    "any_at_limit": 53,
     "at_limit_by_value": {
-     "a0_ms2": 154,
-     "distance_mpc": 46,
-     "inclination_deg": 53,
-     "upsilon_bulge": 15,
-     "upsilon_disk": 107
+     "distance_mpc": 9,
+     "inclination_deg": 20,
+     "upsilon_bulge": 7,
+     "upsilon_disk": 36
     }
    }
   },
@@ -206,55 +196,51 @@
      },
      "nfw_standard": {
       "scored": 28,
-      "median_chi2_r": 7.631,
-      "mean_chi2_r": 14.513,
+      "median_chi2_r": 5.712,
+      "mean_chi2_r": 12.826,
       "counts": {
-       "close": 8,
-       "rough": 9,
-       "poor": 11
+       "close": 9,
+       "rough": 10,
+       "poor": 9
       },
       "any_at_limit": 11,
       "at_limit_by_value": {
-       "concentration": 8,
-       "scale_radius_kpc": 3
+       "concentration": 11
       }
      },
      "nfw": {
       "scored": 28,
-      "median_chi2_r": 2.652,
-      "mean_chi2_r": 3.993,
+      "median_chi2_r": 2.445,
+      "mean_chi2_r": 3.66,
       "counts": {
        "close": 12,
        "rough": 14,
        "poor": 2
       },
-      "any_at_limit": 26,
+      "any_at_limit": 10,
       "at_limit_by_value": {
-       "concentration": 8,
-       "distance_mpc": 10,
-       "inclination_deg": 17,
+       "concentration": 4,
+       "inclination_deg": 2,
        "m200_msun": 2,
-       "scale_radius_kpc": 4,
-       "upsilon_bulge": 14,
-       "upsilon_disk": 16
+       "upsilon_bulge": 3,
+       "upsilon_disk": 3
       }
      },
      "mond": {
       "scored": 28,
-      "median_chi2_r": 3.879,
-      "mean_chi2_r": 7.292,
+      "median_chi2_r": 3.534,
+      "mean_chi2_r": 5.736,
       "counts": {
-       "close": 8,
-       "rough": 12,
-       "poor": 8
+       "close": 11,
+       "rough": 11,
+       "poor": 6
       },
-      "any_at_limit": 26,
+      "any_at_limit": 14,
       "at_limit_by_value": {
-       "a0_ms2": 25,
-       "distance_mpc": 5,
-       "inclination_deg": 8,
-       "upsilon_bulge": 14,
-       "upsilon_disk": 15
+       "distance_mpc": 3,
+       "inclination_deg": 3,
+       "upsilon_bulge": 7,
+       "upsilon_disk": 8
       }
      }
     },
@@ -289,56 +275,52 @@
      },
      "nfw_standard": {
       "scored": 66,
-      "median_chi2_r": 2.134,
-      "mean_chi2_r": 5.563,
+      "median_chi2_r": 1.946,
+      "mean_chi2_r": 5.085,
       "counts": {
-       "close": 31,
-       "rough": 27,
-       "poor": 8
+       "close": 34,
+       "rough": 25,
+       "poor": 7
       },
-      "any_at_limit": 24,
+      "any_at_limit": 9,
       "at_limit_by_value": {
-       "concentration": 16,
-       "m200_msun": 1,
-       "scale_radius_kpc": 7
+       "concentration": 8,
+       "m200_msun": 1
       }
      },
      "nfw": {
       "scored": 66,
-      "median_chi2_r": 1.757,
-      "mean_chi2_r": 3.555,
+      "median_chi2_r": 1.972,
+      "mean_chi2_r": 3.519,
       "counts": {
-       "close": 36,
-       "rough": 27,
+       "close": 33,
+       "rough": 30,
        "poor": 3
       },
-      "any_at_limit": 66,
+      "any_at_limit": 11,
       "at_limit_by_value": {
-       "concentration": 22,
-       "distance_mpc": 29,
-       "inclination_deg": 42,
+       "concentration": 3,
+       "distance_mpc": 1,
+       "inclination_deg": 7,
        "m200_msun": 1,
-       "scale_radius_kpc": 14,
-       "upsilon_bulge": 4,
-       "upsilon_disk": 40
+       "upsilon_bulge": 1,
+       "upsilon_disk": 2
       }
      },
      "mond": {
       "scored": 66,
-      "median_chi2_r": 2.76,
-      "mean_chi2_r": 6.066,
+      "median_chi2_r": 2.532,
+      "mean_chi2_r": 5.251,
       "counts": {
-       "close": 26,
-       "rough": 30,
-       "poor": 10
+       "close": 27,
+       "rough": 31,
+       "poor": 8
       },
-      "any_at_limit": 66,
+      "any_at_limit": 18,
       "at_limit_by_value": {
-       "a0_ms2": 64,
-       "distance_mpc": 21,
-       "inclination_deg": 23,
-       "upsilon_bulge": 2,
-       "upsilon_disk": 36
+       "distance_mpc": 2,
+       "inclination_deg": 7,
+       "upsilon_disk": 11
       }
      }
     },
@@ -373,54 +355,51 @@
      },
      "nfw_standard": {
       "scored": 81,
-      "median_chi2_r": 1.908,
-      "mean_chi2_r": 7.468,
+      "median_chi2_r": 1.243,
+      "mean_chi2_r": 3.886,
       "counts": {
-       "close": 42,
-       "rough": 26,
-       "poor": 13
+       "close": 51,
+       "rough": 24,
+       "poor": 6
       },
-      "any_at_limit": 41,
+      "any_at_limit": 16,
       "at_limit_by_value": {
-       "concentration": 15,
-       "m200_msun": 20,
-       "scale_radius_kpc": 9
+       "concentration": 12,
+       "m200_msun": 5
       }
      },
      "nfw": {
       "scored": 71,
-      "median_chi2_r": 1.462,
-      "mean_chi2_r": 7.237,
+      "median_chi2_r": 1.716,
+      "mean_chi2_r": 4.317,
       "counts": {
-       "close": 45,
-       "rough": 15,
-       "poor": 11
+       "close": 44,
+       "rough": 18,
+       "poor": 9
       },
-      "any_at_limit": 81,
+      "any_at_limit": 17,
       "at_limit_by_value": {
-       "concentration": 23,
-       "distance_mpc": 45,
-       "inclination_deg": 39,
-       "m200_msun": 14,
-       "scale_radius_kpc": 22,
-       "upsilon_disk": 71
+       "concentration": 7,
+       "distance_mpc": 3,
+       "inclination_deg": 8,
+       "m200_msun": 6,
+       "upsilon_disk": 1
       }
      },
      "mond": {
-      "scored": 77,
-      "median_chi2_r": 2.218,
-      "mean_chi2_r": 9.275,
+      "scored": 81,
+      "median_chi2_r": 1.801,
+      "mean_chi2_r": 5.243,
       "counts": {
-       "close": 36,
-       "rough": 26,
-       "poor": 15
+       "close": 46,
+       "rough": 24,
+       "poor": 11
       },
-      "any_at_limit": 81,
+      "any_at_limit": 24,
       "at_limit_by_value": {
-       "a0_ms2": 77,
-       "distance_mpc": 28,
-       "inclination_deg": 29,
-       "upsilon_disk": 67
+       "distance_mpc": 6,
+       "inclination_deg": 11,
+       "upsilon_disk": 20
       }
      }
     }
@@ -457,54 +436,50 @@
      },
      "nfw_standard": {
       "scored": 46,
-      "median_chi2_r": 2.1,
-      "mean_chi2_r": 7.933,
+      "median_chi2_r": 1.399,
+      "mean_chi2_r": 2.967,
       "counts": {
-       "close": 21,
+       "close": 28,
        "rough": 14,
-       "poor": 11
+       "poor": 4
       },
-      "any_at_limit": 26,
+      "any_at_limit": 13,
       "at_limit_by_value": {
-       "concentration": 8,
-       "m200_msun": 13,
-       "scale_radius_kpc": 6
+       "concentration": 11,
+       "m200_msun": 3
       }
      },
      "nfw": {
       "scored": 41,
-      "median_chi2_r": 1.713,
-      "mean_chi2_r": 8.507,
+      "median_chi2_r": 1.843,
+      "mean_chi2_r": 4.098,
       "counts": {
-       "close": 25,
-       "rough": 6,
-       "poor": 10
+       "close": 24,
+       "rough": 9,
+       "poor": 8
       },
-      "any_at_limit": 46,
+      "any_at_limit": 10,
       "at_limit_by_value": {
-       "concentration": 16,
-       "distance_mpc": 30,
-       "inclination_deg": 22,
-       "m200_msun": 12,
-       "scale_radius_kpc": 12,
-       "upsilon_disk": 41
+       "concentration": 5,
+       "distance_mpc": 1,
+       "inclination_deg": 5,
+       "m200_msun": 3
       }
      },
      "mond": {
-      "scored": 43,
-      "median_chi2_r": 2.403,
-      "mean_chi2_r": 12.058,
+      "scored": 46,
+      "median_chi2_r": 1.947,
+      "mean_chi2_r": 6.496,
       "counts": {
-       "close": 19,
+       "close": 24,
        "rough": 14,
-       "poor": 10
+       "poor": 8
       },
-      "any_at_limit": 46,
+      "any_at_limit": 17,
       "at_limit_by_value": {
-       "a0_ms2": 44,
-       "distance_mpc": 16,
-       "inclination_deg": 22,
-       "upsilon_disk": 39
+       "distance_mpc": 5,
+       "inclination_deg": 8,
+       "upsilon_disk": 14
       }
      }
     },
@@ -539,54 +514,51 @@
      },
      "nfw_standard": {
       "scored": 58,
-      "median_chi2_r": 1.337,
-      "mean_chi2_r": 4.85,
+      "median_chi2_r": 1.074,
+      "mean_chi2_r": 3.677,
       "counts": {
-       "close": 37,
-       "rough": 19,
+       "close": 41,
+       "rough": 15,
        "poor": 2
       },
-      "any_at_limit": 24,
+      "any_at_limit": 7,
       "at_limit_by_value": {
-       "concentration": 14,
-       "m200_msun": 6,
-       "scale_radius_kpc": 6
+       "concentration": 5,
+       "m200_msun": 2
       }
      },
      "nfw": {
       "scored": 53,
-      "median_chi2_r": 1.335,
-      "mean_chi2_r": 3.82,
+      "median_chi2_r": 1.42,
+      "mean_chi2_r": 3.353,
       "counts": {
-       "close": 36,
-       "rough": 16,
+       "close": 34,
+       "rough": 18,
        "poor": 1
       },
-      "any_at_limit": 58,
+      "any_at_limit": 11,
       "at_limit_by_value": {
-       "concentration": 13,
-       "distance_mpc": 24,
-       "inclination_deg": 28,
-       "m200_msun": 3,
-       "scale_radius_kpc": 13,
-       "upsilon_disk": 48
+       "concentration": 2,
+       "distance_mpc": 2,
+       "inclination_deg": 6,
+       "m200_msun": 4,
+       "upsilon_disk": 1
       }
      },
      "mond": {
-      "scored": 57,
-      "median_chi2_r": 1.817,
-      "mean_chi2_r": 3.516,
+      "scored": 58,
+      "median_chi2_r": 1.517,
+      "mean_chi2_r": 2.439,
       "counts": {
-       "close": 31,
-       "rough": 21,
-       "poor": 5
+       "close": 36,
+       "rough": 20,
+       "poor": 2
       },
-      "any_at_limit": 58,
+      "any_at_limit": 14,
       "at_limit_by_value": {
-       "a0_ms2": 56,
-       "distance_mpc": 19,
-       "inclination_deg": 16,
-       "upsilon_disk": 41
+       "distance_mpc": 1,
+       "inclination_deg": 7,
+       "upsilon_disk": 10
       }
      }
     },
@@ -621,56 +593,53 @@
      },
      "nfw_standard": {
       "scored": 39,
-      "median_chi2_r": 2.271,
-      "mean_chi2_r": 8.933,
+      "median_chi2_r": 2.419,
+      "mean_chi2_r": 8.55,
       "counts": {
-       "close": 18,
+       "close": 19,
        "rough": 12,
-       "poor": 9
+       "poor": 8
       },
-      "any_at_limit": 12,
+      "any_at_limit": 5,
       "at_limit_by_value": {
-       "concentration": 8,
-       "m200_msun": 2,
-       "scale_radius_kpc": 2
+       "concentration": 4,
+       "m200_msun": 1
       }
      },
      "nfw": {
       "scored": 39,
-      "median_chi2_r": 1.842,
-      "mean_chi2_r": 3.93,
+      "median_chi2_r": 2.03,
+      "mean_chi2_r": 3.861,
       "counts": {
-       "close": 20,
-       "rough": 17,
+       "close": 19,
+       "rough": 18,
        "poor": 2
       },
-      "any_at_limit": 39,
+      "any_at_limit": 9,
       "at_limit_by_value": {
-       "concentration": 14,
-       "distance_mpc": 16,
-       "inclination_deg": 26,
+       "concentration": 2,
+       "distance_mpc": 1,
+       "inclination_deg": 3,
        "m200_msun": 1,
-       "scale_radius_kpc": 9,
-       "upsilon_bulge": 8,
-       "upsilon_disk": 25
+       "upsilon_bulge": 3,
+       "upsilon_disk": 2
       }
      },
      "mond": {
       "scored": 39,
-      "median_chi2_r": 2.923,
-      "mean_chi2_r": 8.074,
+      "median_chi2_r": 2.566,
+      "mean_chi2_r": 6.364,
       "counts": {
-       "close": 12,
-       "rough": 19,
-       "poor": 8
+       "close": 15,
+       "rough": 17,
+       "poor": 7
       },
-      "any_at_limit": 39,
+      "any_at_limit": 10,
       "at_limit_by_value": {
-       "a0_ms2": 38,
-       "distance_mpc": 10,
-       "inclination_deg": 11,
-       "upsilon_bulge": 7,
-       "upsilon_disk": 23
+       "distance_mpc": 2,
+       "inclination_deg": 1,
+       "upsilon_bulge": 4,
+       "upsilon_disk": 8
       }
      }
     },
@@ -705,55 +674,51 @@
      },
      "nfw_standard": {
       "scored": 32,
-      "median_chi2_r": 5.91,
-      "mean_chi2_r": 11.995,
+      "median_chi2_r": 5.567,
+      "mean_chi2_r": 10.197,
       "counts": {
-       "close": 5,
-       "rough": 17,
-       "poor": 10
+       "close": 6,
+       "rough": 18,
+       "poor": 8
       },
-      "any_at_limit": 14,
+      "any_at_limit": 11,
       "at_limit_by_value": {
-       "concentration": 9,
-       "scale_radius_kpc": 5
+       "concentration": 11
       }
      },
      "nfw": {
       "scored": 32,
-      "median_chi2_r": 3.435,
-      "mean_chi2_r": 4.868,
+      "median_chi2_r": 3.359,
+      "mean_chi2_r": 4.529,
       "counts": {
        "close": 12,
        "rough": 17,
        "poor": 3
       },
-      "any_at_limit": 30,
+      "any_at_limit": 8,
       "at_limit_by_value": {
-       "concentration": 10,
-       "distance_mpc": 14,
-       "inclination_deg": 22,
+       "concentration": 5,
+       "inclination_deg": 3,
        "m200_msun": 1,
-       "scale_radius_kpc": 6,
-       "upsilon_bulge": 10,
-       "upsilon_disk": 13
+       "upsilon_bulge": 1,
+       "upsilon_disk": 3
       }
      },
      "mond": {
       "scored": 32,
-      "median_chi2_r": 4.764,
-      "mean_chi2_r": 8.906,
+      "median_chi2_r": 4.389,
+      "mean_chi2_r": 7.605,
       "counts": {
-       "close": 8,
-       "rough": 14,
-       "poor": 10
+       "close": 9,
+       "rough": 15,
+       "poor": 8
       },
-      "any_at_limit": 30,
+      "any_at_limit": 15,
       "at_limit_by_value": {
-       "a0_ms2": 28,
-       "distance_mpc": 9,
-       "inclination_deg": 11,
-       "upsilon_bulge": 9,
-       "upsilon_disk": 15
+       "distance_mpc": 3,
+       "inclination_deg": 5,
+       "upsilon_bulge": 3,
+       "upsilon_disk": 7
       }
      }
     }
@@ -770,41 +735,44 @@
    "scores": {
     "visible": {
      "chi2": 45.04,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.0045,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 973.737,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 108.193,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 514.382,
+     "chi2": 88.667,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 73.4831,
+     "chi2_r": 12.6667,
      "at_limit": [
+      "concentration",
       "m200_msun"
      ]
     },
     "nfw": {
-     "chi2": 213.549,
+     "chi2": 47.204,
+     "penalty": 16.23,
      "k": 5,
-     "chi2_r": 53.3873,
+     "chi2_r": 11.801,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
+      "concentration",
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 350.693,
-     "k": 4,
-     "chi2_r": 70.1386,
+     "chi2": 186.222,
+     "penalty": 27.0,
+     "k": 3,
+     "chi2_r": 31.037,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
@@ -821,40 +789,38 @@
    "scores": {
     "visible": {
      "chi2": 94.5,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 23.625,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 10.657,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.6643,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.242,
+     "chi2": 1.57,
+     "penalty": 0.333,
      "k": 2,
-     "chi2_r": 2.121,
+     "chi2_r": 0.785,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 0.522,
+     "chi2": 1.16,
+     "penalty": 0.428,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 0.275,
-     "k": 4,
-     "chi2_r": null,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 0.352,
+     "penalty": 0.505,
+     "k": 3,
+     "chi2_r": 0.352,
+     "at_limit": []
     }
    }
   },
@@ -867,45 +833,38 @@
    "scores": {
     "visible": {
      "chi2": 236.101,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 39.3501,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 109.794,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 18.299,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 99.942,
+     "chi2": 13.094,
+     "penalty": 8.034,
      "k": 2,
-     "chi2_r": 24.9855,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 3.2735,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 17.18,
+     "chi2": 11.061,
+     "penalty": 8.483,
      "k": 5,
-     "chi2_r": 17.18,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
-     ]
+     "chi2_r": 11.061,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 9.692,
-     "k": 4,
-     "chi2_r": 4.846,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 8.154,
+     "penalty": 8.81,
+     "k": 3,
+     "chi2_r": 2.718,
+     "at_limit": []
     }
    }
   },
@@ -918,40 +877,43 @@
    "scores": {
     "visible": {
      "chi2": 1693.143,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 105.8215,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 480.808,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 30.0505,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 198.372,
+     "chi2": 133.556,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 14.1694,
-     "at_limit": []
+     "chi2_r": 9.5397,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 119.424,
+     "chi2": 84.442,
+     "penalty": 24.127,
      "k": 5,
-     "chi2_r": 10.8567,
+     "chi2_r": 7.6765,
      "at_limit": [
       "concentration",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 202.858,
-     "k": 4,
-     "chi2_r": 16.9048,
+     "chi2": 171.091,
+     "penalty": 21.155,
+     "k": 3,
+     "chi2_r": 13.1608,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
      ]
@@ -967,38 +929,38 @@
    "scores": {
     "visible": {
      "chi2": 180.846,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.9175,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 5.585,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.3989,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 8.362,
+     "chi2": 9.682,
+     "penalty": 1.563,
      "k": 2,
-     "chi2_r": 0.6968,
+     "chi2_r": 0.8068,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 7.932,
+     "chi2": 9.596,
+     "penalty": 1.373,
      "k": 5,
-     "chi2_r": 0.8813,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.0662,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.723,
-     "k": 4,
-     "chi2_r": 0.3723,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 3.732,
+     "penalty": 0.084,
+     "k": 3,
+     "chi2_r": 0.3393,
+     "at_limit": []
     }
    }
   },
@@ -1011,38 +973,38 @@
    "scores": {
     "visible": {
      "chi2": 70395.932,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5866.3277,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1069.088,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 89.0906,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 168.419,
+     "chi2": 118.548,
+     "penalty": 7.512,
      "k": 2,
-     "chi2_r": 16.8419,
+     "chi2_r": 11.8548,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 108.287,
+     "chi2": 97.834,
+     "penalty": 14.591,
      "k": 5,
-     "chi2_r": 15.4696,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 13.9763,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 53.853,
-     "k": 4,
-     "chi2_r": 6.7316,
+     "chi2": 39.852,
+     "penalty": 10.842,
+     "k": 3,
+     "chi2_r": 4.428,
      "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
       "upsilon_disk"
      ]
     }
@@ -1057,37 +1019,40 @@
    "scores": {
     "visible": {
      "chi2": 11524.338,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 371.7529,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4637.525,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 149.5976,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 206.895,
+     "chi2": 104.975,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 7.1343,
-     "at_limit": []
-    },
-    "nfw": {
-     "chi2": 29.73,
-     "k": 5,
-     "chi2_r": 1.1435,
+     "chi2_r": 3.6198,
      "at_limit": [
-      "concentration",
-      "upsilon_disk"
+      "concentration"
      ]
     },
+    "nfw": {
+     "chi2": 31.706,
+     "penalty": 5.811,
+     "k": 5,
+     "chi2_r": 1.2195,
+     "at_limit": []
+    },
     "mond": {
-     "chi2": 47.735,
-     "k": 4,
-     "chi2_r": 1.768,
+     "chi2": 40.436,
+     "penalty": 10.671,
+     "k": 3,
+     "chi2_r": 1.4441,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -1102,44 +1067,42 @@
    "scores": {
     "visible": {
      "chi2": 1608.646,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 160.8646,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 300.586,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 30.0586,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 113.707,
+     "chi2": 98.572,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 14.2134,
+     "chi2_r": 12.3215,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 79.031,
+     "chi2": 72.99,
+     "penalty": 15.948,
      "k": 5,
-     "chi2_r": 15.8062,
+     "chi2_r": 14.598,
      "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 124.179,
-     "k": 4,
-     "chi2_r": 20.6965,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 124.698,
+     "penalty": 3.664,
+     "k": 3,
+     "chi2_r": 17.814,
+     "at_limit": []
     }
    }
   },
@@ -1152,40 +1115,38 @@
    "scores": {
     "visible": {
      "chi2": 4794.597,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 599.3246,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1219.383,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 152.4228,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 19.866,
+     "chi2": 13.49,
+     "penalty": 5.459,
      "k": 2,
-     "chi2_r": 3.311,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 2.2483,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 12.841,
+     "chi2": 13.463,
+     "penalty": 2.073,
      "k": 5,
-     "chi2_r": 4.2803,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.4877,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 24.645,
-     "k": 4,
-     "chi2_r": 6.1612,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 24.12,
+     "penalty": 6.301,
+     "k": 3,
+     "chi2_r": 4.824,
+     "at_limit": []
     }
    }
   },
@@ -1198,41 +1159,38 @@
    "scores": {
     "visible": {
      "chi2": 5927.188,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 395.1459,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 119.883,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.9922,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 49.681,
+     "chi2": 49.808,
+     "penalty": 2.133,
      "k": 2,
-     "chi2_r": 3.8216,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 3.8314,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 47.23,
+     "chi2": 49.352,
+     "penalty": 1.926,
      "k": 5,
-     "chi2_r": 4.723,
-     "at_limit": [
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.9352,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 45.129,
-     "k": 4,
-     "chi2_r": 4.1026,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 45.252,
+     "penalty": 0.191,
+     "k": 3,
+     "chi2_r": 3.771,
+     "at_limit": []
     }
    }
   },
@@ -1245,41 +1203,38 @@
    "scores": {
     "visible": {
      "chi2": 4944.639,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 329.6426,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 193.266,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.8844,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 30.566,
+     "chi2": 30.482,
+     "penalty": 0.429,
      "k": 2,
-     "chi2_r": 2.3512,
+     "chi2_r": 2.3448,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 28.805,
+     "chi2": 30.266,
+     "penalty": 0.212,
      "k": 5,
-     "chi2_r": 2.8805,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 3.0266,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 27.03,
-     "k": 4,
-     "chi2_r": 2.4573,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 28.33,
+     "penalty": 3.532,
+     "k": 3,
+     "chi2_r": 2.3608,
+     "at_limit": []
     }
    }
   },
@@ -1292,40 +1247,38 @@
    "scores": {
     "visible": {
      "chi2": 1994.722,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 284.9602,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 194.509,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 27.787,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.399,
+     "chi2": 3.405,
+     "penalty": 0.191,
      "k": 2,
-     "chi2_r": 0.6798,
+     "chi2_r": 0.681,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.876,
+     "chi2": 3.432,
+     "penalty": 0.155,
      "k": 5,
-     "chi2_r": 0.938,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.716,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 11.298,
-     "k": 4,
-     "chi2_r": 3.766,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 13.169,
+     "penalty": 2.709,
+     "k": 3,
+     "chi2_r": 3.2923,
+     "at_limit": []
     }
    }
   },
@@ -1338,40 +1291,38 @@
    "scores": {
     "visible": {
      "chi2": 7372.027,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 245.7342,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1606.164,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 53.5388,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 577.71,
+     "chi2": 577.732,
+     "penalty": 1.202,
      "k": 2,
-     "chi2_r": 20.6325,
+     "chi2_r": 20.6333,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 507.492,
+     "chi2": 483.871,
+     "penalty": 12.073,
      "k": 5,
-     "chi2_r": 20.2997,
-     "at_limit": [
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 19.3548,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 481.544,
-     "k": 4,
-     "chi2_r": 18.5209,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg"
-     ]
+     "chi2": 481.682,
+     "penalty": 2.866,
+     "k": 3,
+     "chi2_r": 17.8401,
+     "at_limit": []
     }
    }
   },
@@ -1384,40 +1335,38 @@
    "scores": {
     "visible": {
      "chi2": 21.899,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.6499,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 241.184,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 40.1973,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.382,
+     "chi2": 1.774,
+     "penalty": 0.006,
      "k": 2,
-     "chi2_r": 1.0955,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 0.4435,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 0.79,
+     "chi2": 1.23,
+     "penalty": 0.212,
      "k": 5,
-     "chi2_r": 0.79,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.23,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 4.111,
-     "k": 4,
-     "chi2_r": 2.0555,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 4.887,
+     "penalty": 1.105,
+     "k": 3,
+     "chi2_r": 1.629,
+     "at_limit": []
     }
    }
   },
@@ -1430,38 +1379,38 @@
    "scores": {
     "visible": {
      "chi2": 539.003,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 31.7061,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 47.22,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.7776,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 16.064,
+     "chi2": 16.144,
+     "penalty": 0.272,
      "k": 2,
-     "chi2_r": 1.0709,
+     "chi2_r": 1.0763,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 16.016,
+     "chi2": 16.065,
+     "penalty": 0.168,
      "k": 5,
-     "chi2_r": 1.3347,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.3388,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 18.966,
-     "k": 4,
-     "chi2_r": 1.4589,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 20.614,
+     "penalty": 1.71,
+     "k": 3,
+     "chi2_r": 1.4724,
+     "at_limit": []
     }
    }
   },
@@ -1474,44 +1423,40 @@
    "scores": {
     "visible": {
      "chi2": 5.878,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.9796,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 206.206,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 34.3676,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 39.648,
+     "chi2": 1.713,
+     "penalty": 0.016,
      "k": 2,
-     "chi2_r": 9.912,
+     "chi2_r": 0.4283,
+     "at_limit": []
+    },
+    "nfw": {
+     "chi2": 1.585,
+     "penalty": 0.053,
+     "k": 5,
+     "chi2_r": 1.585,
      "at_limit": [
       "m200_msun"
      ]
     },
-    "nfw": {
-     "chi2": 1.286,
-     "k": 5,
-     "chi2_r": 1.286,
-     "at_limit": [
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
-     ]
-    },
     "mond": {
-     "chi2": 6.623,
-     "k": 4,
-     "chi2_r": 3.3115,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 2.693,
+     "penalty": 10.788,
+     "k": 3,
+     "chi2_r": 0.8977,
+     "at_limit": []
     }
    }
   },
@@ -1524,39 +1469,38 @@
    "scores": {
     "visible": {
      "chi2": 226.616,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 22.6616,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 43.275,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 4.3275,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.866,
+     "chi2": 9.903,
+     "penalty": 0.032,
      "k": 2,
-     "chi2_r": 1.2332,
+     "chi2_r": 1.2379,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 7.296,
+     "chi2": 9.83,
+     "penalty": 0.075,
      "k": 5,
-     "chi2_r": 1.4592,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.966,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 5.634,
-     "k": 4,
-     "chi2_r": 0.939,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 7.064,
+     "penalty": 1.485,
+     "k": 3,
+     "chi2_r": 1.0091,
+     "at_limit": []
     }
    }
   },
@@ -1569,39 +1513,38 @@
    "scores": {
     "visible": {
      "chi2": 302.996,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 43.2852,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 7.657,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.0939,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.235,
+     "chi2": 4.656,
+     "penalty": 1.276,
      "k": 2,
-     "chi2_r": 0.647,
+     "chi2_r": 0.9312,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 2.015,
+     "chi2": 3.822,
+     "penalty": 1.433,
      "k": 5,
-     "chi2_r": 1.0075,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.911,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.611,
-     "k": 4,
-     "chi2_r": 0.537,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 1.669,
+     "penalty": 0.43,
+     "k": 3,
+     "chi2_r": 0.4173,
+     "at_limit": []
     }
    }
   },
@@ -1614,38 +1557,38 @@
    "scores": {
     "visible": {
      "chi2": 64.743,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.9486,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 28.218,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.6436,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.491,
+     "chi2": 2.144,
+     "penalty": 0.044,
      "k": 2,
-     "chi2_r": 0.8303,
+     "chi2_r": 0.7147,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.511,
+     "chi2": 1.763,
+     "penalty": 0.169,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.212,
-     "k": 4,
-     "chi2_r": 3.212,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 4.54,
+     "penalty": 0.533,
+     "k": 3,
+     "chi2_r": 2.27,
+     "at_limit": []
     }
    }
   },
@@ -1658,39 +1601,38 @@
    "scores": {
     "visible": {
      "chi2": 480.888,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 40.074,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 82.854,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6.9045,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 8.38,
+     "chi2": 8.498,
+     "penalty": 0.127,
      "k": 2,
-     "chi2_r": 0.838,
+     "chi2_r": 0.8498,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 8.066,
+     "chi2": 8.385,
+     "penalty": 0.132,
      "k": 5,
-     "chi2_r": 1.1523,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 1.1979,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 10.003,
-     "k": 4,
-     "chi2_r": 1.2504,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 11.172,
+     "penalty": 3.208,
+     "k": 3,
+     "chi2_r": 1.2413,
+     "at_limit": []
     }
    }
   },
@@ -1703,42 +1645,40 @@
    "scores": {
     "visible": {
      "chi2": 531.558,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 29.531,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 50.06,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.7811,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 77.933,
+     "chi2": 63.126,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 4.8708,
+     "chi2_r": 3.9454,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 58.574,
+     "chi2": 56.468,
+     "penalty": 5.807,
      "k": 5,
-     "chi2_r": 4.5057,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.3437,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 45.763,
-     "k": 4,
-     "chi2_r": 3.2688,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 46.009,
+     "penalty": 0.12,
+     "k": 3,
+     "chi2_r": 3.0673,
+     "at_limit": []
     }
    }
   },
@@ -1751,39 +1691,38 @@
    "scores": {
     "visible": {
      "chi2": 683.711,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 45.5807,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 141.001,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 9.4001,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.929,
+     "chi2": 3.434,
+     "penalty": 1.55,
      "k": 2,
-     "chi2_r": 0.2253,
+     "chi2_r": 0.2642,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 2.637,
+     "chi2": 3.168,
+     "penalty": 1.085,
      "k": 5,
-     "chi2_r": 0.2637,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.3168,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 11.414,
-     "k": 4,
-     "chi2_r": 1.0376,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 11.536,
+     "penalty": 5.664,
+     "k": 3,
+     "chi2_r": 0.9613,
+     "at_limit": []
     }
    }
   },
@@ -1796,41 +1735,42 @@
    "scores": {
     "visible": {
      "chi2": 2150.865,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 165.4512,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 527.403,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 40.5695,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 232.607,
+     "chi2": 218.784,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 21.1461,
+     "chi2_r": 19.8895,
      "at_limit": [
-      "scale_radius_kpc"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 54.031,
+     "chi2": 35.795,
+     "penalty": 17.725,
      "k": 5,
-     "chi2_r": 6.7539,
+     "chi2_r": 4.4744,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "distance_mpc"
      ]
     },
     "mond": {
-     "chi2": 464.781,
-     "k": 4,
-     "chi2_r": 51.6423,
+     "chi2": 441.731,
+     "penalty": 16.726,
+     "k": 3,
+     "chi2_r": 44.1731,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "upsilon_disk"
      ]
     }
@@ -1845,39 +1785,38 @@
    "scores": {
     "visible": {
      "chi2": 279.027,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 39.861,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 5.483,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.7833,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 1.762,
+     "chi2": 3.005,
+     "penalty": 0.849,
      "k": 2,
-     "chi2_r": 0.3524,
+     "chi2_r": 0.601,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.602,
+     "chi2": 2.044,
+     "penalty": 0.698,
      "k": 5,
-     "chi2_r": 0.801,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.022,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.049,
-     "k": 4,
-     "chi2_r": 0.3497,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 1.055,
+     "penalty": 0.044,
+     "k": 3,
+     "chi2_r": 0.2637,
+     "at_limit": []
     }
    }
   },
@@ -1890,38 +1829,38 @@
    "scores": {
     "visible": {
      "chi2": 1580.481,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 112.8915,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 49.24,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.5171,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 19.732,
+     "chi2": 19.801,
+     "penalty": 0.337,
      "k": 2,
-     "chi2_r": 1.6443,
+     "chi2_r": 1.6501,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 18.858,
+     "chi2": 19.68,
+     "penalty": 0.312,
      "k": 5,
-     "chi2_r": 2.0953,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.1867,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 24.802,
-     "k": 4,
-     "chi2_r": 2.4802,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 26.05,
+     "penalty": 2.749,
+     "k": 3,
+     "chi2_r": 2.3682,
+     "at_limit": []
     }
    }
   },
@@ -1934,42 +1873,42 @@
    "scores": {
     "visible": {
      "chi2": 0.437,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.0873,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 110.453,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 22.0907,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 13.566,
+     "chi2": 0.422,
+     "penalty": 0.001,
      "k": 2,
-     "chi2_r": 4.522,
+     "chi2_r": 0.1407,
      "at_limit": [
       "m200_msun"
      ]
     },
     "nfw": {
-     "chi2": 0.389,
+     "chi2": 0.401,
+     "penalty": 0.004,
      "k": 5,
      "chi2_r": null,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 0.092,
-     "k": 4,
-     "chi2_r": 0.092,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc"
-     ]
+     "chi2": 0.171,
+     "penalty": 2.861,
+     "k": 3,
+     "chi2_r": 0.0855,
+     "at_limit": []
     }
    }
   },
@@ -1982,40 +1921,38 @@
    "scores": {
     "visible": {
      "chi2": 392.321,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 28.0229,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 48.807,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.4862,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 5.275,
+     "chi2": 4.247,
+     "penalty": 4.502,
      "k": 2,
-     "chi2_r": 0.4396,
+     "chi2_r": 0.3539,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 2.751,
+     "chi2": 3.205,
+     "penalty": 2.44,
      "k": 5,
-     "chi2_r": 0.3057,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.3561,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 31.954,
-     "k": 4,
-     "chi2_r": 3.1954,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 33.78,
+     "penalty": 1.601,
+     "k": 3,
+     "chi2_r": 3.0709,
+     "at_limit": []
     }
    }
   },
@@ -2028,41 +1965,38 @@
    "scores": {
     "visible": {
      "chi2": 1264.952,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 50.5981,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 91.221,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.6488,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 37.959,
+     "chi2": 36.867,
+     "penalty": 4.886,
      "k": 2,
-     "chi2_r": 1.6504,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.6029,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 34.269,
+     "chi2": 35.056,
+     "penalty": 3.14,
      "k": 5,
-     "chi2_r": 1.7134,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 1.7528,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 50.467,
-     "k": 4,
-     "chi2_r": 2.4032,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 43.898,
+     "penalty": 8.561,
+     "k": 3,
+     "chi2_r": 1.9954,
+     "at_limit": []
     }
    }
   },
@@ -2075,40 +2009,38 @@
    "scores": {
     "visible": {
      "chi2": 458.723,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 38.2269,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 15.729,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.3107,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.078,
+     "chi2": 3.213,
+     "penalty": 1.46,
      "k": 2,
-     "chi2_r": 0.2078,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 0.3213,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 1.441,
+     "chi2": 2.394,
+     "penalty": 1.299,
      "k": 5,
-     "chi2_r": 0.2059,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.342,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.229,
-     "k": 4,
-     "chi2_r": 0.1536,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 1.245,
+     "penalty": 0.249,
+     "k": 3,
+     "chi2_r": 0.1383,
+     "at_limit": []
     }
    }
   },
@@ -2121,42 +2053,45 @@
    "scores": {
     "visible": {
      "chi2": 13829.857,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 406.7605,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 8105.936,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 238.4099,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3655.408,
+     "chi2": 2826.91,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 114.2315,
+     "chi2_r": 88.3409,
      "at_limit": [
-      "concentration",
-      "m200_msun"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 2961.333,
+     "chi2": 2003.915,
+     "penalty": 36.0,
      "k": 5,
-     "chi2_r": 102.1149,
+     "chi2_r": 69.1005,
      "at_limit": [
       "concentration",
       "distance_mpc",
-      "inclination_deg"
+      "inclination_deg",
+      "upsilon_disk"
      ]
     },
     "mond": {
-     "chi2": 798.046,
-     "k": 4,
-     "chi2_r": 26.6015,
+     "chi2": 371.38,
+     "penalty": 18.864,
+     "k": 3,
+     "chi2_r": 11.98,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
      ]
@@ -2172,42 +2107,43 @@
    "scores": {
     "visible": {
      "chi2": 4832.568,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 151.0178,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1197.045,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 37.4077,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 1205.261,
+     "chi2": 1205.266,
+     "penalty": 0.248,
      "k": 2,
-     "chi2_r": 40.1754,
+     "chi2_r": 40.1755,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 738.579,
+     "chi2": 651.146,
+     "penalty": 31.533,
      "k": 6,
-     "chi2_r": 28.4069,
+     "chi2_r": 25.0441,
      "at_limit": [
       "concentration",
-      "distance_mpc",
       "inclination_deg",
-      "upsilon_bulge",
-      "upsilon_disk"
+      "upsilon_bulge"
      ]
     },
     "mond": {
-     "chi2": 909.804,
-     "k": 5,
-     "chi2_r": 33.6964,
+     "chi2": 904.105,
+     "penalty": 10.847,
+     "k": 4,
+     "chi2_r": 32.2895,
      "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     }
    }
@@ -2221,42 +2157,40 @@
    "scores": {
     "visible": {
      "chi2": 320.327,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 21.3551,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 441.099,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 29.4066,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 115.313,
+     "chi2": 45.375,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 8.8702,
+     "chi2_r": 3.4904,
      "at_limit": [
-      "m200_msun"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 39.906,
+     "chi2": 39.728,
+     "penalty": 8.43,
      "k": 5,
-     "chi2_r": 3.9906,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 3.9728,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 12.167,
-     "k": 4,
-     "chi2_r": 1.1061,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 13.293,
+     "penalty": 3.093,
+     "k": 3,
+     "chi2_r": 1.1078,
+     "at_limit": []
     }
    }
   },
@@ -2269,39 +2203,38 @@
    "scores": {
     "visible": {
      "chi2": 2593.772,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 89.4404,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 303.372,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 10.4611,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 46.268,
+     "chi2": 25.626,
+     "penalty": 8.21,
      "k": 2,
-     "chi2_r": 1.7136,
+     "chi2_r": 0.9491,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 18.849,
+     "chi2": 18.942,
+     "penalty": 9.29,
      "k": 5,
-     "chi2_r": 0.7854,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.7893,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 25.35,
-     "k": 4,
-     "chi2_r": 1.014,
+     "chi2": 20.799,
+     "penalty": 10.444,
+     "k": 3,
+     "chi2_r": 0.8,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
       "upsilon_disk"
      ]
     }
@@ -2316,38 +2249,42 @@
    "scores": {
     "visible": {
      "chi2": 2501.16,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 119.1029,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1073.667,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 51.127,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 118.54,
+     "chi2": 79.97,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 6.2389,
-     "at_limit": []
+     "chi2_r": 4.2089,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 66.551,
+     "chi2": 50.505,
+     "penalty": 16.939,
      "k": 5,
-     "chi2_r": 4.1594,
+     "chi2_r": 3.1566,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "concentration"
      ]
     },
     "mond": {
-     "chi2": 143.62,
-     "k": 4,
-     "chi2_r": 8.4482,
+     "chi2": 35.006,
+     "penalty": 27.0,
+     "k": 3,
+     "chi2_r": 1.9448,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
@@ -2364,40 +2301,38 @@
    "scores": {
     "visible": {
      "chi2": 1081.66,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 51.5076,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 39.239,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.8685,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 21.977,
+     "chi2": 18.694,
+     "penalty": 6.322,
      "k": 2,
-     "chi2_r": 1.1567,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 0.9839,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 15.568,
+     "chi2": 16.517,
+     "penalty": 2.38,
      "k": 5,
-     "chi2_r": 0.973,
-     "at_limit": [
-      "inclination_deg"
-     ]
+     "chi2_r": 1.0323,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 20.775,
-     "k": 4,
-     "chi2_r": 1.2221,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 19.947,
+     "penalty": 5.084,
+     "k": 3,
+     "chi2_r": 1.1082,
+     "at_limit": []
     }
    }
   },
@@ -2410,41 +2345,38 @@
    "scores": {
     "visible": {
      "chi2": 9240.957,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 355.4214,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 113.34,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 4.3592,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 44.432,
+     "chi2": 44.461,
+     "penalty": 2.477,
      "k": 2,
-     "chi2_r": 1.8513,
+     "chi2_r": 1.8525,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 40.58,
+     "chi2": 43.236,
+     "penalty": 3.25,
      "k": 5,
-     "chi2_r": 1.9324,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.0589,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 72.252,
-     "k": 4,
-     "chi2_r": 3.2842,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 72.433,
+     "penalty": 12.774,
+     "k": 3,
+     "chi2_r": 3.1493,
+     "at_limit": []
     }
    }
   },
@@ -2457,39 +2389,38 @@
    "scores": {
     "visible": {
      "chi2": 4161.143,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 148.6122,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 325.222,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 11.6151,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 50.797,
+     "chi2": 50.769,
+     "penalty": 0.059,
      "k": 2,
-     "chi2_r": 1.9537,
+     "chi2_r": 1.9527,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 42.361,
+     "chi2": 46.702,
+     "penalty": 1.153,
      "k": 5,
-     "chi2_r": 1.8418,
-     "at_limit": [
-      "concentration",
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.0305,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 57.232,
-     "k": 4,
-     "chi2_r": 2.3847,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 51.335,
+     "penalty": 8.904,
+     "k": 3,
+     "chi2_r": 2.0534,
+     "at_limit": []
     }
    }
   },
@@ -2502,38 +2433,38 @@
    "scores": {
     "visible": {
      "chi2": 4034.999,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 161.4,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 60.152,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.4061,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 15.459,
+     "chi2": 14.996,
+     "penalty": 1.319,
      "k": 2,
-     "chi2_r": 0.6721,
+     "chi2_r": 0.652,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 14.507,
+     "chi2": 14.795,
+     "penalty": 0.444,
      "k": 5,
-     "chi2_r": 0.7253,
-     "at_limit": [
-      "distance_mpc"
-     ]
+     "chi2_r": 0.7398,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 18.911,
-     "k": 4,
-     "chi2_r": 0.9005,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc"
-     ]
+     "chi2": 19.375,
+     "penalty": 1.15,
+     "k": 3,
+     "chi2_r": 0.8807,
+     "at_limit": []
     }
    }
   },
@@ -2546,40 +2477,39 @@
    "scores": {
     "visible": {
      "chi2": 2540.68,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 195.4369,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1129.407,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 86.8775,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 83.975,
+     "chi2": 84.007,
+     "penalty": 0.184,
      "k": 2,
-     "chi2_r": 7.6341,
+     "chi2_r": 7.637,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 60.726,
+     "chi2": 61.652,
+     "penalty": 7.852,
      "k": 5,
-     "chi2_r": 7.5907,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 7.7065,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 284.737,
-     "k": 4,
-     "chi2_r": 31.6374,
+     "chi2": 233.295,
+     "penalty": 12.01,
+     "k": 3,
+     "chi2_r": 23.3295,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
+      "distance_mpc"
      ]
     }
    }
@@ -2593,43 +2523,44 @@
    "scores": {
     "visible": {
      "chi2": 2954.952,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 164.164,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 616.419,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 34.2455,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 317.179,
+     "chi2": 300.18,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 19.8237,
+     "chi2_r": 18.7613,
      "at_limit": [
-      "scale_radius_kpc"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 66.393,
+     "chi2": 51.503,
+     "penalty": 19.52,
      "k": 6,
-     "chi2_r": 5.5328,
+     "chi2_r": 4.2919,
      "at_limit": [
-      "concentration",
       "inclination_deg",
       "upsilon_disk"
      ]
     },
     "mond": {
-     "chi2": 100.264,
-     "k": 5,
-     "chi2_r": 7.7126,
+     "chi2": 100.05,
+     "penalty": 14.24,
+     "k": 4,
+     "chi2_r": 7.1464,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_bulge"
+      "inclination_deg"
      ]
     }
    }
@@ -2643,39 +2574,38 @@
    "scores": {
     "visible": {
      "chi2": 21327.782,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 592.4384,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 470.803,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.0779,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 92.65,
+     "chi2": 87.376,
+     "penalty": 5.353,
      "k": 2,
-     "chi2_r": 2.725,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 2.5699,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 75.914,
+     "chi2": 77.065,
+     "penalty": 7.563,
      "k": 5,
-     "chi2_r": 2.4488,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.486,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 157.782,
-     "k": 4,
-     "chi2_r": 4.9307,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 158.385,
+     "penalty": 1.572,
+     "k": 3,
+     "chi2_r": 4.7995,
+     "at_limit": []
     }
    }
   },
@@ -2688,39 +2618,38 @@
    "scores": {
     "visible": {
      "chi2": 9051.77,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 377.1571,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1061.503,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 44.2293,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 53.232,
+     "chi2": 53.217,
+     "penalty": 0.047,
      "k": 2,
-     "chi2_r": 2.4196,
+     "chi2_r": 2.419,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 50.257,
+     "chi2": 52.435,
+     "penalty": 0.17,
      "k": 5,
-     "chi2_r": 2.6451,
-     "at_limit": [
-      "inclination_deg"
-     ]
+     "chi2_r": 2.7597,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 51.738,
-     "k": 4,
-     "chi2_r": 2.5869,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 51.77,
+     "penalty": 6.331,
+     "k": 3,
+     "chi2_r": 2.4652,
+     "at_limit": []
     }
    }
   },
@@ -2733,42 +2662,41 @@
    "scores": {
     "visible": {
      "chi2": 1344.412,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 96.0295,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 203.632,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 14.5452,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 23.755,
+     "chi2": 7.593,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 1.9796,
+     "chi2_r": 0.6328,
      "at_limit": [
-      "scale_radius_kpc"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 9.392,
+     "chi2": 4.184,
+     "penalty": 9.78,
      "k": 5,
-     "chi2_r": 1.0436,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.4649,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 39.481,
-     "k": 4,
-     "chi2_r": 3.9481,
+     "chi2": 7.753,
+     "penalty": 18.655,
+     "k": 3,
+     "chi2_r": 0.7048,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
-      "inclination_deg",
       "upsilon_disk"
      ]
     }
@@ -2783,41 +2711,42 @@
    "scores": {
     "visible": {
      "chi2": 2336.061,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 89.8485,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 659.284,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 25.3571,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 136.699,
+     "chi2": 91.005,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 5.6958,
-     "at_limit": []
+     "chi2_r": 3.7919,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 86.766,
+     "chi2": 77.239,
+     "penalty": 13.602,
      "k": 5,
-     "chi2_r": 4.1317,
+     "chi2_r": 3.678,
      "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
+      "concentration"
      ]
     },
     "mond": {
-     "chi2": 50.503,
-     "k": 4,
-     "chi2_r": 2.2956,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 42.359,
+     "penalty": 15.786,
+     "k": 3,
+     "chi2_r": 1.8417,
+     "at_limit": []
     }
    }
   },
@@ -2830,38 +2759,40 @@
    "scores": {
     "visible": {
      "chi2": 319317.336,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 4374.2101,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 5521.548,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 75.6377,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 714.343,
+     "chi2": 711.015,
+     "penalty": 1.014,
      "k": 2,
-     "chi2_r": 10.0612,
+     "chi2_r": 10.0143,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 635.361,
+     "chi2": 621.619,
+     "penalty": 15.753,
      "k": 5,
-     "chi2_r": 9.3435,
+     "chi2_r": 9.1415,
      "at_limit": [
-      "concentration",
       "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 931.045,
-     "k": 4,
-     "chi2_r": 13.4934,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 937.783,
+     "penalty": 2.0,
+     "k": 3,
+     "chi2_r": 13.3969,
+     "at_limit": []
     }
    }
   },
@@ -2874,43 +2805,38 @@
    "scores": {
     "visible": {
      "chi2": 689.28,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 62.6618,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 23.514,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.1376,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 11.322,
+     "chi2": 9.355,
+     "penalty": 5.493,
      "k": 2,
-     "chi2_r": 1.258,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.0394,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 7.476,
+     "chi2": 9.112,
+     "penalty": 1.598,
      "k": 6,
-     "chi2_r": 1.4952,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "upsilon_bulge"
-     ]
+     "chi2_r": 1.8224,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 16.599,
-     "k": 5,
-     "chi2_r": 2.7665,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 21.816,
+     "penalty": 0.845,
+     "k": 4,
+     "chi2_r": 3.1166,
+     "at_limit": []
     }
    }
   },
@@ -2923,39 +2849,40 @@
    "scores": {
     "visible": {
      "chi2": 37314.688,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 746.2938,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4313.601,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 86.272,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 517.361,
+     "chi2": 256.571,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 10.7784,
-     "at_limit": []
+     "chi2_r": 5.3452,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 68.743,
+     "chi2": 65.58,
+     "penalty": 9.688,
      "k": 6,
-     "chi2_r": 1.5623,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.4905,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 69.337,
-     "k": 5,
-     "chi2_r": 1.5408,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2": 69.183,
+     "penalty": 7.344,
+     "k": 4,
+     "chi2_r": 1.504,
+     "at_limit": []
     }
    }
   },
@@ -2968,40 +2895,41 @@
    "scores": {
     "visible": {
      "chi2": 25037.447,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 736.3955,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 428.539,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.6041,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 460.22,
+     "chi2": 456.436,
+     "penalty": 0.519,
      "k": 2,
-     "chi2_r": 14.3819,
+     "chi2_r": 14.2636,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 240.124,
+     "chi2": 200.528,
+     "penalty": 19.587,
      "k": 5,
-     "chi2_r": 8.2801,
+     "chi2_r": 6.9148,
      "at_limit": [
       "concentration",
-      "inclination_deg",
       "upsilon_disk"
      ]
     },
     "mond": {
-     "chi2": 271.031,
-     "k": 4,
-     "chi2_r": 9.0344,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 266.238,
+     "penalty": 8.149,
+     "k": 3,
+     "chi2_r": 8.5883,
+     "at_limit": []
     }
    }
   },
@@ -3014,40 +2942,39 @@
    "scores": {
     "visible": {
      "chi2": 1769.921,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 58.9974,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 228.198,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.6066,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 28.905,
+     "chi2": 27.213,
+     "penalty": 1.399,
      "k": 2,
-     "chi2_r": 1.0323,
+     "chi2_r": 0.9719,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 21.861,
+     "chi2": 25.275,
+     "penalty": 2.412,
      "k": 5,
-     "chi2_r": 0.8744,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.011,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 67.324,
-     "k": 4,
-     "chi2_r": 2.5894,
+     "chi2": 60.038,
+     "penalty": 17.698,
+     "k": 3,
+     "chi2_r": 2.2236,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     }
    }
@@ -3061,42 +2988,38 @@
    "scores": {
     "visible": {
      "chi2": 407.115,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 16.9631,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 190.983,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.9576,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 100.578,
+     "chi2": 100.993,
+     "penalty": 2.988,
      "k": 2,
-     "chi2_r": 4.5717,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 4.5906,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 71.066,
+     "chi2": 75.728,
+     "penalty": 5.084,
      "k": 6,
-     "chi2_r": 3.9481,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.2071,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 79.44,
-     "k": 5,
-     "chi2_r": 4.1811,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 80.354,
+     "penalty": 2.785,
+     "k": 4,
+     "chi2_r": 4.0177,
+     "at_limit": []
     }
    }
   },
@@ -3109,42 +3032,40 @@
    "scores": {
     "visible": {
      "chi2": 447.09,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 16.5589,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 82.059,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.0392,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 51.125,
+     "chi2": 51.495,
+     "penalty": 3.607,
      "k": 2,
-     "chi2_r": 2.045,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 2.0598,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 31.766,
+     "chi2": 26.241,
+     "penalty": 5.894,
      "k": 5,
-     "chi2_r": 1.4439,
+     "chi2_r": 1.1928,
      "at_limit": [
-      "distance_mpc",
-      "m200_msun",
-      "upsilon_disk"
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 30.014,
-     "k": 4,
-     "chi2_r": 1.305,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 32.01,
+     "penalty": 1.979,
+     "k": 3,
+     "chi2_r": 1.3337,
+     "at_limit": []
     }
    }
   },
@@ -3157,40 +3078,38 @@
    "scores": {
     "visible": {
      "chi2": 7590.74,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 583.9031,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 201.038,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 15.4645,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 27.073,
+     "chi2": 27.261,
+     "penalty": 1.02,
      "k": 2,
-     "chi2_r": 2.4612,
+     "chi2_r": 2.4783,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 26.734,
+     "chi2": 27.292,
+     "penalty": 0.304,
      "k": 5,
-     "chi2_r": 3.3418,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 3.4115,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 38.632,
-     "k": 4,
-     "chi2_r": 4.2924,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 36.525,
+     "penalty": 9.662,
+     "k": 3,
+     "chi2_r": 3.6525,
+     "at_limit": []
     }
    }
   },
@@ -3203,42 +3122,44 @@
    "scores": {
     "visible": {
      "chi2": 3717.716,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 148.7086,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 134.282,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.3713,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 416.139,
+     "chi2": 307.734,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 18.093,
+     "chi2_r": 13.3797,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 330.115,
+     "chi2": 246.028,
+     "penalty": 27.483,
      "k": 5,
-     "chi2_r": 16.5057,
+     "chi2_r": 12.3014,
      "at_limit": [
       "concentration",
       "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 99.048,
-     "k": 4,
-     "chi2_r": 4.7166,
+     "chi2": 89.322,
+     "penalty": 13.041,
+     "k": 3,
+     "chi2_r": 4.0601,
      "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
       "upsilon_disk"
      ]
     }
@@ -3253,38 +3174,38 @@
    "scores": {
     "visible": {
      "chi2": 32639.323,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 759.054,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 576.588,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.409,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 57.407,
+     "chi2": 57.09,
+     "penalty": 0.091,
      "k": 2,
-     "chi2_r": 1.4002,
+     "chi2_r": 1.3924,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 55.69,
+     "chi2": 55.614,
+     "penalty": 0.461,
      "k": 5,
-     "chi2_r": 1.4655,
-     "at_limit": [
-      "distance_mpc"
-     ]
+     "chi2_r": 1.4635,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 78.623,
-     "k": 4,
-     "chi2_r": 2.016,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 78.481,
+     "penalty": 10.025,
+     "k": 3,
+     "chi2_r": 1.962,
+     "at_limit": []
     }
    }
   },
@@ -3297,37 +3218,38 @@
    "scores": {
     "visible": {
      "chi2": 621.172,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 15.1505,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 31.281,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.7629,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 12.753,
+     "chi2": 12.765,
+     "penalty": 0.064,
      "k": 2,
-     "chi2_r": 0.327,
+     "chi2_r": 0.3273,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 9.769,
+     "chi2": 10.431,
+     "penalty": 0.464,
      "k": 5,
-     "chi2_r": 0.2714,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.2897,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 19.083,
-     "k": 4,
-     "chi2_r": 0.5158,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 19.346,
+     "penalty": 0.251,
+     "k": 3,
+     "chi2_r": 0.5091,
+     "at_limit": []
     }
    }
   },
@@ -3340,42 +3262,38 @@
    "scores": {
     "visible": {
      "chi2": 577.195,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 48.0996,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 299.735,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 24.9779,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 26.825,
+     "chi2": 24.347,
+     "penalty": 6.042,
      "k": 2,
-     "chi2_r": 2.6825,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 2.4347,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 19.301,
+     "chi2": 23.158,
+     "penalty": 2.137,
      "k": 5,
-     "chi2_r": 2.7573,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 3.3083,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 25.564,
-     "k": 4,
-     "chi2_r": 3.1955,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc"
-     ]
+     "chi2": 26.466,
+     "penalty": 2.859,
+     "k": 3,
+     "chi2_r": 2.9407,
+     "at_limit": []
     }
    }
   },
@@ -3388,41 +3306,38 @@
    "scores": {
     "visible": {
      "chi2": 2576.163,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 122.6744,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 28.405,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.3526,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 36.248,
+     "chi2": 8.465,
+     "penalty": 8.193,
      "k": 2,
-     "chi2_r": 1.9078,
+     "chi2_r": 0.4455,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 8.208,
+     "chi2": 8.082,
+     "penalty": 7.889,
      "k": 5,
-     "chi2_r": 0.513,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.5051,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 12.56,
-     "k": 4,
-     "chi2_r": 0.7388,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 13.236,
+     "penalty": 4.877,
+     "k": 3,
+     "chi2_r": 0.7353,
+     "at_limit": []
     }
    }
   },
@@ -3435,39 +3350,38 @@
    "scores": {
     "visible": {
      "chi2": 645.779,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 53.8149,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 55.848,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 4.654,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 11.058,
+     "chi2": 11.122,
+     "penalty": 0.225,
      "k": 2,
-     "chi2_r": 1.1058,
+     "chi2_r": 1.1122,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.945,
+     "chi2": 6.964,
+     "penalty": 1.095,
      "k": 5,
-     "chi2_r": 0.7064,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.9949,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 8.125,
-     "k": 4,
-     "chi2_r": 1.0156,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 8.336,
+     "penalty": 1.186,
+     "k": 3,
+     "chi2_r": 0.9262,
+     "at_limit": []
     }
    }
   },
@@ -3480,40 +3394,38 @@
    "scores": {
     "visible": {
      "chi2": 413.633,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 31.818,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 170.473,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.1133,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 62.166,
+     "chi2": 62.731,
+     "penalty": 1.539,
      "k": 2,
-     "chi2_r": 5.6515,
+     "chi2_r": 5.7028,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 50.229,
+     "chi2": 50.991,
+     "penalty": 6.946,
      "k": 5,
-     "chi2_r": 6.2786,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 6.3739,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 86.441,
-     "k": 4,
-     "chi2_r": 9.6046,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 87.443,
+     "penalty": 0.843,
+     "k": 3,
+     "chi2_r": 8.7443,
+     "at_limit": []
     }
    }
   },
@@ -3526,39 +3438,38 @@
    "scores": {
     "visible": {
      "chi2": 497.363,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 49.7363,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 8.952,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.8952,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 8.871,
+     "chi2": 9.045,
+     "penalty": 0.353,
      "k": 2,
-     "chi2_r": 1.1089,
+     "chi2_r": 1.1306,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.865,
+     "chi2": 7.726,
+     "penalty": 1.097,
      "k": 5,
-     "chi2_r": 0.973,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.5452,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 5.522,
-     "k": 4,
-     "chi2_r": 0.9203,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 6.714,
+     "penalty": 0.466,
+     "k": 3,
+     "chi2_r": 0.9591,
+     "at_limit": []
     }
    }
   },
@@ -3571,40 +3482,38 @@
    "scores": {
     "visible": {
      "chi2": 2678.672,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 157.5689,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 48.59,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.8582,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 64.166,
+     "chi2": 64.236,
+     "penalty": 0.697,
      "k": 2,
-     "chi2_r": 4.2777,
+     "chi2_r": 4.2824,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 48.009,
+     "chi2": 48.865,
+     "penalty": 7.213,
      "k": 5,
-     "chi2_r": 4.0008,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.0721,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 43.252,
-     "k": 4,
-     "chi2_r": 3.3271,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 45.932,
+     "penalty": 1.058,
+     "k": 3,
+     "chi2_r": 3.2809,
+     "at_limit": []
     }
    }
   },
@@ -3617,41 +3526,38 @@
    "scores": {
     "visible": {
      "chi2": 47.779,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6.8256,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 15.82,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.26,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.159,
+     "chi2": 4.1,
+     "penalty": 0.216,
      "k": 2,
-     "chi2_r": 0.6318,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 0.82,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 1.048,
+     "chi2": 1.488,
+     "penalty": 0.464,
      "k": 5,
-     "chi2_r": 0.524,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.744,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.891,
-     "k": 4,
-     "chi2_r": 0.6303,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 2.196,
+     "penalty": 0.349,
+     "k": 3,
+     "chi2_r": 0.549,
+     "at_limit": []
     }
    }
   },
@@ -3664,43 +3570,38 @@
    "scores": {
     "visible": {
      "chi2": 491.256,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 61.407,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 19.801,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.4751,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.146,
+     "chi2": 3.86,
+     "penalty": 3.323,
      "k": 2,
-     "chi2_r": 0.5243,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 0.6433,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 1.755,
+     "chi2": 2.718,
+     "penalty": 1.13,
      "k": 5,
-     "chi2_r": 0.585,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 0.906,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 13.527,
-     "k": 4,
-     "chi2_r": 3.3817,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 17.428,
+     "penalty": 1.16,
+     "k": 3,
+     "chi2_r": 3.4856,
+     "at_limit": []
     }
    }
   },
@@ -3713,40 +3614,38 @@
    "scores": {
     "visible": {
      "chi2": 856.509,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 85.6509,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 18.988,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.8988,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.173,
+     "chi2": 9.707,
+     "penalty": 0.657,
      "k": 2,
-     "chi2_r": 1.1466,
+     "chi2_r": 1.2134,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 8.365,
+     "chi2": 8.996,
+     "penalty": 0.668,
      "k": 5,
-     "chi2_r": 1.673,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.7992,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 11.311,
-     "k": 4,
-     "chi2_r": 1.8852,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 12.217,
+     "penalty": 0.203,
+     "k": 3,
+     "chi2_r": 1.7453,
+     "at_limit": []
     }
    }
   },
@@ -3759,43 +3658,38 @@
    "scores": {
     "visible": {
      "chi2": 2587.009,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 287.4454,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 83.169,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 9.241,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 10.363,
+     "chi2": 4.307,
+     "penalty": 7.166,
      "k": 2,
-     "chi2_r": 1.4804,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 0.6153,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 3.17,
+     "chi2": 4.479,
+     "penalty": 2.759,
      "k": 5,
-     "chi2_r": 0.7925,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 1.1198,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 20.021,
-     "k": 4,
-     "chi2_r": 4.0042,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 21.432,
+     "penalty": 5.038,
+     "k": 3,
+     "chi2_r": 3.572,
+     "at_limit": []
     }
    }
   },
@@ -3808,41 +3702,38 @@
    "scores": {
     "visible": {
      "chi2": 675.268,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 56.2723,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 47.827,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.9856,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 25.853,
+     "chi2": 26.166,
+     "penalty": 3.593,
      "k": 2,
-     "chi2_r": 2.5853,
+     "chi2_r": 2.6166,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 20.963,
+     "chi2": 22.355,
+     "penalty": 3.112,
      "k": 5,
-     "chi2_r": 2.9947,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 3.1936,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 21.238,
-     "k": 4,
-     "chi2_r": 2.6547,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 23.185,
+     "penalty": 1.386,
+     "k": 3,
+     "chi2_r": 2.5761,
+     "at_limit": []
     }
    }
   },
@@ -3855,42 +3746,38 @@
    "scores": {
     "visible": {
      "chi2": 5514.702,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 153.1862,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 269.437,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.4844,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 33.796,
+     "chi2": 34.034,
+     "penalty": 2.615,
      "k": 2,
-     "chi2_r": 0.994,
+     "chi2_r": 1.001,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 26.168,
+     "chi2": 28.582,
+     "penalty": 5.718,
      "k": 6,
-     "chi2_r": 0.8723,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_bulge"
-     ]
+     "chi2_r": 0.9527,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 54.173,
-     "k": 5,
-     "chi2_r": 1.7475,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
-      "upsilon_disk"
-     ]
+     "chi2": 56.419,
+     "penalty": 3.242,
+     "k": 4,
+     "chi2_r": 1.7631,
+     "at_limit": []
     }
    }
   },
@@ -3903,40 +3790,38 @@
    "scores": {
     "visible": {
      "chi2": 78.672,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 11.2389,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 79.956,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 11.4222,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.004,
+     "chi2": 4.254,
+     "penalty": 0.08,
      "k": 2,
-     "chi2_r": 0.8008,
+     "chi2_r": 0.8508,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.168,
+     "chi2": 4.169,
+     "penalty": 0.131,
      "k": 5,
-     "chi2_r": 1.584,
-     "at_limit": [
-      "concentration",
-      "inclination_deg"
-     ]
+     "chi2_r": 2.0845,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 8.354,
-     "k": 4,
-     "chi2_r": 2.7847,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 10.265,
+     "penalty": 1.695,
+     "k": 3,
+     "chi2_r": 2.5663,
+     "at_limit": []
     }
    }
   },
@@ -3949,43 +3834,38 @@
    "scores": {
     "visible": {
      "chi2": 96.465,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 16.0775,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 146.914,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 24.4857,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 14.246,
+     "chi2": 13.476,
+     "penalty": 2.517,
      "k": 2,
-     "chi2_r": 3.5615,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 3.369,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 9.646,
+     "chi2": 12.884,
+     "penalty": 2.788,
      "k": 5,
-     "chi2_r": 9.646,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 12.884,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 4.494,
-     "k": 4,
-     "chi2_r": 2.247,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 5.695,
+     "penalty": 5.037,
+     "k": 3,
+     "chi2_r": 1.8983,
+     "at_limit": []
     }
    }
   },
@@ -3998,41 +3878,38 @@
    "scores": {
     "visible": {
      "chi2": 99.269,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 14.1813,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 91.89,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.1271,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 36.014,
+     "chi2": 37.44,
+     "penalty": 1.844,
      "k": 2,
-     "chi2_r": 7.2028,
+     "chi2_r": 7.488,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 17.512,
+     "chi2": 19.698,
+     "penalty": 4.652,
      "k": 5,
-     "chi2_r": 8.756,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 9.849,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 24.789,
-     "k": 4,
-     "chi2_r": 8.263,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 26.007,
+     "penalty": 1.863,
+     "k": 3,
+     "chi2_r": 6.5018,
+     "at_limit": []
     }
    }
   },
@@ -4045,41 +3922,38 @@
    "scores": {
     "visible": {
      "chi2": 148.473,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.3727,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 430.61,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 35.8842,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 41.984,
+     "chi2": 38.095,
+     "penalty": 7.022,
      "k": 2,
-     "chi2_r": 4.1984,
+     "chi2_r": 3.8095,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.036,
+     "chi2": 4.721,
+     "penalty": 2.581,
      "k": 5,
-     "chi2_r": 0.5766,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.6744,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 6.011,
-     "k": 4,
-     "chi2_r": 0.7514,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 6.209,
+     "penalty": 4.461,
+     "k": 3,
+     "chi2_r": 0.6899,
+     "at_limit": []
     }
    }
   },
@@ -4092,43 +3966,38 @@
    "scores": {
     "visible": {
      "chi2": 3349.28,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 139.5533,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 81.426,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.3927,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 28.152,
+     "chi2": 19.723,
+     "penalty": 7.463,
      "k": 2,
-     "chi2_r": 1.2796,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 0.8965,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 19.092,
+     "chi2": 20.72,
+     "penalty": 3.338,
      "k": 5,
-     "chi2_r": 1.0048,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 1.0905,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 33.453,
-     "k": 4,
-     "chi2_r": 1.6727,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 35.095,
+     "penalty": 4.491,
+     "k": 3,
+     "chi2_r": 1.6712,
+     "at_limit": []
     }
    }
   },
@@ -4141,41 +4010,38 @@
    "scores": {
     "visible": {
      "chi2": 153.433,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 21.9189,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 8.493,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.2132,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 7.573,
+     "chi2": 8.638,
+     "penalty": 2.413,
      "k": 2,
-     "chi2_r": 1.5146,
+     "chi2_r": 1.7276,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.358,
+     "chi2": 6.058,
+     "penalty": 1.165,
      "k": 6,
-     "chi2_r": 4.358,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_bulge",
-      "upsilon_disk"
-     ]
+     "chi2_r": 6.058,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 5.661,
-     "k": 5,
-     "chi2_r": 2.8305,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
-      "upsilon_disk"
-     ]
+     "chi2": 7.193,
+     "penalty": 0.184,
+     "k": 4,
+     "chi2_r": 2.3977,
+     "at_limit": []
     }
    }
   },
@@ -4188,41 +4054,38 @@
    "scores": {
     "visible": {
      "chi2": 677.4,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 39.8471,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 154.49,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 9.0876,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 10.95,
+     "chi2": 10.417,
+     "penalty": 4.409,
      "k": 2,
-     "chi2_r": 0.73,
+     "chi2_r": 0.6945,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.913,
+     "chi2": 6.393,
+     "penalty": 1.244,
      "k": 6,
-     "chi2_r": 0.3557,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_bulge"
-     ]
+     "chi2_r": 0.5812,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 8.569,
-     "k": 5,
-     "chi2_r": 0.7141,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge"
-     ]
+     "chi2": 9.309,
+     "penalty": 1.395,
+     "k": 4,
+     "chi2_r": 0.7161,
+     "at_limit": []
     }
    }
   },
@@ -4235,39 +4098,38 @@
    "scores": {
     "visible": {
      "chi2": 1743.012,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 75.7831,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 84.826,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.6881,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.656,
+     "chi2": 3.631,
+     "penalty": 0.552,
      "k": 2,
-     "chi2_r": 0.1741,
+     "chi2_r": 0.1729,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.068,
+     "chi2": 3.578,
+     "penalty": 0.413,
      "k": 5,
-     "chi2_r": 0.1704,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.1988,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 24.045,
-     "k": 4,
-     "chi2_r": 1.2655,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 23.386,
+     "penalty": 8.748,
+     "k": 3,
+     "chi2_r": 1.1693,
+     "at_limit": []
     }
    }
   },
@@ -4280,41 +4142,38 @@
    "scores": {
     "visible": {
      "chi2": 657.047,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 46.9319,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 79.366,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.669,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 11.568,
+     "chi2": 10.24,
+     "penalty": 3.801,
      "k": 2,
-     "chi2_r": 0.964,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.8533,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 8.367,
+     "chi2": 8.748,
+     "penalty": 0.184,
      "k": 5,
-     "chi2_r": 0.9297,
-     "at_limit": [
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.972,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 12.497,
-     "k": 4,
-     "chi2_r": 1.2497,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 13.309,
+     "penalty": 0.188,
+     "k": 3,
+     "chi2_r": 1.2099,
+     "at_limit": []
     }
    }
   },
@@ -4327,42 +4186,42 @@
    "scores": {
     "visible": {
      "chi2": 818.714,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 43.0902,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1058.334,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 55.7018,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 685.986,
+     "chi2": 669.448,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 40.3521,
+     "chi2_r": 39.3793,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 92.099,
+     "chi2": 56.893,
+     "penalty": 22.832,
      "k": 6,
-     "chi2_r": 7.0845,
+     "chi2_r": 4.3764,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_bulge",
-      "upsilon_disk"
+      "upsilon_bulge"
      ]
     },
     "mond": {
-     "chi2": 138.194,
-     "k": 5,
-     "chi2_r": 9.871,
+     "chi2": 92.823,
+     "penalty": 19.411,
+     "k": 4,
+     "chi2_r": 6.1882,
      "at_limit": [
-      "a0_ms2",
       "upsilon_bulge",
       "upsilon_disk"
      ]
@@ -4378,45 +4237,40 @@
    "scores": {
     "visible": {
      "chi2": 83.842,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.9737,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 324.036,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 54.006,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 108.868,
+     "chi2": 90.336,
+     "penalty": 0.255,
      "k": 2,
-     "chi2_r": 27.217,
+     "chi2_r": 22.584,
      "at_limit": [
       "m200_msun"
      ]
     },
     "nfw": {
-     "chi2": 20.441,
+     "chi2": 21.81,
+     "penalty": 12.27,
      "k": 5,
-     "chi2_r": 20.441,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 21.81,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 23.42,
-     "k": 4,
-     "chi2_r": 11.71,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 23.279,
+     "penalty": 12.194,
+     "k": 3,
+     "chi2_r": 7.7597,
+     "at_limit": []
     }
    }
   },
@@ -4429,37 +4283,38 @@
    "scores": {
     "visible": {
      "chi2": 2508.433,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 78.3885,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 444.018,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.8756,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 11.871,
+     "chi2": 12.144,
+     "penalty": 2.011,
      "k": 2,
-     "chi2_r": 0.3957,
+     "chi2_r": 0.4048,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 5.528,
+     "chi2": 7.36,
+     "penalty": 0.89,
      "k": 5,
-     "chi2_r": 0.2047,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.2726,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 13.954,
-     "k": 4,
-     "chi2_r": 0.4984,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 14.064,
+     "penalty": 0.775,
+     "k": 3,
+     "chi2_r": 0.485,
+     "at_limit": []
     }
    }
   },
@@ -4472,39 +4327,38 @@
    "scores": {
     "visible": {
      "chi2": 40.708,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.2616,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 9.776,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.5431,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 12.621,
+     "chi2": 13.055,
+     "penalty": 0.414,
      "k": 2,
-     "chi2_r": 0.7888,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.8159,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 0.806,
+     "chi2": 1.159,
+     "penalty": 1.163,
      "k": 6,
-     "chi2_r": 0.0672,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.0966,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 0.844,
-     "k": 5,
-     "chi2_r": 0.0649,
-     "at_limit": [
-      "upsilon_bulge"
-     ]
+     "chi2": 1.316,
+     "penalty": 1.113,
+     "k": 4,
+     "chi2_r": 0.094,
+     "at_limit": []
     }
    }
   },
@@ -4517,41 +4371,38 @@
    "scores": {
     "visible": {
      "chi2": 20890.455,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 949.5662,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 304.987,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 13.863,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 109.154,
+     "chi2": 108.251,
+     "penalty": 4.583,
      "k": 2,
-     "chi2_r": 5.4577,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 5.4126,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 68.482,
+     "chi2": 54.899,
+     "penalty": 18.25,
      "k": 6,
-     "chi2_r": 4.2801,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_bulge",
-      "upsilon_disk"
-     ]
+     "chi2_r": 3.4312,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 152.663,
-     "k": 5,
-     "chi2_r": 8.9802,
+     "chi2": 139.551,
+     "penalty": 12.792,
+     "k": 4,
+     "chi2_r": 7.7528,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
       "upsilon_disk"
      ]
     }
@@ -4566,40 +4417,40 @@
    "scores": {
     "visible": {
      "chi2": 56105.813,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2003.779,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 21568.515,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 770.3041,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2028.09,
+     "chi2": 1656.147,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 78.0035,
+     "chi2_r": 63.698,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 66.438,
+     "chi2": 76.062,
+     "penalty": 13.689,
      "k": 5,
-     "chi2_r": 2.8886,
-     "at_limit": [
-      "distance_mpc"
-     ]
+     "chi2_r": 3.307,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 186.018,
-     "k": 4,
-     "chi2_r": 7.7508,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg"
-     ]
+     "chi2": 186.841,
+     "penalty": 4.236,
+     "k": 3,
+     "chi2_r": 7.4736,
+     "at_limit": []
     }
    }
   },
@@ -4612,38 +4463,41 @@
    "scores": {
     "visible": {
      "chi2": 2554.528,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 134.4488,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 3242.982,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 170.6833,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 150.128,
+     "chi2": 150.324,
+     "penalty": 3.252,
      "k": 2,
-     "chi2_r": 8.8311,
+     "chi2_r": 8.8426,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 118.017,
+     "chi2": 86.835,
+     "penalty": 19.852,
      "k": 5,
-     "chi2_r": 8.4298,
+     "chi2_r": 6.2025,
      "at_limit": [
-      "inclination_deg",
+      "concentration",
       "upsilon_disk"
      ]
     },
     "mond": {
-     "chi2": 512.151,
-     "k": 4,
-     "chi2_r": 34.1434,
+     "chi2": 439.976,
+     "penalty": 13.71,
+     "k": 3,
+     "chi2_r": 27.4985,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "upsilon_disk"
      ]
     }
@@ -4658,38 +4512,40 @@
    "scores": {
     "visible": {
      "chi2": 6956.404,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 289.8502,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 628.968,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 26.207,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 213.776,
+     "chi2": 170.309,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 9.7171,
+     "chi2_r": 7.7413,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 124.969,
+     "chi2": 126.766,
+     "penalty": 2.885,
      "k": 5,
-     "chi2_r": 6.5773,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 6.6719,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 178.045,
-     "k": 4,
-     "chi2_r": 8.9022,
+     "chi2": 146.067,
+     "penalty": 9.071,
+     "k": 3,
+     "chi2_r": 6.9556,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -4704,40 +4560,38 @@
    "scores": {
     "visible": {
      "chi2": 20260.169,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1066.3247,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 637.587,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 33.5572,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 97.596,
+     "chi2": 97.273,
+     "penalty": 4.027,
      "k": 2,
-     "chi2_r": 5.7409,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 5.7219,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 94.292,
+     "chi2": 93.116,
+     "penalty": 9.401,
      "k": 5,
-     "chi2_r": 6.7351,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 6.6511,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 330.215,
-     "k": 4,
-     "chi2_r": 22.0143,
+     "chi2": 289.921,
+     "penalty": 18.977,
+     "k": 3,
+     "chi2_r": 18.1201,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg"
      ]
@@ -4753,39 +4607,42 @@
    "scores": {
     "visible": {
      "chi2": 24899.726,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 754.5372,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 5299.846,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 160.6014,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 604.602,
+     "chi2": 311.075,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 19.5033,
-     "at_limit": []
+     "chi2_r": 10.0347,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 121.176,
+     "chi2": 81.943,
+     "penalty": 23.313,
      "k": 6,
-     "chi2_r": 4.488,
+     "chi2_r": 3.0349,
      "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_bulge"
+      "concentration"
      ]
     },
     "mond": {
-     "chi2": 552.548,
-     "k": 5,
-     "chi2_r": 19.7339,
+     "chi2": 375.096,
+     "penalty": 33.133,
+     "k": 4,
+     "chi2_r": 12.9343,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_bulge"
@@ -4802,37 +4659,38 @@
    "scores": {
     "visible": {
      "chi2": 20112.827,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 457.1097,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1483.278,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 33.7109,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 389.571,
+     "chi2": 347.915,
+     "penalty": 5.945,
      "k": 2,
-     "chi2_r": 9.2755,
+     "chi2_r": 8.2837,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 350.089,
+     "chi2": 352.714,
+     "penalty": 10.21,
      "k": 5,
-     "chi2_r": 8.9766,
-     "at_limit": [
-      "concentration",
-      "inclination_deg"
-     ]
+     "chi2_r": 9.0439,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 511.572,
-     "k": 4,
-     "chi2_r": 12.7893,
+     "chi2": 459.224,
+     "penalty": 9.696,
+     "k": 3,
+     "chi2_r": 11.2006,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -4847,42 +4705,40 @@
    "scores": {
     "visible": {
      "chi2": 684.897,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 29.7781,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 610.973,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 26.5641,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 75.277,
+     "chi2": 59.629,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 3.5846,
+     "chi2_r": 2.8395,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 34.548,
+     "chi2": 35.598,
+     "penalty": 5.603,
      "k": 6,
-     "chi2_r": 2.0322,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.094,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 41.158,
-     "k": 5,
-     "chi2_r": 2.2866,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 41.493,
+     "penalty": 6.767,
+     "k": 4,
+     "chi2_r": 2.1838,
+     "at_limit": []
     }
    }
   },
@@ -4895,37 +4751,38 @@
    "scores": {
     "visible": {
      "chi2": 51579.255,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1663.8469,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 87.031,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.8074,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 63.356,
+     "chi2": 56.212,
+     "penalty": 0.613,
      "k": 2,
-     "chi2_r": 2.1847,
+     "chi2_r": 1.9383,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 40.52,
+     "chi2": 40.346,
+     "penalty": 3.41,
      "k": 5,
-     "chi2_r": 1.5585,
-     "at_limit": [
-      "inclination_deg"
-     ]
+     "chi2_r": 1.5518,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 78.909,
-     "k": 4,
-     "chi2_r": 2.9226,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 80.081,
+     "penalty": 0.507,
+     "k": 3,
+     "chi2_r": 2.86,
+     "at_limit": []
     }
    }
   },
@@ -4938,41 +4795,42 @@
    "scores": {
     "visible": {
      "chi2": 33882.574,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2258.8383,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 368.083,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 24.5389,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 177.01,
+     "chi2": 177.138,
+     "penalty": 2.813,
      "k": 2,
-     "chi2_r": 13.6162,
+     "chi2_r": 13.626,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 80.337,
+     "chi2": 55.794,
+     "penalty": 23.093,
      "k": 6,
-     "chi2_r": 8.9263,
+     "chi2_r": 6.1993,
      "at_limit": [
       "concentration",
-      "inclination_deg",
-      "upsilon_bulge",
       "upsilon_disk"
      ]
     },
     "mond": {
-     "chi2": 135.516,
-     "k": 5,
-     "chi2_r": 13.5516,
+     "chi2": 121.418,
+     "penalty": 18.494,
+     "k": 4,
+     "chi2_r": 11.038,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
-      "upsilon_disk"
+      "upsilon_bulge"
      ]
     }
    }
@@ -4986,44 +4844,38 @@
    "scores": {
     "visible": {
      "chi2": 87.223,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 21.8057,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 24.458,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6.1145,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.158,
+     "chi2": 4.209,
+     "penalty": 0.006,
      "k": 2,
-     "chi2_r": 2.079,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 2.1045,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 3.973,
+     "chi2": 4.207,
+     "penalty": 0.006,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 4.126,
-     "k": 4,
-     "chi2_r": null,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 6.24,
+     "penalty": 4.286,
+     "k": 3,
+     "chi2_r": 6.24,
+     "at_limit": []
     }
    }
   },
@@ -5036,37 +4888,38 @@
    "scores": {
     "visible": {
      "chi2": 9334.66,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 160.9424,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1487.425,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 25.6453,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 146.567,
+     "chi2": 146.72,
+     "penalty": 1.767,
      "k": 2,
-     "chi2_r": 2.6173,
+     "chi2_r": 2.62,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 85.56,
+     "chi2": 87.449,
+     "penalty": 1.872,
      "k": 6,
-     "chi2_r": 1.6454,
-     "at_limit": [
-      "upsilon_bulge"
-     ]
+     "chi2_r": 1.6817,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 80.85,
-     "k": 5,
-     "chi2_r": 1.5255,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 81.662,
+     "penalty": 2.259,
+     "k": 4,
+     "chi2_r": 1.5123,
+     "at_limit": []
     }
    }
   },
@@ -5079,41 +4932,40 @@
    "scores": {
     "visible": {
      "chi2": 8697.656,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 241.6016,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1289.866,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 35.8296,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 312.221,
+     "chi2": 246.154,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 9.183,
+     "chi2_r": 7.2398,
      "at_limit": [
-      "scale_radius_kpc"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 21.683,
+     "chi2": 24.077,
+     "penalty": 2.781,
      "k": 6,
-     "chi2_r": 0.7228,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_bulge"
-     ]
+     "chi2_r": 0.8026,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 40.703,
-     "k": 5,
-     "chi2_r": 1.313,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 41.648,
+     "penalty": 4.877,
+     "k": 4,
+     "chi2_r": 1.3015,
+     "at_limit": []
     }
    }
   },
@@ -5126,39 +4978,38 @@
    "scores": {
     "visible": {
      "chi2": 682.227,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 14.831,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 41.907,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.911,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 39.632,
+     "chi2": 39.312,
+     "penalty": 0.438,
      "k": 2,
-     "chi2_r": 0.9007,
+     "chi2_r": 0.8935,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 34.393,
+     "chi2": 37.492,
+     "penalty": 0.487,
      "k": 5,
-     "chi2_r": 0.8389,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 0.9144,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 34.458,
-     "k": 4,
-     "chi2_r": 0.8204,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc"
-     ]
+     "chi2": 35.173,
+     "penalty": 0.47,
+     "k": 3,
+     "chi2_r": 0.818,
+     "at_limit": []
     }
    }
   },
@@ -5171,38 +5022,40 @@
    "scores": {
     "visible": {
      "chi2": 7283.505,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 404.6392,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 490.869,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 27.2705,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 19.662,
+     "chi2": 19.884,
+     "penalty": 2.15,
      "k": 2,
-     "chi2_r": 1.2289,
+     "chi2_r": 1.2428,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 6.166,
+     "chi2": 8.028,
+     "penalty": 5.604,
      "k": 6,
-     "chi2_r": 0.5138,
+     "chi2_r": 0.669,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 46.49,
-     "k": 5,
-     "chi2_r": 3.5762,
+     "chi2": 21.297,
+     "penalty": 19.343,
+     "k": 4,
+     "chi2_r": 1.5212,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
@@ -5219,41 +5072,42 @@
    "scores": {
     "visible": {
      "chi2": 9.336,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.556,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 788.56,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 131.4267,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 277.981,
+     "chi2": 16.881,
+     "penalty": 2.587,
      "k": 2,
-     "chi2_r": 69.4952,
+     "chi2_r": 4.2203,
      "at_limit": [
       "m200_msun"
      ]
     },
     "nfw": {
-     "chi2": 124.353,
+     "chi2": 7.728,
+     "penalty": 3.471,
      "k": 5,
-     "chi2_r": 124.353,
+     "chi2_r": 7.728,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 318.16,
-     "k": 4,
-     "chi2_r": 159.08,
+     "chi2": 186.068,
+     "penalty": 27.0,
+     "k": 3,
+     "chi2_r": 62.0227,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
@@ -5270,37 +5124,40 @@
    "scores": {
     "visible": {
      "chi2": 134872.01,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6130.5459,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 2133.067,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 96.9576,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 64.529,
+     "chi2": 61.99,
+     "penalty": 0.075,
      "k": 2,
-     "chi2_r": 3.2264,
+     "chi2_r": 3.0995,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 60.202,
+     "chi2": 63.901,
+     "penalty": 15.417,
      "k": 5,
-     "chi2_r": 3.5413,
+     "chi2_r": 3.7589,
      "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 1053.427,
-     "k": 4,
-     "chi2_r": 58.5237,
+     "chi2": 701.073,
+     "penalty": 10.888,
+     "k": 3,
+     "chi2_r": 36.8986,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -5315,37 +5172,38 @@
    "scores": {
     "visible": {
      "chi2": 7398.284,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 822.0315,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 267.022,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 29.6691,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 25.177,
+     "chi2": 25.094,
+     "penalty": 0.02,
      "k": 2,
-     "chi2_r": 3.5967,
+     "chi2_r": 3.5849,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 21.466,
+     "chi2": 24.103,
+     "penalty": 0.577,
      "k": 5,
-     "chi2_r": 5.3665,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 6.0258,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 43.26,
-     "k": 4,
-     "chi2_r": 8.652,
+     "chi2": 28.623,
+     "penalty": 9.871,
+     "k": 3,
+     "chi2_r": 4.7705,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -5360,38 +5218,38 @@
    "scores": {
     "visible": {
      "chi2": 5902.774,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1475.6934,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 5.642,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.4105,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 6.692,
+     "chi2": 6.622,
+     "penalty": 1.329,
      "k": 2,
-     "chi2_r": 3.346,
+     "chi2_r": 3.311,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.83,
+     "chi2": 6.765,
+     "penalty": 0.649,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "concentration",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.332,
-     "k": 4,
-     "chi2_r": null,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 2.356,
+     "penalty": 0.014,
+     "k": 3,
+     "chi2_r": 2.356,
+     "at_limit": []
     }
    }
   },
@@ -5404,37 +5262,38 @@
    "scores": {
     "visible": {
      "chi2": 2334.477,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 194.5397,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 196.268,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 16.3556,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.68,
+     "chi2": 3.411,
+     "penalty": 0.169,
      "k": 2,
-     "chi2_r": 0.368,
+     "chi2_r": 0.3411,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 2.613,
+     "chi2": 3.14,
+     "penalty": 0.177,
      "k": 5,
-     "chi2_r": 0.3733,
-     "at_limit": [
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.4486,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 153.119,
-     "k": 4,
-     "chi2_r": 19.1399,
+     "chi2": 132.94,
+     "penalty": 9.119,
+     "k": 3,
+     "chi2_r": 14.7711,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -5449,39 +5308,40 @@
    "scores": {
     "visible": {
      "chi2": 8923.148,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1784.6296,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 237.27,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 47.454,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 43.607,
+     "chi2": 21.556,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 14.5357,
-     "at_limit": []
+     "chi2_r": 7.1853,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 9.658,
+     "chi2": 11.085,
+     "penalty": 3.94,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "concentration",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 46.373,
-     "k": 4,
-     "chi2_r": 46.373,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 47.787,
+     "penalty": 2.61,
+     "k": 3,
+     "chi2_r": 23.8935,
+     "at_limit": []
     }
    }
   },
@@ -5494,38 +5354,38 @@
    "scores": {
     "visible": {
      "chi2": 251.164,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 22.833,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 40.582,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.6893,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.937,
+     "chi2": 9.873,
+     "penalty": 0.128,
      "k": 2,
-     "chi2_r": 1.1041,
+     "chi2_r": 1.097,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 8.376,
+     "chi2": 9.682,
+     "penalty": 0.079,
      "k": 5,
-     "chi2_r": 1.396,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.6137,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 24.951,
-     "k": 4,
-     "chi2_r": 3.5644,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 24.962,
+     "penalty": 4.157,
+     "k": 3,
+     "chi2_r": 3.1202,
+     "at_limit": []
     }
    }
   },
@@ -5538,41 +5398,41 @@
    "scores": {
     "visible": {
      "chi2": 610.088,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 24.4035,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 9.273,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.3709,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 39.593,
+     "chi2": 31.409,
+     "penalty": 8.829,
      "k": 2,
-     "chi2_r": 1.7214,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.3656,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 35.755,
+     "chi2": 31.369,
+     "penalty": 8.725,
      "k": 5,
-     "chi2_r": 1.7878,
+     "chi2_r": 1.5684,
      "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 4.504,
-     "k": 4,
-     "chi2_r": 0.2145,
+     "chi2": 5.718,
+     "penalty": 0.821,
+     "k": 3,
+     "chi2_r": 0.2599,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     }
    }
@@ -5586,43 +5446,38 @@
    "scores": {
     "visible": {
      "chi2": 14.951,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.9903,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 12.804,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.5608,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.39,
+     "chi2": 4.757,
+     "penalty": 0.252,
      "k": 2,
-     "chi2_r": 1.13,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.5857,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 2.019,
+     "chi2": 2.441,
+     "penalty": 0.919,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.886,
-     "k": 4,
-     "chi2_r": 1.886,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 2.218,
+     "penalty": 0.206,
+     "k": 3,
+     "chi2_r": 1.109,
+     "at_limit": []
     }
    }
   },
@@ -5635,39 +5490,38 @@
    "scores": {
     "visible": {
      "chi2": 5363.897,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 670.4871,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 364.934,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 45.6168,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.205,
+     "chi2": 4.808,
+     "penalty": 4.932,
      "k": 2,
-     "chi2_r": 1.5342,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.8013,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 4.385,
+     "chi2": 4.897,
+     "penalty": 3.048,
      "k": 5,
-     "chi2_r": 1.4617,
-     "at_limit": [
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.6323,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 55.799,
-     "k": 4,
-     "chi2_r": 13.9497,
+     "chi2": 45.405,
+     "penalty": 9.005,
+     "k": 3,
+     "chi2_r": 9.081,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -5682,44 +5536,43 @@
    "scores": {
     "visible": {
      "chi2": 188.105,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 23.5131,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1001.6,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 125.2,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 306.517,
+     "chi2": 211.476,
+     "penalty": 4.54,
      "k": 2,
-     "chi2_r": 51.0862,
+     "chi2_r": 35.246,
      "at_limit": [
       "m200_msun"
      ]
     },
     "nfw": {
-     "chi2": 22.606,
+     "chi2": 15.316,
+     "penalty": 9.691,
      "k": 5,
-     "chi2_r": 7.5353,
+     "chi2_r": 5.1053,
      "at_limit": [
       "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 34.543,
-     "k": 4,
-     "chi2_r": 8.6357,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 34.277,
+     "penalty": 9.435,
+     "k": 3,
+     "chi2_r": 6.8554,
+     "at_limit": []
     }
    }
   },
@@ -5732,39 +5585,40 @@
    "scores": {
     "visible": {
      "chi2": 48426.461,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2848.6154,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4447.533,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 261.6196,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 315.004,
+     "chi2": 153.451,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 21.0003,
-     "at_limit": []
-    },
-    "nfw": {
-     "chi2": 54.157,
-     "k": 6,
-     "chi2_r": 4.9234,
+     "chi2_r": 10.2301,
      "at_limit": [
-      "inclination_deg",
-      "upsilon_bulge",
-      "upsilon_disk"
+      "concentration"
      ]
     },
+    "nfw": {
+     "chi2": 56.317,
+     "penalty": 6.563,
+     "k": 6,
+     "chi2_r": 5.1197,
+     "at_limit": []
+    },
     "mond": {
-     "chi2": 131.13,
-     "k": 5,
-     "chi2_r": 10.9275,
+     "chi2": 102.876,
+     "penalty": 16.677,
+     "k": 4,
+     "chi2_r": 7.9135,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
       "upsilon_disk"
      ]
     }
@@ -5779,38 +5633,38 @@
    "scores": {
     "visible": {
      "chi2": 2505.192,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 131.8522,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 53.862,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.8349,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 44.19,
+     "chi2": 44.187,
+     "penalty": 0.004,
      "k": 2,
-     "chi2_r": 2.5994,
+     "chi2_r": 2.5992,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 12.492,
+     "chi2": 12.949,
+     "penalty": 2.913,
      "k": 6,
-     "chi2_r": 0.9609,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_bulge"
-     ]
+     "chi2_r": 0.9961,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 12.661,
-     "k": 5,
-     "chi2_r": 0.9044,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 12.88,
+     "penalty": 2.563,
+     "k": 4,
+     "chi2_r": 0.8587,
+     "at_limit": []
     }
    }
   },
@@ -5823,38 +5677,40 @@
    "scores": {
     "visible": {
      "chi2": 4870.189,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 113.2602,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 3249.542,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 75.5707,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 1913.283,
+     "chi2": 1865.725,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 46.6654,
+     "chi2_r": 45.5055,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 420.675,
+     "chi2": 421.25,
+     "penalty": 7.261,
      "k": 6,
-     "chi2_r": 11.3696,
-     "at_limit": [
-      "inclination_deg"
-     ]
+     "chi2_r": 11.3851,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 486.112,
-     "k": 5,
-     "chi2_r": 12.7924,
+     "chi2": 473.574,
+     "penalty": 10.132,
+     "k": 4,
+     "chi2_r": 12.1429,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -5869,34 +5725,37 @@
    "scores": {
     "visible": {
      "chi2": 279323.37,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2428.8989,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 23132.552,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 201.1526,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 1469.567,
+     "chi2": 691.155,
+     "penalty": 8.717,
      "k": 2,
-     "chi2_r": 13.005,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 6.1164,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 613.796,
+     "chi2": 614.929,
+     "penalty": 3.424,
      "k": 6,
-     "chi2_r": 5.6312,
+     "chi2_r": 5.6416,
      "at_limit": []
     },
     "mond": {
-     "chi2": 636.323,
-     "k": 5,
-     "chi2_r": 5.7848,
+     "chi2": 636.957,
+     "penalty": 1.624,
+     "k": 4,
+     "chi2_r": 5.7384,
      "at_limit": []
     }
    }
@@ -5910,35 +5769,38 @@
    "scores": {
     "visible": {
      "chi2": 26381.731,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 549.6194,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 590.377,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.2995,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 230.067,
+     "chi2": 186.894,
+     "penalty": 8.151,
      "k": 2,
-     "chi2_r": 5.0015,
+     "chi2_r": 4.0629,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 148.207,
+     "chi2": 149.778,
+     "penalty": 6.155,
      "k": 6,
-     "chi2_r": 3.5287,
+     "chi2_r": 3.5661,
      "at_limit": []
     },
     "mond": {
-     "chi2": 202.529,
-     "k": 5,
-     "chi2_r": 4.71,
+     "chi2": 173.839,
+     "penalty": 11.208,
+     "k": 4,
+     "chi2_r": 3.9509,
      "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
       "upsilon_bulge"
      ]
     }
@@ -5953,34 +5815,37 @@
    "scores": {
     "visible": {
      "chi2": 30473.906,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1015.7969,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 366.206,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.2069,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 102.373,
+     "chi2": 102.282,
+     "penalty": 0.08,
      "k": 2,
-     "chi2_r": 3.6562,
+     "chi2_r": 3.6529,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 22.875,
+     "chi2": 24.399,
+     "penalty": 6.532,
      "k": 6,
-     "chi2_r": 0.9531,
-     "at_limit": [
-      "inclination_deg"
-     ]
+     "chi2_r": 1.0166,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 22.295,
-     "k": 5,
-     "chi2_r": 0.8918,
+     "chi2": 23.986,
+     "penalty": 3.389,
+     "k": 4,
+     "chi2_r": 0.9225,
      "at_limit": []
     }
    }
@@ -5994,40 +5859,42 @@
    "scores": {
     "visible": {
      "chi2": 20411.654,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 434.2905,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4114.296,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 87.5382,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 1640.632,
+     "chi2": 1461.271,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 36.4585,
+     "chi2_r": 32.4727,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 106.172,
+     "chi2": 97.544,
+     "penalty": 19.595,
      "k": 6,
-     "chi2_r": 2.5896,
+     "chi2_r": 2.3791,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
       "upsilon_bulge"
      ]
     },
     "mond": {
-     "chi2": 697.237,
-     "k": 5,
-     "chi2_r": 16.6009,
+     "chi2": 465.764,
+     "penalty": 18.012,
+     "k": 4,
+     "chi2_r": 10.8317,
      "at_limit": [
-      "a0_ms2",
       "upsilon_bulge",
       "upsilon_disk"
      ]
@@ -6043,41 +5910,42 @@
    "scores": {
     "visible": {
      "chi2": 1431.693,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 57.2677,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 80.047,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.2019,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 47.899,
+     "chi2": 37.851,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 2.0826,
+     "chi2_r": 1.6457,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 30.936,
+     "chi2": 30.22,
+     "penalty": 6.001,
      "k": 5,
-     "chi2_r": 1.5468,
+     "chi2_r": 1.511,
      "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 57.432,
-     "k": 4,
-     "chi2_r": 2.7349,
+     "chi2": 57.631,
+     "penalty": 0.39,
+     "k": 3,
+     "chi2_r": 2.6196,
      "at_limit": [
-      "a0_ms2",
       "inclination_deg"
      ]
     }
@@ -6092,45 +5960,38 @@
    "scores": {
     "visible": {
      "chi2": 63.269,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.8759,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1506.832,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 68.4924,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 199.592,
+     "chi2": 39.387,
+     "penalty": 0.291,
      "k": 2,
-     "chi2_r": 9.9796,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 1.9693,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 30.766,
+     "chi2": 31.326,
+     "penalty": 2.399,
      "k": 5,
-     "chi2_r": 1.8098,
-     "at_limit": [
-      "distance_mpc",
-      "m200_msun",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.8427,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 44.504,
-     "k": 4,
-     "chi2_r": 2.4724,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 42.758,
+     "penalty": 9.626,
+     "k": 3,
+     "chi2_r": 2.2504,
+     "at_limit": []
     }
    }
   },
@@ -6143,43 +6004,38 @@
    "scores": {
     "visible": {
      "chi2": 1829.815,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 228.7268,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 234.798,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 29.3498,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 19.674,
+     "chi2": 17.858,
+     "penalty": 4.751,
      "k": 2,
-     "chi2_r": 3.279,
-     "at_limit": [
-      "concentration",
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 2.9763,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 12.821,
+     "chi2": 15.276,
+     "penalty": 3.701,
      "k": 5,
-     "chi2_r": 4.2737,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 5.092,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 56.949,
-     "k": 4,
-     "chi2_r": 14.2372,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 50.768,
+     "penalty": 8.981,
+     "k": 3,
+     "chi2_r": 10.1536,
+     "at_limit": []
     }
    }
   },
@@ -6192,43 +6048,38 @@
    "scores": {
     "visible": {
      "chi2": 240.041,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 30.0051,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 90.003,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 11.2504,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 5.966,
+     "chi2": 4.161,
+     "penalty": 0.477,
      "k": 2,
-     "chi2_r": 0.9943,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 0.6935,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 3.738,
+     "chi2": 4.073,
+     "penalty": 0.487,
      "k": 5,
-     "chi2_r": 1.246,
-     "at_limit": [
-      "inclination_deg",
-      "m200_msun"
-     ]
+     "chi2_r": 1.3577,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.838,
-     "k": 4,
-     "chi2_r": 0.9595,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 4.291,
+     "penalty": 9.351,
+     "k": 3,
+     "chi2_r": 0.8582,
+     "at_limit": []
     }
    }
   },
@@ -6241,38 +6092,38 @@
    "scores": {
     "visible": {
      "chi2": 973.238,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 108.1376,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 85.312,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 9.4791,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 7.314,
+     "chi2": 7.887,
+     "penalty": 1.432,
      "k": 2,
-     "chi2_r": 1.0449,
+     "chi2_r": 1.1267,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 6.375,
+     "chi2": 7.112,
+     "penalty": 0.785,
      "k": 5,
-     "chi2_r": 1.5938,
-     "at_limit": [
-      "concentration",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.778,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 8.993,
-     "k": 4,
-     "chi2_r": 1.7986,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 9.356,
+     "penalty": 0.637,
+     "k": 3,
+     "chi2_r": 1.5593,
+     "at_limit": []
     }
    }
   },
@@ -6285,38 +6136,38 @@
    "scores": {
     "visible": {
      "chi2": 165.995,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 15.0905,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 27.059,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.4599,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 10.04,
+     "chi2": 7.897,
+     "penalty": 5.74,
      "k": 2,
-     "chi2_r": 1.1156,
+     "chi2_r": 0.8774,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.915,
+     "chi2": 2.604,
+     "penalty": 3.828,
      "k": 5,
-     "chi2_r": 0.3192,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.434,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.49,
-     "k": 4,
-     "chi2_r": 0.2129,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 2.155,
+     "penalty": 0.636,
+     "k": 3,
+     "chi2_r": 0.2694,
+     "at_limit": []
     }
    }
   },
@@ -6329,38 +6180,40 @@
    "scores": {
     "visible": {
      "chi2": 26195.321,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 358.84,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 505.004,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6.9179,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 431.652,
+     "chi2": 431.64,
+     "penalty": 0.232,
      "k": 2,
-     "chi2_r": 6.0796,
+     "chi2_r": 6.0794,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 181.922,
+     "chi2": 168.278,
+     "penalty": 16.902,
      "k": 6,
-     "chi2_r": 2.7153,
+     "chi2_r": 2.5116,
      "at_limit": [
-      "concentration",
-      "upsilon_disk"
+      "concentration"
      ]
     },
     "mond": {
-     "chi2": 327.645,
-     "k": 5,
-     "chi2_r": 4.8183,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 328.507,
+     "penalty": 0.657,
+     "k": 4,
+     "chi2_r": 4.761,
+     "at_limit": []
     }
    }
   },
@@ -6373,40 +6226,38 @@
    "scores": {
     "visible": {
      "chi2": 380.352,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 63.392,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 66.749,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 11.1249,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 10.616,
+     "chi2": 9.642,
+     "penalty": 4.527,
      "k": 2,
-     "chi2_r": 2.654,
+     "chi2_r": 2.4105,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.32,
+     "chi2": 5.803,
+     "penalty": 3.441,
      "k": 5,
-     "chi2_r": 4.32,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 5.803,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.244,
-     "k": 4,
-     "chi2_r": 1.122,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 3.718,
+     "penalty": 1.165,
+     "k": 3,
+     "chi2_r": 1.2393,
+     "at_limit": []
     }
    }
   },
@@ -6419,36 +6270,38 @@
    "scores": {
     "visible": {
      "chi2": 30647.393,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2553.9494,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 450.085,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 37.5071,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 48.094,
+     "chi2": 18.071,
+     "penalty": 0.442,
      "k": 2,
-     "chi2_r": 4.8094,
+     "chi2_r": 1.8071,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 15.547,
+     "chi2": 18.068,
+     "penalty": 0.707,
      "k": 5,
-     "chi2_r": 2.221,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.5811,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 186.626,
-     "k": 4,
-     "chi2_r": 23.3283,
+     "chi2": 104.922,
+     "penalty": 9.874,
+     "k": 3,
+     "chi2_r": 11.658,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -6463,40 +6316,40 @@
    "scores": {
     "visible": {
      "chi2": 1960.354,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 85.2328,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 283.342,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.3192,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 47.307,
+     "chi2": 21.813,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 2.2527,
+     "chi2_r": 1.0387,
      "at_limit": [
-      "scale_radius_kpc"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 22.006,
+     "chi2": 21.594,
+     "penalty": 5.293,
      "k": 5,
-     "chi2_r": 1.2226,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 1.1997,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 35.998,
-     "k": 4,
-     "chi2_r": 1.8946,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 36.34,
+     "penalty": 3.44,
+     "k": 3,
+     "chi2_r": 1.817,
+     "at_limit": []
     }
    }
   },
@@ -6509,40 +6362,38 @@
    "scores": {
     "visible": {
      "chi2": 157.366,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 14.306,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 35.316,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.2105,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 19.69,
+     "chi2": 14.952,
+     "penalty": 5.952,
      "k": 2,
-     "chi2_r": 2.1878,
+     "chi2_r": 1.6613,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 10.156,
+     "chi2": 12.57,
+     "penalty": 5.668,
      "k": 5,
-     "chi2_r": 1.6927,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.095,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 5.456,
-     "k": 4,
-     "chi2_r": 0.7794,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 6.296,
+     "penalty": 1.553,
+     "k": 3,
+     "chi2_r": 0.787,
+     "at_limit": []
     }
    }
   },
@@ -6555,38 +6406,37 @@
    "scores": {
     "visible": {
      "chi2": 22018.044,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2201.8044,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 2196.978,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 219.6978,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 103.05,
+     "chi2": 53.911,
+     "penalty": 3.105,
      "k": 2,
-     "chi2_r": 12.8812,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 6.7389,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 55.313,
+     "chi2": 52.185,
+     "penalty": 2.342,
      "k": 5,
-     "chi2_r": 11.0626,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 10.437,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 308.168,
-     "k": 4,
-     "chi2_r": 51.3613,
+     "chi2": 272.394,
+     "penalty": 9.985,
+     "k": 3,
+     "chi2_r": 38.9134,
      "at_limit": [
       "upsilon_disk"
      ]
@@ -6602,39 +6452,38 @@
    "scores": {
     "visible": {
      "chi2": 263.265,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 23.9332,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 31.461,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.8601,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 5.052,
+     "chi2": 4.525,
+     "penalty": 2.84,
      "k": 2,
-     "chi2_r": 0.5613,
+     "chi2_r": 0.5028,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.315,
+     "chi2": 2.801,
+     "penalty": 2.619,
      "k": 5,
-     "chi2_r": 0.2192,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.4668,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.075,
-     "k": 4,
-     "chi2_r": 0.2964,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 3.818,
+     "penalty": 1.119,
+     "k": 3,
+     "chi2_r": 0.4773,
+     "at_limit": []
     }
    }
   },
@@ -6647,41 +6496,38 @@
    "scores": {
     "visible": {
      "chi2": 246.376,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 30.797,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 9.716,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.2145,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.792,
+     "chi2": 1.51,
+     "penalty": 0.504,
      "k": 2,
-     "chi2_r": 0.4653,
+     "chi2_r": 0.2517,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 0.816,
+     "chi2": 1.156,
+     "penalty": 0.512,
      "k": 5,
-     "chi2_r": 0.272,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.3853,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.746,
-     "k": 4,
-     "chi2_r": 0.9365,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 5.156,
+     "penalty": 0.397,
+     "k": 3,
+     "chi2_r": 1.0312,
+     "at_limit": []
     }
    }
   },
@@ -6694,37 +6540,40 @@
    "scores": {
     "visible": {
      "chi2": 5308.726,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 353.9151,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 451.083,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 30.0722,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 75.589,
+     "chi2": 75.55,
+     "penalty": 0.032,
      "k": 2,
-     "chi2_r": 5.8145,
+     "chi2_r": 5.8115,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 64.654,
+     "chi2": 66.04,
+     "penalty": 3.864,
      "k": 5,
-     "chi2_r": 6.4654,
+     "chi2_r": 6.604,
      "at_limit": [
       "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 38.932,
-     "k": 4,
-     "chi2_r": 3.5393,
+     "chi2": 38.438,
+     "penalty": 7.488,
+     "k": 3,
+     "chi2_r": 3.2032,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "inclination_deg"
      ]
     }
@@ -6739,39 +6588,38 @@
    "scores": {
     "visible": {
      "chi2": 392.445,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 78.4889,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 28.996,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.7992,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 10.084,
+     "chi2": 10.725,
+     "penalty": 3.396,
      "k": 2,
-     "chi2_r": 3.3613,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 3.575,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 5.855,
+     "chi2": 6.192,
+     "penalty": 1.11,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 10.776,
-     "k": 4,
-     "chi2_r": 10.776,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 10.807,
+     "penalty": 0.055,
+     "k": 3,
+     "chi2_r": 5.4035,
+     "at_limit": []
     }
    }
   },
@@ -6784,38 +6632,38 @@
    "scores": {
     "visible": {
      "chi2": 645.822,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 71.758,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 6.91,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.7678,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.614,
+     "chi2": 5.284,
+     "penalty": 0.816,
      "k": 2,
-     "chi2_r": 0.6591,
+     "chi2_r": 0.7549,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 4.14,
+     "chi2": 5.217,
+     "penalty": 0.746,
      "k": 5,
-     "chi2_r": 1.035,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.3042,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.628,
-     "k": 4,
-     "chi2_r": 0.5256,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 2.686,
+     "penalty": 0.261,
+     "k": 3,
+     "chi2_r": 0.4477,
+     "at_limit": []
     }
    }
   },
@@ -6828,37 +6676,38 @@
    "scores": {
     "visible": {
      "chi2": 1654.111,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 97.3007,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 82.924,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 4.8779,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.825,
+     "chi2": 3.418,
+     "penalty": 1.086,
      "k": 2,
-     "chi2_r": 0.3217,
+     "chi2_r": 0.2279,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.064,
+     "chi2": 3.394,
+     "penalty": 0.675,
      "k": 5,
-     "chi2_r": 0.2553,
-     "at_limit": [
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.2828,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 23.033,
-     "k": 4,
-     "chi2_r": 1.7718,
+     "chi2": 15.097,
+     "penalty": 9.001,
+     "k": 3,
+     "chi2_r": 1.0784,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -6873,41 +6722,40 @@
    "scores": {
     "visible": {
      "chi2": 353.156,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 27.1658,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 119.212,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 9.1702,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 27.47,
+     "chi2": 18.029,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 2.4973,
+     "chi2_r": 1.639,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 1.252,
+     "chi2": 1.979,
+     "penalty": 1.028,
      "k": 6,
-     "chi2_r": 0.1789,
-     "at_limit": [
-      "upsilon_bulge",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.2827,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 9.35,
-     "k": 5,
-     "chi2_r": 1.1687,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge"
-     ]
+     "chi2": 10.58,
+     "penalty": 2.579,
+     "k": 4,
+     "chi2_r": 1.1756,
+     "at_limit": []
     }
    }
   },
@@ -6920,42 +6768,38 @@
    "scores": {
     "visible": {
      "chi2": 4.609,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.6585,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 114.325,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 16.3322,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 7.885,
+     "chi2": 1.459,
+     "penalty": 0.003,
      "k": 2,
-     "chi2_r": 1.577,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 0.2918,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 0.66,
+     "chi2": 0.772,
+     "penalty": 0.148,
      "k": 5,
-     "chi2_r": 0.33,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.386,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.024,
-     "k": 4,
-     "chi2_r": 1.008,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 3.774,
+     "penalty": 0.881,
+     "k": 3,
+     "chi2_r": 0.9435,
+     "at_limit": []
     }
    }
   },
@@ -6968,39 +6812,38 @@
    "scores": {
     "visible": {
      "chi2": 2018.406,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 224.2673,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 239.962,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 26.6624,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.159,
+     "chi2": 9.384,
+     "penalty": 0.734,
      "k": 2,
-     "chi2_r": 1.3084,
+     "chi2_r": 1.3406,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 8.521,
+     "chi2": 9.406,
+     "penalty": 0.668,
      "k": 5,
-     "chi2_r": 2.1303,
-     "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.3515,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 53.678,
-     "k": 4,
-     "chi2_r": 10.7356,
+     "chi2": 34.992,
+     "penalty": 15.3,
+     "k": 3,
+     "chi2_r": 5.832,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
       "upsilon_disk"
      ]
     }
@@ -7015,38 +6858,39 @@
    "scores": {
     "visible": {
      "chi2": 58784.588,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1306.3242,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 7642.796,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 169.8399,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 53.529,
+     "chi2": 41.011,
+     "penalty": 4.997,
      "k": 2,
-     "chi2_r": 1.2449,
+     "chi2_r": 0.9537,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 32.715,
+     "chi2": 34.56,
+     "penalty": 7.859,
      "k": 6,
-     "chi2_r": 0.8388,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.8862,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 134.308,
-     "k": 5,
-     "chi2_r": 3.3577,
+     "chi2": 66.589,
+     "penalty": 29.817,
+     "k": 4,
+     "chi2_r": 1.6241,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
-      "inclination_deg",
       "upsilon_bulge"
      ]
     }
@@ -7061,39 +6905,43 @@
    "scores": {
     "visible": {
      "chi2": 104185.43,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1467.4004,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 14206.026,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 200.0849,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2025.574,
+     "chi2": 2013.665,
+     "penalty": 3.629,
      "k": 2,
-     "chi2_r": 29.3561,
+     "chi2_r": 29.1836,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1544.117,
+     "chi2": 1300.452,
+     "penalty": 31.587,
      "k": 6,
-     "chi2_r": 23.7556,
+     "chi2_r": 20.007,
      "at_limit": [
+      "concentration",
       "upsilon_bulge",
       "upsilon_disk"
      ]
     },
     "mond": {
-     "chi2": 1560.508,
-     "k": 5,
-     "chi2_r": 23.6441,
+     "chi2": 1420.512,
+     "penalty": 14.711,
+     "k": 4,
+     "chi2_r": 21.2017,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
-      "upsilon_disk"
+      "upsilon_bulge"
      ]
     }
    }
@@ -7107,40 +6955,38 @@
    "scores": {
     "visible": {
      "chi2": 201.125,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 25.1406,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 66.938,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 8.3672,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 33.541,
+     "chi2": 29.908,
+     "penalty": 6.456,
      "k": 2,
-     "chi2_r": 5.5902,
+     "chi2_r": 4.9847,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 18.315,
+     "chi2": 21.359,
+     "penalty": 8.446,
      "k": 5,
-     "chi2_r": 6.105,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 7.1197,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 25.214,
-     "k": 4,
-     "chi2_r": 6.3035,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 25.414,
+     "penalty": 4.88,
+     "k": 3,
+     "chi2_r": 5.0828,
+     "at_limit": []
     }
    }
   },
@@ -7153,39 +6999,38 @@
    "scores": {
     "visible": {
      "chi2": 1417.007,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 128.8188,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 15.822,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.4383,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 7.449,
+     "chi2": 7.3,
+     "penalty": 0.186,
      "k": 2,
-     "chi2_r": 0.8277,
+     "chi2_r": 0.8111,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 5.979,
+     "chi2": 6.91,
+     "penalty": 0.242,
      "k": 5,
-     "chi2_r": 0.9965,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.1517,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 10.063,
-     "k": 4,
-     "chi2_r": 1.4376,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 10.27,
+     "penalty": 0.168,
+     "k": 3,
+     "chi2_r": 1.2837,
+     "at_limit": []
     }
    }
   },
@@ -7198,42 +7043,38 @@
    "scores": {
     "visible": {
      "chi2": 183.327,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 30.5545,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 13.231,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.2051,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.011,
+     "chi2": 4.972,
+     "penalty": 0.356,
      "k": 2,
-     "chi2_r": 1.0028,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.243,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 2.91,
+     "chi2": 4.106,
+     "penalty": 0.62,
      "k": 5,
-     "chi2_r": 2.91,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.106,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.751,
-     "k": 4,
-     "chi2_r": 1.8755,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 4.425,
+     "penalty": 0.74,
+     "k": 3,
+     "chi2_r": 1.475,
+     "at_limit": []
     }
    }
   },
@@ -7246,39 +7087,38 @@
    "scores": {
     "visible": {
      "chi2": 573.904,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 57.3904,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 25.334,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.5334,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.275,
+     "chi2": 2.243,
+     "penalty": 0.035,
      "k": 2,
-     "chi2_r": 0.2844,
+     "chi2_r": 0.2804,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.905,
+     "chi2": 2.246,
+     "penalty": 0.029,
      "k": 5,
-     "chi2_r": 0.381,
-     "at_limit": [
-      "concentration",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.4492,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 6.928,
-     "k": 4,
-     "chi2_r": 1.1547,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 9.02,
+     "penalty": 1.619,
+     "k": 3,
+     "chi2_r": 1.2886,
+     "at_limit": []
     }
    }
   },
@@ -7291,43 +7131,40 @@
    "scores": {
     "visible": {
      "chi2": 656.662,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 72.9624,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 818.773,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 90.9747,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 650.598,
+     "chi2": 644.778,
+     "penalty": 8.856,
      "k": 2,
-     "chi2_r": 92.9426,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 92.1111,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 12.063,
+     "chi2": 10.052,
+     "penalty": 12.912,
      "k": 6,
-     "chi2_r": 4.021,
+     "chi2_r": 3.3507,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_bulge",
-      "upsilon_disk"
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 124.292,
-     "k": 5,
-     "chi2_r": 31.073,
+     "chi2": 104.046,
+     "penalty": 16.387,
+     "k": 4,
+     "chi2_r": 20.8092,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_bulge",
       "upsilon_disk"
      ]
     }
@@ -7342,39 +7179,38 @@
    "scores": {
     "visible": {
      "chi2": 1921.825,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 113.0485,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 61.526,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.6192,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.002,
+     "chi2": 9.096,
+     "penalty": 0.826,
      "k": 2,
-     "chi2_r": 0.6001,
+     "chi2_r": 0.6064,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 8.586,
+     "chi2": 9.142,
+     "penalty": 0.666,
      "k": 5,
-     "chi2_r": 0.7155,
-     "at_limit": [
-      "concentration",
-      "inclination_deg"
-     ]
+     "chi2_r": 0.7618,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 17.074,
-     "k": 4,
-     "chi2_r": 1.3134,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 17.103,
+     "penalty": 4.103,
+     "k": 3,
+     "chi2_r": 1.2216,
+     "at_limit": []
     }
    }
   },
@@ -7387,40 +7223,38 @@
    "scores": {
     "visible": {
      "chi2": 265.282,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 22.1068,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 120.174,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 10.0145,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 14.626,
+     "chi2": 10.28,
+     "penalty": 6.278,
      "k": 2,
-     "chi2_r": 1.4626,
+     "chi2_r": 1.028,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.842,
+     "chi2": 6.599,
+     "penalty": 6.563,
      "k": 5,
-     "chi2_r": 0.5489,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.9427,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.918,
-     "k": 4,
-     "chi2_r": 0.3648,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 3.686,
+     "penalty": 5.376,
+     "k": 3,
+     "chi2_r": 0.4096,
+     "at_limit": []
     }
    }
   },
@@ -7433,40 +7267,41 @@
    "scores": {
     "visible": {
      "chi2": 1052.019,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 80.9246,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1852.342,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 142.4879,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 15.012,
+     "chi2": 11.244,
+     "penalty": 6.252,
      "k": 2,
-     "chi2_r": 1.3647,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.0222,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 5.177,
+     "chi2": 5.656,
+     "penalty": 2.927,
      "k": 5,
-     "chi2_r": 0.6471,
+     "chi2_r": 0.707,
      "at_limit": [
       "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 19.96,
-     "k": 4,
-     "chi2_r": 2.2178,
+     "chi2": 15.71,
+     "penalty": 11.388,
+     "k": 3,
+     "chi2_r": 1.571,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     }
    }
@@ -7480,39 +7315,40 @@
    "scores": {
     "visible": {
      "chi2": 1287.31,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 117.0282,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 42.387,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.8534,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 26.337,
+     "chi2": 26.314,
+     "penalty": 0.009,
      "k": 2,
-     "chi2_r": 2.9263,
+     "chi2_r": 2.9238,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 19.357,
+     "chi2": 22.721,
+     "penalty": 1.747,
      "k": 5,
-     "chi2_r": 3.2262,
+     "chi2_r": 3.7868,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 26.751,
-     "k": 4,
-     "chi2_r": 3.8216,
+     "chi2": 29.572,
+     "penalty": 2.412,
+     "k": 3,
+     "chi2_r": 3.6965,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "inclination_deg"
      ]
     }
@@ -7527,42 +7363,38 @@
    "scores": {
     "visible": {
      "chi2": 72.744,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 18.186,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 6.463,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.6157,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.977,
+     "chi2": 5.597,
+     "penalty": 0.133,
      "k": 2,
-     "chi2_r": 2.4885,
+     "chi2_r": 2.7985,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.721,
+     "chi2": 5.277,
+     "penalty": 0.273,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 4.958,
-     "k": 4,
-     "chi2_r": null,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 6.315,
+     "penalty": 0.074,
+     "k": 3,
+     "chi2_r": 6.315,
+     "at_limit": []
     }
    }
   },
@@ -7575,42 +7407,38 @@
    "scores": {
     "visible": {
      "chi2": 238.688,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 34.0983,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4.643,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.6633,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 1.219,
+     "chi2": 0.629,
+     "penalty": 0.302,
      "k": 2,
-     "chi2_r": 0.2438,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.1258,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 0.099,
+     "chi2": 0.445,
+     "penalty": 0.152,
      "k": 5,
-     "chi2_r": 0.0495,
-     "at_limit": [
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.2225,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.845,
-     "k": 4,
-     "chi2_r": 0.9483,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 3.847,
+     "penalty": 0.248,
+     "k": 3,
+     "chi2_r": 0.9617,
+     "at_limit": []
     }
    }
   },
@@ -7623,42 +7451,38 @@
    "scores": {
     "visible": {
      "chi2": 370.127,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 37.0127,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 57.122,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.7122,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 11.786,
+     "chi2": 11.216,
+     "penalty": 4.621,
      "k": 2,
-     "chi2_r": 1.4732,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.402,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 5.797,
+     "chi2": 7.101,
+     "penalty": 3.719,
      "k": 5,
-     "chi2_r": 1.1594,
-     "at_limit": [
-      "inclination_deg",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.4202,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 3.086,
-     "k": 4,
-     "chi2_r": 0.5143,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 4.481,
+     "penalty": 0.919,
+     "k": 3,
+     "chi2_r": 0.6401,
+     "at_limit": []
     }
    }
   },
@@ -7671,39 +7495,38 @@
    "scores": {
     "visible": {
      "chi2": 3291.414,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 329.1414,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 764.051,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 76.4051,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 9.566,
+     "chi2": 8.567,
+     "penalty": 4.354,
      "k": 2,
-     "chi2_r": 1.1958,
+     "chi2_r": 1.0709,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 7.634,
+     "chi2": 8.534,
+     "penalty": 2.488,
      "k": 5,
-     "chi2_r": 1.5268,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.7068,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 13.109,
-     "k": 4,
-     "chi2_r": 2.1848,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 12.61,
+     "penalty": 8.826,
+     "k": 3,
+     "chi2_r": 1.8014,
+     "at_limit": []
     }
    }
   },
@@ -7716,41 +7539,38 @@
    "scores": {
     "visible": {
      "chi2": 3195.841,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 103.0917,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 164.037,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.2915,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 23.85,
+     "chi2": 23.789,
+     "penalty": 3.713,
      "k": 2,
-     "chi2_r": 0.8224,
+     "chi2_r": 0.8203,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 21.541,
+     "chi2": 23.089,
+     "penalty": 3.551,
      "k": 5,
-     "chi2_r": 0.8285,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.888,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 49.056,
-     "k": 4,
-     "chi2_r": 1.8169,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 48.245,
+     "penalty": 11.177,
+     "k": 3,
+     "chi2_r": 1.723,
+     "at_limit": []
     }
    }
   },
@@ -7763,45 +7583,38 @@
    "scores": {
     "visible": {
      "chi2": 64.686,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 9.2409,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 73.412,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 10.4874,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 10.032,
+     "chi2": 6.706,
+     "penalty": 1.569,
      "k": 2,
-     "chi2_r": 2.0064,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 1.3412,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 3.067,
+     "chi2": 6.429,
+     "penalty": 1.692,
      "k": 5,
-     "chi2_r": 1.5335,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "m200_msun",
-      "upsilon_disk"
-     ]
+     "chi2_r": 3.2145,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 14.834,
-     "k": 4,
-     "chi2_r": 4.9447,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 11.123,
+     "penalty": 15.897,
+     "k": 3,
+     "chi2_r": 2.7807,
+     "at_limit": []
     }
    }
   },
@@ -7814,41 +7627,42 @@
    "scores": {
     "visible": {
      "chi2": 5.351,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 0.5945,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 154.006,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 17.1117,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 102.137,
+     "chi2": 9.232,
+     "penalty": 5.514,
      "k": 2,
-     "chi2_r": 14.591,
+     "chi2_r": 1.3189,
      "at_limit": [
       "m200_msun"
      ]
     },
     "nfw": {
-     "chi2": 59.017,
+     "chi2": 7.471,
+     "penalty": 5.663,
      "k": 5,
-     "chi2_r": 14.7543,
+     "chi2_r": 1.8678,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
+      "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 69.538,
-     "k": 4,
-     "chi2_r": 13.9076,
+     "chi2": 46.982,
+     "penalty": 27.0,
+     "k": 3,
+     "chi2_r": 7.8303,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
@@ -7865,40 +7679,38 @@
    "scores": {
     "visible": {
      "chi2": 1421.464,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 118.4553,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 67.588,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.6324,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 16.809,
+     "chi2": 15.163,
+     "penalty": 0.036,
      "k": 2,
-     "chi2_r": 1.6809,
+     "chi2_r": 1.5163,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 13.192,
+     "chi2": 15.018,
+     "penalty": 0.094,
      "k": 5,
-     "chi2_r": 1.8846,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 2.1454,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 11.764,
-     "k": 4,
-     "chi2_r": 1.4705,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 13.779,
+     "penalty": 3.598,
+     "k": 3,
+     "chi2_r": 1.531,
+     "at_limit": []
     }
    }
   },
@@ -7911,40 +7723,38 @@
    "scores": {
     "visible": {
      "chi2": 200.029,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 25.0036,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 10.515,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1.3144,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.56,
+     "chi2": 4.9,
+     "penalty": 0.922,
      "k": 2,
-     "chi2_r": 0.5933,
+     "chi2_r": 0.8167,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 2.718,
+     "chi2": 3.351,
+     "penalty": 0.877,
      "k": 5,
-     "chi2_r": 0.906,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.117,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 2.522,
-     "k": 4,
-     "chi2_r": 0.6305,
-     "at_limit": [
-      "a0_ms2"
-     ]
+     "chi2": 2.538,
+     "penalty": 0.128,
+     "k": 3,
+     "chi2_r": 0.5076,
+     "at_limit": []
     }
    }
   },
@@ -7957,42 +7767,38 @@
    "scores": {
     "visible": {
      "chi2": 194.982,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 27.8545,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 14.374,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.0534,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 7.782,
+     "chi2": 4.094,
+     "penalty": 1.868,
      "k": 2,
-     "chi2_r": 1.5564,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.8188,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 1.809,
+     "chi2": 1.918,
+     "penalty": 0.985,
      "k": 5,
-     "chi2_r": 0.9045,
-     "at_limit": [
-      "distance_mpc",
-      "m200_msun",
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.959,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 4.259,
-     "k": 4,
-     "chi2_r": 1.4197,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 6.27,
+     "penalty": 0.99,
+     "k": 3,
+     "chi2_r": 1.5675,
+     "at_limit": []
     }
    }
   },
@@ -8005,42 +7811,38 @@
    "scores": {
     "visible": {
      "chi2": 51.848,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.4068,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 27.605,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.9436,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 0.976,
+     "chi2": 1.313,
+     "penalty": 0.246,
      "k": 2,
-     "chi2_r": 0.1952,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 0.2626,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 0.193,
+     "chi2": 1.244,
+     "penalty": 0.276,
      "k": 5,
-     "chi2_r": 0.0965,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2_r": 0.622,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 0.291,
-     "k": 4,
-     "chi2_r": 0.097,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 1.094,
+     "penalty": 3.784,
+     "k": 3,
+     "chi2_r": 0.2735,
+     "at_limit": []
     }
    }
   },
@@ -8053,40 +7855,40 @@
    "scores": {
     "visible": {
      "chi2": 7955.664,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 467.9802,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 461.776,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 27.1633,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 46.6,
+     "chi2": 36.909,
+     "penalty": 2.25,
      "k": 2,
-     "chi2_r": 3.1067,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 2.4606,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 32.106,
+     "chi2": 33.531,
+     "penalty": 3.692,
      "k": 5,
-     "chi2_r": 2.6755,
+     "chi2_r": 2.7942,
      "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 60.803,
-     "k": 4,
-     "chi2_r": 4.6772,
+     "chi2": 40.722,
+     "penalty": 9.202,
+     "k": 3,
+     "chi2_r": 2.9087,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
      ]
@@ -8102,41 +7904,38 @@
    "scores": {
     "visible": {
      "chi2": 4436.133,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 147.8711,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 173.9,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 5.7967,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 22.941,
+     "chi2": 3.49,
+     "penalty": 6.056,
      "k": 2,
-     "chi2_r": 0.8193,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.1246,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 3.643,
+     "chi2": 3.527,
+     "penalty": 4.395,
      "k": 5,
-     "chi2_r": 0.1457,
-     "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.1411,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 10.783,
-     "k": 4,
-     "chi2_r": 0.4147,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 8.939,
+     "penalty": 5.859,
+     "k": 3,
+     "chi2_r": 0.3311,
+     "at_limit": []
     }
    }
   },
@@ -8149,40 +7948,41 @@
    "scores": {
     "visible": {
      "chi2": 2212.817,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 201.1652,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 28.277,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.5707,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 8.725,
+     "chi2": 6.909,
+     "penalty": 0.171,
      "k": 2,
-     "chi2_r": 0.9694,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 0.7677,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 5.194,
+     "chi2": 6.391,
+     "penalty": 0.254,
      "k": 5,
-     "chi2_r": 0.8657,
+     "chi2_r": 1.0652,
      "at_limit": [
-      "inclination_deg",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 11.456,
-     "k": 4,
-     "chi2_r": 1.6366,
+     "chi2": 12.391,
+     "penalty": 2.9,
+     "k": 3,
+     "chi2_r": 1.5489,
      "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
+      "inclination_deg"
      ]
     }
    }
@@ -8196,38 +7996,38 @@
    "scores": {
     "visible": {
      "chi2": 6535.558,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 159.4039,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 264.193,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6.4437,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 38.654,
+     "chi2": 37.946,
+     "penalty": 3.635,
      "k": 2,
-     "chi2_r": 0.9911,
+     "chi2_r": 0.973,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 23.79,
+     "chi2": 25.82,
+     "penalty": 3.298,
      "k": 6,
-     "chi2_r": 0.6797,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.7377,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 33.723,
-     "k": 5,
-     "chi2_r": 0.9367,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg"
-     ]
+     "chi2": 34.202,
+     "penalty": 0.867,
+     "k": 4,
+     "chi2_r": 0.9244,
+     "at_limit": []
     }
    }
   },
@@ -8240,41 +8040,42 @@
    "scores": {
     "visible": {
      "chi2": 142.127,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 17.7658,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 294.374,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 36.7967,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 71.328,
+     "chi2": 43.878,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 11.888,
+     "chi2_r": 7.313,
      "at_limit": [
-      "m200_msun"
+      "concentration"
      ]
     },
     "nfw": {
-     "chi2": 47.182,
+     "chi2": 42.577,
+     "penalty": 9.62,
      "k": 5,
-     "chi2_r": 15.7273,
+     "chi2_r": 14.1923,
      "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "m200_msun",
-      "upsilon_disk"
+      "concentration"
      ]
     },
     "mond": {
-     "chi2": 76.438,
-     "k": 4,
-     "chi2_r": 19.1095,
+     "chi2": 27.961,
+     "penalty": 27.0,
+     "k": 3,
+     "chi2_r": 5.5922,
      "at_limit": [
-      "a0_ms2",
       "distance_mpc",
       "inclination_deg",
       "upsilon_disk"
@@ -8291,40 +8092,40 @@
    "scores": {
     "visible": {
      "chi2": 749.687,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 34.0767,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1003.896,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 45.6316,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 205.112,
+     "chi2": 177.014,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 10.2556,
+     "chi2_r": 8.8507,
      "at_limit": [
       "concentration"
      ]
     },
     "nfw": {
-     "chi2": 34.984,
+     "chi2": 32.515,
+     "penalty": 13.426,
      "k": 5,
-     "chi2_r": 2.0579,
-     "at_limit": [
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.9126,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 53.001,
-     "k": 4,
-     "chi2_r": 2.9445,
+     "chi2": 41.947,
+     "penalty": 10.238,
+     "k": 3,
+     "chi2_r": 2.2077,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -8339,37 +8140,38 @@
    "scores": {
     "visible": {
      "chi2": 119660.496,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1759.7132,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4644.751,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 68.3052,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 623.391,
+     "chi2": 623.369,
+     "penalty": 0.116,
      "k": 2,
-     "chi2_r": 9.4453,
+     "chi2_r": 9.445,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 442.6,
+     "chi2": 444.589,
+     "penalty": 6.265,
      "k": 6,
-     "chi2_r": 7.1387,
-     "at_limit": [
-      "upsilon_bulge"
-     ]
+     "chi2_r": 7.1708,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 786.828,
-     "k": 5,
-     "chi2_r": 12.4893,
+     "chi2": 637.276,
+     "penalty": 14.517,
+     "k": 4,
+     "chi2_r": 9.9574,
      "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
       "upsilon_disk"
      ]
     }
@@ -8384,44 +8186,38 @@
    "scores": {
     "visible": {
      "chi2": 19.621,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.9242,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 36.575,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.315,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.243,
+     "chi2": 0.247,
+     "penalty": 0.016,
      "k": 2,
-     "chi2_r": 0.7477,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 0.0823,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 0.496,
+     "chi2": 0.196,
+     "penalty": 0.033,
      "k": 5,
      "chi2_r": null,
-     "at_limit": [
-      "distance_mpc",
-      "m200_msun",
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.854,
-     "k": 4,
-     "chi2_r": 1.854,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 2.479,
+     "penalty": 0.882,
+     "k": 3,
+     "chi2_r": 1.2395,
+     "at_limit": []
     }
    }
   },
@@ -8434,42 +8230,38 @@
    "scores": {
     "visible": {
      "chi2": 267.161,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 38.1658,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 17.377,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.4824,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 3.9,
+     "chi2": 2.851,
+     "penalty": 0.011,
      "k": 2,
-     "chi2_r": 0.78,
+     "chi2_r": 0.5702,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.599,
+     "chi2": 2.81,
+     "penalty": 0.03,
      "k": 5,
-     "chi2_r": 0.7995,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "m200_msun",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.405,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 5.28,
-     "k": 4,
-     "chi2_r": 1.76,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2": 7.245,
+     "penalty": 1.179,
+     "k": 3,
+     "chi2_r": 1.8113,
+     "at_limit": []
     }
    }
   },
@@ -8482,39 +8274,40 @@
    "scores": {
     "visible": {
      "chi2": 2835.23,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 78.7564,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 244.547,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 6.793,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 188.069,
+     "chi2": 171.332,
+     "penalty": 5.195,
      "k": 2,
-     "chi2_r": 5.5314,
-     "at_limit": [
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 5.0392,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 173.712,
+     "chi2": 171.159,
+     "penalty": 4.442,
      "k": 5,
-     "chi2_r": 5.6036,
+     "chi2_r": 5.5213,
      "at_limit": [
-      "distance_mpc",
-      "scale_radius_kpc"
+      "inclination_deg"
      ]
     },
     "mond": {
-     "chi2": 161.61,
-     "k": 4,
-     "chi2_r": 5.0503,
+     "chi2": 161.975,
+     "penalty": 0.48,
+     "k": 3,
+     "chi2_r": 4.9083,
      "at_limit": [
-      "a0_ms2",
       "inclination_deg"
      ]
     }
@@ -8529,42 +8322,38 @@
    "scores": {
     "visible": {
      "chi2": 26.138,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.1781,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 245.655,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 20.4713,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 22.714,
+     "chi2": 24.277,
+     "penalty": 1.628,
      "k": 2,
-     "chi2_r": 2.2714,
-     "at_limit": [
-      "m200_msun"
-     ]
+     "chi2_r": 2.4277,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 11.141,
+     "chi2": 11.769,
+     "penalty": 2.214,
      "k": 5,
-     "chi2_r": 1.5916,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "scale_radius_kpc"
-     ]
+     "chi2_r": 1.6813,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 10.869,
-     "k": 4,
-     "chi2_r": 1.3586,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 11.582,
+     "penalty": 1.129,
+     "k": 3,
+     "chi2_r": 1.2869,
+     "at_limit": []
     }
    }
   },
@@ -8577,36 +8366,37 @@
    "scores": {
     "visible": {
      "chi2": 11946.91,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 1194.691,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 1329.098,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 132.9098,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 23.199,
+     "chi2": 11.457,
+     "penalty": 6.489,
      "k": 2,
-     "chi2_r": 2.8999,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 1.4321,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 9.679,
+     "chi2": 9.32,
+     "penalty": 2.889,
      "k": 5,
-     "chi2_r": 1.9358,
-     "at_limit": [
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.864,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 25.48,
-     "k": 4,
-     "chi2_r": 4.2467,
+     "chi2": 14.883,
+     "penalty": 10.332,
+     "k": 3,
+     "chi2_r": 2.1261,
      "at_limit": [
       "upsilon_disk"
      ]
@@ -8622,36 +8412,42 @@
    "scores": {
     "visible": {
      "chi2": 13401.554,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 206.1777,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 4537.988,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 69.8152,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 615.697,
+     "chi2": 507.962,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 9.773,
-     "at_limit": []
+     "chi2_r": 8.0629,
+     "at_limit": [
+      "concentration"
+     ]
     },
     "nfw": {
-     "chi2": 52.554,
+     "chi2": 50.505,
+     "penalty": 4.884,
      "k": 6,
-     "chi2_r": 0.8907,
+     "chi2_r": 0.856,
      "at_limit": [
       "m200_msun"
      ]
     },
     "mond": {
-     "chi2": 128.533,
-     "k": 5,
-     "chi2_r": 2.1422,
+     "chi2": 116.317,
+     "penalty": 13.922,
+     "k": 4,
+     "chi2_r": 1.9068,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -8666,37 +8462,40 @@
    "scores": {
     "visible": {
      "chi2": 2415.837,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 77.9302,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 245.079,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.9058,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 25.361,
+     "chi2": 7.292,
+     "penalty": 9.0,
      "k": 2,
-     "chi2_r": 0.8745,
-     "at_limit": []
-    },
-    "nfw": {
-     "chi2": 8.559,
-     "k": 5,
-     "chi2_r": 0.3292,
+     "chi2_r": 0.2514,
      "at_limit": [
-      "distance_mpc",
-      "inclination_deg"
+      "concentration"
      ]
     },
+    "nfw": {
+     "chi2": 6.47,
+     "penalty": 8.554,
+     "k": 5,
+     "chi2_r": 0.2488,
+     "at_limit": []
+    },
     "mond": {
-     "chi2": 81.89,
-     "k": 4,
-     "chi2_r": 3.033,
+     "chi2": 69.961,
+     "penalty": 9.742,
+     "k": 3,
+     "chi2_r": 2.4986,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -8711,37 +8510,38 @@
    "scores": {
     "visible": {
      "chi2": 1827.653,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 121.8435,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 106.399,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 7.0933,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 4.733,
+     "chi2": 4.495,
+     "penalty": 0.283,
      "k": 2,
-     "chi2_r": 0.3641,
+     "chi2_r": 0.3458,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 3.724,
+     "chi2": 4.271,
+     "penalty": 0.219,
      "k": 5,
-     "chi2_r": 0.3724,
-     "at_limit": [
-      "scale_radius_kpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.4271,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 34.16,
-     "k": 4,
-     "chi2_r": 3.1055,
+     "chi2": 25.191,
+     "penalty": 9.973,
+     "k": 3,
+     "chi2_r": 2.0993,
      "at_limit": [
-      "a0_ms2",
       "upsilon_disk"
      ]
     }
@@ -8756,38 +8556,38 @@
    "scores": {
     "visible": {
      "chi2": 2614.784,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 163.424,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 61.89,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.8681,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.961,
+     "chi2": 3.045,
+     "penalty": 0.928,
      "k": 2,
-     "chi2_r": 0.2115,
+     "chi2_r": 0.2175,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 1.998,
+     "chi2": 3.243,
+     "penalty": 0.55,
      "k": 5,
-     "chi2_r": 0.1816,
-     "at_limit": [
-      "concentration",
-      "inclination_deg"
-     ]
+     "chi2_r": 0.2948,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 19.058,
-     "k": 4,
-     "chi2_r": 1.5882,
+     "chi2": 8.685,
+     "penalty": 9.301,
+     "k": 3,
+     "chi2_r": 0.6681,
      "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
       "upsilon_disk"
      ]
     }
@@ -8802,41 +8602,38 @@
    "scores": {
     "visible": {
      "chi2": 279.831,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 39.9759,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 23.461,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 3.3516,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 2.858,
+     "chi2": 3.468,
+     "penalty": 0.461,
      "k": 2,
-     "chi2_r": 0.5716,
+     "chi2_r": 0.6936,
      "at_limit": []
     },
     "nfw": {
-     "chi2": 2.237,
+     "chi2": 3.482,
+     "penalty": 0.438,
      "k": 5,
-     "chi2_r": 1.1185,
-     "at_limit": [
-      "concentration",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 1.741,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 1.197,
-     "k": 4,
-     "chi2_r": 0.399,
-     "at_limit": [
-      "a0_ms2",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2": 1.884,
+     "penalty": 2.993,
+     "k": 3,
+     "chi2_r": 0.471,
+     "at_limit": []
     }
    }
   },
@@ -8849,41 +8646,38 @@
    "scores": {
     "visible": {
      "chi2": 4310.353,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 538.7941,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 35.494,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 4.4367,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 15.887,
+     "chi2": 13.713,
+     "penalty": 5.476,
      "k": 2,
-     "chi2_r": 2.6478,
-     "at_limit": [
-      "concentration"
-     ]
+     "chi2_r": 2.2855,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 14.205,
+     "chi2": 13.989,
+     "penalty": 4.881,
      "k": 5,
-     "chi2_r": 4.735,
-     "at_limit": [
-      "distance_mpc",
-      "upsilon_disk"
-     ]
+     "chi2_r": 4.663,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 33.681,
-     "k": 4,
-     "chi2_r": 8.4202,
-     "at_limit": [
-      "a0_ms2",
-      "upsilon_disk"
-     ]
+     "chi2": 35.072,
+     "penalty": 0.199,
+     "k": 3,
+     "chi2_r": 7.0144,
+     "at_limit": []
     }
    }
   },
@@ -8896,45 +8690,38 @@
    "scores": {
     "visible": {
      "chi2": 455.087,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 12.6413,
      "at_limit": []
     },
     "mond_plain": {
      "chi2": 72.331,
+     "penalty": 0.0,
      "k": 0,
      "chi2_r": 2.0092,
      "at_limit": []
     },
     "nfw_standard": {
-     "chi2": 18.737,
+     "chi2": 6.389,
+     "penalty": 4.412,
      "k": 2,
-     "chi2_r": 0.5511,
-     "at_limit": [
-      "concentration",
-      "m200_msun"
-     ]
+     "chi2_r": 0.1879,
+     "at_limit": []
     },
     "nfw": {
-     "chi2": 4.692,
+     "chi2": 6.307,
+     "penalty": 4.337,
      "k": 5,
-     "chi2_r": 0.1514,
-     "at_limit": [
-      "concentration",
-      "distance_mpc",
-      "inclination_deg",
-      "upsilon_disk"
-     ]
+     "chi2_r": 0.2035,
+     "at_limit": []
     },
     "mond": {
-     "chi2": 17.39,
-     "k": 4,
-     "chi2_r": 0.5434,
-     "at_limit": [
-      "a0_ms2",
-      "distance_mpc",
-      "inclination_deg"
-     ]
+     "chi2": 11.787,
+     "penalty": 13.476,
+     "k": 3,
+     "chi2_r": 0.3572,
+     "at_limit": []
     }
    }
   }

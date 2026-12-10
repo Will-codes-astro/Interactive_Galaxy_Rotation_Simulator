@@ -1,8 +1,9 @@
 """1-sigma uncertainty of every value the site's best fits tune, from the profile chi-squared.
 
 Will's choice (27 Nov 2026): hold one fitted value at a trial value and refit all the others; its 1-sigma range is
-where chi-squared has risen by 1 above the minimum, with the error bars scaled up by sqrt(chi2_r) when the fit is poor
-(chi2_r > 1), so the rise is max(1, chi2_r). A range that reaches a realistic limit stops there. A halo range end
+where the fit's cost (chi-squared plus the points paid for moving values from their typical ones, as in the
+generator's fits since 10 Dec 2026) has risen by 1 above the minimum, with the error bars scaled up by sqrt(chi2_r) when the fit is poor
+(chi2_r > 1), so the rise is max(1, chi2_r). A range that reaches a wall (3 sigma from the typical value) stops there. A halo range end
 where the refitted halo sits on its concentration-for-mass limit or the scale radius slider's end is recorded too
 (uncertainty_halo_limit): without that limit the range could reach further.
 
@@ -58,12 +59,13 @@ def fit_problem(kind, rotation, info):
 	settings = site._standard_settings(info) if kind == 'nfw_standard' else site._realistic_settings(rotation, info)
 	plain = [lambda x: x] * len(SETTING_NAMES)
 	if kind == 'mond':
-		bounds = [tuple(a / 1e-10 for a in site.MOND_A0_RANGE_MS2), *settings]
+		def mond(v, r):
+			return site._mond_velocity(v, r, site.MOND_A0_MEASURED_MS2)
 
 		def cost(p):
-			return site._chi_squared(rotation, info, p[1:], lambda v, r: site._mond_velocity(v, r, p[0] * 1e-10))
+			return site._chi_squared(rotation, info, p, mond) + site._prior_penalty(info, p, settings)
 
-		return ('a0_ms2', *SETTING_NAMES), bounds, cost, [lambda x: x * 1e-10, *plain], lambda p: None
+		return SETTING_NAMES, settings, cost, plain, lambda p: None
 
 	log_c_limit = site.FIT_LIMIT_SIGMA * site.HALO_CONCENTRATION_SCATTER_DEX
 	log_c = lambda m200: math.log10(site._halo_concentration(m200))
@@ -76,7 +78,8 @@ def fit_problem(kind, rotation, info):
 		if abs(p[1] - log_c(m200)) > log_c_limit or not site.HALO_SCALE_RANGE_KPC[0] <= scale_radius <= site.HALO_SCALE_RANGE_KPC[1]:
 			return OUT_OF_LIMITS_COST
 		halo = lambda v, r: math.hypot(v, site._nfw_velocity(r, m200, scale_radius))
-		return site._chi_squared(rotation, info, p[2:], halo)
+		concentration_cost = ((p[1] - log_c(m200)) / site.HALO_CONCENTRATION_SCATTER_DEX) ** 2
+		return site._chi_squared(rotation, info, p[2:], halo) + concentration_cost + site._prior_penalty(info, p[2:], settings)
 
 	def halo_limit(p):
 		offset = abs(p[1] - log_c(10 ** p[0]))
@@ -193,8 +196,9 @@ def main():
 			results.setdefault(galaxy_id, {})[kind] = record
 			print(f'{galaxy_id} {kind}: chi2 min {record["chi2_min"]}, rise {record["chi2_rise"]}, {record["uncertainty"]}', flush=True)
 	OUTPUT_PATH.write_text(json.dumps({
-		'method': 'profile chi-squared, rise max(1, chi2_r) above the minimum; differential evolution refits; '
-		          'ranges stop at the realistic limits (see analysis/fit_uncertainties.py)',
+		'method': 'profile of chi-squared plus the points paid for moving values, rise max(1, chi2_r) above the minimum; '
+		          'differential evolution refits; ranges stop at the walls (see analysis/fit_uncertainties.py)',
+		'fit_method': site.FIT_METHOD,
 		'galaxies': results,
 	}, indent=1) + '\n', encoding='utf-8')
 	print(f'Wrote {OUTPUT_PATH}')
