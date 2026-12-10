@@ -32,12 +32,12 @@
   "text": "Page sections"
  },
  {
-  "id": "687c1b45ff",
+  "id": "e61c1bac8f",
   "kind": "html",
   "page": "top bar",
   "section": "Top bar and menu",
   "label": "Text",
-  "text": "<span class=\"nav-ink\" aria-hidden=\"true\"></span><a href=\"#puzzle\" aria-current=\"page\">Home</a><a href=\"#background\"><span class=\"nav-long\">The two ideas</span><span class=\"nav-short\">Ideas</span></a><a href=\"#simulator\">Simulator</a><a href=\"#scorecard\">Scorecard</a><a href=\"#quiz\">Quiz<span class=\"nav-beat\" id=\"navBeat\" title=\"Your score to beat\" hidden></span></a><a href=\"#method\">Method<span class=\"nav-long\"> &amp; sources</span></a>"
+  "text": "<span class=\"nav-ink\" aria-hidden=\"true\"></span><a href=\"#puzzle\" aria-current=\"page\">Home</a><a href=\"#background\"><span class=\"nav-long\">The two ideas</span><span class=\"nav-short\">Ideas</span></a><a href=\"#simulator\">Simulator</a><a href=\"#scorecard\">Scorecard</a><a href=\"#evidence\"><span class=\"nav-long\">Wider evidence</span><span class=\"nav-short\">Evidence</span></a><a href=\"#quiz\">Quiz<span class=\"nav-beat\" id=\"navBeat\" title=\"Your score to beat\" hidden></span></a><a href=\"#method\">Method<span class=\"nav-long\"> &amp; sources</span></a>"
  },
  {
   "id": "368894e553",
@@ -567,12 +567,12 @@
   "text": "Galaxies in the Coma cluster move too fast for the cluster’s visible mass to hold them together (Zwicky 1933)."
  },
  {
-  "id": "484b621d53",
+  "id": "5e87f49d19",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "<a class=\"tl-more\" href=\"#evClusters\">Scorecard: galaxy clusters →</a>"
+  "text": "<a class=\"tl-more\" href=\"#evClusters\">Wider evidence: galaxy clusters →</a>"
  },
  {
   "id": "9694939be5",
@@ -663,12 +663,12 @@
   "text": "After two galaxy clusters collided, most of their mass ended up away from most of their visible matter (Clowe et al. 2006)."
  },
  {
-  "id": "6a41f9885d",
+  "id": "690f368690",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "<a class=\"tl-more\" href=\"#evBullet\">Scorecard: the Bullet Cluster →</a>"
+  "text": "<a class=\"tl-more\" href=\"#evBullet\">Wider evidence: the Bullet Cluster →</a>"
  },
  {
   "id": "da2991079b",
@@ -711,12 +711,12 @@
   "text": "Across 153 SPARC galaxies, the pull worked out from the measured speeds follows one curve set by the visible matter alone, as MOND predicts (McGaugh, Lelli &amp; Schombert 2016)."
  },
  {
-  "id": "741b0d9f30",
+  "id": "6862d26a69",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "<a class=\"tl-more\" href=\"#evRar\">Scorecard: visible matter predicts the pull →</a>"
+  "text": "<a class=\"tl-more\" href=\"#evRar\">Wider evidence: visible matter predicts the pull →</a>"
  },
  {
   "id": "19704ce51f",
@@ -735,12 +735,12 @@
   "text": "Planck’s map of the cosmic microwave background fits a universe with about five times as much dark matter as ordinary matter (Planck Collaboration 2020)."
  },
  {
-  "id": "c9d6596931",
+  "id": "b164fceaee",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "<a class=\"tl-more\" href=\"#evCmb\">Scorecard: the oldest light →</a>"
+  "text": "<a class=\"tl-more\" href=\"#evCmb\">Wider evidence: the oldest light →</a>"
  },
  {
   "id": "3615215551",
@@ -759,12 +759,12 @@
   "text": "No dark matter particle has been confirmed, only a weak possible hint in 2026 (Bertone &amp; Hooper 2018; LZ Collaboration 2026), and MOND still needs unseen matter in galaxy clusters (Famaey &amp; McGaugh 2012)."
  },
  {
-  "id": "06cf74bc10",
+  "id": "7d30588f16",
   "kind": "html",
   "page": "background",
   "section": "How we got here",
   "label": "Paragraph",
-  "text": "<a class=\"tl-more\" href=\"#evOpen\">Scorecard: still open →</a>"
+  "text": "<a class=\"tl-more\" href=\"#evOpen\">Wider evidence: still open →</a>"
  },
  {
   "id": "8207412169",
@@ -1465,12 +1465,12 @@
   "text": "Best evidence for it"
  },
  {
-  "id": "88cd43d8c4",
+  "id": "4f4fcc3d2b",
   "kind": "html",
   "page": "background",
   "section": "Side by side",
   "label": "Table cell",
-  "text": "Galaxy clusters, the Bullet Cluster and the cosmic microwave background (see <a href=\"#evidence\">the wider evidence</a> on the Scorecard page)"
+  "text": "Galaxy clusters, the Bullet Cluster and the cosmic microwave background (see <a href=\"#evidence\">the wider evidence</a>)"
  },
  {
   "id": "2a7da5c546",
@@ -3189,12 +3189,12 @@
   "text": "Scorecard"
  },
  {
-  "id": "94a61cfa50",
+  "id": "8d2a9bba86",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "How closely each idea matches every galaxy on this site, and what the wider evidence says."
+  "text": "Which idea fits real galaxies better, at a glance."
  },
  {
   "id": "8aa2d410d3",
@@ -3205,52 +3205,20 @@
   "text": "Fit scores for every preset galaxy"
  },
  {
-  "id": "99bdd4b068",
+  "id": "5c9382ba27",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Each galaxy gets one score per idea, χ<sup>2</sup><sub>r</sub> (reduced chi-squared), which measures how far the model misses the measured speeds, counted in error bars. Lower is better, and about 1 is as close as the data allow."
+  "text": "The galaxies in the simulator"
  },
  {
-  "id": "680be6ea79",
-  "kind": "attr",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "text": "What the colours mean"
- },
- {
-  "id": "9f5beda78f",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score good\">below 2</span>close fit"
- },
- {
-  "id": "400b5fc36b",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score ok\">2 to 10</span>rough fit"
- },
- {
-  "id": "e98451812a",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<span class=\"score poor\">above 10</span>poor fit"
- },
- {
-  "id": "5a8c595da9",
+  "id": "00d36ac15b",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "How far off is each model?"
+  "text": "Each dot shows how far an idea’s curve misses a galaxy’s measured speeds, counted in error bars (χ<sup>2</sup><sub>r</sub>, reduced chi-squared). Further left is closer, and about 1 is as close as the data allow."
  },
  {
   "id": "fac03247c1",
@@ -3302,92 +3270,36 @@
   "text": "Calculating the scores…"
  },
  {
-  "id": "68c9f26183",
+  "id": "dc49813f17",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Figure caption",
-  "text": "χ²<sub>r</sub> on a log scale: each grid line is ten times the one before, and further left is a closer fit. Select a galaxy to open it in the simulator."
+  "text": "Log scale: each grid line is ten times the one before. <b>Fits best</b> adds 2 points to an idea’s miss for every value it tunes, and the lower total wins (AIC, <a href=\"#aicFold\">how it works</a>). Select a galaxy to open it in the simulator."
  },
  {
-  "id": "b4e2ec9b6b",
+  "id": "31e6ccb97e",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "At a glance"
+  "text": "All 175 SPARC galaxies"
  },
  {
-  "id": "fdcd5d6253",
-  "kind": "attr",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Screen-reader label (read aloud, not shown)",
-  "text": "Scorecard summary"
- },
- {
-  "id": "e2d51d8cdb",
+  "id": "23ed508364",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
-  "label": "Table heading",
-  "text": "Galaxy"
+  "label": "Click-to-open heading",
+  "text": "All the numbers"
  },
  {
-  "id": "c477bc4b71",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Table heading",
-  "text": "Visible matter only<small>Newton’s gravity, nothing added</small>"
- },
- {
-  "id": "bfa0b695e1",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Table heading",
-  "text": "Dark matter halo (NFW)<small>standard values → best realistic fit</small>"
- },
- {
-  "id": "612f69df1e",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Table heading",
-  "text": "MOND<small>standard values → best realistic fit</small>"
- },
- {
-  "id": "10d2992333",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Table cell",
-  "text": "Calculating the scores…"
- },
- {
-  "id": "8d2071b1f4",
+  "id": "bf2e09a6f7",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores)."
- },
- {
-  "id": "7a925294c2",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "Which idea wins on each galaxy?"
- },
- {
-  "id": "42cea136d7",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \\(\\text{AIC} = \\chi^2 + 2k\\), where \\(\\chi^2\\) is how far the model misses and \\(k\\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive."
+  "text": "AIC for each galaxy"
  },
  {
   "id": "94363b0c50",
@@ -3398,7 +3310,7 @@
   "text": "AIC verdicts"
  },
  {
-  "id": "849d46d0fe",
+  "id": "e2d51d8cdb",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
@@ -3430,7 +3342,7 @@
   "text": "AIC favours"
  },
  {
-  "id": "8a4625c195",
+  "id": "10d2992333",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
@@ -3438,59 +3350,19 @@
   "text": "Calculating the scores…"
  },
  {
-  "id": "d74968f425",
+  "id": "65884d4f1f",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Visible matter alone is thousands of points behind on every galaxy. Point at a number to see its sum."
+  "text": "Lower wins. Visible matter alone is thousands of points behind on every galaxy. Point at a number to see its sum."
  },
  {
-  "id": "41d7ffe196",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Click-to-open heading",
-  "text": "How AIC works"
- },
- {
-  "id": "daad5a68e2",
+  "id": "d3f956da10",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower."
- },
- {
-  "id": "9bde727902",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "<b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004)."
- },
- {
-  "id": "1b8525bc05",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "<b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010)."
- },
- {
-  "id": "86c08e4c9d",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "<b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move."
- },
- {
-  "id": "88aaa9c52c",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Click-to-open heading",
   "text": "Full scores, error bars and tuned values"
  },
  {
@@ -3502,7 +3374,7 @@
   "text": "Scorecard table"
  },
  {
-  "id": "e16247ac64",
+  "id": "849d46d0fe",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
@@ -3526,7 +3398,7 @@
   "text": "Best realistic fits<small>each model also tunes M/L, distance and tilt</small>"
  },
  {
-  "id": "e3ccee826b",
+  "id": "c477bc4b71",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
@@ -3566,7 +3438,7 @@
   "text": "MOND<small>a₀ also tuned</small>"
  },
  {
-  "id": "6de7095be1",
+  "id": "8a4625c195",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
@@ -3574,68 +3446,20 @@
   "text": "Calculating the scores…"
  },
  {
-  "id": "16c03eaac4",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Click-to-open heading",
-  "text": "What the small ± numbers mean"
- },
- {
-  "id": "d31f71a88d",
+  "id": "e8527273dc",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends."
+  "text": "The small ± numbers are each fitted value’s likely range (<a href=\"#rangeFold\">what they mean</a>), and <span class=\"at-limit\">at limit</span> marks a value that stopped at its realistic limit."
  },
  {
-  "id": "17e25fcacd",
+  "id": "8c5ba636a1",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "<b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976)."
- },
- {
-  "id": "9c12495ebe",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "<b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide."
- },
- {
-  "id": "4970deead3",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "<b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more."
- },
- {
-  "id": "31e6ccb97e",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "All 175 SPARC galaxies"
- },
- {
-  "id": "9e10f1bb05",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "Under this site’s fits and limits. With softer limits, MOND fits most of SPARC acceptably too (Li et al. 2018), so this ranks the ideas here, not for good."
- },
- {
-  "id": "1d5359c3c2",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "Paragraph",
-  "text": "How close is each fit?"
+  "text": "How close is each fit, across all 175?"
  },
  {
   "id": "191f1e7d2f",
@@ -3679,12 +3503,12 @@
   "text": "Green: close fit (χ²<sub>r</sub> below 2). Yellow: rough (2 to 10). Red: poor (above 10)."
  },
  {
-  "id": "9554021a31",
+  "id": "a9348d3304",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
-  "label": "Click-to-open heading",
-  "text": "By galaxy type and size, and notes"
+  "label": "Paragraph",
+  "text": "By galaxy type and size"
  },
  {
   "id": "66b54993a9",
@@ -3703,81 +3527,81 @@
   "text": "Median χ²<sub>r</sub> by size (mass of stars)"
  },
  {
-  "id": "47dc73c38a",
+  "id": "824349fecf",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Paragraph",
-  "text": "Before drawing conclusions"
+  "text": "How every score is worked out, and what limits the comparison: <a href=\"#mScore\">Method, step 4</a>."
  },
  {
-  "id": "aac41a58c2",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free."
- },
- {
-  "id": "ee335b02f9",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class=\"at-limit\">at limit</span> means the fit wanted more. <a href=\"#mScore\">All limits</a>"
- },
- {
-  "id": "74d79ba338",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<b>Why MOND scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018)."
- },
- {
-  "id": "4086216a51",
-  "kind": "html",
-  "page": "scorecard",
-  "section": "Scorecard",
-  "label": "List item",
-  "text": "<b>Five up close, 175 scored</b>The simulator shows <span id=\"scoreCount\">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href=\"#allGalaxies\">See all 175</a>"
- },
- {
-  "id": "3b38cf81aa",
+  "id": "1e6edb3e3d",
   "kind": "attr",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "Screen-reader label (read aloud, not shown)",
+  "text": "Next page"
+ },
+ {
+  "id": "537acdd246",
+  "kind": "html",
+  "page": "scorecard",
+  "section": "Scorecard",
+  "label": "Text",
+  "text": "<a class=\"next-link\" href=\"#evidence\">Next: the wider evidence <span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
+ },
+ {
+  "id": "82f306f9fc",
+  "kind": "html",
+  "page": "evidence",
+  "section": "The wider evidence",
+  "label": "Heading",
   "text": "The wider evidence"
  },
  {
-  "id": "ef1c9eb45a",
+  "id": "3aaef01614",
   "kind": "html",
-  "page": "scorecard",
-  "section": "Beyond rotation curves: the wider evidence",
-  "label": "Heading",
-  "text": "Beyond rotation curves: the wider evidence"
+  "page": "evidence",
+  "section": "The wider evidence",
+  "label": "Paragraph",
+  "text": "Beyond rotation curves: what else points to each idea, and what is still unsolved."
  },
  {
-  "id": "c71d035dc4",
+  "id": "3b38cf81aa",
+  "kind": "attr",
+  "page": "evidence",
+  "section": "The wider evidence",
+  "label": "Screen-reader label (read aloud, not shown)",
+  "text": "The wider evidence"
+ },
+ {
+  "id": "56a8153aa5",
   "kind": "html",
-  "page": "scorecard",
-  "section": "Beyond rotation curves: the wider evidence",
+  "page": "evidence",
+  "section": "Four more clues",
+  "label": "Heading",
+  "text": "Four more clues"
+ },
+ {
+  "id": "28aaefbadb",
+  "kind": "html",
+  "page": "evidence",
+  "section": "Four more clues",
   "label": "Paragraph",
-  "text": "Rotation curves are one clue among several. A winning explanation has to account for all of them."
+  "text": "A close fit to a rotation curve is consistent with an idea, but it doesn’t prove it. Rotation curves are one clue among several, and a winning explanation has to account for all of them."
  },
  {
   "id": "e8e064adbf",
   "kind": "html",
-  "page": "scorecard",
-  "section": "Beyond rotation curves: the wider evidence",
+  "page": "evidence",
+  "section": "Four more clues",
   "label": "Text",
   "text": "<span class=\"evidence-tag dm\">Points to dark matter</span>"
  },
  {
   "id": "a660c8ac9d",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Galaxy clusters",
   "label": "Heading",
   "text": "Galaxy clusters"
@@ -3785,7 +3609,7 @@
  {
   "id": "d43217a198",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Galaxy clusters",
   "label": "Paragraph",
   "text": "<b>Seen:</b> galaxies in the Coma cluster move too fast for the cluster’s visible mass to hold them together (Zwicky 1933)."
@@ -3793,7 +3617,7 @@
  {
   "id": "3d921d6cba",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Galaxy clusters",
   "label": "Paragraph",
   "text": "<b>Why it matters:</b> the first hint of missing mass. MOND shrinks the gap but still needs some unseen matter (Famaey &amp; McGaugh 2012)."
@@ -3801,7 +3625,7 @@
  {
   "id": "f20ab510e6",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Galaxy clusters",
   "label": "Text",
   "text": "<span class=\"evidence-tag dm\">Points to dark matter</span>"
@@ -3809,7 +3633,7 @@
  {
   "id": "06b1006227",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The Bullet Cluster",
   "label": "Heading",
   "text": "The Bullet Cluster"
@@ -3817,7 +3641,7 @@
  {
   "id": "eea664c10b",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The Bullet Cluster",
   "label": "Paragraph",
   "text": "<b>Seen:</b> two clusters collided. Their hot gas, which is most of the visible matter, slowed down in the middle. But the way the mass bends light from galaxies behind shows most of the mass carried on with the galaxies (Clowe et al. 2006)."
@@ -3825,7 +3649,7 @@
  {
   "id": "b1b16226c7",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The Bullet Cluster",
   "label": "Paragraph",
   "text": "<b>Why it matters:</b> the mass and the visible matter ended up in different places."
@@ -3833,7 +3657,7 @@
  {
   "id": "afcd64ac9b",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The Bullet Cluster",
   "label": "Text",
   "text": "<span class=\"evidence-tag dm\">Points to dark matter</span>"
@@ -3841,7 +3665,7 @@
  {
   "id": "00504822c8",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The oldest light",
   "label": "Heading",
   "text": "The oldest light"
@@ -3849,7 +3673,7 @@
  {
   "id": "580b5664c1",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The oldest light",
   "label": "Paragraph",
   "text": "<b>Seen:</b> the cosmic microwave background, light left over from the early Universe, has a pattern of slightly hotter and cooler patches."
@@ -3857,7 +3681,7 @@
  {
   "id": "339d59bd38",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The oldest light",
   "label": "Paragraph",
   "text": "<b>Why it matters:</b> the pattern fits a universe with about five times as much dark matter as ordinary matter (Planck Collaboration 2020)."
@@ -3865,7 +3689,7 @@
  {
   "id": "8aa8938a6b",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "The oldest light",
   "label": "Text",
   "text": "<span class=\"evidence-tag mond\">Points to MOND</span>"
@@ -3873,7 +3697,7 @@
  {
   "id": "95ab6d7b01",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Visible matter predicts the pull",
   "label": "Heading",
   "text": "Visible matter predicts the pull"
@@ -3881,7 +3705,7 @@
  {
   "id": "44278d3ee7",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Visible matter predicts the pull",
   "label": "Paragraph",
   "text": "<b>Seen:</b> across 153 galaxies, the pull worked out from the measured speeds closely follows one curve set only by the visible matter (McGaugh, Lelli &amp; Schombert 2016)."
@@ -3889,7 +3713,7 @@
  {
   "id": "6cc8f4bd32",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Visible matter predicts the pull",
   "label": "Paragraph",
   "text": "<b>Why it matters:</b> MOND predicts exactly this. Dark matter can match it only if every halo is closely tied to its galaxy’s visible matter, which still needs explaining."
@@ -3897,7 +3721,7 @@
  {
   "id": "502b699109",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "Still open: each idea’s unsolved problem",
   "label": "Heading",
   "text": "Still open: each idea’s unsolved problem"
@@ -3905,7 +3729,7 @@
  {
   "id": "89d99827c5",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "No confirmed dark matter particle",
   "label": "Heading",
   "text": "No confirmed dark matter particle"
@@ -3913,7 +3737,7 @@
  {
   "id": "bab87ca896",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "No confirmed dark matter particle",
   "label": "Paragraph",
   "text": "Decades of searches have found nothing certain (Bertone &amp; Hooper 2018). In September 2026 the LZ experiment reported one unexplained event that could be a first hint, but at 2.6σ it’s far below the 5σ needed to claim a discovery, and it isn’t peer reviewed yet (LZ Collaboration 2026)."
@@ -3921,7 +3745,7 @@
  {
   "id": "dd926633af",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "MOND beyond galaxies",
   "label": "Heading",
   "text": "MOND beyond galaxies"
@@ -3929,15 +3753,15 @@
  {
   "id": "fa6bd11bf7",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "MOND beyond galaxies",
   "label": "Paragraph",
   "text": "MOND hasn’t matched galaxy clusters or the cosmic microwave background without adding unseen matter of its own (Famaey &amp; McGaugh 2012)."
  },
  {
-  "id": "1e6edb3e3d",
+  "id": "9fd303ba47",
   "kind": "attr",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "MOND beyond galaxies",
   "label": "Screen-reader label (read aloud, not shown)",
   "text": "Next page"
@@ -3945,7 +3769,7 @@
  {
   "id": "a96ce8625b",
   "kind": "html",
-  "page": "scorecard",
+  "page": "evidence",
   "section": "MOND beyond galaxies",
   "label": "Text",
   "text": "<a class=\"next-link\" href=\"#quiz\">Next: test your knowledge <span class=\"next-arrow\" aria-hidden=\"true\">→</span></a>"
@@ -4252,7 +4076,7 @@
   "text": "Your answers"
  },
  {
-  "id": "9fd303ba47",
+  "id": "d51a0df803",
   "kind": "attr",
   "page": "quiz",
   "section": "Score",
@@ -4292,52 +4116,68 @@
   "text": "How the simulator works"
  },
  {
-  "id": "f6eaeb62ed",
+  "id": "e6a48519ef",
   "kind": "attr",
   "page": "method",
   "section": "Method & sources",
   "label": "Screen-reader label (read aloud, not shown)",
-  "text": "The method in five steps"
+  "text": "Method and sources, one step at a time"
  },
  {
-  "id": "eafa08d9cd",
+  "id": "9e38441074",
   "kind": "html",
   "page": "method",
   "section": "Method & sources",
-  "label": "List item",
-  "text": "<a href=\"#mMeasure\"><span class=\"mf-n\">1</span><b>Measure</b><span>Real orbit speeds</span></a>"
+  "label": "Button",
+  "text": "<span class=\"mf-n\">1</span><b>Measure</b><span>Real orbit speeds</span>"
  },
  {
-  "id": "1a46c5e241",
+  "id": "0cc17275cc",
   "kind": "html",
   "page": "method",
   "section": "Method & sources",
-  "label": "List item",
-  "text": "<a href=\"#mVisible\"><span class=\"mf-n\">2</span><b>Weigh</b><span>Add up what we can see</span></a>"
+  "label": "Button",
+  "text": "<span class=\"mf-n\">2</span><b>Weigh</b><span>Add up what we can see</span>"
  },
  {
-  "id": "ac5063dee0",
+  "id": "091e59f965",
   "kind": "html",
   "page": "method",
   "section": "Method & sources",
-  "label": "List item",
-  "text": "<a href=\"#mExplain\"><span class=\"mf-n\">3</span><b>Explain</b><span>A halo, or new gravity</span></a>"
+  "label": "Button",
+  "text": "<span class=\"mf-n\">3</span><b>Explain</b><span>A halo, or new gravity</span>"
  },
  {
-  "id": "6335007012",
+  "id": "e5db1a2d68",
   "kind": "html",
   "page": "method",
   "section": "Method & sources",
-  "label": "List item",
-  "text": "<a href=\"#mScore\"><span class=\"mf-n\">4</span><b>Score</b><span>How big is the miss?</span></a>"
+  "label": "Button",
+  "text": "<span class=\"mf-n\">4</span><b>Score</b><span>How big is the miss?</span>"
  },
  {
-  "id": "46e7672929",
+  "id": "c069f0d5c4",
   "kind": "html",
   "page": "method",
   "section": "Method & sources",
-  "label": "List item",
-  "text": "<a href=\"#mOrbits\"><span class=\"mf-n\">5</span><b>Animate</b><span>Stars under that gravity</span></a>"
+  "label": "Button",
+  "text": "<span class=\"mf-n\">5</span><b>Animate</b><span>Stars under that gravity</span>"
+ },
+ {
+  "id": "577cb83137",
+  "kind": "html",
+  "page": "method",
+  "section": "Method & sources",
+  "label": "Button",
+  "text": "<span class=\"mf-n\">!</span><b>Leaves out</b><span>The model’s shortcuts</span>"
+ },
+ {
+  "id": "ace6f1f226",
+  "kind": "html",
+  "page": "method",
+  "section": "Method & sources",
+  "label": "Button",
+  "text": "<span class=\"mf-n\">§</span><b>Sources</b><span>And the raw data</span>"
  },
  {
   "id": "a033c6b4ed",
@@ -4980,7 +4820,7 @@
   "text": "The choice matters for single galaxies. Plain MOND’s χ<sup>2</sup><sub>r</sub> with each formula:"
  },
  {
-  "id": "d87d1e3ffb",
+  "id": "e16247ac64",
   "kind": "html",
   "page": "method",
   "section": "Answer B: MOND",
@@ -5066,6 +4906,54 @@
   "section": "Score the fit",
   "label": "Paragraph",
   "text": "<b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard."
+ },
+ {
+  "id": "aa0c106038",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
+  "text": "<b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \\(\\text{AIC} = \\chi^2 + 2k\\): each tuned value costs 2 points, and the lower total wins. A gap of more than 10 points is decisive."
+ },
+ {
+  "id": "41d7ffe196",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Click-to-open heading",
+  "text": "How AIC works"
+ },
+ {
+  "id": "daad5a68e2",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
+  "text": "<b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower."
+ },
+ {
+  "id": "9bde727902",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
+  "text": "<b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004)."
+ },
+ {
+  "id": "1b8525bc05",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
+  "text": "<b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010)."
+ },
+ {
+  "id": "86c08e4c9d",
+  "kind": "html",
+  "page": "method",
+  "section": "Score the fit",
+  "label": "Paragraph",
+  "text": "<b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move."
  },
  {
   "id": "5947f10881",
@@ -5218,6 +5106,78 @@
   "section": "Best realistic fits",
   "label": "Paragraph",
   "text": "<b>Distance</b> matters because a galaxy twice as far away as thought must be twice as wide and four times as bright to look the same. So every radius and every visible-matter V² changes with it."
+ },
+ {
+  "id": "16c03eaac4",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Click-to-open heading",
+  "text": "What the small ± numbers mean"
+ },
+ {
+  "id": "d31f71a88d",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Paragraph",
+  "text": "Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends."
+ },
+ {
+  "id": "17e25fcacd",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Paragraph",
+  "text": "<b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976)."
+ },
+ {
+  "id": "9c12495ebe",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Paragraph",
+  "text": "<b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide."
+ },
+ {
+  "id": "4970deead3",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Paragraph",
+  "text": "<b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more."
+ },
+ {
+  "id": "47dc73c38a",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "Paragraph",
+  "text": "Before drawing conclusions"
+ },
+ {
+  "id": "aac41a58c2",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "List item",
+  "text": "<b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free."
+ },
+ {
+  "id": "2d0c93fe2b",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "List item",
+  "text": "<b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class=\"at-limit\">at limit</span> means the fit wanted more. The limits are in the table above."
+ },
+ {
+  "id": "0339715e6d",
+  "kind": "html",
+  "page": "method",
+  "section": "Best realistic fits",
+  "label": "List item",
+  "text": "<b>Why MOND often scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018)."
  },
  {
   "id": "126a839b6a",
@@ -5677,7 +5637,7 @@
   "text": "Export raw data (CSV)"
  },
  {
-  "id": "d51a0df803",
+  "id": "1d8a828efd",
   "kind": "attr",
   "page": "method",
   "section": "Sources",
@@ -6880,12 +6840,12 @@
   "text": " and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}."
  },
  {
-  "id": "3c6583616c",
+  "id": "353afe7031",
   "kind": "js",
   "page": "messages",
   "section": "Render scorecard",
   "label": "Message",
-  "text": " <b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href=\"#scoreNotes\">Why the limits matter</a>"
+  "text": "<span class=\"score-caveat\"><b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href=\"#scoreNotes\">Why the limits matter</a></span>"
  },
  {
   "id": "e995c2c1ff",
@@ -6920,12 +6880,12 @@
   "text": "Reduced chi-squared for each galaxy, standard values then best realistic fit. "
  },
  {
-  "id": "b7423860ee",
+  "id": "bac6e283b8",
   "kind": "js",
   "page": "messages",
   "section": "Render score chart",
   "label": "Message",
-  "text": "${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}."
+  "text": "${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}; fits best: ${aicCompare(galaxy).w.word}."
  },
  {
   "id": "c33b5b1cc4",
@@ -7016,12 +6976,12 @@
   "text": "<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice."
  },
  {
-  "id": "6ed49bd2be",
+  "id": "561f710cc6",
   "kind": "js",
   "page": "messages",
   "section": "Render",
   "label": "Message",
-  "text": "<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
+  "text": "<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So the caution in “Why MOND often scores badly here” (<a href=\"#scoreNotes\">Method, step 4</a>) applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
  },
  {
   "id": "cdd7df1050",
@@ -7832,12 +7792,12 @@
   "text": "Comparing a fit with tuned values"
  },
  {
-  "id": "1943a3ee77",
+  "id": "b68ad813e6",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Link back to the site",
-  "text": "Scorecard: how AIC picks a winner"
+  "text": "Method: how AIC picks a winner"
  },
  {
   "id": "c24c01c72e",
@@ -7896,12 +7856,12 @@
   "text": "Why the Scorecard penalises tuned values"
  },
  {
-  "id": "53a0a905aa",
+  "id": "47d3e413a5",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Link back to the site",
-  "text": "Scorecard: how AIC picks a winner"
+  "text": "Method: how AIC picks a winner"
  },
  {
   "id": "bd15f9aaae",
@@ -7960,12 +7920,12 @@
   "text": "Whether LZ found dark matter"
  },
  {
-  "id": "74214ad465",
+  "id": "b88e30b154",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Link back to the site",
-  "text": "Scorecard: still open"
+  "text": "Wider evidence: still open"
  },
  {
   "id": "1e0e178ab0",
@@ -9400,12 +9360,12 @@
   "text": "How both ideas score"
  },
  {
-  "id": "2893dde0c0",
+  "id": "d214d67953",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: How both ideas score",
   "label": "Card explanation",
-  "text": "Each row is a galaxy, scored under each idea: close (green), rough (yellow) or poor (red). An arrow leads from the standard values to the best realistic fit; a † marks a fit that needed a value at the edge of its realistic range."
+  "text": "Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green, yellow or red band. A filled dot uses standard values and a ring the best realistic fit. The last column says which idea fits best once tuned values are paid for."
  },
  {
   "id": "ff58dab6ba",
@@ -9416,12 +9376,12 @@
   "text": "Read along the rows in the blue box, then press Next."
  },
  {
-  "id": "430a54fb96",
+  "id": "c39cf8c448",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: What this does and doesn’t show",
   "label": "Hint by the highlighted control",
-  "text": "Read these"
+  "text": "Read this"
  },
  {
   "id": "afe9bc7b31",
@@ -9432,20 +9392,20 @@
   "text": "What this does and doesn’t show"
  },
  {
-  "id": "75b3109cf0",
+  "id": "dfc2edc78a",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: What this does and doesn’t show",
   "label": "Card explanation",
-  "text": "A close fit is consistent with an idea but doesn’t prove it, because both models are simplified and the rest of the evidence matters too (summed up below these notes). These notes say what limits this comparison."
+  "text": "A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on this site’s limits, and the rest of the evidence matters too (the next page)."
  },
  {
-  "id": "55a2b032ed",
+  "id": "ebe2240c4b",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: What this does and doesn’t show",
   "label": "What to do",
-  "text": "Read these notes, then press Finish."
+  "text": "Read the bar in the blue box, then press Finish."
  },
  {
   "id": "a233b617af",

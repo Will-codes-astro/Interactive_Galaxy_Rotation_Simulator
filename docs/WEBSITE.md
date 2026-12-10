@@ -19,10 +19,10 @@ cyan (`--c-visible`), dark matter violet (`--c-dm`, `--c-dm-ink` for text), MOND
 line") and "at the limit" warnings. MOND was orange in places (the two ideas page, timeline,
 comparison table, a₀ box); it is gold everywhere now. Things that are neither idea (the galaxy
 profile card, the galaxy menu badge, the sandbox's "What you have built" card) are the UI blue,
-not gold. Stars stay warm, as in the 3D view. It is one file (`index.html`) split into six pages, in this order (Will's choice, 24 Nov: the ideas are explained before they are
+not gold. Stars stay warm, as in the 3D view. It is one file (`index.html`) split into seven pages, in this order (Will's choice, 24 Nov: the ideas are explained before they are
 tested): the homepage (page id `puzzle`, menu "Home"; its section heading is "Background: from prediction
 to problem"), The two ideas (heading "The two ideas"; page id `background`, menu label "Ideas" on narrow
-screens), Simulator (Model setup and Simulation), Scorecard, Test your knowledge (page id `quiz`, menu "Quiz"; added 26 Nov 2026) and Method & sources. The page order is the
+screens), Simulator (Model setup and Simulation), Scorecard, The wider evidence (page id `evidence`, menu "Wider evidence", "Evidence" on narrow screens; its own page since 10 Dec 2026), Test your knowledge (page id `quiz`, menu "Quiz"; added 26 Nov 2026) and Method & sources. The page order is the
 order of the `.page` blocks in the HTML (`showPage` reads it for the slide direction). The top menu shows one page at a time (`showPage`); each page ends with
 a "Next" button (The two ideas' is the guided tour panel; Method's is "Back to the homepage"), the browser's Back button works, and a link such as
 `#scorecard` or `#curvePanel` opens the right page. A hidden page keeps its
@@ -31,9 +31,9 @@ correctly sized. Plotly (its basic bundle, `PLOTLY_URL`: scatter and bar, all th
 the full bundle's download) and Three.js load at the end of the body, preloaded from the head, so the homepage
 shows before they arrive (8 Dec 2026, for speed). If Plotly or Three.js fails to load (for example a network that blocks CDNs) or
 WebGL is off, a red note at the top says which, and the page shows the homepage,
-The two ideas and Method as one long scroll; the Simulator and the Scorecard's scores, which need
-the libraries, are hidden (the wider evidence after the scores stays). On phones (640 px or narrower) the menu uses short labels
-("Home", "Ideas", "Method") in one row (below 420 px the logo is hidden to make room); on
+The two ideas, The wider evidence and Method as one long scroll; the Simulator and the Scorecard, which need
+the libraries, are hidden, and Method shows every tab one after another. On phones (640 px or narrower) the menu uses short labels
+("Home", "Ideas", "Evidence", "Method") in one row where they fit (below 420 px the logo is hidden to make room); on
 narrower screens it wraps onto a second row, so every entry stays visible. The stat tiles (test stars, timeline, mass-to-light, tilt) and the Best realistic
 fits switch sit just under the Simulation heading, directly above the sliders
 (Will's choice), all in one row on wide screens, so the values in use stay next to
@@ -115,8 +115,7 @@ picks the winner on the Scorecard (added 4 Dec 2026 at Will's request). On 8 Dec
 first, but they still learn every term) the abstract was reworded in plain language (Models says what each idea is;
 Test describes the miss before naming χ²ᵣ and AIC) and its jargon became **tappable terms** (`.term`: dark matter
 halos, MOND, SPARC, NFW, error bars, reduced χ², AIC). Each is a button with a dotted underline that opens a short
-plain definition (`.term-def`) with a link to where the site explains it in full (The two ideas, Method or the
-Scorecard's AIC fold). One opens at a time; it closes on a second tap, a tap elsewhere, Esc (focus returns to the
+plain definition (`.term-def`) with a link to where the site explains it in full (The two ideas or Method; AIC goes to "How AIC works" in Method's Score tab). One opens at a time; it closes on a second tap, a tap elsewhere, Esc (focus returns to the
 term) or a page change, and is nudged sideways to stay on screen. The definitions are page text, so they show in
 Will's text editor.
 The hero pairs this with a
@@ -161,7 +160,7 @@ tour comes after the theory).
 The two ideas ends with a "Now test them" panel (`.tour-cta`). "Take the full guided tour"
 (`#fullTourButton`, filled, with a small orbiting-star icon that is a visual choice only) runs the simulator
 tutorial and then, straight on, the sandbox tutorial and a short "Wrapping up" part ("Part 1 of 3" to
-"Part 3 of 3"). The simulator tutorial's two closing cards (the Scorecard's table, then its notes) are held back
+"Part 3 of 3"). The simulator tutorial's two closing cards (the Scorecard's chart, then its all-175 bar) are held back
 for that last part, so the full tour ends on them. Beside it, "Explore on my own →" opens the Simulator
 without the welcome offer. Opening the Simulator from the menu instead brings up the welcome offer, whose "Start simulator
 tutorial" runs the simulator tutorial alone. Page "Next" buttons are pills with the arrow in a small disc;
@@ -441,7 +440,7 @@ through the thin disk (it ticks after 200 Myr of playing, `TOUR_BOB_WATCH_MYR`, 
 the first star to cross it (the ejection line is drawn in red), then restore the halo (to at least 90% of the fitted
 halo mass, `TOUR_HALO_BACK_FRACTION`, since a smaller halo still loses stars) and zoom out to the full halo.
 It ends with the Galaxy menu, the mass-to-light explainer, the Scorecard
-(read the At a glance table, then press Next) and the Scorecard's "Before drawing conclusions" notes (`#scoreNotes` on their heading; no box or dimming, since they cover a whole block). The rings and labels are tutorial aids drawn from the
+(read along the chart's rows, `#scoreChart`, then press Next) and the all-175 bar (`#allGalaxies`: a close fit is consistent with an idea but doesn't prove it, and the next page has the rest of the evidence). The rings and labels are tutorial aids drawn from the
 already computed trajectories; they never change the simulation. Watch steps
 tick themselves off once the camera, layers or clock reach the right state. An animated pointer shows where to go on
 each step; it fades out as soon as the mouse or a finger reaches the
@@ -600,61 +599,60 @@ are the site's own rule of thumb (`fitVerdict`), and the guide under the graph
 says so. χ²ᵣ divides by the measured points minus the values tuned to the galaxy
 (`tunedCount`: the halo's 2 or a₀'s 1, plus the M/L, distance and tilt values a
 best fit tunes; visible matter only and plain MOND 0); see PHYSICS.md. The k
-values quoted in the Method page and the Scorecard's "Tuned values" card are
+values quoted in the Method page and the Scorecard's full scores are
 written by the generator (`tuned_count_text`) from the same numbers, so they
 cannot drift from the page's maths.
 
-Scorecard: first a chart, "How far off is each model?" (`renderScoreChart`): every galaxy's χ²ᵣ on a log
-scale (0.5 up to the next power of ten above the worst score), one row per galaxy and one lane per model
-(visible matter only in cyan, the halo in purple, MOND in gold, the rotation curve's colours), with the standard-values
-score as a filled dot joined to the best realistic fit as a ring, over the close / rough / poor bands. Galaxy names
-open the galaxy in the simulator; each dot's tooltip gives its score. On arrival the halo and MOND dots slide in from
-where visible matter alone sits (visual only; instant with Reduce motion or lite visuals). On phones the axis reads
-1k and 10k. Then an "At a glance" table, one row per galaxy, giving the verdict
-word for visible matter only and, for NFW and MOND, standard values → best
-realistic fit (a † marks a best fit that needed a value at a realistic limit; the
-galaxy name opens it in the simulator). Then "Which idea wins on each galaxy?" (`#aicVerdict`, 3 Dec 2026,
-Will's decision, simplified the same day at his request): a one-line intro (AIC = miss + 2 points per tuned value)
-and a table (`aicRowHtml`), one row per galaxy: the halo's and MOND's AIC (each idea's lower fit; the sum χ² +
-penalty and which fit in the tooltip) and an "AIC favours" pill in that idea's colour, e.g. "Halo by 25.2", with
-"(narrowly)" under 10 points and "Too close to call" under 2 (`aicWinner`). A note says visible matter alone is
-thousands of points behind. The short "How AIC works" fold gives the penalty, the gap, why not χ²ᵣ and the limits
-(PHYSICS.md, Model comparison: AIC). Under it, "Full scores, error bars and tuned
-values" (closed by default) opens the full table, scoring every preset galaxy in two column groups.
-"Standard values": visible matter only, the NFW halo fit (halo only) and MOND
-at the default a₀. "Best realistic fits": the NFW and MOND best fits. The halo
-and best-fit cells list how many values were tuned and what they
-are (halo mass and concentration, or a₀; M/L; distance and tilt beside SPARC's). A value that stopped at a realistic limit carries a small "at limit" tag whose tooltip says which limit. Each fitted value is followed by its 1σ range as +up/−down in small grey text (`withRange`, 27 Nov 2026), whose short tooltip gives the range, whether it stops at a realistic limit or (for the halo) at its concentration or scale radius limit, and "only a rough guide" on poor fits. The method is explained once in the "What the small ± numbers mean" fold under the full table, citing Avni (1976) (PHYSICS.md, Uncertainty of the fitted values). Under each score it gives the root-mean-square gap in plain words
-("about 1.2 error bars off", √(χ²/N)); χ² itself is in the score's tooltip.
-On phones (640 px or narrower) the table becomes one stacked card per galaxy,
-with each score labelled by its column, so nothing is off-screen.
-It is calculated in the page when it loads (`scoreGalaxy`), with the
-same functions as the fit badge, so the two always agree. "Show in simulator"
-loads that galaxy (leaving the sandbox if needed). Four short cards underneath, four across on desktop ("A fair
-test"; "Only realistic values", which names the sources of every fit limit including a₀'s; "Why MOND scores badly
-here": tiny error bars, hard limits, and Li et al. 2018's acceptable fits with soft limits; "Five up close, 175
-scored"), state what limits the comparison. Will asked for less text on 3 Dec 2026, so six cards became four.
+The Scorecard was reorganised on 10 Dec 2026 (Will's request: it had "too much info", and a visitor should see
+the answer at a glance). It opens with the "Short answer" (`#scoreAnswer`, 3 Dec 2026), written by `renderScorecard`
+from the AIC winners on the preset galaxies (`aicCompare`) and `DATA.all_sparc.aic`, so its numbers cannot drift: the
+halo fits best on 4 of the 5 here (MOND on NGC 3109, named in brackets when MOND wins any) and 127 of 175 in SPARC,
+MOND on 29. Its second line (`.score-caveat`; Will's request of 8 Dec 2026, for scientific balance) says in bold that
+this depends on the site's limits, and that with softer ones Li et al. (2018) found MOND fits most of SPARC
+acceptably too, linking to "Before drawing conclusions" in Method's Score tab ("Why the limits matter").
 
-The Scorecard opens with a "Short answer" line (`#scoreAnswer`, 3 Dec 2026) above the intro, written by
-`renderScorecard` from the AIC winners on the preset galaxies (`aicCompare`) and `DATA.all_sparc.aic`, so its numbers
-cannot drift: the halo fits best on 4 of the 5 here (MOND on NGC 3109, named in brackets when MOND wins any) and 127 of 175 in SPARC, MOND on 29. Since 8 Dec 2026 (Will's
-request, for scientific balance) it says in bold that this result depends on the site's limits, and that with softer
-ones Li et al. (2018) found MOND fits most of SPARC acceptably too, linking to the notes ("Why the limits matter")
-as well as to all 175. The all-SPARC verdict likewise begins "Under this site's limits".
+Then one chart, "The galaxies in the simulator" (`renderScoreChart`), under a one-line intro: every galaxy's χ²ᵣ on a
+log scale (0.5 up to the next power of ten above the worst score), one row per galaxy and one lane per model (visible
+matter only in cyan, the halo in purple, MOND in gold, the rotation curve's colours), with the standard-values score
+as a filled dot joined to the best realistic fit as a ring, over the close / rough / poor bands. A "Fits best"
+column ends each row with the AIC winner (each idea's lower AIC of its two fits, as in the AIC table): a pill in that
+idea's colour ("Halo", "MOND" or "Too close") and "by" the gap, with ", narrowly" under 10 points; its tooltip gives
+both AICs. The caption says how AIC charges tuned values and links to "How AIC works". Galaxy names open the galaxy
+in the simulator; each dot's tooltip gives its score. On arrival the halo and MOND dots slide in from where visible
+matter alone sits, then the winners fade in (visual only; instant with Reduce motion or lite visuals). On phones the
+axis reads 1k and 10k and each winner sits under its galaxy's name.
 
-"All 175 SPARC galaxies" (`#allGalaxies`, 3 Dec 2026, Will's request; simplified the same day) sits under the
-full scores fold. It shows every SPARC galaxy scored with the site's own fits by `analysis/fit_all_sparc.py`
-(`DATA.all_sparc`; numbers only, none of them is in the simulator). First the overall verdict: one sentence
-(`#allVerdict`: the halo describes SPARC best; AIC favours it in 127 of 175, decisively in 79; MOND in 29,
-decisively in 10; 19 too close to call) and one bar in the ideas' colours (`#allAic`), from `DATA.all_sparc.aic`,
-counted by `all_sparc_scores` in the generator. A caveat line says it is under this site's fits and limits (Li et al.
-2018). Then "How close is each fit?": a switch (Standard values or Best realistic fits) and one bar per model split
-into close, rough and poor (`fitVerdict`'s cut-offs; percentages on sections of 6% or more, counts in the tooltip),
-with the median χ²ᵣ beside the label and the counts under it (Will replaced a one-dot-per-galaxy log chart with
-these bars). The median tables by galaxy type and by size and the notes (why the median, without SPARC's 12
-lowest-quality curves, fits at a limit, how the groups are cut, the MOND caution) sit in the closed fold "By galaxy
-type and size, and notes". The Scorecard's "Five up close, 175 scored" note and Method's "Five galaxies" card link
-to it.
+Then "All 175 SPARC galaxies" (`#allGalaxies`, 3 Dec 2026, Will's request): every SPARC galaxy scored with the site's
+own fits by `analysis/fit_all_sparc.py` (`DATA.all_sparc`; numbers only, none of them is in the simulator), shown as
+one sentence (`#allVerdict`: under this site's limits the halo describes SPARC best; AIC favours it in 127 of 175,
+decisively in 79; MOND in 29, decisively in 10; 19 too close to call) and one bar in the ideas' colours (`#allAic`),
+counted by `all_sparc_scores` in the generator.
+
+Everything else is in one closed fold, "All the numbers" (`#scoreDetails`, a pill-shaped button):
+- the AIC table (`#aicVerdict`, `aicRowHtml`, 3 Dec 2026, Will's decision): each galaxy's halo and MOND AIC (each
+  idea's lower fit; the sum χ² + penalty and which fit in the tooltip) and an "AIC favours" pill, e.g. "Halo by 25.2",
+  with "(narrowly)" under 10 points and "Too close to call" under 2 (`aicWinner`);
+- the full scores table, in two column groups. "Standard values": visible matter only, the NFW halo fit (halo only)
+  and MOND at the default a₀. "Best realistic fits": the NFW and MOND best fits. Each cell gives χ²ᵣ with its verdict
+  and the root-mean-square gap in plain words ("about 1.2 error bars off", √(χ²/N)), χ² in the tooltip; the halo and
+  best-fit cells list how many values were tuned and what they are, each followed by its 1σ range as +up/−down
+  (`withRange`, 27 Nov 2026; its tooltip says whether it stops at a realistic limit, at the halo's concentration or
+  scale radius limit, and "only a rough guide" on poor fits) and an "at limit" tag where it stopped at a realistic
+  limit. "Show in simulator" loads that galaxy (leaving the sandbox if needed). On phones (640 px or narrower) it
+  becomes one stacked card per galaxy, with each score labelled by its column;
+- "How close is each fit, across all 175?": a switch (Standard values or Best realistic fits) and one bar per model
+  split into close, rough and poor (`fitVerdict`'s cut-offs; percentages on sections of 6% or more, counts in the
+  tooltip), with the median χ²ᵣ beside the label and the counts under it;
+- the median tables by galaxy type and by size, and the notes (why the median, without SPARC's 12 lowest-quality
+  curves, fits at a limit, how the groups are cut, the MOND caution);
+- a last line linking to Method's Score tab for how every score is worked out.
+All scores are calculated in the page when it loads (`scoreGalaxy`), with the same functions as the fit badge, so the
+two always agree. What used to explain them on the Scorecard moved to Method's Score tab on 10 Dec 2026: "How AIC
+works" (`#aicFold`: the penalty, the gap, why not χ²ᵣ, the limits; PHYSICS.md, Model comparison: AIC), "What the
+small ± numbers mean" (`#rangeFold`, citing Avni 1976; PHYSICS.md, Uncertainty of the fitted values) and "Before
+drawing conclusions" (`#scoreNotes`). The "At a glance" table (verdict words that repeated the chart) and the "Five up
+close, 175 scored" note were removed, since the chart and the all-175 block say the same. Method's "Five galaxies"
+card links to `#allGalaxies`.
 
 Predict-first cards (25 Nov 2026, so visitors work as investigators: predict, test, explain). A step's
 `predict` gives a question, its options, the right answer's index and an optional `onPick` (the race uses
@@ -719,17 +717,18 @@ Last comes the full-width "Side by side" table (`.compare-table`), placed after 
 (9 Dec 2026): what each idea changes, values tuned to each galaxy with standard values (2 for the halo,
 0 for MOND), best evidence for it and its biggest open problem, each cited.
 
-"Beyond rotation curves: the wider evidence" (`#evidence`) is on the Scorecard page, after the
-"Before drawing conclusions" notes (moved there from The two ideas on 26 Nov 2026, Will's decision, so
-the page before the simulator shows about 420 words on arrival; it also follows on from the notes'
-point that a close fit doesn't settle which idea is right). The timeline's evidence links say
-"Scorecard: …", and the comparison table's "Best evidence" cell links to it. It is a full-width box: galaxy clusters, the Bullet Cluster, the cosmic microwave background
-and the radial acceleration relation, each with a tag for the idea it points
-to and two short lines, "Seen:" (the observation, with its source) and "Why it
-matters:". Two "Still open" cards follow under the heading "Still open: each idea's unsolved problem"
-(`#evOpen`; shown, not folded, since 9 Dec 2026, so both ideas' weak points are always visible): no confirmed dark matter
-particle (including the single LZ candidate event of September 2026, a 2.6σ
-preprint, arXiv:2609.02823) and MOND beyond galaxies.
+The wider evidence (page id `evidence`) has its own page between the Scorecard and Test your knowledge since 10 Dec
+2026 (Will's request to simplify the Scorecard; it moved from The two ideas to the Scorecard on 26 Nov 2026, to shorten
+that page). So the story ends on the bigger picture before the quiz: the Scorecard's Next button says "Next: the
+wider evidence", and this page's leads to the Quiz. Its heading is "The wider evidence" ("Beyond rotation curves: what
+else points to each idea, and what is still unsolved"). One full-width box, "Four more clues", opens with the line that
+a close fit to a rotation curve is consistent with an idea but doesn't prove it, then four cards: galaxy clusters, the
+Bullet Cluster, the cosmic microwave background and the radial acceleration relation, each with a tag for the idea it
+points to and two short lines, "Seen:" (the observation, with its source) and "Why it matters:". The timeline's
+evidence links say "Wider evidence: …", and the comparison table's "Best evidence" cell links to the page. Two "Still
+open" cards follow under the heading "Still open: each idea's unsolved problem" (`#evOpen`; shown, not folded, since 9
+Dec 2026, so both ideas' weak points are always visible): no confirmed dark matter particle (including the single LZ
+candidate event of September 2026, a 2.6σ preprint, arXiv:2609.02823) and MOND beyond galaxies.
 
 Both "Show the maths" fold-outs work through the rearranging steps one line at a time (9 Dec 2026).
 The halo's: centripetal force = gravity with the shell theorem, rearranged to v = √(GM(r)/r) (the
@@ -753,21 +752,21 @@ a script rewrites, since auto-render runs only once. Every maths section opens w
 (`.eq-key`, 9 Dec 2026, Will's request) naming each symbol it uses, so no letter appears unexplained;
 symbols that appear only once are defined in the sentence instead.
 
-Method & sources opens with a five-step flow (Measure, Weigh, Explain, Score,
-Animate), each linking to its card below. Each card has a number, a title and a
-one-line summary, then the plain explanation on the left and the maths on the
-right (stacked at 900 px or narrower), with deeper detail in fold-outs: 1, SPARC's
-data and the tilt correction; 2, the visible-matter formula (live M/L values, and
-the sandbox's own formula in the sandbox; `visiblePreset`, `visibleCustom`);
-3, the two answers side by side, the NFW halo (purple) and MOND (orange); 4, χ²,
-χ²ᵣ, k, the verdict cut-offs and a table of the best fits' realistic limits
-(written by the generator from the fit constants); 5, test stars and
-velocity-Verlet. A "What this model leaves out" card lists the main
-simplifications, including what is drawn but not calculated. Then "Sources", a
-Harvard reference list of every source cited on the site, each linked by DOI
-(checked against Crossref on 14 Nov 2026), and a "Check the numbers yourself" box
-with the CSV export button. The Scorecard's "Only realistic values" note links to
-step 4.
+Method & sources shows one tab at a time (10 Dec 2026, Will's request: less text on screen and more structure). The
+tab row (`.method-flow`, `role="tablist"`) has the five steps (Measure, Weigh, Explain, Score, Animate, joined by
+arrows) and two more, "Leaves out" and "Sources"; arrow keys, Home and End move along it, and every tab ends with a
+"Next: …" button to the following one (`.ms-next`, added by the Method tabs script). A #link into a closed tab (such
+as `#aicFold` or `#mScore`) opens that tab first (`followHash`). On phones the tabs sit two to a row without their
+one-line summaries. Each step card has a number, a title and a one-line summary, then the plain explanation on the
+left and the maths on the right (stacked at 900 px or narrower), with deeper detail in fold-outs: 1, SPARC's data and
+the tilt correction; 2, the visible-matter formula (live M/L values, and the sandbox's own formula in the sandbox;
+`visiblePreset`, `visibleCustom`); 3, the two answers side by side, the NFW halo (purple) and MOND (orange); 4, χ²,
+χ²ᵣ, k, the verdict cut-offs, how AIC picks a winner ("How AIC works"), a table of the best fits' realistic limits
+(written by the generator from the fit constants) and "What the small ± numbers mean", then the "Before drawing
+conclusions" cards (A fair test; Only realistic values; Why MOND often scores badly here); 5, test stars and
+velocity-Verlet. "Leaves out" is the "What this model leaves out" card, listing the main simplifications, including
+what is drawn but not calculated. "Sources" is a Harvard reference list of every source cited on the site, each linked
+by DOI (checked against Crossref on 14 Nov 2026), and a "Check the numbers yourself" box with the CSV export button.
 
 Rotation-curve axis: for a preset galaxy the radius axis starts at its first
 measured radius (no model is drawn inside it), padded by 1.2% of the span
@@ -791,7 +790,7 @@ Changing galaxy, galaxy source or gravity model clears it at once. It is a visua
 
 ## Test your knowledge (quiz page)
 
-Between the Scorecard and Method (the Scorecard's Next button leads to it; its own leads to Method). One card
+Between The wider evidence and Method (that page's Next button leads to it; its own leads to Method). One card
 (`#quizBox`) with three views: an intro (an emblem of two stars orbiting at the same speed, a flat rotation
 curve in miniature, inside a faint halo; visual only), one question at a time, and the results.
 

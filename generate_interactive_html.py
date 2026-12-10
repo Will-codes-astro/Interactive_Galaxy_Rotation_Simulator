@@ -1258,11 +1258,21 @@ HTML_TEMPLATE = r"""<!doctype html>
     /* Method & sources: a five-step flow, then one card per step with the words on the left and the maths on the
        right; extra depth folds away. */
     .method { display:grid; gap:16px; }
-    .method-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:0 0 2px; padding:0; list-style:none; }
+    .method-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.85fr)); gap:12px; margin:0 0 2px; padding:0; list-style:none; scroll-margin-top:72px; }
     .method-flow li { position:relative; min-width:0; }
-    .method-flow li:not(:last-child)::after { content:"→"; position:absolute; top:50%; right:-6px; transform:translate(50%,-50%); color:var(--muted); font-size:12px; }
-    .method-flow a { display:flex; flex-direction:column; gap:2px; height:100%; padding:11px 14px 12px; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); color:var(--ink-2); font-size:12.5px; line-height:1.4; text-decoration:none; transition:border-color .2s ease, background .2s ease; }
-    .method-flow a:hover, .method-flow a:focus-visible { border-color:rgba(138,180,248,.5); background:rgba(138,180,248,.06); }
+    .method-flow li:nth-child(-n+4)::after { content:"→"; position:absolute; top:50%; right:-6px; transform:translate(50%,-50%); color:var(--muted); font-size:12px; }
+    .method-flow button { width:100%; text-align:left; cursor:pointer; }
+    .method-flow :is(a,button) { display:flex; flex-direction:column; gap:2px; height:100%; padding:11px 14px 12px; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); color:var(--ink-2); font-size:12.5px; line-height:1.4; text-decoration:none; transition:border-color .2s ease, background .2s ease; }
+    .method-flow .mf-extra:nth-child(6) { margin-left:8px; }
+    .method-flow [aria-selected="true"] { border-color:rgba(138,180,248,.6); background:rgba(138,180,248,.1); box-shadow:inset 0 -2px 0 var(--accent); }
+    .method-flow [aria-selected="true"] b { color:#dbe7ff; }
+    .method-panel { min-width:0; }
+    .method-panel .refs { margin-top:0; padding-top:0; border-top:0; }
+    .ms-next { display:inline-flex; align-items:center; gap:6px; margin:16px 0 0; padding:9px 16px; border:1px solid rgba(138,180,248,.5); border-radius:999px; background:rgba(138,180,248,.08); color:#dbe7ff; font:500 13.5px var(--f-ui); cursor:pointer; }
+    .ms-next:hover, .ms-next:focus-visible { background:rgba(138,180,248,.16); outline:none; }
+    .method-step .score-notes-title { margin-top:18px; }
+    @media (min-width:901px) { .method-step > :is(.score-notes-title, .score-notes) { margin-left:44px; } }
+    .method-flow :is(a,button):hover, .method-flow :is(a,button):focus-visible { border-color:rgba(138,180,248,.5); background:rgba(138,180,248,.06); }
     .method-flow b { color:var(--ink); font:600 15px/1.3 var(--f-serif); }
     .mf-n { color:var(--accent); font:500 11px var(--f-mono); }
     .method-step { min-width:0; padding:18px 22px 16px; border:1px solid var(--line); border-radius:var(--r-lg); background:linear-gradient(180deg,var(--panel-2),var(--panel)); box-shadow:var(--shadow); scroll-margin-top:72px; }
@@ -1296,8 +1306,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .export-btn { padding:9px 16px; border:1px solid rgba(138,180,248,.5); border-radius:8px; background:rgba(138,180,248,.08); color:#dbe7ff; font:500 13px/1.2 var(--f-ui); white-space:nowrap; cursor:pointer; }
     .export-btn:hover, .export-btn:focus-visible { background:rgba(138,180,248,.16); }
     @media (max-width:900px) {
-      .method-flow { grid-template-columns:1fr; gap:6px; } .method-flow li::after { display:none; }
-      .method-flow a { flex-direction:row; align-items:baseline; gap:10px; padding:9px 14px; }
+      .method-flow { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; } .method-flow li::after { display:none; } .method-flow .mf-extra:nth-child(6) { margin-left:0; }
+      .method-flow :is(a,button) { flex-direction:row; align-items:baseline; gap:10px; padding:9px 14px; } .method-flow :is(a,button) > span:last-child { display:none; }
       .ms-body, .limits-grid { grid-template-columns:1fr; padding-left:0; }
     }
     @media (max-width:640px) { .method-step { padding:16px 14px 12px; } .ms-head h3 { font-size:17px; } .method-data { padding:16px; } }
@@ -1380,11 +1390,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .score-show { margin-top:6px; padding:3px 9px; font-size:11.5px; }
     .glance-table td, .glance-table th { vertical-align:middle; }
     .glance-name { margin:0; font-weight:600; color:var(--ink); }
-    .glance-pair { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
-    .glance-pair sup { color:#ffc48a; cursor:help; }
-    .glance-arrow { color:var(--muted); }
     .glance-table .score { min-width:54px; }
-    .glance-note { margin:6px 0 0; color:var(--muted); font-size:12px; } .glance-note sup { color:#ffc48a; }
+    .glance-note { margin:6px 0 0; color:var(--muted); font-size:12px; }
     .aic-intro { max-width:88ch; margin:8px 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
     .score-answer { max-width:88ch; margin:0 0 14px; padding:12px 16px; border-left:3px solid var(--c-dm); border-radius:0 var(--r) var(--r) 0; background:rgba(0,0,0,.22); color:var(--ink-2); font-size:15px; line-height:1.6; } .score-answer b { color:var(--ink); }
     .aic-value { color:var(--ink); font:600 15px var(--f-mono); font-variant-numeric:tabular-nums; cursor:help; }
@@ -1392,7 +1399,6 @@ HTML_TEMPLATE = r"""<!doctype html>
     .as-verdict { max-width:88ch; margin:8px 0 10px; color:var(--ink-2); font-size:14.5px; line-height:1.6; } .as-verdict b { color:var(--ink); }
     .as-aic { height:34px; margin-bottom:6px; }
     .as-seg.halo { background:var(--c-dm); } .as-seg.tie { background:rgba(150,165,185,.45); } .as-seg.mond { background:var(--c-mond); }
-    .all-sparc .as-caption.as-caveat { margin-left:0; }
     .as-subtitle { margin:22px 0 8px; color:var(--ink); font-size:13.5px; font-weight:600; }
     /* Scorecard chart: χ²ᵣ on a log scale, one row per galaxy, one lane per model (renderScoreChart). On arrival the
        halo and MOND dots slide in from where visible matter alone sits (visual only). */
@@ -1402,7 +1408,19 @@ HTML_TEMPLATE = r"""<!doctype html>
     .sc-key li { display:inline-flex; align-items:center; gap:7px; } .sc-key .sc-key-gap { margin-left:10px; }
     .sc-dot { display:inline-block; width:11px; height:11px; border:2px solid var(--c,#cfd8e6); border-radius:50%; background:var(--c,#cfd8e6); box-sizing:border-box; }
     .sc-dot.ring { background:transparent; }
-    .sc-row { display:grid; grid-template-columns:88px minmax(0,1fr); align-items:center; gap:12px; }
+    .sc-row { display:grid; grid-template-columns:88px minmax(0,1fr) 92px; align-items:center; gap:12px; }
+    /* "Fits best": the AIC winner at the end of each row; it appears once the dots have slid in */
+    .sc-win { display:grid; justify-items:start; gap:2px; transition:opacity .5s ease 1.2s, transform .5s ease 1.2s; }
+    .sc-win .score { min-width:0; padding:2px 10px; font-size:12px; }
+    .sc-win small { color:var(--muted); font:500 11px var(--f-mono); white-space:nowrap; }
+    .sc-win-head { align-self:end; padding-bottom:3px; color:var(--muted); font-size:11.5px; font-weight:600; }
+    .score-chart:not(.sc-shown) .sc-win { opacity:0; transform:translateX(-6px); }
+    :is(.calm, .lite) .sc-win { transition:none; }
+    .score-caveat { display:block; margin-top:8px; color:var(--muted); font-size:13.5px; }
+    .score-intro { max-width:88ch; margin:6px 0 4px; color:var(--ink-2); font-size:13.5px; line-height:1.6; }
+    .all-sparc .as-verdict { max-width:88ch; margin:8px 0 10px; color:var(--ink-2); font-size:14px; line-height:1.6; }
+    .score-more { padding:4px 0 6px; }
+    .score-more .as-subtitle:first-child { margin-top:12px; }
     .sc-row .sc-name { justify-self:start; }
     .sc-track { position:relative; height:48px; border-top:1px solid var(--line); }
     .sc-head .sc-track, .sc-axis .sc-track { height:22px; border-top:0; }
@@ -1429,13 +1447,11 @@ HTML_TEMPLATE = r"""<!doctype html>
     .score-chart figcaption { margin:8px 0 0 100px; color:var(--muted); font-size:12px; }
     /* Scorecard: every SPARC galaxy, numbers only ("Every SPARC galaxy" script block). Reuses the chart's bands, grid and ticks. */
     .all-sparc { margin:28px 0 24px; padding-top:20px; border-top:1px solid var(--line); }
-    .all-sparc .as-intro { max-width:88ch; margin:0 0 12px; color:var(--ink-2); font-size:13.5px; line-height:1.65; }
     .as-switch { display:inline-flex; padding:3px; border:1px solid var(--line-strong); border-radius:999px; background:rgba(12,19,34,.72); }
     .as-switch button { padding:7px 14px; border:0; border-radius:999px; background:none; color:var(--muted); font:500 13px var(--f-ui); cursor:pointer; transition:color .15s,background .15s; }
     .as-switch button:hover { color:var(--ink); }
     .as-switch button[aria-pressed="true"] { color:var(--ink); background:rgba(138,180,248,.16); }
     .as-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    .as-lead { max-width:88ch; margin:12px 0 8px; color:var(--ink); font-size:14px; line-height:1.6; }
     .as-row { display:grid; grid-template-columns:150px minmax(0,1fr); gap:6px 12px; align-items:center; }
     .as-label { display:grid; gap:1px; color:var(--c); font-size:13px; line-height:1.35; } .as-label b { font-weight:600; }
     .as-label span { color:var(--muted); font-size:12px; } .as-label strong { color:var(--ink); font:500 12.5px var(--f-mono); }
@@ -1445,7 +1461,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .as-seg + .as-seg { border-left:2px solid var(--panel); }
     .as-counts { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 14px; color:var(--muted); font-size:12px; }
     .as-counts .score { min-width:0; padding:1px 8px; font-size:11.5px; }
-    .all-sparc .as-caption { margin:2px 0 18px 162px; color:var(--muted); font-size:12px; }
+    .as-caption { margin:2px 0 18px 162px; color:var(--muted); font-size:12px; }
     .as-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 22px; }
     .as-group-title { margin:0 0 4px; color:var(--ink); font-size:13px; font-weight:600; }
     .score-table.as-table { min-width:0; }
@@ -1455,10 +1471,13 @@ HTML_TEMPLATE = r"""<!doctype html>
     .as-notes { display:grid; gap:6px; max-width:100ch; margin:16px 0 0; padding-left:18px; color:var(--ink-2); font-size:12.5px; line-height:1.6; }
     .as-notes b { color:var(--ink); font-weight:600; }
     @media (max-width:900px) { .as-groups { grid-template-columns:1fr; } }
-    @media (max-width:640px) { .as-row { grid-template-columns:minmax(0,1fr); } .as-counts { grid-column:1; } .all-sparc .as-caption { margin-left:0; } }
-    @media (max-width:640px) { .sc-row { grid-template-columns:64px minmax(0,1fr); gap:8px; } .score-chart figcaption { margin-left:0; } .sc-long { display:none; } .sc-short { display:inline; } }
+    @media (max-width:640px) { .as-row { grid-template-columns:minmax(0,1fr); } .as-counts { grid-column:1; } .as-caption { margin-left:0; } }
+    /* Phones: "Fits best" moves under each galaxy's name, so the track keeps its width */
+    @media (max-width:640px) { .sc-row { grid-template-columns:64px minmax(0,1fr); gap:2px 8px; } .sc-row .sc-track { grid-row:span 2; align-self:stretch; height:auto; min-height:48px; } .sc-head .sc-track, .sc-axis .sc-track { min-height:22px; } .sc-win-head, .sc-axis > span:last-child { display:none; } .sc-win small { display:none; } .sc-win .score { padding:1px 7px; font-size:11px; } .score-chart figcaption { margin-left:0; } .sc-long { display:none; } .sc-short { display:inline; } }
     .score-details { margin-top:16px; }
-    .score-details > summary { cursor:pointer; color:var(--accent); font-size:13px; font-weight:500; padding:6px 0; }
+    .score-details > summary { display:inline-block; padding:8px 16px; border:1px solid rgba(138,180,248,.45); border-radius:999px; background:rgba(138,180,248,.06); color:#dbe7ff; font-size:13.5px; font-weight:500; cursor:pointer; }
+    .score-details > summary:hover, .score-details > summary:focus-visible { background:rgba(138,180,248,.14); outline:none; }
+    .score-details > summary::after { content:"▾"; margin-left:8px; color:var(--muted); } .score-details[open] > summary::after { content:"▴"; }
     .score-details[open] > summary { margin-bottom:10px; }
     #rangeFold { margin:12px 0 0; } #rangeFold .fold-body p { margin:0 0 8px; max-width:96ch; color:var(--ink-2); font-size:12.5px; line-height:1.55; }
     .score-notes { margin:14px 0 0; padding:14px 0 0 18px; border-top:1px solid var(--line); color:var(--ink-2); font-size:13px; line-height:1.6; }
@@ -1468,7 +1487,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .score-notes-title + .score-notes { margin-top:8px; padding-top:0; border-top:0; }
     /* Wider evidence: a full-width box under the two theory boxes. */
     .learn article.evidence { grid-column:1/-1; }
-    .learn.wider-evidence { margin-top:28px; } /* the wider evidence, after the Scorecard's notes */
+    .learn.wider-evidence { margin-top:6px; } /* the Wider evidence page */
 
     /* History timeline (The two ideas): a row of years on wide screens with the chosen year's story under it, and a
        vertical list on phones with each story under its own year. Colours follow the site: blue for the clues to the
@@ -1538,7 +1557,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .page:not(.active) { height:0; overflow:hidden; visibility:hidden; }
     .load-failed { margin:16px 0; padding:14px 16px; border:1px solid rgba(255,138,128,.6); border-radius:10px; background:rgba(255,138,128,.08); color:var(--ink); line-height:1.5; }
     body.sim-unavailable .page:not(.active) { height:auto; overflow:visible; visibility:visible; }
-    body.sim-unavailable :is(.page[data-page="simulator"], .page[data-page="scorecard"] > :not(.wider-evidence), .page-next, .topnav a[href="#simulator"], .topnav a[href="#scorecard"]) { display:none; }
+    body.sim-unavailable :is(.page[data-page="simulator"], .page[data-page="scorecard"], .page-next, .topnav a[href="#simulator"], .topnav a[href="#scorecard"], .method-flow, .ms-next) { display:none; }
+    body.sim-unavailable :is(.method-step, .method-panel)[hidden] { display:block !important; } /* Method shows every tab in the long scroll */
     .topnav a[aria-current="page"] { color:var(--ink); background:rgba(138,180,248,.16); }
     .nav-beat { margin-left:5px; padding:1px 6px; border:1px solid rgba(233,200,138,.55); border-radius:999px; color:var(--gold); font:600 10.5px/1.3 var(--f-mono); vertical-align:1px; }
     @media (max-width:640px) { .nav-beat { display:none; } }
@@ -1625,9 +1645,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .answer.dm { border-left-color:#b39ae8; } .answer.dm b { color:#c9b8f0; }
     .answer.mond { border-left-color:var(--c-mond); } .answer.mond b { color:var(--c-mond-ink); }
     @media (max-width:560px) { .answers { grid-template-columns:1fr; } }
-    .score-legend { display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 14px; padding:0; list-style:none; color:var(--ink-2); font-size:12.5px; }
-    .score-legend .score { min-width:0; margin-right:8px; font-size:11.5px; }
-    .score-notes-title + .score-notes { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0; list-style:none; }
+    .score-notes-title + .score-notes { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:0; list-style:none; }
     /* Six cards: 3 + 3 on wide screens, 2 + 2 + 2 on tablets, one column on phones, so no row is left half empty. */
     @media (max-width:1000px) { .score-notes-title + .score-notes { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:640px) { .score-notes-title + .score-notes { grid-template-columns:1fr; } }
@@ -1845,9 +1863,9 @@ HTML_TEMPLATE = r"""<!doctype html>
     .glow { position:relative; }
     .glow::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(138,180,248,.12),transparent 48%); opacity:0; transition:opacity .35s; }
     .glow:hover::after { opacity:1; }
-    :is(.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow a) { transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s; }
-    :is(.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow a):hover { border-color:var(--line-strong); box-shadow:0 14px 34px rgba(0,0,0,.32); }
-    html:not(.calm):not(.lite) :is(.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow a):hover { transform:translateY(-3px); }
+    :is(.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow :is(a,button)) { transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s; }
+    :is(.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow :is(a,button)):hover { border-color:var(--line-strong); box-shadow:0 14px 34px rgba(0,0,0,.32); }
+    html:not(.calm):not(.lite) :is(.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow :is(a,button)):hover { transform:translateY(-3px); }
     html:is(.calm,.lite) .glow::after { display:none; }
     .next-link { transition:background .15s,border-color .15s,transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s; }
     html:not(.calm):not(.lite) .next-link:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(110,150,240,.22); }
@@ -2091,7 +2109,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 <body>
   <nav class="topbar" aria-label="Page sections">
     <a class="brand" href="#puzzle"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b39ae8"/><stop offset="1" stop-color="#f2c879"/></linearGradient></defs><path class="mk-exp" d="M4 27C6.5 14 9 10.5 12 10.5S20 15 29 19.5" fill="none" stroke="#5fd0e0" stroke-width="1.6" stroke-dasharray="2.2 2" stroke-linecap="round" opacity=".75"/><path class="mk-obs" d="M4 27C6.5 14 9 10 12 9.5S20 9 29 9" pathLength="1" fill="none" stroke="url(#markGrad)" stroke-width="2.4" stroke-linecap="round"/><circle class="mk-pt" cx="16.5" cy="9.15" r="1.5" fill="#f4f7fb"/><circle class="mk-pt" cx="22" cy="9.05" r="1.5" fill="#f4f7fb" style="--d:1"/><circle class="mk-pt" cx="27.5" cy="9" r="1.5" fill="#f4f7fb" style="--d:2"/></svg><span>Simulating the Invisible</span></a>
-    <div class="topnav"><span class="nav-ink" aria-hidden="true"></span><a href="#puzzle" aria-current="page">Home</a><a href="#background"><span class="nav-long">The two ideas</span><span class="nav-short">Ideas</span></a><a href="#simulator">Simulator</a><a href="#scorecard">Scorecard</a><a href="#quiz">Quiz<span class="nav-beat" id="navBeat" title="Your score to beat" hidden></span></a><a href="#method">Method<span class="nav-long"> &amp; sources</span></a></div>
+    <div class="topnav"><span class="nav-ink" aria-hidden="true"></span><a href="#puzzle" aria-current="page">Home</a><a href="#background"><span class="nav-long">The two ideas</span><span class="nav-short">Ideas</span></a><a href="#simulator">Simulator</a><a href="#scorecard">Scorecard</a><a href="#evidence"><span class="nav-long">Wider evidence</span><span class="nav-short">Evidence</span></a><a href="#quiz">Quiz<span class="nav-beat" id="navBeat" title="Your score to beat" hidden></span></a><a href="#method">Method<span class="nav-long"> &amp; sources</span></a></div>
     <div class="settings">
       <button class="settings-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings" tabindex="-1" hidden>
@@ -2156,15 +2174,15 @@ HTML_TEMPLATE = r"""<!doctype html>
       <article class="history" id="history"><h3>How we got here</h3>
         <p class="tldr">Ninety years of clues, in the order they arrived. Select a year to see what it added.</p>
         <ol class="timeline" aria-label="Timeline of the missing mass problem">
-          <li class="tl-clue" style="--i:0"><button type="button" class="tl-pick" aria-expanded="true" aria-controls="tl0"><span class="tl-year">1933</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The first hint</span></button><div class="tl-detail open" id="tl0"><p>Galaxies in the Coma cluster move too fast for the cluster’s visible mass to hold them together (Zwicky 1933).</p><a class="tl-more" href="#evClusters">Scorecard: galaxy clusters →</a></div></li>
+          <li class="tl-clue" style="--i:0"><button type="button" class="tl-pick" aria-expanded="true" aria-controls="tl0"><span class="tl-year">1933</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The first hint</span></button><div class="tl-detail open" id="tl0"><p>Galaxies in the Coma cluster move too fast for the cluster’s visible mass to hold them together (Zwicky 1933).</p><a class="tl-more" href="#evClusters">Wider evidence: galaxy clusters →</a></div></li>
           <li class="tl-clue" style="--i:1"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl1"><span class="tl-year">1980</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Flat rotation curves</span></button><div class="tl-detail" id="tl1"><p>Galaxy after galaxy, stars and gas far from the centre orbit as fast as those further in, not slower as Newton’s gravity predicts from the visible matter (Rubin, Ford &amp; Thonnard 1980).</p><a class="tl-more" href="#puzzle">The missing mass problem →</a></div></li>
           <li class="tl-mond" style="--i:2"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl2"><span class="tl-year">1983</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">MOND</span></button><div class="tl-detail" id="tl2"><p>Milgrom proposes that there’s no extra mass: gravity itself becomes stronger than Newton’s law once it’s very weak (Milgrom 1983).</p><a class="tl-more" href="#ideaMond">What is MOND? →</a></div></li>
           <li class="tl-dm" style="--i:3"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl3"><span class="tl-year">1996</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The NFW halo</span></button><div class="tl-detail" id="tl3"><p>Computer simulations of dark matter clumping together give halos of every size the same density profile. This is the NFW shape this site tests (Navarro, Frenk &amp; White 1996).</p><a class="tl-more" href="#ideaHalo">What is a dark matter halo? →</a></div></li>
-          <li class="tl-dm" style="--i:4"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl4"><span class="tl-year">2006</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The Bullet Cluster</span></button><div class="tl-detail" id="tl4"><p>After two galaxy clusters collided, most of their mass ended up away from most of their visible matter (Clowe et al. 2006).</p><a class="tl-more" href="#evBullet">Scorecard: the Bullet Cluster →</a></div></li>
+          <li class="tl-dm" style="--i:4"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl4"><span class="tl-year">2006</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The Bullet Cluster</span></button><div class="tl-detail" id="tl4"><p>After two galaxy clusters collided, most of their mass ended up away from most of their visible matter (Clowe et al. 2006).</p><a class="tl-more" href="#evBullet">Wider evidence: the Bullet Cluster →</a></div></li>
           <li class="tl-data" style="--i:5"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl5"><span class="tl-year">2016</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">SPARC</span></button><div class="tl-detail" id="tl5"><p>A public catalogue of 175 disk galaxies, each with measured orbit speeds and a model of its stars and gas: the data this site uses (Lelli, McGaugh &amp; Schombert 2016).</p><a class="tl-more" href="#mMeasure">Method: start from real measurements →</a></div></li>
-          <li class="tl-mond" style="--i:6"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl6"><span class="tl-year">2016</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">One curve</span></button><div class="tl-detail" id="tl6"><p>Across 153 SPARC galaxies, the pull worked out from the measured speeds follows one curve set by the visible matter alone, as MOND predicts (McGaugh, Lelli &amp; Schombert 2016).</p><a class="tl-more" href="#evRar">Scorecard: visible matter predicts the pull →</a></div></li>
-          <li class="tl-dm" style="--i:7"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl7"><span class="tl-year">2020</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The oldest light</span></button><div class="tl-detail" id="tl7"><p>Planck’s map of the cosmic microwave background fits a universe with about five times as much dark matter as ordinary matter (Planck Collaboration 2020).</p><a class="tl-more" href="#evCmb">Scorecard: the oldest light →</a></div></li>
-          <li class="tl-data" style="--i:8"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl8"><span class="tl-year">Today</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Still open</span></button><div class="tl-detail" id="tl8"><p>No dark matter particle has been confirmed, only a weak possible hint in 2026 (Bertone &amp; Hooper 2018; LZ Collaboration 2026), and MOND still needs unseen matter in galaxy clusters (Famaey &amp; McGaugh 2012).</p><a class="tl-more" href="#evOpen">Scorecard: still open →</a></div></li>
+          <li class="tl-mond" style="--i:6"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl6"><span class="tl-year">2016</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">One curve</span></button><div class="tl-detail" id="tl6"><p>Across 153 SPARC galaxies, the pull worked out from the measured speeds follows one curve set by the visible matter alone, as MOND predicts (McGaugh, Lelli &amp; Schombert 2016).</p><a class="tl-more" href="#evRar">Wider evidence: visible matter predicts the pull →</a></div></li>
+          <li class="tl-dm" style="--i:7"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl7"><span class="tl-year">2020</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">The oldest light</span></button><div class="tl-detail" id="tl7"><p>Planck’s map of the cosmic microwave background fits a universe with about five times as much dark matter as ordinary matter (Planck Collaboration 2020).</p><a class="tl-more" href="#evCmb">Wider evidence: the oldest light →</a></div></li>
+          <li class="tl-data" style="--i:8"><button type="button" class="tl-pick" aria-expanded="false" aria-controls="tl8"><span class="tl-year">Today</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Still open</span></button><div class="tl-detail" id="tl8"><p>No dark matter particle has been confirmed, only a weak possible hint in 2026 (Bertone &amp; Hooper 2018; LZ Collaboration 2026), and MOND still needs unseen matter in galaxy clusters (Famaey &amp; McGaugh 2012).</p><a class="tl-more" href="#evOpen">Wider evidence: still open →</a></div></li>
         </ol>
         <p class="tl-key"><span class="tl-clue">The problem</span><span class="tl-dm">Dark matter</span><span class="tl-mond">MOND</span><span class="tl-data">Data and open questions</span></p>
       </article>
@@ -2286,7 +2304,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <tbody>
             <tr><th scope="row">What it changes</th><td>Adds unseen mass. Newton’s gravity is unchanged.</td><td>No extra mass. Gravity is boosted where it’s very weak.</td></tr>
             <tr><th scope="row">Values tuned to each galaxy (standard values)</th><td><b>2</b>: halo mass and scale radius</td><td><b>0</b>: one constant, a<sub>0</sub>, shared by every galaxy</td></tr>
-            <tr><th scope="row">Best evidence for it</th><td>Galaxy clusters, the Bullet Cluster and the cosmic microwave background (see <a href="#evidence">the wider evidence</a> on the Scorecard page)</td><td>Visible matter alone predicts the pull in galaxies (McGaugh, Lelli &amp; Schombert 2016)</td></tr>
+            <tr><th scope="row">Best evidence for it</th><td>Galaxy clusters, the Bullet Cluster and the cosmic microwave background (see <a href="#evidence">the wider evidence</a>)</td><td>Visible matter alone predicts the pull in galaxies (McGaugh, Lelli &amp; Schombert 2016)</td></tr>
             <tr><th scope="row">Biggest open problem</th><td>No dark matter particle has been confirmed, only a weak possible hint (Bertone &amp; Hooper 2018; LZ Collaboration 2026)</td><td>Galaxy clusters and the cosmic microwave background still need unseen matter (Famaey &amp; McGaugh 2012)</td></tr>
           </tbody>
         </table>
@@ -2478,84 +2496,62 @@ HTML_TEMPLATE = r"""<!doctype html>
     <nav class="page-next" aria-label="Next page"><a class="next-link" href="#scorecard">Next: how both ideas score on every galaxy <span class="next-arrow" aria-hidden="true">→</span></a></nav>
     </div>
     <div class="page" data-page="scorecard">
-    <div class="section-head" id="scorecard"><span class="kicker">05</span><h2>Scorecard</h2><p>How closely each idea matches every galaxy on this site, and what the wider evidence says.</p></div>
+    <div class="section-head" id="scorecard"><span class="kicker">05</span><h2>Scorecard</h2><p>Which idea fits real galaxies better, at a glance.</p></div>
     <section class="scorecard" aria-label="Fit scores for every preset galaxy">
       <p class="score-answer" id="scoreAnswer" aria-live="polite"></p>
-      <p class="score-intro">Each galaxy gets one score per idea, χ<sup>2</sup><sub>r</sub> (reduced chi-squared), which measures how far the model misses the measured speeds, counted in error bars. Lower is better, and about 1 is as close as the data allow.</p>
-      <ul class="score-legend" aria-label="What the colours mean"><li><span class="score good">below 2</span>close fit</li><li><span class="score ok">2 to 10</span>rough fit</li><li><span class="score poor">above 10</span>poor fit</li></ul>
       <figure class="score-chart" id="scoreChart">
-        <p class="score-notes-title">How far off is each model?</p>
+        <p class="score-notes-title">The galaxies in the simulator</p>
+        <p class="score-intro">Each dot shows how far an idea’s curve misses a galaxy’s measured speeds, counted in error bars (χ<sup>2</sup><sub>r</sub>, reduced chi-squared). Further left is closer, and about 1 is as close as the data allow.</p>
         <ul class="sc-key" aria-hidden="true"><li><i class="sc-dot sc-visible"></i>Visible matter only</li><li><i class="sc-dot sc-nfw"></i>Dark matter halo (NFW)</li><li><i class="sc-dot sc-mond"></i>MOND</li><li class="sc-key-gap"><i class="sc-dot"></i>standard values</li><li><i class="sc-dot ring"></i>best realistic fit</li></ul>
         <div class="sc-plot" id="scoreChartRows" role="group" aria-label="Calculating the scores…"></div>
-        <figcaption>χ²<sub>r</sub> on a log scale: each grid line is ten times the one before, and further left is a closer fit. Select a galaxy to open it in the simulator.</figcaption>
+        <figcaption>Log scale: each grid line is ten times the one before. <b>Fits best</b> adds 2 points to an idea’s miss for every value it tunes, and the lower total wins (AIC, <a href="#aicFold">how it works</a>). Select a galaxy to open it in the simulator.</figcaption>
       </figure>
-      <p class="score-notes-title">At a glance</p>
-      <div class="score-scroll" tabindex="0" role="region" aria-label="Scorecard summary">
-        <table class="score-table glance-table" id="glanceTable">
-          <thead><tr><th scope="col">Galaxy</th><th scope="col">Visible matter only<small>Newton’s gravity, nothing added</small></th><th scope="col">Dark matter halo (NFW)<small>standard values → best realistic fit</small></th><th scope="col">MOND<small>standard values → best realistic fit</small></th></tr></thead>
-          <tbody id="glanceBody"><tr><td colspan="4">Calculating the scores…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="glance-note"><sup>†</sup> The best fit needed at least one value at its realistic limit (see the full scores).</p>
-      <p class="score-notes-title" id="aicVerdict">Which idea wins on each galaxy?</p>
-      <p class="aic-intro">To pick a winner, AIC (Akaike 1974) adds a penalty of 2 points for every value a model tunes, \(\text{AIC} = \chi^2 + 2k\), where \(\chi^2\) is how far the model misses and \(k\) is the number of tuned values. The lower total wins, and a gap of more than 10 points is decisive.</p>
-      <div class="score-scroll" tabindex="0" role="region" aria-label="AIC verdicts">
-        <table class="score-table glance-table aic-table" id="aicTable">
-          <thead><tr><th scope="col">Galaxy</th><th scope="col">Dark matter halo<small>AIC</small></th><th scope="col">MOND<small>AIC</small></th><th scope="col">AIC favours</th></tr></thead>
-          <tbody id="aicBody"><tr><td colspan="4">Calculating the scores…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="glance-note">Visible matter alone is thousands of points behind on every galaxy. Point at a number to see its sum.</p>
-      <details class="fold" id="aicFold"><summary>How AIC works</summary><div class="fold-body">
-        <p><b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower.</p>
-        <p><b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004).</p>
-        <p><b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010).</p>
-        <p><b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move.</p>
-      </div></details>
-      <details class="score-details" id="scoreDetails">
-      <summary>Full scores, error bars and tuned values</summary>
-      <div class="score-scroll" tabindex="0" role="region" aria-label="Scorecard table">
-        <table class="score-table">
-          <thead><tr><th scope="col" rowspan="2">Galaxy</th><th scope="colgroup" colspan="3" class="score-group">Standard values<small>SPARC’s M/L, distance and tilt for every model</small></th><th scope="colgroup" colspan="2" class="score-group">Best realistic fits<small>each model also tunes M/L, distance and tilt</small></th></tr><tr><th scope="col">Visible matter only<small>Newton’s gravity, nothing added</small></th><th scope="col">Dark matter halo (NFW)<small>halo mass and size tuned</small></th><th scope="col">MOND<small>nothing tuned</small></th><th scope="col">Dark matter halo (NFW)</th><th scope="col">MOND<small>a₀ also tuned</small></th></tr></thead>
-          <tbody id="scoreBody"><tr><td colspan="6">Calculating the scores…</td></tr></tbody>
-        </table>
-      </div>
-      <details class="fold" id="rangeFold"><summary>What the small ± numbers mean</summary><div class="fold-body">
-        <p>Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends.</p>
-        <p><b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976).</p>
-        <p><b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide.</p>
-        <p><b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more.</p>
-      </div></details>
-      </details>
       <div class="all-sparc" id="allGalaxies">
         <p class="score-notes-title">All 175 SPARC galaxies</p>
         <p class="as-verdict" id="allVerdict"></p>
         <div class="as-bar as-aic" id="allAic" role="img"></div>
-        <p class="as-caption as-caveat">Under this site’s fits and limits. With softer limits, MOND fits most of SPARC acceptably too (Li et al. 2018), so this ranks the ideas here, not for good.</p>
-        <p class="as-subtitle">How close is each fit?</p>
+      </div>
+      <details class="score-details" id="scoreDetails">
+      <summary>All the numbers</summary>
+      <div class="score-more">
+        <p class="as-subtitle" id="aicVerdict">AIC for each galaxy</p>
+        <div class="score-scroll" tabindex="0" role="region" aria-label="AIC verdicts">
+          <table class="score-table glance-table aic-table" id="aicTable">
+            <thead><tr><th scope="col">Galaxy</th><th scope="col">Dark matter halo<small>AIC</small></th><th scope="col">MOND<small>AIC</small></th><th scope="col">AIC favours</th></tr></thead>
+            <tbody id="aicBody"><tr><td colspan="4">Calculating the scores…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="glance-note">Lower wins. Visible matter alone is thousands of points behind on every galaxy. Point at a number to see its sum.</p>
+        <p class="as-subtitle">Full scores, error bars and tuned values</p>
+        <div class="score-scroll" tabindex="0" role="region" aria-label="Scorecard table">
+          <table class="score-table">
+            <thead><tr><th scope="col" rowspan="2">Galaxy</th><th scope="colgroup" colspan="3" class="score-group">Standard values<small>SPARC’s M/L, distance and tilt for every model</small></th><th scope="colgroup" colspan="2" class="score-group">Best realistic fits<small>each model also tunes M/L, distance and tilt</small></th></tr><tr><th scope="col">Visible matter only<small>Newton’s gravity, nothing added</small></th><th scope="col">Dark matter halo (NFW)<small>halo mass and size tuned</small></th><th scope="col">MOND<small>nothing tuned</small></th><th scope="col">Dark matter halo (NFW)</th><th scope="col">MOND<small>a₀ also tuned</small></th></tr></thead>
+            <tbody id="scoreBody"><tr><td colspan="6">Calculating the scores…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="glance-note">The small ± numbers are each fitted value’s likely range (<a href="#rangeFold">what they mean</a>), and <span class="at-limit">at limit</span> marks a value that stopped at its realistic limit.</p>
+        <p class="as-subtitle">How close is each fit, across all 175?</p>
         <div class="as-switch" role="group" aria-label="Values the models use"><button type="button" data-set="standard" aria-pressed="true">Standard values</button><button type="button" data-set="best" aria-pressed="false">Best realistic fits</button></div>
         <div class="as-plot" id="allRows" role="group" aria-label="Scores for every SPARC galaxy"></div>
         <p class="as-caption">Green: close fit (χ²<sub>r</sub> below 2). Yellow: rough (2 to 10). Red: poor (above 10).</p>
-        <details class="fold" id="allMore"><summary>By galaxy type and size, and notes</summary><div class="fold-body">
-          <div class="as-groups">
-            <div><p class="as-group-title">Median χ²<sub>r</sub> by galaxy type</p><div class="score-scroll"><table class="score-table as-table" id="allByType"></table></div></div>
-            <div><p class="as-group-title">Median χ²<sub>r</sub> by size (mass of stars)</p><div class="score-scroll"><table class="score-table as-table" id="allBySize"></table></div></div>
-          </div>
-          <ul class="as-notes" id="allNotes"></ul>
-        </div></details>
+        <p class="as-subtitle">By galaxy type and size</p>
+        <div class="as-groups">
+          <div><p class="as-group-title">Median χ²<sub>r</sub> by galaxy type</p><div class="score-scroll"><table class="score-table as-table" id="allByType"></table></div></div>
+          <div><p class="as-group-title">Median χ²<sub>r</sub> by size (mass of stars)</p><div class="score-scroll"><table class="score-table as-table" id="allBySize"></table></div></div>
+        </div>
+        <ul class="as-notes" id="allNotes"></ul>
+        <p class="glance-note">How every score is worked out, and what limits the comparison: <a href="#mScore">Method, step 4</a>.</p>
       </div>
-      <p class="score-notes-title" id="scoreNotes">Before drawing conclusions</p>
-      <ul class="score-notes">
-        <li><b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free.</li>
-        <li><b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class="at-limit">at limit</span> means the fit wanted more. <a href="#mScore">All limits</a></li>
-        <li><b>Why MOND scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018).</li>
-        <li><b>Five up close, 175 scored</b>The simulator shows <span id="scoreCount">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href="#allGalaxies">See all 175</a></li>
-      </ul>
+      </details>
     </section>
+    <nav class="page-next" aria-label="Next page"><a class="next-link" href="#evidence">Next: the wider evidence <span class="next-arrow" aria-hidden="true">→</span></a></nav>
+    </div>
+    <div class="page" data-page="evidence">
+    <div class="section-head" id="evidence"><span class="kicker">06</span><h2>The wider evidence</h2><p>Beyond rotation curves: what else points to each idea, and what is still unsolved.</p></div>
     <section class="learn wider-evidence" aria-label="The wider evidence">
-      <article class="evidence" id="evidence"><h3>Beyond rotation curves: the wider evidence</h3>
+      <article class="evidence" id="evidenceClues"><h3>Four more clues</h3>
         <div class="learn-content">
-        <p class="tldr">Rotation curves are one clue among several. A winning explanation has to account for all of them.</p>
+        <p class="tldr">A close fit to a rotation curve is consistent with an idea, but it doesn’t prove it. Rotation curves are one clue among several, and a winning explanation has to account for all of them.</p>
         <div class="evidence-grid">
           <div class="evidence-card" id="evClusters"><span class="evidence-tag dm">Points to dark matter</span><h4>Galaxy clusters</h4><p><b>Seen:</b> galaxies in the Coma cluster move too fast for the cluster’s visible mass to hold them together (Zwicky 1933).</p><p><b>Why it matters:</b> the first hint of missing mass. MOND shrinks the gap but still needs some unseen matter (Famaey &amp; McGaugh 2012).</p></div>
           <div class="evidence-card" id="evBullet"><span class="evidence-tag dm">Points to dark matter</span><h4>The Bullet Cluster</h4><p><b>Seen:</b> two clusters collided. Their hot gas, which is most of the visible matter, slowed down in the middle. But the way the mass bends light from galaxies behind shows most of the mass carried on with the galaxies (Clowe et al. 2006).</p><p><b>Why it matters:</b> the mass and the visible matter ended up in different places.</p></div>
@@ -2574,7 +2570,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     <nav class="page-next" aria-label="Next page"><a class="next-link" href="#quiz">Next: test your knowledge <span class="next-arrow" aria-hidden="true">→</span></a></nav>
     </div>
     <div class="page" data-page="quiz">
-    <div class="section-head" id="quiz"><span class="kicker">06</span><h2>Test your knowledge</h2><p>15 questions on the story so far, with the reason behind every answer.</p></div>
+    <div class="section-head" id="quiz"><span class="kicker">07</span><h2>Test your knowledge</h2><p>15 questions on the story so far, with the reason behind every answer.</p></div>
     <section class="quiz" id="quizBox" aria-label="Quiz">
       <div class="quiz-view quiz-intro" id="quizIntro">
         <svg class="quiz-emblem" viewBox="0 0 168 168" aria-hidden="true"><defs><radialGradient id="quizCoreGlow"><stop offset="0" stop-color="#fff6df"/><stop offset=".35" stop-color="#e9c88a" stop-opacity=".75"/><stop offset="1" stop-color="#e9c88a" stop-opacity="0"/></radialGradient></defs><circle cx="84" cy="84" r="80" class="qe-halo"/><circle cx="84" cy="84" r="36" class="qe-ring"/><circle cx="84" cy="84" r="64" class="qe-ring"/><circle cx="84" cy="84" r="24" class="qe-core"/><g class="qe-orbit inner"><circle cx="120" cy="84" r="4"/></g><g class="qe-orbit outer"><circle cx="148" cy="84" r="5"/></g></svg>
@@ -2627,16 +2623,18 @@ HTML_TEMPLATE = r"""<!doctype html>
     <nav class="page-next" aria-label="Next page"><a class="next-link" href="#method">Next: method and sources <span class="next-arrow" aria-hidden="true">→</span></a></nav>
     </div>
     <div class="page" data-page="method">
-    <div class="section-head" id="method"><span class="kicker">07</span><h2>Method &amp; sources</h2><p>From telescope measurements to a score, and where every number comes from.</p></div>
+    <div class="section-head" id="method"><span class="kicker">08</span><h2>Method &amp; sources</h2><p>From telescope measurements to a score, and where every number comes from.</p></div>
     <section class="method" aria-label="How the simulator works">
-      <ol class="method-flow" aria-label="The method in five steps">
-        <li><a href="#mMeasure"><span class="mf-n">1</span><b>Measure</b><span>Real orbit speeds</span></a></li>
-        <li><a href="#mVisible"><span class="mf-n">2</span><b>Weigh</b><span>Add up what we can see</span></a></li>
-        <li><a href="#mExplain"><span class="mf-n">3</span><b>Explain</b><span>A halo, or new gravity</span></a></li>
-        <li><a href="#mScore"><span class="mf-n">4</span><b>Score</b><span>How big is the miss?</span></a></li>
-        <li><a href="#mOrbits"><span class="mf-n">5</span><b>Animate</b><span>Stars under that gravity</span></a></li>
+      <ol class="method-flow" role="tablist" aria-label="Method and sources, one step at a time">
+        <li role="presentation"><button type="button" role="tab" id="tab-mMeasure" aria-controls="mMeasure" aria-selected="true"><span class="mf-n">1</span><b>Measure</b><span>Real orbit speeds</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab-mVisible" aria-controls="mVisible" aria-selected="false" tabindex="-1"><span class="mf-n">2</span><b>Weigh</b><span>Add up what we can see</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab-mExplain" aria-controls="mExplain" aria-selected="false" tabindex="-1"><span class="mf-n">3</span><b>Explain</b><span>A halo, or new gravity</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab-mScore" aria-controls="mScore" aria-selected="false" tabindex="-1"><span class="mf-n">4</span><b>Score</b><span>How big is the miss?</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab-mOrbits" aria-controls="mOrbits" aria-selected="false" tabindex="-1"><span class="mf-n">5</span><b>Animate</b><span>Stars under that gravity</span></button></li>
+        <li role="presentation" class="mf-extra"><button type="button" role="tab" id="tab-mLimits" aria-controls="mLimits" aria-selected="false" tabindex="-1"><span class="mf-n">!</span><b>Leaves out</b><span>The model’s shortcuts</span></button></li>
+        <li role="presentation" class="mf-extra"><button type="button" role="tab" id="tab-mSources" aria-controls="mSources" aria-selected="false" tabindex="-1"><span class="mf-n">§</span><b>Sources</b><span>And the raw data</span></button></li>
       </ol>
-      <article class="method-step" id="mMeasure">
+      <article class="method-step" id="mMeasure" role="tabpanel" aria-labelledby="tab-mMeasure">
         <div class="ms-head"><span class="ms-n">1</span><div><h3>Start from real measurements</h3><p>Every speed on the Simulator comes from SPARC, a public catalogue of 175 disk galaxies (Lelli, McGaugh &amp; Schombert 2016).</p></div></div>
         <div class="ms-body">
           <div class="ms-words">
@@ -2664,7 +2662,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           </div>
         </div>
       </article>
-      <article class="method-step" id="mVisible">
+      <article class="method-step" id="mVisible" role="tabpanel" aria-labelledby="tab-mVisible" hidden>
         <div class="ms-head"><span class="ms-n">2</span><div><h3>Add up the visible matter</h3><p>How fast things would orbit if only the visible stars and gas pulled: the cyan dashed line.</p></div></div>
         <div class="ms-body" id="visiblePreset">
           <div class="ms-words">
@@ -2699,7 +2697,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           </div>
         </div>
       </article>
-      <article class="method-step" id="mExplain">
+      <article class="method-step" id="mExplain" role="tabpanel" aria-labelledby="tab-mExplain" hidden>
         <div class="ms-head"><span class="ms-n">3</span><div><h3>Supply the missing pull</h3><p>The measured speeds sit above the cyan line, so something must pull harder. Each idea gives a different answer: the orange line.</p></div></div>
         <div class="ms-body">
           <section class="ms-option nfw" aria-labelledby="mNfwTitle">
@@ -2755,7 +2753,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           </section>
         </div>
       </article>
-      <article class="method-step" id="mScore">
+      <article class="method-step" id="mScore" role="tabpanel" aria-labelledby="tab-mScore" hidden>
         <div class="ms-head"><span class="ms-n">4</span><div><h3>Score the fit</h3><p>How far each orange line misses the measured points, with their error bars as the ruler.</p></div></div>
         <div class="ms-body">
           <div class="ms-words">
@@ -2763,6 +2761,13 @@ HTML_TEMPLATE = r"""<!doctype html>
             <p><b>Then divide by \(N - k\),</b> the number of points minus the number of values tuned to fit this galaxy. The result, χ<sup>2</sup><sub>r</sub>, is roughly the squared miss per point. About 1 means the curve misses by about one error bar: as close as the measurements allow.</p>
             <p><b>Why subtract k?</b> A model with more dials can always be bent closer to the data, so each dial counts against it. With standard values, k = 0 for visible matter only and for MOND at the measured a<sub>0</sub> (1 if you set a<sub>0</sub> yourself). It’s 2 for the halo (its mass and scale radius, even when set by hand). Best realistic fits tune more: k = __K_NFW_FIT__ for the halo and __K_MOND_FIT__ for MOND.</p>
             <p><b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard.</p>
+            <p><b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \(\text{AIC} = \chi^2 + 2k\): each tuned value costs 2 points, and the lower total wins. A gap of more than 10 points is decisive.</p>
+            <details class="fold" id="aicFold"><summary>How AIC works</summary><div class="fold-body">
+              <p><b>Each tuned value costs 2 points,</b> so tuning only helps if it cuts the miss by more. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower.</p>
+              <p><b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004).</p>
+              <p><b>Why not χ²<sub>r</sub>?</b> It shows how close a fit is, but it isn’t a valid way to choose between models like these (Andrae, Schulze-Hartung &amp; Melchior 2010).</p>
+              <p><b>Limits.</b> AIC assumes the error bars are right, and a value that stopped at a realistic limit wasn’t fully free to move.</p>
+            </div></details>
           </div>
           <div class="ms-maths">
             <p class="eq-key"><b>Key:</b> \(V_\text{obs}\) = a measured speed; \(V_\text{model}\) = the model’s speed at the same radius; \(\sigma\) = that point’s error bar; \(\sum\) = add up over every measured point; \(N\) = the number of points; \(k\) = the number of values tuned to fit; \(\chi^2_r\) = reduced chi-squared.</p>
@@ -2783,10 +2788,22 @@ HTML_TEMPLATE = r"""<!doctype html>
               <p><b>a<sub>0</sub>:</b> measured as 1.20 ± 0.02 (McGaugh, Lelli &amp; Schombert 2016). They also quote a wider ±0.24, but that comes from the stars’ mass-to-light ratio, which the fits already vary, so using it would count the same uncertainty twice.</p>
               <p><b>Distance</b> matters because a galaxy twice as far away as thought must be twice as wide and four times as bright to look the same. So every radius and every visible-matter V² changes with it.</p>
             </details>
+            <details class="fold" id="rangeFold"><summary>What the small ± numbers mean</summary><div class="fold-body">
+              <p>Each fitted value is followed by its likely range (1σ), which shows how far it could move and still fit about as well. Point at a range to see its two ends.</p>
+              <p><b>How it’s found.</b> Hold the value a little away from its best fit, let every other value refit, and see how much worse χ² gets. The range ends where χ² has risen by 1, the standard rule for one value (Avni 1976).</p>
+              <p><b>Poor fits.</b> If a model misses by more than the error bars, the rise used is χ²<sub>r</sub> instead, as if every error bar were bigger. That assumes the model has the right shape, so ranges on red (poor) fits are only a rough guide.</p>
+              <p><b>Limits.</b> A range never goes past a realistic limit, so it can be one-sided. A range that ends at a limit means the data alone would allow more.</p>
+            </div></details>
           </div>
         </div>
+        <p class="score-notes-title" id="scoreNotes">Before drawing conclusions</p>
+        <ul class="score-notes">
+          <li><b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free.</li>
+          <li><b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class="at-limit">at limit</span> means the fit wanted more. The limits are in the table above.</li>
+          <li><b>Why MOND often scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018).</li>
+        </ul>
       </article>
-      <article class="method-step" id="mOrbits">
+      <article class="method-step" id="mOrbits" role="tabpanel" aria-labelledby="tab-mOrbits" hidden>
         <div class="ms-head"><span class="ms-n">5</span><div><h3>Watch stars move under that gravity</h3><p>The 3D view moves test stars under the model’s gravity for a billion years.</p></div></div>
         <div class="ms-body">
           <div class="ms-words">
@@ -2807,7 +2824,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           </div>
         </div>
       </article>
-      <article class="method-step ms-limits" id="mLimits">
+      <article class="method-step ms-limits" id="mLimits" role="tabpanel" aria-labelledby="tab-mLimits" hidden>
         <div class="ms-head"><span class="ms-n" aria-hidden="true">!</span><div><h3>What this model leaves out</h3><p>The simplifications that matter most, so you can judge the results yourself.</p></div></div>
         <ul class="limits-grid">
           <li><b>A round pull</b>The 3D view treats the galaxy’s mass as a ball, though the disk is flat. The rotation curve uses SPARC’s own disk calculations and is unaffected; the stars’ bobbing is approximate.</li>
@@ -2821,6 +2838,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         </ul>
       </article>
     </section>
+    <div class="method-panel" id="mSources" role="tabpanel" aria-labelledby="tab-mSources" hidden>
     <section class="refs" id="references" aria-labelledby="refsTitle">
       <h3 id="refsTitle">Sources</h3>
       <p class="refs-intro">Every source cited on this site, in Harvard style. Links open in a new tab.</p>
@@ -2859,6 +2877,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     <div class="method-data">
       <p><b>Check the numbers yourself</b>Download the model on screen as two CSV files: the rotation curve and the stars’ time series.</p>
       <button type="button" id="exportCsv" class="export-btn" title="Download the time-series log and the rotation-curve model as two CSV files">Export raw data (CSV)</button>
+    </div>
     </div>
     <nav class="page-next" aria-label="Next page"><a class="next-link" href="#puzzle">Back to the homepage <span class="next-arrow up" aria-hidden="true">↑</span></a></nav>
     </div>
@@ -5878,14 +5897,6 @@ __GALAXIES_JS__
       const mondTuned=`<small>${score.k.mondBest} tuned: a₀ ${withRange(mond,'a0_ms2',mond.a0_ms2,1e-10,2)} ×10⁻¹⁰${limitMark(mond,'a0_ms2')} (standard ${(MOND_A0_DEFAULT/1e-10).toFixed(2)}) · ${fitSettingsHtml(galaxy,mond)}</small>`;
       return `<tr><th scope="row">${galaxy.name}<small>${score.pointCount} measured speeds</small><button type="button" class="score-show" data-galaxy="${galaxy.id}">Show in simulator</button></th>${cell('visible')}${cell('nfwStd',stdTuned)}${cell('mond')}${cell('nfw',nfwTuned)}${cell('mondBest',mondTuned)}</tr>`;
     }
-    // At a glance: one verdict per model (standard values → best realistic fit), from the same scores as the full table.
-    function glanceRowHtml(galaxy){
-      const score=scoreGalaxy(galaxy),{nfw,mond}=galaxy.best_fit;
-      const pill=model=>{const v=fitVerdict(reducedChi(score.chi[model],score.pointCount,score.k[model]));return `<span class="score ${v.cls}">${v.word.replace(' fit','')}</span>`;};
-      const limited=fit=>fit.at_limit&&Object.values(fit.at_limit).some(Boolean)?'<sup title="Needed a value at its realistic limit">†</sup>':'';
-      const pair=(std,best,fit)=>`<span class="glance-pair">${pill(std)}<span class="glance-arrow" aria-label="then, with the best realistic fit,">→</span>${pill(best)}${limited(fit)}</span>`;
-      return `<tr><th scope="row"><button type="button" class="score-show glance-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button></th><td data-label="${SCORE_COLUMNS.visible}">${pill('visible')}</td><td data-label="Dark matter halo (NFW): standard → best fit">${pair('nfwStd','nfw',nfw)}</td><td data-label="MOND: standard → best fit">${pair('mond','mondBest',mond)}</td></tr>`;
-    }
     // Which idea wins on each galaxy: each idea's lower AIC of its standard values and best realistic fit (so AIC also
     // decides whether a best fit's extra values earned their place), the two AICs side by side, and the winner.
     const AIC_IDEA_FITS={halo:['nfwStd','nfw'],mond:['mond','mondBest']}; // AIC_IDEA_FITS in the generator
@@ -5905,19 +5916,18 @@ __GALAXIES_JS__
     const scoreBody=document.getElementById('scoreBody');
     function renderScorecard(){
       const galaxies=Object.values(GALAXIES);
-      document.getElementById('scoreCount').textContent=String(galaxies.length);
       scoreBody.innerHTML=galaxies.map(scoreRowHtml).join('');
-      document.getElementById('glanceBody').innerHTML=galaxies.map(glanceRowHtml).join('');
       document.getElementById('aicBody').innerHTML=galaxies.map(aicRowHtml).join('');
       // The short answer at the top: the AIC winners here and across SPARC (DATA.all_sparc.aic), so it can't drift.
       const here=galaxies.map(g=>aicCompare(g).w.cls),haloHere=here.filter(c=>c==='halo').length,mondHere=here.filter(c=>c==='mond').length,all=DATA.all_sparc&&DATA.all_sparc.aic;
       document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> on this site, once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+(mondHere?` (MOND on ${mondHere})`:'')+
         (all?` and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}.`:'.')+
-        ` <b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href="#scoreNotes">Why the limits matter</a>`+(all?` · <a href="#allGalaxies">See all ${all.scored}</a>`:'');
+        `<span class="score-caveat"><b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href="#scoreNotes">Why the limits matter</a></span>`;
       renderScoreChart(galaxies);
     }
-    /* The chart above the tables: every galaxy's χ²ᵣ on a log scale, one lane per model, standard values (filled dot)
-       joined to the best realistic fit (ring). Same scores as the tables; the band colours are fitVerdict's cut-offs. */
+    /* The Scorecard's chart: every galaxy's χ²ᵣ on a log scale, one lane per model, standard values (filled dot)
+       joined to the best realistic fit (ring), and the AIC winner at the end of each row (aicCompare, as in the AIC
+       table). Same scores as the tables; the band colours are fitVerdict's cut-offs. */
     const SCORE_CHART_MIN=0.5,SCORE_CHART_LANES={visible:22,nfw:50,mond:78}; // lowest χ²ᵣ shown; lane heights in % of a row
     function renderScoreChart(galaxies){
       const rows=galaxies.map(galaxy=>{
@@ -5938,17 +5948,20 @@ __GALAXIES_JS__
         return `<span class="sc-link ${cls}" style="--a:${x(a)};--w:calc(${x(b)} - ${x(a)});--x0:${from};--y:${SCORE_CHART_LANES[model]}%;--d:${delay}s"></span>`+
           point(cls,model,`${name}, standard values`,std,from,false,delay)+point(cls,model,`${name}, best realistic fit`,best,from,true,delay+.12);
       };
+      const win=galaxy=>{const{halo,mond,w}=aicCompare(galaxy),gap=Math.abs(mond.aic-halo.aic);
+        return `<span class="sc-win"><span class="score aic-${w.cls}" title="AIC: halo ${aicNum(halo.aic)}, MOND ${aicNum(mond.aic)}. Lower wins.">${w.cls==='tie'?'Too close':w.cls==='halo'?'Halo':'MOND'}</span>`+
+          (w.cls==='tie'?'':`<small>by ${aicNum(gap)}${gap>AIC_STRONG_GAP?'':', narrowly'}</small>`)+'</span>';};
       const body=rows.map(({galaxy,red},i)=>{
         const from=x(red.visible),delay=0.25+i*0.12;
         return `<div class="sc-row"><button type="button" class="score-show glance-name sc-name" data-galaxy="${galaxy.id}" title="Show in simulator">${galaxy.name}</button><div class="sc-track">${bands(false)}${grid}`+
           point('sc-visible','visible','Visible matter only',red.visible,from,false,0)+
-          pair('sc-nfw','nfw','Dark matter halo (NFW)',red.nfwStd,red.nfw,from,delay)+pair('sc-mond','mond','MOND',red.mond,red.mondBest,from,delay+.06)+'</div></div>';
+          pair('sc-nfw','nfw','Dark matter halo (NFW)',red.nfwStd,red.nfw,from,delay)+pair('sc-mond','mond','MOND',red.mond,red.mondBest,from,delay+.06)+`</div>${win(galaxy)}</div>`;
       }).join('');
       const ticks=decades.map((v,i)=>`<span class="sc-tick${i===decades.length-1?' end':''}" style="--x:${x(v)}"><span class="sc-long">${v.toLocaleString('en-GB')}</span><span class="sc-short">${v>=1000?`${v/1000}k`:v}</span></span>`).join('');
       const plot=document.getElementById('scoreChartRows');
-      plot.innerHTML=`<div class="sc-row sc-head" aria-hidden="true"><span></span><div class="sc-track">${bands(true)}</div></div>${body}<div class="sc-row sc-axis" aria-hidden="true"><span class="sc-name">χ²<sub>r</sub> →</span><div class="sc-track">${ticks}</div></div>`;
+      plot.innerHTML=`<div class="sc-row sc-head" aria-hidden="true"><span></span><div class="sc-track">${bands(true)}</div><span class="sc-win-head">Fits best</span></div>${body}<div class="sc-row sc-axis" aria-hidden="true"><span class="sc-name">χ²<sub>r</sub> →</span><div class="sc-track">${ticks}</div><span></span></div>`;
       plot.setAttribute('aria-label','Reduced chi-squared for each galaxy, standard values then best realistic fit. '+rows.map(({galaxy,red})=>
-        `${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}.`).join(' '));
+        `${galaxy.name}: visible matter only ${shown(red.visible)}; dark matter halo ${shown(red.nfwStd)} then ${shown(red.nfw)}; MOND ${shown(red.mond)} then ${shown(red.mondBest)}; fits best: ${aicCompare(galaxy).w.word}.`).join(' '));
     }
     /* ---------- Every SPARC galaxy (Scorecard) ----------
        All 175 SPARC galaxies scored with the generator's own fits by analysis/fit_all_sparc.py (DATA.all_sparc; numbers
@@ -5997,7 +6010,7 @@ __GALAXIES_JS__
             `<b>Halo limits.</b> The halo fit keeps a typical concentration for its mass and stays within the simulator’s sliders (10¹⁰ to 10¹³ M☉, scale radius 5 to 60 kpc). ${limitText(halo)} halo fits stopped at one of these limits.`:
             `<b>Realistic limits.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits needed a value at a realistic limit. MOND’s a₀ stopped at an end of its __A0_MIN__ to __A0_MAX__ range in ${all[mond].at_limit_by_value.a0_ms2||0}. A galaxy with no more measured speeds than values tuned has no score.`,
           `<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice.`,
-          `<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
+          `<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So the caution in “Why MOND often scores badly here” (<a href="#scoreNotes">Method, step 4</a>) applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
         document.getElementById('allNotes').innerHTML=notes.map(note=>`<li>${note}</li>`).join('');
         document.querySelectorAll('.as-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.set===set)));
       }
@@ -6284,6 +6297,8 @@ __GALAXIES_JS__
       const target=document.getElementById(id),page=pageOf(target);
       if(!page)return false;
       showPage(page,{animate,after:()=>{
+        const panel=target.closest('[role="tabpanel"]');
+        if(panel&&panel.hidden)document.querySelector(`[role="tab"][aria-controls="${panel.id}"]`).click(); // e.g. #aicFold in Method's Score tab
         if(target.matches('details:not([open])'))target.querySelector('summary').click(); // e.g. the timeline's "Still open →"
         target.scrollIntoView({behavior:'instant'});
       }});
@@ -6299,6 +6314,35 @@ __GALAXIES_JS__
     window.addEventListener('resize',placeNavInk);
     document.fonts?.ready?.then?.(placeNavInk); // re-measure once the web fonts have changed the menu's widths
     placeNavInk();
+
+    /* ---------- Method tabs ----------
+       Method & sources shows one step at a time (10 Dec 2026, Will's request for less text on screen): the five steps,
+       what the model leaves out, and the sources. Each tab ends with a button to the next; arrow keys move along the
+       tabs. A #link into a closed tab opens it (followHash). */
+    (()=>{
+      const tabs=[...document.querySelectorAll('.method-flow [role="tab"]')];
+      const choose=(tab,{focus=false,scroll=false}={})=>{
+        tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+        if(focus)tab.focus();
+        if(scroll)document.querySelector('.method-flow').scrollIntoView({behavior:calmMotion()?'instant':'smooth',block:'start'});
+      };
+      tabs.forEach((tab,i)=>{
+        tab.addEventListener('click',()=>choose(tab));
+        tab.addEventListener('keydown',e=>{
+          const to={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:tabs.length-1}[e.key];
+          if(to===undefined)return;
+          e.preventDefault();
+          choose(tabs[(to+tabs.length)%tabs.length],{focus:true});
+        });
+        const next=tabs[i+1];
+        if(!next)return;
+        const button=document.createElement('button');
+        button.type='button';button.className='ms-next';
+        button.innerHTML=`Next: <b>${next.querySelector('b').textContent}</b> <span aria-hidden="true">→</span>`;
+        button.addEventListener('click',()=>choose(next,{focus:true,scroll:true}));
+        document.getElementById(tab.getAttribute('aria-controls')).append(button);
+      });
+    })();
 
     /* ---------- History timeline (The two ideas) ----------
        One year's story is open at a time: choosing a year opens it and closes the one before. Arrow keys step along. */
@@ -6391,15 +6435,15 @@ __GALAXIES_JS__
           prompt:'MOND uses the same constant (a₀) for every galaxy, but each halo gets its own mass and size. Why does that make MOND easier to prove wrong?',
           options:[{answer:'It can’t be re-tuned for each galaxy, so one clear miss counts against it'},{answer:'Halos are measured directly, so only MOND’s constant can be wrong'},{answer:'One fixed constant makes MOND less accurate, so it’s bound to miss'},{answer:'a₀ was set using the Solar System, where MOND can be checked'}],
           why:'A halo’s mass and size are chosen to fit each galaxy, so a halo can be adjusted to match a lot of different curves. MOND gets no such freedom: once the stars and gas are known, its one constant fixes the whole curve (McGaugh, Lelli & Schombert 2016). That’s a sharp prediction, so it’s easier to test, not less accurate. Halos can’t be seen directly, and a₀ was measured from galaxies, not the Solar System.'},
-        {topic:'Fair test',short:'Comparing a fit with tuned values',link:'#aicFold',linkText:'Scorecard: how AIC picks a winner',
+        {topic:'Fair test',short:'Comparing a fit with tuned values',link:'#aicFold',linkText:'Method: how AIC picks a winner',
           prompt:'Model A fits a galaxy slightly better than model B, but A has two values tuned to that galaxy and B has none. What is the fairest conclusion?',
           options:[{answer:'A’s small edge may only come from its tuned values, so they should count against it'},{answer:'A is better: fitting the real measurements more closely is what matters'},{answer:'B is better: a model with tuned values can be bent to fit anything'},{answer:'Neither: with error bars on every point, the two can’t be compared'}],
           why:'A model with more values to tune can be bent closer to the data, so a slightly closer fit alone doesn’t show it’s the better idea. Tuning doesn’t let it fit anything, though: a wrong idea still misses, however it’s tuned. Error bars don’t stop a comparison either, as they say how big a miss counts as a real one. So A’s edge has to be big enough to be worth its two extra values.'},
-        {topic:'Fair test',short:'Why the Scorecard penalises tuned values',link:'#aicFold',linkText:'Scorecard: how AIC picks a winner',
+        {topic:'Fair test',short:'Why the Scorecard penalises tuned values',link:'#aicFold',linkText:'Method: how AIC picks a winner',
           prompt:'Why does the Scorecard add a penalty for every value a model tunes?',
           options:[{answer:'More values to tune make any curve easier to fit, so a close fit means less'},{answer:'Each tuned value is a guess, so it adds extra error to the curve'},{answer:'Simpler models are always right, so extra values are a warning sign'},{answer:'Tuned values can’t be checked against any real measurement'}],
           why:'With more values to tune, a model can be bent closer to almost any curve, so a close fit proves less. The Scorecard uses AIC (Akaike 1974), which adds 2 points for every tuned value, so a model only wins if it fits better by more than its extra freedom explains. Tuned values aren’t guesses: they’re fitted to the measured speeds. And simpler isn’t always right: a simple model that misses still loses.'},
-        {topic:'Status',short:'Whether LZ found dark matter',link:'#evOpen',linkText:'Scorecard: still open',
+        {topic:'Status',short:'Whether LZ found dark matter',link:'#evOpen',linkText:'Wider evidence: still open',
           prompt:'In September 2026 the LZ experiment (a dark matter detector deep underground) saw one event it couldn’t explain, at 2.6σ. Does that mean dark matter has been found?',
           options:[{answer:'No: 2.6σ is well short of the 5σ needed, and it isn’t peer reviewed yet'},{answer:'Yes: 2.6σ means scientists can be over 99% sure it’s real'},{answer:'Yes: a detector built to find dark matter saw something new'},{answer:'No: LZ’s result showed that dark matter particles don’t exist'}],
           why:'Physicists only claim a discovery at 5σ, where a result this strong would turn up by chance about once in 3.5 million tries. A 2.6σ blip turns up by luck a few times in every thousand, so it’s a hint at most, and it isn’t peer reviewed yet (LZ Collaboration 2026). σ isn’t how sure anyone is that a signal is real, only how often luck alone would give it. And one unexplained event can’t show dark matter doesn’t exist.'},
@@ -6738,7 +6782,7 @@ __GALAXIES_JS__
        left alone so the tour's highlights always find its controls in place. The homepage figure draws itself and its
        numbers count up when they arrive. With reduced motion or lite visuals everything simply shows. */
     const REVEAL_SELECTOR=['.page:not([data-page="simulator"]) .section-head','.puzzle-steps > li','.puzzle-fig','.puzzle-cta',
-      '.learn > article:not(.evidence)','.evidence-card','.score-intro','.score-legend','.score-chart','.all-sparc','.score-notes > li',
+      '.learn > article:not(.evidence)','.evidence-card','.score-chart','.all-sparc','.score-notes > li',
       '.method-flow > li','.method-step:not(.ms-limits)','.limits-grid > li','.refs','.method-data','.page:not([data-page="simulator"]) .page-next'].join(',');
     const REVEAL_CLEAR_MS=1700;
     let revealObserver=null;
@@ -6805,7 +6849,7 @@ __GALAXIES_JS__
       requestAnimationFrame(revealAtPageEnd);
     })();
     // A soft light follows the pointer across cards (visual only).
-    document.querySelectorAll('.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow a,.source-card,.learn > article,.method-step,.abstract > div').forEach(card=>card.classList.add('glow'));
+    document.querySelectorAll('.evidence-card,.answer,.limits-grid > li,.score-notes > li,.method-flow button,.source-card,.learn > article,.method-step,.abstract > div').forEach(card=>card.classList.add('glow'));
     document.addEventListener('pointermove',e=>{
       const card=e.target.closest?e.target.closest('.glow'):null;
       if(!card)return;
@@ -7121,12 +7165,12 @@ __GALAXIES_JS__
         {id:'ml',mode:'preset',target:'mlInfoBtn',gesture:'click',tag:'Hover or tap',title:'How heavy are the stars?',
          text:'Telescopes measure light, not mass. The mass-to-light ratio converts one into the other, and its real uncertainty is why the best fits may vary it.',
          action:'Hover over (or tap) the ? in the blue box.'},
-        {id:'scorecard',closing:true,target:'glanceTable',gesture:'look',tag:'Read along the rows',title:'How both ideas score',
-         text:'Each row is a galaxy, scored under each idea: close (green), rough (yellow) or poor (red). An arrow leads from the standard values to the best realistic fit; a † marks a fit that needed a value at the edge of its realistic range.',
+        {id:'scorecard',closing:true,target:'scoreChart',gesture:'look',tag:'Read along the rows',title:'How both ideas score',
+         text:'Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green, yellow or red band. A filled dot uses standard values and a ring the best realistic fit. The last column says which idea fits best once tuned values are paid for.',
          action:'Read along the rows in the blue box, then press Next.'},
-        {id:'finish',closing:true,noRing:true,target:'scoreNotes',gesture:'scan',tag:'Read these',title:'What this does and doesn’t show',
-         text:'A close fit is consistent with an idea but doesn’t prove it, because both models are simplified and the rest of the evidence matters too (summed up below these notes). These notes say what limits this comparison.',
-         action:'Read these notes, then press Finish.'}
+        {id:'finish',closing:true,target:'allGalaxies',gesture:'look',tag:'Read this',title:'What this does and doesn’t show',
+         text:'A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on this site’s limits, and the rest of the evidence matters too (the next page).',
+         action:'Read the bar in the blue box, then press Finish.'}
       ]},
       sandbox:{label:'Sandbox tutorial',steps:[
         {id:'sbIntro',mode:'custom',target:'sandboxGroups',gesture:'look',tag:'Your galaxy’s sliders',title:'Build your own galaxy',
