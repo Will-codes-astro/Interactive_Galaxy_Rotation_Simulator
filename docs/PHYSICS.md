@@ -179,7 +179,7 @@ the range could reach further without that limit.
 Added 3 Dec 2026 at Will's request. `analysis/fit_all_sparc.py` runs the generator's own
 `fit_nfw`, `fit_mond` and `_chi_squared`, unchanged, on all 175 SPARC galaxies: visible
 matter only and plain MOND (k = 0), the standard-values halo fit (k = 2) and both best
-realistic fits (k as above). It changes no model, constant or limit, and the four presets
+realistic fits (k as above). It changes no model, constant or limit, and the five presets
 come out with exactly the χ² the site shows (the generator checks this). χ²_ν is left out
 when N ≤ k (10 galaxies for the NFW best fit, 4 for MOND's). These galaxies are scored
 only; none is in the simulator or the 3D view.
@@ -243,9 +243,9 @@ median χ²/N barely moves (9.9 → 10.5).
   above it) to growing without limit (V_MOND/V_bar → (a₀/g_N)^¼ far below it).
   Speed boost: ≈2.2% at g_N = 10a₀, 10% at 3a₀, 26% at a₀, 92% at a₀/10, 224% at
   a₀/100; a 1% boost needs g_N ≈ 15a₀. At SPARC's standard values (M/L 0.5 disk,
-  0.7 bulge) every measured radius of all four galaxies is boosted at least 4%
+  0.7 bulge) every measured radius of all five galaxies is boosted at least 4%
   (smallest: NGC 7331 at 2.7 kpc, g_N ≈ 6.4a₀, +11 km/s against a ±20 km/s error;
-  NGC 3198 17%, NGC 2403 26%, UGC 128 95%), so the gold covers every graph, faint
+  NGC 3198 17%, NGC 2403 26%, UGC 128 95%, NGC 3109 144%), so the gold covers every graph, faint
   at the centre. Checked from SPARC Table 2 via `analysis/sparc_data.py`, 22 Nov 2026.
   This is a visual choice, not a model result. The 3D view's gold plane
   (`setMondZone3D`, "Where MOND acts" switch) uses the same shade (`mondZoneLevel`)
@@ -432,3 +432,18 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    Anderson (2004) recommend the small-sample AICc, which adds 2k(k+1)/(N−k−1)
    and so charges the best fits more. Switching would change the AIC gaps, not
    χ²ᵣ.
+12. **NGC 3109 (added 10 Dec 2026, Will's choice from a shortlist).** The four
+   earlier presets all favour the halo on AIC, so Will added a galaxy where MOND
+   wins, picked from the SPARC galaxies with Q = 1 where `analysis/fit_all_sparc.py`
+   gives MOND the lower AIC (shortlist: NGC 3109, UGC 1281, DDO 154, F568-3). It is a
+   Magellanic dwarf (T = 9), 1.33 Mpc away, 25 radii out to 6.45 kpc, its visible
+   mass mostly gas. Fits (the same χ² as its row in `results/sparc_all_fits.json`):
+   NFW standard values χ² 416.1 (χ²_ν 18.1), with the concentration at its low limit;
+   NFW best fit 330.1 (16.5), with c, Υ_disk, distance and tilt all at their low
+   limits; plain MOND 134 (5.4); MOND best fit 99.0 (4.7), with a₀ and Υ_disk at
+   their low limits and the tilt at its high limit. AIC favours MOND by 233. The
+   halo fit wants a less concentrated halo than the Dutton & Macciò (2014) range
+   allows. This is Claude's reading, not a published result for this fit: it is
+   the pattern the cusp–core problem describes in dwarfs (de Blok 2010), a centre
+   flatter than NFW's. A cored halo would test it; that would be a model change, so
+   it is Will's call.

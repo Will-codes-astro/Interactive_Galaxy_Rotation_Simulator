@@ -351,6 +351,104 @@
     },
     "uncertainty_halo_limit": {}
    }
+  },
+  "NGC3109": {
+   "nfw_standard": {
+    "fit_chi2": 416.139,
+    "chi2_min": 417.953,
+    "chi2_rise": 18.172,
+    "uncertainty": {
+     "m200_msun": [
+      52410000000.0,
+      100300000000.0
+     ],
+     "concentration": [
+      6.331,
+      6.858
+     ]
+    },
+    "uncertainty_cut": {},
+    "uncertainty_halo_limit": {
+     "m200_msun": {
+      "low": "concentration_band",
+      "high": "concentration_band"
+     },
+     "concentration": {
+      "low": "concentration_band"
+     }
+    }
+   },
+   "nfw": {
+    "fit_chi2": 330.115,
+    "chi2_min": 330.501,
+    "chi2_rise": 16.525,
+    "uncertainty": {
+     "m200_msun": [
+      129600000000.0,
+      267100000000.0
+     ],
+     "concentration": [
+      5.735,
+      6.308
+     ],
+     "upsilon_disk": [
+      0.3155,
+      0.7924
+     ],
+     "distance_mpc": [
+      1.19,
+      1.254
+     ],
+     "inclination_deg": [
+      60.0,
+      64.28
+     ]
+    },
+    "uncertainty_cut": {
+     "upsilon_disk": "both",
+     "distance_mpc": "low",
+     "inclination_deg": "low"
+    },
+    "uncertainty_halo_limit": {
+     "m200_msun": {
+      "low": "concentration_band",
+      "high": "concentration_band"
+     },
+     "concentration": {
+      "low": "concentration_band"
+     }
+    }
+   },
+   "mond": {
+    "fit_chi2": 99.048,
+    "chi2_min": 99.048,
+    "chi2_rise": 4.717,
+    "uncertainty": {
+     "a0_ms2": [
+      1.16e-10,
+      1.24e-10
+     ],
+     "upsilon_disk": [
+      0.3155,
+      0.3466
+     ],
+     "distance_mpc": [
+      1.301,
+      1.47
+     ],
+     "inclination_deg": [
+      67.88,
+      80.0
+     ]
+    },
+    "uncertainty_cut": {
+     "a0_ms2": "both",
+     "upsilon_disk": "low",
+     "distance_mpc": "high",
+     "inclination_deg": "high"
+    },
+    "uncertainty_halo_limit": {}
+   }
   }
  }
 }

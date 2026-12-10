@@ -24,6 +24,11 @@
       "reduced_chi2_visible_only": 6130.545888764023,
       "reduced_chi2_nfw_default": 3.226436293128134,
       "best_fit_chi2_relative_mismatch": 9.912700116965212e-05
+    },
+    "NGC3109": {
+      "reduced_chi2_visible_only": 148.70862002407551,
+      "reduced_chi2_nfw_default": 18.092987273846347,
+      "best_fit_chi2_relative_mismatch": 2.9922337878129923e-05
     }
   }
 }

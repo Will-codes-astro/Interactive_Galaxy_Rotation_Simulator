@@ -180,7 +180,9 @@ The Galaxy menu is a custom listbox (`galaxyMenuBtn`, `galaxyMenuList`; arrow
 keys, Home/End, Enter/Space, Escape), so each option shows its Hubble type badge
 and the preset's one-line `summary`. Under it, the galaxy profile card
 (`renderGalaxyProfile`) shows a real photo of the galaxy (an SDSS colour image, CC BY 4.0, cut out
-with the Legacy Surveys viewer from `assets/galaxy_images/<sparc id>.jpg` and inlined by the
+with the Legacy Surveys viewer; NGC 3109, outside SDSS's sky, a Legacy Surveys DR10 image credited "Legacy Surveys /
+D. Lang (Perimeter Institute)" as the survey asks, its preset's `photo_survey` picking the credit and alt text)
+from `assets/galaxy_images/<sparc id>.jpg` and inlined by the
 generator as a 240 px WebP, twice the 118 px it shows at (`GALAXY_PHOTO_PX`; 8 Dec 2026, for speed); credited under it and in Method & sources; a preset with no photo shows the Hubble type
 disc instead) with its Hubble type on a tag, and SPARC Table 1's values in plain words: the Hubble
 type with its family and arms (`HUBBLE_TYPES`), whether there is a central bulge (from SPARC's mass model: any non-zero V_bulge, so NGC 3198 shows none although Sc galaxies often have a small one), distance (also in light-years),
@@ -192,8 +194,9 @@ puts a yellow watch box on the card.
 
 The preset galaxies live in `galaxies.js`, a lookup keyed by SPARC id that
 holds each galaxy's radii, observed speeds, error bars and gas, disk and bulge
-speed contributions. There are four: three spirals (NGC 3198, NGC 2403,
-NGC 7331) and one low-surface-brightness galaxy (UGC 128), each shown in the
+speed contributions. There are five: three spirals (NGC 3198, NGC 2403,
+NGC 7331), one low-surface-brightness galaxy (UGC 128) and one dwarf (NGC 3109, added 10 Dec 2026
+at Will's request so the simulator has a galaxy where MOND fits better), each shown in the
 galaxy picker and the scorecard. The generator creates it from `data/sparc/table2.dat` and `table1.mrt`; do not edit it
 by hand. The generator also inlines the same code into `index.html`, so the
 published page stays a single file and the Pages workflow needs no change. To
@@ -629,12 +632,12 @@ It is calculated in the page when it loads (`scoreGalaxy`), with the
 same functions as the fit badge, so the two always agree. "Show in simulator"
 loads that galaxy (leaving the sandbox if needed). Four short cards underneath, four across on desktop ("A fair
 test"; "Only realistic values", which names the sources of every fit limit including a₀'s; "Why MOND scores badly
-here": tiny error bars, hard limits, and Li et al. 2018's acceptable fits with soft limits; "Four up close, 175
+here": tiny error bars, hard limits, and Li et al. 2018's acceptable fits with soft limits; "Five up close, 175
 scored"), state what limits the comparison. Will asked for less text on 3 Dec 2026, so six cards became four.
 
 The Scorecard opens with a "Short answer" line (`#scoreAnswer`, 3 Dec 2026) above the intro, written by
 `renderScorecard` from the AIC winners on the preset galaxies (`aicCompare`) and `DATA.all_sparc.aic`, so its numbers
-cannot drift: the halo fits best on 4 of 4 here and 127 of 175 in SPARC, MOND on 29. Since 8 Dec 2026 (Will's
+cannot drift: the halo fits best on 4 of the 5 here (MOND on NGC 3109, named in brackets when MOND wins any) and 127 of 175 in SPARC, MOND on 29. Since 8 Dec 2026 (Will's
 request, for scientific balance) it says in bold that this result depends on the site's limits, and that with softer
 ones Li et al. (2018) found MOND fits most of SPARC acceptably too, linking to the notes ("Why the limits matter")
 as well as to all 175. The all-SPARC verdict likewise begins "Under this site's limits".
@@ -650,7 +653,7 @@ into close, rough and poor (`fitVerdict`'s cut-offs; percentages on sections of 
 with the median χ²ᵣ beside the label and the counts under it (Will replaced a one-dot-per-galaxy log chart with
 these bars). The median tables by galaxy type and by size and the notes (why the median, without SPARC's 12
 lowest-quality curves, fits at a limit, how the groups are cut, the MOND caution) sit in the closed fold "By galaxy
-type and size, and notes". The Scorecard's "Four up close, 175 scored" note and Method's "Four galaxies" card link
+type and size, and notes". The Scorecard's "Five up close, 175 scored" note and Method's "Five galaxies" card link
 to it.
 
 Predict-first cards (25 Nov 2026, so visitors work as investigators: predict, test, explain). A step's
@@ -709,7 +712,7 @@ speed needs, V_obs²/V_bar² (×0.6 to ×20), against the visible pull g_N = V_b
 with every radius of the SPARC presets as fixed dots (SPARC's standard mass-to-light ratios). A slider sets a₀
 (0.1 to 10 × 10⁻¹⁰ m/s², opening at 0.25) and slides the page's own `mondVelocity` curve, the two dashed rules
 and an a₀ line sideways; a "Measured value" button jumps to 1.20. The one-line readout gives the rms gap between curve and
-dots as a speed and says which way to slide, or that it is the best match for these four galaxies (≈1.11, found
+dots as a speed and says which way to slide, or that it is the best match for these five galaxies (≈1.12 since NGC 3109 was added, ≈1.11 before; found
 by scanning the slider's range; within ±0.04 dex counts as best).
 
 Last comes the full-width "Side by side" table (`.compare-table`), placed after both ideas are explained

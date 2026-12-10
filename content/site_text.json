@@ -1361,12 +1361,12 @@
   "text": "Measured value"
  },
  {
-  "id": "360409afa4",
+  "id": "8204500c95",
   "kind": "html",
   "page": "background",
   "section": "Find a0 yourself",
   "label": "Figure caption",
-  "text": "Dots: every radius of the four SPARC galaxies here (Lelli, McGaugh &amp; Schombert 2016). Curve: the simulator’s MOND formula (McGaugh, Lelli &amp; Schombert 2016). One inner NGC 3198 point lies below the graph."
+  "text": "Dots: every radius of the five SPARC galaxies here (Lelli, McGaugh &amp; Schombert 2016). Curve: the simulator’s MOND formula (McGaugh, Lelli &amp; Schombert 2016). One inner NGC 3198 point lies below the graph."
  },
  {
   "id": "8858869ae3",
@@ -1604,12 +1604,12 @@
   "text": "Choose which SPARC galaxy to model"
  },
  {
-  "id": "ac1c04c359",
+  "id": "a0f084288e",
   "kind": "html",
   "page": "simulator",
   "section": "Model setup",
   "label": "Figure caption",
-  "text": "Image: <a href=\"https://www.sdss.org/\" target=\"_blank\" rel=\"noopener\">SDSS</a> (CC BY 4.0)"
+  "text": "<span data-survey=\"sdss\">Image: <a href=\"https://www.sdss.org/\" target=\"_blank\" rel=\"noopener\">SDSS</a> (CC BY 4.0)</span><span data-survey=\"legacy\" hidden>Image: <a href=\"https://www.legacysurvey.org/\" target=\"_blank\" rel=\"noopener\">Legacy Surveys</a> / D. Lang (Perimeter Institute)</span>"
  },
  {
   "id": "cb8efc2853",
@@ -3735,12 +3735,12 @@
   "text": "<b>Why MOND scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018)."
  },
  {
-  "id": "f981759c16",
+  "id": "4086216a51",
   "kind": "html",
   "page": "scorecard",
   "section": "Scorecard",
   "label": "List item",
-  "text": "<b>Four up close, 175 scored</b>The simulator shows <span id=\"scoreCount\">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href=\"#allGalaxies\">See all 175</a>"
+  "text": "<b>Five up close, 175 scored</b>The simulator shows <span id=\"scoreCount\">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href=\"#allGalaxies\">See all 175</a>"
  },
  {
   "id": "3b38cf81aa",
@@ -5380,12 +5380,12 @@
   "text": "<b>Hard limits</b>Best fits stop sharply at each range’s edge. With softer limits, Li et al. (2018) found acceptable MOND fits for most SPARC galaxies."
  },
  {
-  "id": "eea7e19513",
+  "id": "58464d8050",
   "kind": "html",
   "page": "method",
   "section": "What this model leaves out",
   "label": "List item",
-  "text": "<b>Four galaxies</b>SPARC has 175. Four are in the simulator, to show the method; all 175 are scored on the <a href=\"#allGalaxies\">Scorecard</a>, as numbers only."
+  "text": "<b>Five galaxies</b>SPARC has 175. Five are in the simulator, to show the method; all 175 are scored on the <a href=\"#allGalaxies\">Scorecard</a>, as numbers only."
  },
  {
   "id": "f87c423914",
@@ -5482,6 +5482,14 @@
   "section": "Sources",
   "label": "List item",
   "text": "de Blok, W.J.G. and McGaugh, S.S. (1996) ‘Does low surface brightness mean low density?’, <i>The Astrophysical Journal</i>, 469(2), pp. L89–L92. <a href=\"https://doi.org/10.1086/310266\" target=\"_blank\" rel=\"noopener\">doi:10.1086/310266</a>"
+ },
+ {
+  "id": "1e71a1f70a",
+  "kind": "html",
+  "page": "method",
+  "section": "Sources",
+  "label": "List item",
+  "text": "Dey, A. et al. (2019) ‘Overview of the DESI Legacy Imaging Surveys’, <i>The Astronomical Journal</i>, 157(5), 168. NGC 3109’s photo on the Simulator’s galaxy card is a Legacy Surveys DR10 image (credit: Legacy Surveys / D. Lang, Perimeter Institute), since SDSS’s images don’t cover that part of the sky. <a href=\"https://doi.org/10.3847/1538-3881/ab089d\" target=\"_blank\" rel=\"noopener\">doi:10.3847/1538-3881/ab089d</a>"
  },
  {
   "id": "0838fc9388",
@@ -5612,12 +5620,12 @@
   "text": "Rubin, V.C., Ford, W.K. and Thonnard, N. (1980) ‘Rotational properties of 21 Sc galaxies with a large range of luminosities and radii, from NGC 4605 (R = 4 kpc) to UGC 2885 (R = 122 kpc)’, <i>The Astrophysical Journal</i>, 238, p. 471. <a href=\"https://doi.org/10.1086/158003\" target=\"_blank\" rel=\"noopener\">doi:10.1086/158003</a>"
  },
  {
-  "id": "042c5c9bc5",
+  "id": "3d2bcd414a",
   "kind": "html",
   "page": "method",
   "section": "Sources",
   "label": "List item",
-  "text": "Sloan Digital Sky Survey (2026) <i>Image use policy</i>. Galaxy photos on the Simulator's galaxy card are SDSS colour images (CC BY 4.0), cut out with the Legacy Surveys viewer. Available at: <a href=\"https://www.sdss.org/collaboration/image-use-policy/\" target=\"_blank\" rel=\"noopener\">sdss.org/collaboration/image-use-policy</a> (Accessed: 26 November 2026)."
+  "text": "Sloan Digital Sky Survey (2026) <i>Image use policy</i>. The other galaxy photos on the Simulator's galaxy card are SDSS colour images (CC BY 4.0), cut out with the Legacy Surveys viewer. Available at: <a href=\"https://www.sdss.org/collaboration/image-use-policy/\" target=\"_blank\" rel=\"noopener\">sdss.org/collaboration/image-use-policy</a> (Accessed: 26 November 2026)."
  },
  {
   "id": "0b8a0548de",
@@ -6640,6 +6648,14 @@
   "text": "${Math.round(c.distance_mpc*LIGHT_YEARS_PER_MPC/1e6)} million light-years"
  },
  {
+  "id": "10253a334e",
+  "kind": "js",
+  "page": "messages",
+  "section": "Render galaxy profile",
+  "label": "Message",
+  "text": "${galaxy.name}, photographed by the Legacy Surveys"
+ },
+ {
   "id": "606d2b55b2",
   "kind": "js",
   "page": "messages",
@@ -7000,12 +7016,12 @@
   "text": "<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice."
  },
  {
-  "id": "6e6a90e744",
+  "id": "6ed49bd2be",
   "kind": "js",
   "page": "messages",
   "section": "Render",
   "label": "Message",
-  "text": "<b>The same caution.</b> These use the same hard limits and error bars as the four galaxies above. So “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
+  "text": "<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC."
  },
  {
   "id": "cdd7df1050",

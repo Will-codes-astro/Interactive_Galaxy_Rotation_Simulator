@@ -48,7 +48,9 @@ Each row is one radius of one galaxy.
 **Galaxies used:** NGC 3198 (43 radii, 6 with small negative V_gas),
 NGC 2403 (73 radii), NGC 7331 (36 radii, 7 with negative V_gas) and UGC 128
 (SPARC id `UGC00128`; 22 radii from 1.25 to 53.75 kpc, no negative V_gas, no
-bulge, assumed distance 64.5 Mpc), the one low-surface-brightness galaxy. The site's
+bulge, assumed distance 64.5 Mpc), the one low-surface-brightness galaxy, and NGC 3109
+(25 radii from 0.26 to 6.45 kpc, no negative V_gas, no bulge), the one dwarf, added
+10 Dec 2026 as a galaxy where MOND fits better. The site's
 presets are listed in `GALAXY_PRESETS` in `generate_interactive_html.py`.
 
 ## Raw: `data/sparc/table1.mrt`
@@ -72,7 +74,7 @@ fields in `galaxies.js`. `quality_flag` (Q: 1 high, 2 medium, 3 low rotation-cur
 is used only by `analysis/fit_all_sparc.py`, as are T and L[3.6] for its groups. The other columns (surface
 brightnesses, Reff, Rdisk, RHI, errors on L and Vflat, references) are not used. For the presets: NGC 3198 13.8 ± 1.4 Mpc,
 73 ± 3°; NGC 2403 3.16 ± 0.16 Mpc, 63 ± 3°; NGC 7331 14.7 ± 1.5 Mpc, 75 ± 2°;
-UGC 128 64.5 ± 9.7 Mpc, 57 ± 10°.
+UGC 128 64.5 ± 9.7 Mpc, 57 ± 10°; NGC 3109 1.33 ± 0.07 Mpc, 70 ± 5°.
 
 **If the file is ever lost:** restore it with `git checkout -- data/sparc/table2.dat`.
 Downloading a fresh copy from CDS gives a different layout and checksum, so

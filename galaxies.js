@@ -90,4 +90,23 @@ window.GALAXIES = {
       v_bulge_kms: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     },
   },
+  "NGC3109": {
+    id: "NGC3109",
+    name: "NGC 3109",
+    summary: "The nearest galaxy here: a small dwarf whose visible mass is mostly gas",
+    catalogue: {"distance_mpc": 1.33, "distance_err_mpc": 0.07, "inclination_deg": 70.0, "inclination_err_deg": 5.0, "hubble_type": 9, "luminosity_36_1e9_lsun": 0.194, "hi_mass_1e9_msun": 0.477, "v_flat_kms": 66.2},
+    best_fit: {
+      nfw_standard: {"m200_msun": 70000000000.0, "scale_radius_kpc": 13.0, "concentration": 6.539, "upsilon_disk": 0.5, "upsilon_bulge": 0.7, "distance_mpc": 1.33, "inclination_deg": 70.0, "tuned_settings": 0, "at_limit": {"concentration": "low"}, "chi2": 416.139, "uncertainty": {"m200_msun": [52410000000.0, 100300000000.0], "concentration": [6.331, 6.858]}, "uncertainty_cut": {}, "uncertainty_halo_limit": {"m200_msun": {"low": "concentration_band", "high": "concentration_band"}, "concentration": {"low": "concentration_band"}}, "uncertainty_chi2_rise": 18.172},
+      nfw: {"m200_msun": 190000000000.0, "scale_radius_kpc": 20.0, "concentration": 5.929, "upsilon_disk": 0.3155, "upsilon_bulge": 0.7, "distance_mpc": 1.19, "inclination_deg": 60.0, "tuned_settings": 3, "at_limit": {"concentration": "low", "upsilon_disk": "low", "distance_mpc": "low", "inclination_deg": "low"}, "chi2": 330.115, "uncertainty": {"m200_msun": [129600000000.0, 267100000000.0], "concentration": [5.735, 6.308], "upsilon_disk": [0.3155, 0.7924], "distance_mpc": [1.19, 1.254], "inclination_deg": [60.0, 64.28]}, "uncertainty_cut": {"upsilon_disk": "both", "distance_mpc": "low", "inclination_deg": "low"}, "uncertainty_halo_limit": {"m200_msun": {"low": "concentration_band", "high": "concentration_band"}, "concentration": {"low": "concentration_band"}}, "uncertainty_chi2_rise": 16.525},
+      mond: {"a0_ms2": 1.16e-10, "upsilon_disk": 0.3155, "upsilon_bulge": 0.7, "distance_mpc": 1.406, "inclination_deg": 79.98, "tuned_settings": 3, "at_limit": {"a0_ms2": "low", "upsilon_disk": "low", "inclination_deg": "high"}, "chi2": 99.048, "uncertainty": {"a0_ms2": [1.16e-10, 1.24e-10], "upsilon_disk": [0.3155, 0.3466], "distance_mpc": [1.301, 1.47], "inclination_deg": [67.88, 80.0]}, "uncertainty_cut": {"a0_ms2": "both", "upsilon_disk": "low", "distance_mpc": "high", "inclination_deg": "high"}, "uncertainty_halo_limit": {}, "uncertainty_chi2_rise": 4.717},
+    },
+    rotation: {
+      radius_kpc: [0.26, 0.52, 0.77, 1.03, 1.29, 1.55, 1.81, 2.06, 2.32, 2.58, 2.84, 3.1, 3.35, 3.61, 3.87, 4.13, 4.38, 4.64, 4.9, 5.16, 5.42, 5.67, 5.93, 6.19, 6.45],
+      v_obs_kms: [6.1, 11.2, 14.9, 19.1, 24.3, 29.8, 34.3, 38.2, 42.5, 42.3, 47.3, 49.3, 50.6, 53.0, 54.7, 55.2, 57.5, 59.1, 61.2, 62.7, 64.4, 66.6, 66.3, 66.2, 67.3],
+      v_obs_err_kms: [1.6, 0.7, 1.5, 2.2, 0.9, 1.9, 1.6, 3.5, 5.6, 3.0, 4.4, 4.0, 3.5, 3.5, 3.3, 3.1, 2.6, 2.4, 1.9, 1.9, 2.9, 3.2, 3.4, 3.2, 3.0],
+      v_gas_kms: [1.0, 2.12, 4.53, 6.54, 8.22, 10.06, 11.73, 12.92, 13.76, 14.44, 15.04, 15.37, 15.75, 16.29, 16.37, 16.42, 16.88, 17.22, 17.66, 18.09, 18.73, 19.3, 19.36, 19.43, 19.41],
+      v_disk_kms: [2.78, 4.73, 7.0, 8.59, 10.63, 11.72, 12.56, 13.39, 13.69, 13.73, 13.74, 14.32, 15.08, 15.34, 14.77, 14.16, 13.87, 13.96, 14.01, 14.01, 13.96, 13.99, 13.93, 13.15, 12.62],
+      v_bulge_kms: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    },
+  },
 };

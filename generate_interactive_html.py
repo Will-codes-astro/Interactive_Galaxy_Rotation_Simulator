@@ -84,6 +84,9 @@ class GalaxyPreset(NamedTuple):
     sparc_id: str  # must match the Name column of data/sparc/table2.dat
     name: str
     summary: str
+    # Where its photo (GALAXY_IMAGE_DIR/<sparc_id>.jpg) comes from: "sdss", or "legacy" (Legacy Surveys DR10) for a
+    # southern galaxy outside SDSS's images. Picks the credit under the photo.
+    photo_survey: str = "sdss"
 
 
 # The first preset is selected when the page opens. To offer another SPARC galaxy,
@@ -93,6 +96,7 @@ GALAXY_PRESETS = (
     GalaxyPreset("NGC2403", "NGC 2403", "A nearby, gas-rich spiral, measured in fine detail"),
     GalaxyPreset("NGC7331", "NGC 7331", "A big, bright spiral with a large central bulge"),
     GalaxyPreset("UGC00128", "UGC 128", "A faint, spread-out low-surface-brightness galaxy (de Blok & McGaugh 1996)"),
+    GalaxyPreset("NGC3109", "NGC 3109", "The nearest galaxy here: a small dwarf whose visible mass is mostly gas", "legacy"),
 )
 DEFAULT_PRESET = GALAXY_PRESETS[0]
 ROTATION_COLUMNS = (
@@ -2271,7 +2275,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <svg id="a0Plot" viewBox="0 0 400 250" role="img" aria-label="Log-log graph of the gravity boost real galaxies need against the visible matter’s pull, with MOND’s curve for the chosen a0. The curve runs through the dots only when a0 is close to 1.2 × 10⁻¹⁰ m/s²."></svg>
           <div class="a0-controls"><span class="a0-value" id="a0Value"></span><input type="range" id="a0Slider" min="-11" max="-9" step="0.005" value="-10.6" aria-label="MOND’s a0, from 0.1 to 10 × 10⁻¹⁰ m/s²"><button type="button" class="a0-snap" id="a0Snap">Measured value</button></div>
           <p class="a0-readout" id="a0Readout" aria-live="polite"></p>
-          <figcaption>Dots: every radius of the four SPARC galaxies here (Lelli, McGaugh &amp; Schombert 2016). Curve: the simulator’s MOND formula (McGaugh, Lelli &amp; Schombert 2016). One inner NGC 3198 point lies below the graph.</figcaption>
+          <figcaption>Dots: every radius of the five SPARC galaxies here (Lelli, McGaugh &amp; Schombert 2016). Curve: the simulator’s MOND formula (McGaugh, Lelli &amp; Schombert 2016). One inner NGC 3198 point lies below the graph.</figcaption>
         </figure>
         </div>
       </article>
@@ -2311,7 +2315,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <ul class="galaxy-menu-list" id="galaxyMenuList" role="listbox" aria-labelledby="galaxyLabel" tabindex="-1" hidden></ul>
         </div>
         <div class="galaxy-profile" id="galaxyProfile" aria-live="polite">
-          <figure class="gp-photo"><img id="gpPhoto" alt="" width="118" height="118"><div class="gp-badge" aria-hidden="true"><span id="gpCode"></span></div><figcaption id="gpPhotoCredit">Image: <a href="https://www.sdss.org/" target="_blank" rel="noopener">SDSS</a> (CC BY 4.0)</figcaption></figure>
+          <figure class="gp-photo"><img id="gpPhoto" alt="" width="118" height="118"><div class="gp-badge" aria-hidden="true"><span id="gpCode"></span></div><figcaption id="gpPhotoCredit"><span data-survey="sdss">Image: <a href="https://www.sdss.org/" target="_blank" rel="noopener">SDSS</a> (CC BY 4.0)</span><span data-survey="legacy" hidden>Image: <a href="https://www.legacysurvey.org/" target="_blank" rel="noopener">Legacy Surveys</a> / D. Lang (Perimeter Institute)</span></figcaption></figure>
           <div class="gp-body">
             <div>
             <p class="galaxy-type-kicker" id="gpFamily"></p>
@@ -2545,7 +2549,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <li><b>A fair test</b>Every model starts from the same stars and gas. Each value a model tunes counts against it in the score, so extra freedom isn’t free.</li>
         <li><b>Only realistic values</b>Star masses that stellar models allow (McGaugh &amp; Schombert 2014), distance and tilt within twice SPARC’s errors, and a typical halo (Dutton &amp; Macciò 2014). MOND’s a<sub>0</sub> stays between __A0_MIN__ and __A0_MAX__ × 10⁻¹⁰ m/s² (McGaugh, Lelli &amp; Schombert 2016). <span class="at-limit">at limit</span> means the fit wanted more. <a href="#mScore">All limits</a></li>
         <li><b>Why MOND scores badly here</b>Some error bars are under 1 km/s (UGC 128), so a small steady miss adds up, and these limits are hard walls. With softer limits, MOND fits most of SPARC acceptably (Li et al. 2018).</li>
-        <li><b>Four up close, 175 scored</b>The simulator shows <span id="scoreCount">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href="#allGalaxies">See all 175</a></li>
+        <li><b>Five up close, 175 scored</b>The simulator shows <span id="scoreCount">4</span> of SPARC’s 175 galaxies (Lelli, McGaugh &amp; Schombert 2016). All 175 are scored the same way, and the halo leads there too. <a href="#allGalaxies">See all 175</a></li>
       </ul>
     </section>
     <section class="learn wider-evidence" aria-label="The wider evidence">
@@ -2811,7 +2815,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <li><b>A smooth, round halo</b>The halo is perfectly smooth and stops at r<sub>200</sub>. In many small, faint galaxies, the speeds near the centre suggest a flatter middle than NFW’s (the cusp–core problem; de Blok 2010).</li>
           <li><b>Estimated star masses</b>Mass-to-light ratios are averages, not measured per galaxy. Best realistic fits vary them within limits.</li>
           <li><b>Hard limits</b>Best fits stop sharply at each range’s edge. With softer limits, Li et al. (2018) found acceptable MOND fits for most SPARC galaxies.</li>
-          <li><b>Four galaxies</b>SPARC has 175. Four are in the simulator, to show the method; all 175 are scored on the <a href="#allGalaxies">Scorecard</a>, as numbers only.</li>
+          <li><b>Five galaxies</b>SPARC has 175. Five are in the simulator, to show the method; all 175 are scored on the <a href="#allGalaxies">Scorecard</a>, as numbers only.</li>
           <li><b>Drawn, not calculated</b>The glow, star spikes, purple halo cloud and MOND’s gold shading are visual aids. They change no numbers.</li>
           <li><b>Spiral arms are drawn on</b>The test stars don’t pull on each other, so they can’t form arms. The drawn arms follow density-wave theory (Lin &amp; Shu 1964): a slower pattern the stars pass through, lit mostly by young stars and absent in gas-poor disks. Their shape and speed are a visual choice.</li>
         </ul>
@@ -2829,6 +2833,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <li>Clowe, D., Bradač, M., Gonzalez, A.H., Markevitch, M., Randall, S.W., Jones, C. and Zaritsky, D. (2006) ‘A direct empirical proof of the existence of dark matter’, <i>The Astrophysical Journal</i>, 648(2), pp. L109–L113. <a href="https://doi.org/10.1086/508162" target="_blank" rel="noopener">doi:10.1086/508162</a></li>
           <li>de Blok, W.J.G. (2010) ‘The core-cusp problem’, <i>Advances in Astronomy</i>, 2010, 789293. <a href="https://doi.org/10.1155/2010/789293" target="_blank" rel="noopener">doi:10.1155/2010/789293</a></li>
           <li>de Blok, W.J.G. and McGaugh, S.S. (1996) ‘Does low surface brightness mean low density?’, <i>The Astrophysical Journal</i>, 469(2), pp. L89–L92. <a href="https://doi.org/10.1086/310266" target="_blank" rel="noopener">doi:10.1086/310266</a></li>
+          <li>Dey, A. et al. (2019) ‘Overview of the DESI Legacy Imaging Surveys’, <i>The Astronomical Journal</i>, 157(5), 168. NGC 3109’s photo on the Simulator’s galaxy card is a Legacy Surveys DR10 image (credit: Legacy Surveys / D. Lang, Perimeter Institute), since SDSS’s images don’t cover that part of the sky. <a href="https://doi.org/10.3847/1538-3881/ab089d" target="_blank" rel="noopener">doi:10.3847/1538-3881/ab089d</a></li>
           <li>Dutton, A.A. and Macciò, A.V. (2014) ‘Cold dark matter haloes in the Planck era: evolution of structural parameters for Einasto and NFW profiles’, <i>Monthly Notices of the Royal Astronomical Society</i>, 441(4), pp. 3359–3374. <a href="https://doi.org/10.1093/mnras/stu742" target="_blank" rel="noopener">doi:10.1093/mnras/stu742</a></li>
           <li>Famaey, B. and McGaugh, S.S. (2012) ‘Modified Newtonian Dynamics (MOND): observational phenomenology and relativistic extensions’, <i>Living Reviews in Relativity</i>, 15, 10. <a href="https://doi.org/10.12942/lrr-2012-10" target="_blank" rel="noopener">doi:10.12942/lrr-2012-10</a></li>
           <li>Freeman, K.C. (1970) ‘On the disks of spiral and S0 galaxies’, <i>The Astrophysical Journal</i>, 160, p. 811. <a href="https://doi.org/10.1086/150474" target="_blank" rel="noopener">doi:10.1086/150474</a></li>
@@ -2845,7 +2850,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <li>Navarro, J.F., Frenk, C.S. and White, S.D.M. (1996) ‘The structure of cold dark matter halos’, <i>The Astrophysical Journal</i>, 462, pp. 563–575. <a href="https://doi.org/10.1086/177173" target="_blank" rel="noopener">doi:10.1086/177173</a></li>
           <li>Planck Collaboration (2020) ‘Planck 2018 results. VI. Cosmological parameters’, <i>Astronomy &amp; Astrophysics</i>, 641, A6. <a href="https://doi.org/10.1051/0004-6361/201833910" target="_blank" rel="noopener">doi:10.1051/0004-6361/201833910</a></li>
           <li>Rubin, V.C., Ford, W.K. and Thonnard, N. (1980) ‘Rotational properties of 21 Sc galaxies with a large range of luminosities and radii, from NGC 4605 (R = 4 kpc) to UGC 2885 (R = 122 kpc)’, <i>The Astrophysical Journal</i>, 238, p. 471. <a href="https://doi.org/10.1086/158003" target="_blank" rel="noopener">doi:10.1086/158003</a></li>
-          <li>Sloan Digital Sky Survey (2026) <i>Image use policy</i>. Galaxy photos on the Simulator's galaxy card are SDSS colour images (CC BY 4.0), cut out with the Legacy Surveys viewer. Available at: <a href="https://www.sdss.org/collaboration/image-use-policy/" target="_blank" rel="noopener">sdss.org/collaboration/image-use-policy</a> (Accessed: 26 November 2026).</li>
+          <li>Sloan Digital Sky Survey (2026) <i>Image use policy</i>. The other galaxy photos on the Simulator's galaxy card are SDSS colour images (CC BY 4.0), cut out with the Legacy Surveys viewer. Available at: <a href="https://www.sdss.org/collaboration/image-use-policy/" target="_blank" rel="noopener">sdss.org/collaboration/image-use-policy</a> (Accessed: 26 November 2026).</li>
           <li>Springel, V. (2005) ‘The cosmological simulation code GADGET-2’, <i>Monthly Notices of the Royal Astronomical Society</i>, 364(4), pp. 1105–1134. <a href="https://doi.org/10.1111/j.1365-2966.2005.09655.x" target="_blank" rel="noopener">doi:10.1111/j.1365-2966.2005.09655.x</a></li>
           <li>Williams, D.R. (2024) <i>Planetary fact sheet</i>. NASA Goddard Space Flight Center. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet</a></li>
           <li>Zwicky, F. (1933) ‘Die Rotverschiebung von extragalaktischen Nebeln’, <i>Helvetica Physica Acta</i>, 6, pp. 110–127. Translated by H. Andernach (2017) as ‘The redshift of extragalactic nebulae’. <a href="https://arxiv.org/abs/1711.01693" target="_blank" rel="noopener">arXiv:1711.01693</a></li>
@@ -5664,9 +5669,12 @@ __GALAXIES_JS__
       set('gpSpeed',`${c.v_flat_kms.toFixed(0)} km/s`);set('gpSpeedKmh',`${(Math.round(c.v_flat_kms*3.6)*1000).toLocaleString('en-GB')} km/h`);
       set('gpExtent',`${radii[radii.length-1].toFixed(0)} kpc`);set('gpPoints',`${radii.length} measured speeds`);
       set('gpStars',billions(stars));set('gpGas',billions(gas));
-      const photo=document.getElementById('gpPhoto'),src=DATA.galaxy_images[galaxy.id];
-      photo.hidden=!src;document.getElementById('gpPhotoCredit').hidden=!src;
-      if(src){photo.src=src;photo.alt=`${galaxy.name}, photographed by the Sloan Digital Sky Survey`;}
+      const photo=document.getElementById('gpPhoto'),image=DATA.galaxy_images[galaxy.id],credit=document.getElementById('gpPhotoCredit');
+      photo.hidden=!image;credit.hidden=!image;
+      if(image){
+        photo.src=image.src;credit.querySelectorAll('[data-survey]').forEach(el=>{el.hidden=el.dataset.survey!==image.survey;});
+        photo.alt=image.survey==='legacy'?`${galaxy.name}, photographed by the Legacy Surveys`:`${galaxy.name}, photographed by the Sloan Digital Sky Survey`;
+      }
       document.getElementById('gpStarsBar').style.flexBasis=`${(100*stars/(stars+gas)).toFixed(1)}%`;
       document.getElementById('gpBar').setAttribute('aria-label',`Stars ${Math.round(100*stars/(stars+gas))}% and gas ${Math.round(100*gas/(stars+gas))}% of the visible mass`);
     }
@@ -5902,8 +5910,8 @@ __GALAXIES_JS__
       document.getElementById('glanceBody').innerHTML=galaxies.map(glanceRowHtml).join('');
       document.getElementById('aicBody').innerHTML=galaxies.map(aicRowHtml).join('');
       // The short answer at the top: the AIC winners here and across SPARC (DATA.all_sparc.aic), so it can't drift.
-      const here=galaxies.map(g=>aicCompare(g).w.cls),haloHere=here.filter(c=>c==='halo').length,all=DATA.all_sparc&&DATA.all_sparc.aic;
-      document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> on this site, once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+
+      const here=galaxies.map(g=>aicCompare(g).w.cls),haloHere=here.filter(c=>c==='halo').length,mondHere=here.filter(c=>c==='mond').length,all=DATA.all_sparc&&DATA.all_sparc.aic;
+      document.getElementById('scoreAnswer').innerHTML=`<b>Short answer:</b> on this site, once each idea pays for the values it tunes, the dark matter halo fits best on ${haloHere} of these ${galaxies.length} galaxies`+(mondHere?` (MOND on ${mondHere})`:'')+
         (all?` and ${all.halo} of all ${all.scored} in SPARC; MOND fits best on ${all.mond}.`:'.')+
         ` <b>That result depends on this site’s limits.</b> They’re strict, and with softer ones a published study found MOND fits most SPARC galaxies acceptably too (Li et al. 2018). <a href="#scoreNotes">Why the limits matter</a>`+(all?` · <a href="#allGalaxies">See all ${all.scored}</a>`:'');
       renderScoreChart(galaxies);
@@ -5989,7 +5997,7 @@ __GALAXIES_JS__
             `<b>Halo limits.</b> The halo fit keeps a typical concentration for its mass and stays within the simulator’s sliders (10¹⁰ to 10¹³ M☉, scale radius 5 to 60 kpc). ${limitText(halo)} halo fits stopped at one of these limits.`:
             `<b>Realistic limits.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits needed a value at a realistic limit. MOND’s a₀ stopped at an end of its __A0_MIN__ to __A0_MAX__ range in ${all[mond].at_limit_by_value.a0_ms2||0}. A galaxy with no more measured speeds than values tuned has no score.`,
           `<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice.`,
-          `<b>The same caution.</b> These use the same hard limits and error bars as the four galaxies above. So “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
+          `<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So “Why MOND scores badly here”, in the notes below, applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
         document.getElementById('allNotes').innerHTML=notes.map(note=>`<li>${note}</li>`).join('');
         document.querySelectorAll('.as-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.set===set)));
       }
@@ -8472,8 +8480,8 @@ def tuned_count_text(galaxies: list[dict[str, Any]], model: str, fit_key: str) -
     return f"{usual} ({extra})" if extra else str(usual)
 
 
-def galaxy_images() -> dict[str, str]:
-    """Each preset's photo as a WebP data URI, keyed by SPARC id; a preset with no photo is left out.
+def galaxy_images() -> dict[str, dict[str, str]]:
+    """Each preset's photo as a WebP data URI and its survey, keyed by SPARC id; a preset with no photo is left out.
 
     The page shows them at 118 px, so they are shrunk to GALAXY_PHOTO_PX (sharp on 2x screens) to keep the page light.
     The originals in GALAXY_IMAGE_DIR are not changed.
@@ -8487,7 +8495,10 @@ def galaxy_images() -> dict[str, str]:
                 photo.thumbnail((GALAXY_PHOTO_PX, GALAXY_PHOTO_PX), Image.LANCZOS)
                 buffer = io.BytesIO()
                 photo.save(buffer, "WEBP", quality=GALAXY_PHOTO_QUALITY, method=6)
-            images[preset.sparc_id] = "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+            images[preset.sparc_id] = {
+                "src": "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii"),
+                "survey": preset.photo_survey,
+            }
     return images
 
 
