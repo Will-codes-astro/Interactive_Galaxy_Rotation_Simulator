@@ -9296,12 +9296,12 @@
   "text": "Build your own galaxy"
  },
  {
-  "id": "f691934a91",
+  "id": "3ad0a7fe14",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Build your own galaxy",
   "label": "Card explanation",
-  "text": "Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. The dark matter starts at the halo typical for your galaxy: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows."
+  "text": "Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. The halo starts at the typical one for a galaxy like yours: galaxies with more stars sit in more massive halos (Moster et al. 2013), so its mass follows the disk."
  },
  {
   "id": "2cf29ad1bb",
@@ -9328,12 +9328,12 @@
   "text": "2 · Drag"
  },
  {
-  "id": "43114b8ac0",
+  "id": "5a1d07b7ec",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Spread the stars out",
   "label": "Shown when the step is done",
-  "text": "Disk reshaped and edge moved."
+  "text": "Disk reshaped: the more spread out the stars, the lower and further out the cyan peak. A smaller edge trims off the outer stars."
  },
  {
   "id": "6e3690c1d2",
@@ -9344,20 +9344,20 @@
   "text": "Spread the stars out"
  },
  {
-  "id": "eb6b8ae02e",
+  "id": "3a8640756b",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Spread the stars out",
   "label": "Card explanation",
-  "text": "The scale length sets how quickly the disk’s stars thin out with distance from the centre; the truncation radius is where the disk ends."
+  "text": "The scale length sets how quickly the disk’s stars thin out with distance from the centre: a longer one spreads the same mass further out. The truncation radius is where the disk ends."
  },
  {
-  "id": "77af4dacdc",
+  "id": "7e28d5eec4",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Spread the stars out",
   "label": "What to do",
-  "text": "1. Drag Scale length and watch the peak of the cyan line. 2. Drag Truncation radius and watch the 3D galaxy’s size."
+  "text": "1. Drag Scale length and watch the peak of the cyan line move. 2. Drag Truncation radius to the left and watch the outer stars of the 3D galaxy disappear."
  },
  {
   "id": "4436938cfc",
@@ -9416,12 +9416,12 @@
   "text": "Add the gas"
  },
  {
-  "id": "84af5f3c36",
+  "id": "c6548dd574",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Add the gas",
   "label": "Card explanation",
-  "text": "Here the gas disk is three times wider than the stars (real gas disks extend beyond the starlight), so it matters most far out."
+  "text": "Gas is the rest of the visible matter, mostly hydrogen. Here its disk is three times wider than the stars’ (real gas disks reach beyond the starlight), so it matters most far out."
  },
  {
   "id": "0938031953",
@@ -9472,20 +9472,20 @@
   "text": "Near a heavy disk’s centre gravity is strong, so MOND changes it only a little. Its boost grows further out."
  },
  {
-  "id": "e0f89b9eee",
+  "id": "440f1e08eb",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Where MOND steps in",
   "label": "Card explanation",
-  "text": "MOND boosts gravity everywhere, but only a little where gravity is strong. The weaker it gets, the bigger the boost, and the deeper the gold on the graph."
+  "text": "MOND boosts gravity everywhere, but only a little where gravity is strong. The weaker it gets, the bigger the boost, and the deeper the gold on the graph. A heavier disk makes gravity stronger near the centre."
  },
  {
-  "id": "7e321bdf42",
+  "id": "64ba541abf",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Where MOND steps in",
   "label": "What to do",
-  "text": "1. Choose MOND. 2. Drag Disk mass to the right until the gold near the centre of the graph turns very faint."
+  "text": "1. Choose MOND. 2. Drag Disk mass to the right until the gold on the left of the graph (near the galaxy’s centre) turns very faint."
  },
  {
   "id": "cbaab26572",
@@ -9560,12 +9560,12 @@
   "text": "Watch the orange line"
  },
  {
-  "id": "26fd944820",
+  "id": "c2c0654efd",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Tune the halo yourself",
   "label": "Shown when the step is done",
-  "text": "Halo back to typical. Try a heavy or light halo in fullscreen after the tour."
+  "text": "Halo back to typical. After the tour, try a heavy or light halo and press ▶ Play: the stars fall inwards or drift outwards."
  },
  {
   "id": "8f4543c3ff",
@@ -9576,20 +9576,20 @@
   "text": "Tune the halo yourself"
  },
  {
-  "id": "36ef1b0c66",
+  "id": "5cce85af41",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Tune the halo yourself",
   "label": "Card explanation",
-  "text": "Halo mass runs from 0 to 5 × the typical halo. The stars start in balance with the typical one, so any other value unsettles them."
+  "text": "Halo mass runs from 0 to 5 × the typical halo. The stars start in balance with the typical halo, so any other mass or shape unsettles them."
  },
  {
-  "id": "dacb9ce254",
+  "id": "5bbf4c61fa",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Tune the halo yourself",
   "label": "What to do",
-  "text": "1. Drag Halo mass low, then high. 2. Press Typical halo to reset it."
+  "text": "1. Drag Halo mass low, then high. 2. Press Typical halo to put both halo sliders back."
  },
  {
   "id": "ba13896581",
@@ -9632,12 +9632,12 @@
   "text": "Two kinds of orbit"
  },
  {
-  "id": "c58c1806a6",
+  "id": "abe40606eb",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Two kinds of orbit",
   "label": "Card explanation",
-  "text": "Now watch your galaxy. Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation."
+  "text": "Now watch your galaxy, with the gas and halo clouds switched off so the paths stand out. Disk stars trace near-circles. Bulge stars, like the ringed one, trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation."
  },
  {
   "id": "45e01af145",
@@ -9848,12 +9848,20 @@
   "text": "tutorial-also is-leaving"
  },
  {
-  "id": "948f1fa3a5",
+  "id": "4226a64187",
   "kind": "js",
   "page": "messages",
   "section": "Check stability step",
   "label": "Message",
-  "text": "Warning shown: this halo is outside the range seen in simulated halos."
+  "text": "Packed too tightly: far denser at the centre than halos in simulations, so the inner speeds shoot up."
+ },
+ {
+  "id": "4b62e4b7bb",
+  "kind": "js",
+  "page": "messages",
+  "section": "Check stability step",
+  "label": "Message",
+  "text": "Spread too thin: far more spread out than halos in simulations."
  },
  {
   "id": "3ad71561e8",
@@ -9880,12 +9888,12 @@
   "text": "Gas mass changed: the curve moves most far out, where the gas reaches beyond the stars."
  },
  {
-  "id": "85f41d0e0d",
+  "id": "6945c3793d",
   "kind": "js",
   "page": "messages",
   "section": "Sandbox step feedback",
   "label": "Message",
-  "text": "Bulge added: the inner orbits speed up."
+  "text": "Bulge added: the inner orbits speed up. More stars also means a heavier typical halo."
  },
  {
   "id": "6d6514d5a0",
@@ -9910,5 +9918,13 @@
   "section": "Sandbox step feedback",
   "label": "Message",
   "text": "Best fits on: each model has re-tuned the mass-to-light ratio, distance and tilt, paying points for each step away from SPARC’s values."
+ },
+ {
+  "id": "3cb659e8b7",
+  "kind": "js",
+  "page": "messages",
+  "section": "Show tutorial done",
+  "label": "Message",
+  "text": "Now it’s yours: try a heavy or light halo and press ▶ Play, switch to MOND, or go back to the real galaxies."
  }
 ]

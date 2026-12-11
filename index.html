@@ -2430,7 +2430,7 @@
     <div class="tutorial-done-box">
       <div class="tutorial-done-orbit" aria-hidden="true"><i></i><i></i><i></i><b>✓</b></div>
       <h2 id="tutorialDoneTitle">Tutorial complete!</h2>
-      <p>Now it’s yours: try other galaxies, switch between dark matter and MOND, or build your own. Then see how much you’ve learned in the quiz.</p>
+      <p id="tutorialDoneText">Now it’s yours: try other galaxies, switch between dark matter and MOND, or build your own. Then see how much you’ve learned in the quiz.</p>
       <div class="tutorial-done-actions"><button type="button" class="tutorial-primary" id="tutorialDoneClose">Start exploring</button><button type="button" id="tutorialDoneQuiz">Take the quiz</button></div>
     </div>
   </div>
@@ -6801,34 +6801,35 @@ window.GALAXIES = {
       ]},
       sandbox:{label:'Sandbox tutorial',steps:[
         {id:'sbDisk',mode:'custom',target:'sbDiskMass',cardSlider:{sbDiskMass:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['massValue:Halo mass','curvePlot:Watch the cyan line'],title:'Build your own galaxy',
-         text:'Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. The dark matter starts at the halo typical for your galaxy: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows.',
+         text:'Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. The halo starts at the typical one for a galaxy like yours: galaxies with more stars sit in more massive halos (Moster et al. 2013), so its mass follows the disk.',
          action:'Drag Disk mass up and down. Watch the cyan line and Halo mass.'},
         {id:'sbSize',mode:'custom',partPause:true,cardRight:true,target:'sbDiskScale',cardSlider:{sbDiskScale:'curvePlot',sbTruncation:'orbitPlot'},tag:'1 · Drag',also:['sbTruncation:2 · Drag'],gesture:'adjust',
-         checks:{sbDiskScale:()=>sbVal('sbDiskScale')!==tutorialStart.sbDiskScale,sbTruncation:()=>sbVal('sbTruncation')!==tutorialStart.sbTruncation},doneText:'Disk reshaped and edge moved.',title:'Spread the stars out',
-         text:'The scale length sets how quickly the disk’s stars thin out with distance from the centre; the truncation radius is where the disk ends.',
-         action:'1. Drag Scale length and watch the peak of the cyan line. 2. Drag Truncation radius and watch the 3D galaxy’s size.'},
+         checks:{sbDiskScale:()=>sbVal('sbDiskScale')!==tutorialStart.sbDiskScale,sbTruncation:()=>sbVal('sbTruncation')<tutorialStart.sbTruncation},
+         doneText:'Disk reshaped: the more spread out the stars, the lower and further out the cyan peak. A smaller edge trims off the outer stars.',title:'Spread the stars out',
+         text:'The scale length sets how quickly the disk’s stars thin out with distance from the centre: a longer one spreads the same mass further out. The truncation radius is where the disk ends.',
+         action:'1. Drag Scale length and watch the peak of the cyan line move. 2. Drag Truncation radius to the left and watch the outer stars of the 3D galaxy disappear.'},
         {id:'sbBulge',mode:'custom',target:'sbBulgeMass',cardSlider:{sbBulgeMass:'curvePlot'},gesture:'increase',watch:['curvePlot:Watch the left of the cyan line'],allow:['sbBulgeRadius'],title:'Add a bulge',
          text:'A bulge is a dense, roughly spherical concentration of stars at the centre. Its mass speeds up the innermost orbits.',
          action:'Drag Bulge mass above 0. Watch the left of the cyan line climb.'},
         {id:'sbGas',mode:'custom',target:'sbGasMass',cardSlider:{sbGasMass:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['curvePlot:Watch the right of the cyan line'],title:'Add the gas',
-         text:'Here the gas disk is three times wider than the stars (real gas disks extend beyond the starlight), so it matters most far out.',
+         text:'Gas is the rest of the visible matter, mostly hydrogen. Here its disk is three times wider than the stars’ (real gas disks reach beyond the starlight), so it matters most far out.',
          action:'Drag Gas mass up and down. Watch the right of the cyan line.'},
         {id:'sbMond',mode:'custom',partPause:true,given:['optMond'],target:'optMond',gesture:'click',tag:'1 · Choose MOND',also:['sbDiskMass:2 · Drag right'],cardSlider:{sbDiskMass:'curvePlot'},watch:['curvePlot:Watch the gold zone'],title:'Where MOND steps in',
          // The default disk is already heavy enough for faint gold, so the part also needs a real drag to the right
          // (or the slider already at its top end).
          checks:{optMond:()=>mondMode,sbDiskMass:()=>mondMode&&mondFaintSomewhere()&&(sbVal('sbDiskMass')>tutorialStart.sbDiskMass||sbVal('sbDiskMass')>=Number(document.getElementById('sbDiskMass').max))},doneText:'Near a heavy disk’s centre gravity is strong, so MOND changes it only a little. Its boost grows further out.',
-         text:'MOND boosts gravity everywhere, but only a little where gravity is strong. The weaker it gets, the bigger the boost, and the deeper the gold on the graph.',
-         action:'1. Choose MOND. 2. Drag Disk mass to the right until the gold near the centre of the graph turns very faint.'},
+         text:'MOND boosts gravity everywhere, but only a little where gravity is strong. The weaker it gets, the bigger the boost, and the deeper the gold on the graph. A heavier disk makes gravity stronger near the centre.',
+         action:'1. Choose MOND. 2. Drag Disk mass to the right until the gold on the left of the graph (near the galaxy’s centre) turns very faint.'},
         {id:'sbStability',mode:'custom',nfw:true,halo:true,target:'scaleSlider',cardSlider:{scaleSlider:'stabilityMonitor'},tag:'Drag to each end',watch:['stabilityMonitor:Watch the marker','stabilityChip:Warning shows here'],gesture:'adjust',title:'Break the halo',
          text:`The halo shape monitor (yellow box) checks your halo is realistic, using its concentration c: how tightly its dark matter is packed in. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb from halos in computer simulations. Outside it the monitor turns red, but the simulation still runs.`,
          action:'Drag Scale radius to one end until the marker leaves the band and the monitor turns red.'},
         {id:'sbHalo',mode:'custom',nfw:true,target:'massSlider',cardSlider:{massSlider:'curvePlot'},tag:'1 · Drag',also:['applyObservedFit:2 · Reset'],watch:['curvePlot:Watch the orange line'],gesture:'decrease',
-         checks:{massSlider:()=>Number(massSlider.value)!==tutorialStart.mass,applyObservedFit:()=>tutorialFlags.typical},doneText:'Halo back to typical. Try a heavy or light halo in fullscreen after the tour.',title:'Tune the halo yourself',
-         text:'Halo mass runs from 0 to 5 × the typical halo. The stars start in balance with the typical one, so any other value unsettles them.',
-         action:'1. Drag Halo mass low, then high. 2. Press Typical halo to reset it.'},
+         checks:{massSlider:()=>Number(massSlider.value)!==tutorialStart.mass,applyObservedFit:()=>tutorialFlags.typical},doneText:'Halo back to typical. After the tour, try a heavy or light halo and press ▶ Play: the stars fall inwards or drift outwards.',title:'Tune the halo yourself',
+         text:'Halo mass runs from 0 to 5 × the typical halo. The stars start in balance with the typical halo, so any other mass or shape unsettles them.',
+         action:'1. Drag Halo mass low, then high. 2. Press Typical halo to put both halo sliders back.'},
         {id:'sbOrbits',given:['toggleOrbits','toggleGas','toggleHalo','fsPlay'],fs:true,viewPanel:true,marks:['bulge'],target:'toggleOrbits',tag:'1 · Orbits on',also:['toggleGas:2 · Gas off','toggleHalo:3 · Halo off','fsPlay:4 · Play'],gesture:'click',freeCamera:true,title:'Two kinds of orbit',
          checks:{toggleOrbits:()=>orbitLines.visible,toggleGas:()=>!gasCloud.visible,toggleHalo:()=>haloHidden||Number(massSlider.value)===0,fsPlay:()=>playing||tutorialPlayedMyr>0},
-         text:'Now watch your galaxy. Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation.',
+         text:'Now watch your galaxy, with the gas and halo clouds switched off so the paths stand out. Disk stars trace near-circles. Bulge stars, like the ringed one, trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation.',
          action:'1. Switch on Orbits. 2. Switch off Gas. 3. Switch off Halo. 4. Press ▶ Play.',
          doneText:'Circles in the disk, a tangle in the bulge.'}
       ]}
@@ -7942,7 +7943,9 @@ window.GALAXIES = {
     // The stability step is done once the halo sliders have pushed the concentration outside the realistic range.
     function checkStabilityStep(){
       const state=stabilityReport().state;
-      if(state==='diffuse'||state==='dense')completeTutorialAction('sbStability','Warning shown: this halo is outside the range seen in simulated halos.');
+      if(state==='dense')completeTutorialAction('sbStability','Packed too tightly: far denser at the centre than halos in simulations, so the inner speeds shoot up.');
+      else if(state==='diffuse')completeTutorialAction('sbStability','Spread too thin: far more spread out than halos in simulations.');
+      else if(!tutorialCard.hidden&&tutorialStep().id==='sbStability')renderTutorialTry(); // 'try the other end' at a slider end
     }
     massSlider.addEventListener('input',()=>{
       const value=Number(massSlider.value);
@@ -8006,9 +8009,10 @@ window.GALAXIES = {
       const feedback=SANDBOX_STEP_FEEDBACK[input.id];
       if(feedback&&!tutorialCard.hidden&&tutorialStep().id===feedback[0]){
         const dir=tutorialFlags[input.id+'Dir']=sandboxBothWays(input);
-        if(dir.down&&dir.up)completeTutorialAction(feedback[0],feedback[1]);else renderTutorialTry();
+        if(dir.down&&dir.up)completeTutorialAction(feedback[0],feedback[1]);
+        renderTutorialTry(); // drops the 'Now drag it … too' hint once both ways are done
       }
-      if(input.id==='sbBulgeMass'&&Number(input.value)>0)completeTutorialAction('sbBulge','Bulge added: the inner orbits speed up.');
+      if(input.id==='sbBulgeMass'&&Number(input.value)>0)completeTutorialAction('sbBulge','Bulge added: the inner orbits speed up. More stars also means a heavier typical halo.');
     }));
     window.addEventListener('pointerup',()=>tutorialSpotlight.classList.remove('is-interacting'));
     window.addEventListener('pointercancel',()=>tutorialSpotlight.classList.remove('is-interacting'));
@@ -8032,7 +8036,7 @@ window.GALAXIES = {
     tutorialNext.addEventListener('click',()=>{
       if(tutorialIndex===tutorialSteps.length-1){
         const nextTour=tutorialFull&&FULL_TOUR[FULL_TOUR.indexOf(tutorialTour)+1];
-        if(!nextTour){endTutorial();showTutorialDone();return;}
+        if(!nextTour){const tour=tutorialTour;endTutorial();showTutorialDone(tour);return;}
         // The sandbox tour ends in fullscreen but Wrapping up is on the page: leave fullscreen first, and start the
         // next tour only once the exit has finished, so it never opens half-way through the switch.
         if(!tutorialIsFullscreen()||TOURS[nextTour].steps[0].fs){startTutorial(nextTour,true);return;}
@@ -8048,7 +8052,11 @@ window.GALAXIES = {
     // the 3D view when that is fullscreen, so it is never hidden behind it, and closes on its button, a click outside
     // it, Esc, or by itself after TUTORIAL_DONE_MS.
     const tutorialDone=document.getElementById('tutorialDone'),TUTORIAL_DONE_MS=9000;let tutorialDoneTimer=0;
-    function showTutorialDone(){
+    const TUTORIAL_DONE_TEXT=document.getElementById('tutorialDoneText').textContent;
+    function showTutorialDone(tour){
+      document.getElementById('tutorialDoneText').textContent=tour==='sandbox'
+        ?'Now it’s yours: try a heavy or light halo and press ▶ Play, switch to MOND, or go back to the real galaxies.'
+        :TUTORIAL_DONE_TEXT;
       (tutorialIsFullscreen()?orbitPlot:document.body).appendChild(tutorialDone);
       tutorialDone.classList.remove('is-leaving');tutorialDone.hidden=false;
       document.getElementById('tutorialDoneQuiz').hidden=tutorialIsFullscreen(); // the quiz is a page, hidden behind fullscreen

@@ -85,7 +85,8 @@ Wrapping up opens. Finishing a tour (Finish on its last card, not Skip) shows a 
 "Tutorial complete!" box with three stars orbiting a green tick (visual only);
 it closes on its "Start exploring" button, a tap outside it, Esc, or by itself after 9 s. Its
 "Take the quiz" button opens the Quiz page, so the tour ends on the before/after quiz (hidden
-when the tour ends in fullscreen, where the page can't be seen).
+when the tour ends in fullscreen, where the page can't be seen). After the sandbox tour (which ends in
+fullscreen) its text suggests what to try next in the sandbox instead of the quiz.
 
 On phones (600 px wide or less) the tour adapts: the halo slider cards carry their slider on the card and scroll to the graph, a
 card's control and everything it rings are scrolled into view together when they
