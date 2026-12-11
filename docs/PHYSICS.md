@@ -332,7 +332,8 @@ and 10).
 AIC assumes the error bars are right and Gaussian and that each tuned value is
 free; a value stopped at a wall is not fully free, and the small-sample AICc
 (+2k(k+1)/(N−k−1)) would charge the halo a little more (12/(N − 3), under 1 point
-once N > 15). Plain AIC was Will's choice; AICc is open question 11.
+once N > 15). Plain AIC was Will's choice, and on 11 Dec 2026 he decided against
+AICc (question 11).
 `analysis/baryonic_baseline.py` also uses dof = N for its baryonic-only model.
 
 **Fit verdict**: the words "Close fit" (χ²_ν < 2), "Rough fit" (2–10) and "Poor
@@ -473,11 +474,12 @@ RAR function on 17 Nov 2026; the current values are in `galaxies.js` (`best_fit.
    The site now gives 97 (69) / 51 (13) / 27. MOND does relatively well in small
    galaxies and badly in giants. Li et al. (2020) also find cored halos fit SPARC better
    than NFW, so "the NFW halo beats MOND" is not the same as "dark matter beats MOND".
-11. **AIC or AICc (3 Dec 2026, for Will to decide).** The Scorecard uses plain
+11. **AIC or AICc (closed 11 Dec 2026: Will kept plain AIC).** The Scorecard uses plain
    AIC. With tens of points per galaxy, Burnham & Anderson (2004) recommend the
    small-sample AICc, which adds 2k(k+1)/(N−k−1). Since 10 Dec 2026 k in AIC is
    only 2 (halo) or 0 (MOND), so the change would be under 1 point for N > 15.
-   Switching would change the AIC gaps, not χ²ᵣ.
+   Switching would change the AIC gaps, not χ²ᵣ. Will decided against it: with the
+   Li et al. priors carrying the galaxy values, the correction is too small to matter.
 12. **NGC 3109 (added 10 Dec 2026, Will's choice from a shortlist).** The four
    earlier presets all favour the halo on AIC, so Will added a galaxy where MOND
    wins, picked from the SPARC galaxies with Q = 1 where `analysis/fit_all_sparc.py`
