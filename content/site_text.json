@@ -4908,12 +4908,12 @@
   "text": "<b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard."
  },
  {
-  "id": "8176edc37f",
+  "id": "64df22ca82",
   "kind": "html",
   "page": "method",
   "section": "Score the fit",
   "label": "Paragraph",
-  "text": "<b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \\(\\text{AIC} = \\chi^2 + P + 2k\\): each value an idea tunes for itself costs 2 points (\\(k\\) is 2 for the halo, 0 for MOND), \\(P\\) is what a best fit paid for moving uncertain inputs (below), and the lower total wins. A gap of more than 10 points is decisive."
+  "text": "<b>Two scores, two jobs.</b> χ<sup>2</sup><sub>r</sub> says how close a curve is to the points: it’s the fit badge in the simulator. To say which idea fits <i>better</i>, the Scorecard uses AIC (Akaike 1974), which also charges each idea for the values it tuned and for any inputs it moved. The lower AIC wins, and a gap of more than 10 points is decisive."
  },
  {
   "id": "41d7ffe196",
@@ -4978,6 +4978,38 @@
   "section": "Score the fit",
   "label": "Paragraph",
   "text": "<b>Example.</b> Twenty points, each missed by exactly one error bar, give \\(\\chi^2 = 20\\). With the halo’s two tuned values, \\(\\chi^2_r = 20/(20-2) \\approx 1.1\\)."
+ },
+ {
+  "id": "d8f9770626",
+  "kind": "html",
+  "page": "method",
+  "section": "Picking a winner: AIC",
+  "label": "Heading",
+  "text": "Picking a winner: AIC"
+ },
+ {
+  "id": "4c631f3ec7",
+  "kind": "html",
+  "page": "method",
+  "section": "\\[\\text{AIC}=\\chi^2+P+2k\\]\n            \\[P=\\sum_{\\text{inputs moved}}\\left(\\frac{x-x_0}{\\sigma_x}\\right)^2\\]",
+  "label": "Heading",
+  "text": "<span class=\"eq\">\\[\\text{AIC}=\\chi^2+P+2k\\]</span>\n            <span class=\"eq\">\\[P=\\sum_{\\text{inputs moved}}\\left(\\frac{x-x_0}{\\sigma_x}\\right)^2\\]</span>"
+ },
+ {
+  "id": "f4367afda9",
+  "kind": "html",
+  "page": "method",
+  "section": "\\[\\text{AIC}=\\chi^2+P+2k\\]\n            \\[P=\\sum_{\\text{inputs moved}}\\left(\\frac{x-x_0}{\\sigma_x}\\right)^2\\]",
+  "label": "Paragraph",
+  "text": "<b>Key:</b> \\(k\\) = values the idea tunes for itself (2 for the halo: its mass and concentration; 0 for MOND); \\(P\\) = points paid for moving uncertain inputs; \\(x\\) = an input’s fitted value, \\(x_0\\) its usual value, \\(\\sigma_x\\) its uncertainty. Textbook AIC is \\(\\chi^2 + 2k\\); adding \\(P\\) is this site’s adaptation, so moving an input counts against a model (the points follow Li et al. 2018, 2020)."
+ },
+ {
+  "id": "ef41acd4bc",
+  "kind": "html",
+  "page": "method",
+  "section": "\\[\\text{AIC}=\\chi^2+P+2k\\]\n            \\[P=\\sum_{\\text{inputs moved}}\\left(\\frac{x-x_0}{\\sigma_x}\\right)^2\\]",
+  "label": "Paragraph",
+  "text": "__AIC_EXAMPLE__"
  },
  {
   "id": "5528d63390",

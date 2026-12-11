@@ -764,7 +764,8 @@ one-line summaries. Each step card has a number, a title and a one-line summary,
 left and the maths on the right (stacked at 900 px or narrower), with deeper detail in fold-outs: 1, SPARC's data and
 the tilt correction; 2, the visible-matter formula (live M/L values, and the sandbox's own formula in the sandbox;
 `visiblePreset`, `visibleCustom`); 3, the two answers side by side, the NFW halo (purple) and MOND (orange); 4, χ²,
-χ²ᵣ, k, the verdict cut-offs, how AIC picks a winner (AIC = χ² + P + 2k, "How AIC works"), "Best realistic fits": the points rule and a table of
+χ²ᵣ, k, the verdict cut-offs, "Two scores, two jobs" (χ²ᵣ = how close, the fit badge; AIC = who wins, the Scorecard), the AIC and P formulas with a
+worked example generated from the default galaxy's best fits (`aic_example_html`), "How AIC works", "Best realistic fits": the points rule and a table of
 each input's usual value, spread and walls (written by the generator from the fit constants), with a "Where the rules
 come from" fold that also says why points replaced hard limits and "What the small ± numbers mean", then the "Before drawing
 conclusions" cards (A fair test; Only realistic values; Why MOND often scores badly here); 5, test stars and

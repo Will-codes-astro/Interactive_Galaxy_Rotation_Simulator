@@ -2821,7 +2821,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <p><b>Then divide by \(N - k\),</b> the number of points minus the number of values tuned to fit this galaxy. The result, χ<sup>2</sup><sub>r</sub>, is roughly the squared miss per point. About 1 means the curve misses by about one error bar: as close as the measurements allow.</p>
             <p><b>Why subtract k?</b> A model with more dials can always be bent closer to the data, so each dial counts against it. With standard values, k = 0 for visible matter only and for MOND at the measured a<sub>0</sub> (1 if you set a<sub>0</sub> yourself). It’s 2 for the halo (its mass and scale radius, even when set by hand). Best realistic fits tune more: k = __K_NFW_FIT__ for the halo and __K_MOND_FIT__ for MOND.</p>
             <p><b>Close, rough or poor.</b> The fit badge says Close fit below 2, Rough fit from 2 to 10 and Poor fit above 10. These cut-offs are this site’s own rule of thumb, not a published standard.</p>
-            <p><b>Picking a winner.</b> χ<sup>2</sup><sub>r</sub> shows how close a fit is, but the Scorecard picks a winner with AIC (Akaike 1974), \(\text{AIC} = \chi^2 + P + 2k\): each value an idea tunes for itself costs 2 points (\(k\) is 2 for the halo, 0 for MOND), \(P\) is what a best fit paid for moving uncertain inputs (below), and the lower total wins. A gap of more than 10 points is decisive.</p>
+            <p><b>Two scores, two jobs.</b> χ<sup>2</sup><sub>r</sub> says how close a curve is to the points: it’s the fit badge in the simulator. To say which idea fits <i>better</i>, the Scorecard uses AIC (Akaike 1974), which also charges each idea for the values it tuned and for any inputs it moved. The lower AIC wins, and a gap of more than 10 points is decisive.</p>
             <details class="fold" id="aicFold"><summary>How AIC works</summary><div class="fold-body">
               <p><b>Each value an idea tunes for itself costs 2 points,</b> so the halo, with its mass and concentration, starts 4 behind MOND. The inputs both ideas share (mass-to-light, distance, tilt) cost \(P\) instead, so they aren’t charged twice. Each idea uses whichever of its two fits (standard values or best realistic fit) scores lower.</p>
               <p><b>Only the gap matters.</b> Less than 2 points apart is too close to call, while a model 10 points behind is about 150 times less likely to be the better one (Burnham &amp; Anderson 2004).</p>
@@ -2834,6 +2834,11 @@ HTML_TEMPLATE = r"""<!doctype html>
             <span class="eq">\[\chi^2=\sum_{\text{points}}\left(\frac{V_\text{obs}-V_\text{model}}{\sigma}\right)^2\]</span>
             <span class="eq">\[\chi^2_r=\frac{\chi^2}{N-k}\]</span>
             <p><b>Example.</b> Twenty points, each missed by exactly one error bar, give \(\chi^2 = 20\). With the halo’s two tuned values, \(\chi^2_r = 20/(20-2) \approx 1.1\).</p>
+            <h4>Picking a winner: AIC</h4>
+            <span class="eq">\[\text{AIC}=\chi^2+P+2k\]</span>
+            <span class="eq">\[P=\sum_{\text{inputs moved}}\left(\frac{x-x_0}{\sigma_x}\right)^2\]</span>
+            <p class="eq-key"><b>Key:</b> \(k\) = values the idea tunes for itself (2 for the halo: its mass and concentration; 0 for MOND); \(P\) = points paid for moving uncertain inputs; \(x\) = an input’s fitted value, \(x_0\) its usual value, \(\sigma_x\) its uncertainty. Textbook AIC is \(\chi^2 + 2k\); adding \(P\) is this site’s adaptation, so moving an input counts against a model (the points follow Li et al. 2018, 2020).</p>
+            __AIC_EXAMPLE__
             <h4>Best realistic fits</h4>
             <p>Some inputs are uncertain for every galaxy. With the switch on, each model may move them away from their usual values to fit better, but every step costs points: one uncertainty away costs 1, two cost 4, three cost 9. Those points (\(P\)) count in AIC, so a value only moves if the better fit is worth it, and nothing goes past 3 uncertainties. Both ideas follow the same rules, the method published for SPARC (Li et al. 2018, 2020):</p>
             <table class="mini-table limits-table"><tbody>
@@ -8613,6 +8618,21 @@ def galaxy_images() -> dict[str, dict[str, str]]:
     return images
 
 
+def aic_example_html(galaxies: list[dict[str, Any]]) -> str:
+    """Method's worked AIC example: the default galaxy's two best realistic fits, from the same numbers as the Scorecard."""
+    fits = next(g for g in galaxies if g["id"] == DEFAULT_PRESET.sparc_id)["best_fit"]
+    halo, mond = fits["nfw"], fits["mond"]
+    k_halo, k_mond = AIC_OWN_VALUES["nfw"], AIC_OWN_VALUES["mond"]
+    aic_halo = halo["chi2"] + halo["penalty"] + 2 * k_halo
+    aic_mond = mond["chi2"] + mond["penalty"] + 2 * k_mond
+    gap = abs(aic_mond - aic_halo)
+    winner = "The halo" if aic_halo < aic_mond else "MOND"
+    strength = "decisively" if gap > AIC_STRONG_GAP else ("narrowly" if gap >= AIC_TIE_GAP else "too close to call")
+    return (f"<p><b>Example.</b> {escape(DEFAULT_PRESET.name)}, best realistic fits. Halo: \\(\\chi^2\\) {halo['chi2']:.1f} + "
+            f"\\(P\\) {halo['penalty']:.1f} + {2 * k_halo} = {aic_halo:.1f}. MOND: {mond['chi2']:.1f} + {mond['penalty']:.1f} + "
+            f"{2 * k_mond} = {aic_mond:.1f}. {winner} is {gap:.1f} points lower, so it wins {strength}.</p>")
+
+
 def main() -> None:
     if not SPARC_PATH.is_file():
         raise FileNotFoundError(f"Missing SPARC table: {SPARC_PATH}")
@@ -8655,6 +8675,7 @@ def main() -> None:
     html = html.replace("__K_NFW_FIT__", escape(tuned_count_text(galaxies, "nfw", "nfw")))
     html = html.replace("__K_MOND_FIT__", escape(tuned_count_text(galaxies, "mondBest", "mond")))
     html = html.replace("__FIT_LIMIT_SIGMA__", f"{FIT_LIMIT_SIGMA:g}")
+    html = html.replace("__AIC_EXAMPLE__", aic_example_html(galaxies))
     # Method's limits table, from the same constants the fits use.
     ml_spread = 10 ** (FIT_LIMIT_SIGMA * UPSILON_SCATTER_DEX)
     c_spread = 10 ** (FIT_LIMIT_SIGMA * HALO_CONCENTRATION_SCATTER_DEX)
