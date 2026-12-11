@@ -2907,7 +2907,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <li><b>A softened centre</b>Near the centre the pull is smoothed over 0.5 to 1 kpc, so close passes don’t fling stars out. Beyond 2.8 softening lengths it’s exactly Newtonian (the GADGET-2 spline; Springel 2005).</li>
           <li><b>A smooth, round halo</b>The halo is perfectly smooth and stops at r<sub>200</sub>. In many small, faint galaxies, the speeds near the centre suggest a flatter middle than NFW’s (the cusp–core problem; de Blok 2010).</li>
           <li><b>Estimated star masses</b>Mass-to-light ratios are averages, not measured per galaxy. Best realistic fits vary them within limits.</li>
-          <li><b>Hard limits</b>Best fits stop sharply at each range’s edge. With softer limits, Li et al. (2018) found acceptable MOND fits for most SPARC galaxies.</li>
+          <li><b>Walls at 3 uncertainties</b>Best fits pay points to move each uncertain input, as Li et al. (2018, 2020) do, but also stop at 3 uncertainties, which they don’t. Across all 175 galaxies the walls change the totals by only about two galaxies.</li>
           <li><b>Five galaxies</b>SPARC has 175. Five are in the simulator, to show the method; all 175 are scored on the <a href="#allGalaxies">Scorecard</a>, as numbers only.</li>
           <li><b>Drawn, not calculated</b>The glow, star spikes, purple halo cloud and MOND’s gold shading are visual aids. They change no numbers.</li>
           <li><b>Spiral arms are drawn on</b>The test stars don’t pull on each other, so they can’t form arms. The drawn arms follow density-wave theory (Lin &amp; Shu 1964): a slower pattern the stars pass through, lit mostly by young stars and absent in gas-poor disks. Their shape and speed are a visual choice.</li>
@@ -6088,7 +6088,7 @@ __GALAXIES_JS__
             `<b>Halo rules.</b> The halo fit pays points for moving its concentration away from the typical value for its mass, never past 3 × 0.11 dex. Its mass can be anything from about 3 × 10⁸ to 4 × 10¹³ M☉, the range Li et al. (2020) search. ${limitText(halo)} halo fits reached a wall.`:
             `<b>Walls.</b> ${limitText(halo)} halo best fits and ${limitText(mond)} MOND best fits had a value reach its wall, 3 uncertainties from its usual value. A galaxy with no more measured speeds than values tuned has no score.`,
           `<b>Groups.</b> Types are SPARC’s Hubble types; star mass is about 0.5 × the galaxy’s 3.6 μm light, the rough estimate on the galaxy profile card. Where the groups are cut is this site’s choice.`,
-          `<b>The same caution.</b> These use the same hard limits and error bars as the five galaxies above. So the caution in “Why MOND often scores badly here” (<a href="#scoreNotes">Method, step 4</a>) applies to them too: with softer limits, Li et al. (2018) found acceptable MOND fits for most of SPARC.`];
+          `<b>The same caution.</b> These use the same fitting rules and error bars as the five galaxies above. So the caution in “Why MOND often scores badly here” (<a href="#scoreNotes">Method, step 4</a>) applies to them too. With the same points but no walls, Li et al. (2018) found acceptable MOND fits for most of SPARC, and an acceptable fit can still lose to the halo on AIC.`];
         document.getElementById('allNotes').innerHTML=notes.map(note=>`<li>${note}</li>`).join('');
         document.querySelectorAll('.as-switch button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.set===set)));
       }
