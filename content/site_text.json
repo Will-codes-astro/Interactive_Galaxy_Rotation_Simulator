@@ -3077,12 +3077,12 @@
   "text": "<i class=\"sw ldash\" style=\"border-color:#5fd0e0\"></i><b>Cyan dashed</b> is the speed expected from visible matter only (stars + gas)."
  },
  {
-  "id": "bcedf41c43",
+  "id": "c40c9175da",
   "kind": "html",
   "page": "simulator",
   "section": "Fig. 2Rotation curve",
   "label": "List item",
-  "text": "<i class=\"sw dash\" style=\"border-color:#b39ae8\"></i><b>Purple</b> is the extra speed supplied by the dark matter halo (NFW mode)."
+  "text": "<i class=\"sw dash\" style=\"border-color:#b39ae8\"></i><b>Purple</b> is the extra speed supplied by the dark matter halo (NFW mode). With no halo, it and orange fade out."
  },
  {
   "id": "c6853673cc",
@@ -8360,28 +8360,28 @@
   "text": "Spot the gap"
  },
  {
-  "id": "11efb2fb80",
+  "id": "9b6a61a5fa",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "Shown when the step is done",
-  "text": "Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation."
+  "text": "Spotted: all the way out, the measured speeds stay well above what the visible matter predicts. Press Next to test an explanation."
  },
  {
-  "id": "0f36572deb",
+  "id": "65c1a64146",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "Card explanation",
-  "text": "Each white point is a measured orbital speed, with its error bar. The line below them is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas): cyan dashed, with the orange model line drawn over it, since no dark matter has been added yet."
+  "text": "Each white point is a measured speed: how fast this galaxy’s stars and gas orbit at that distance from the centre, with its error bar. The cyan dashed line is the speed Newton’s gravity predicts from the visible matter alone: its stars and gas."
  },
  {
-  "id": "0f2c51cb4e",
+  "id": "2d9ce70376",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "What to do",
-  "text": "Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the line?"
+  "text": "Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the cyan line?"
  },
  {
   "id": "b31322ede6",
@@ -8408,20 +8408,20 @@
   "text": "Gap closed: with enough dark matter, the model reaches the measured speeds."
  },
  {
-  "id": "8d305887f8",
+  "id": "fef0f3ae4a",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Add a dark matter halo",
   "label": "Card explanation",
-  "text": "That gap is the missing mass problem. One proposed answer is dark matter: a vast, roughly spherical halo of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most of all far out, where the visible matter thins. The orange line is the visible matter plus the halo."
+  "text": "That gap is the missing mass problem. One proposed answer is dark matter: a vast, roughly spherical halo of unseen matter around the galaxy. Its extra gravity speeds up the orbits, most of all far out, where the visible matter thins. Add a halo and two lines appear: purple dotted for the halo alone, and orange for the visible matter and halo together."
  },
  {
-  "id": "d15ffcbeee",
+  "id": "5359797dc5",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Add a dark matter halo",
   "label": "What to do",
-  "text": "Drag Halo mass (blue box) to the right until the orange line climbs up to the white points on the right of the graph."
+  "text": "Drag Halo mass (blue box) to the right until the orange line reaches the white points on the right of the graph."
  },
  {
   "id": "0917a9fd38",
@@ -8504,12 +8504,12 @@
   "text": "Fitted by hand: your halo now reproduces the measured speeds closely."
  },
  {
-  "id": "72633d8a8e",
+  "id": "83cef7f77c",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Score your fit",
   "label": "Card explanation",
-  "text": "χ² (yellow box) scores the fit. The grey bars under the graph show how many error bars each point misses by, and χ² adds up their squares. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow."
+  "text": "χ² (“chi-squared”, yellow box) scores the fit. The grey bars under the graph show how many error bars each point misses by, and χ² adds up their squares. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow."
  },
  {
   "id": "aadea5be60",
@@ -8544,12 +8544,12 @@
   "text": "Test a rival idea"
  },
  {
-  "id": "f27341a551",
+  "id": "8372aeb93f",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Test a rival idea",
   "label": "Card explanation",
-  "text": "MOND (Modified Newtonian Dynamics) has no dark matter at all. It changes the law of gravity instead, with a boost that’s small where gravity is strong and grows as gravity weakens. Deeper gold on the graph means a bigger boost."
+  "text": "MOND (Modified Newtonian Dynamics) has no dark matter at all. It changes the law of gravity instead, with a boost that’s small where gravity is strong and grows as gravity weakens. The orange line becomes MOND’s prediction, and deeper gold on the graph means a bigger boost."
  },
  {
   "id": "fd5423f7d6",
@@ -8728,12 +8728,12 @@
   "text": "Give both their best shot"
  },
  {
-  "id": "6f54a5fdaf",
+  "id": "36e2119f6b",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Give both their best shot",
   "label": "Card explanation",
-  "text": "Telescopes measure starlight, not mass, so three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (M/L, their mass per unit of light), the distance and the tilt. This switch lets each model adjust them, but every step away from the published value costs points, and none can go past 3 times its uncertainty."
+  "text": "Telescopes measure starlight, not mass, so three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (M/L, their mass per unit of light), the distance and the tilt. This switch lets each model adjust them, but every step away from the published value adds to its χ², and none can go past 3 times its uncertainty."
  },
  {
   "id": "c6bf7b4fa8",
@@ -8776,12 +8776,12 @@
   "text": "Fullscreen and playing: watch for as long as you like, then press Next."
  },
  {
-  "id": "a20e0db5c8",
+  "id": "bdd1e7dd31",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Now watch it happen",
   "label": "Card explanation",
-  "text": "The 3D view follows hundreds of test stars moving under the model’s gravity for a billion years. If it runs jerkily, untick High-quality visuals in Settings (the gear, top right)."
+  "text": "The 3D view follows hundreds of test stars, which feel the model’s gravity but add none of their own, for a billion years. If it runs jerkily, untick High-quality visuals in Settings (the gear, top right)."
  },
  {
   "id": "e0ee216b7d",
@@ -9216,12 +9216,12 @@
   "text": "How both ideas score"
  },
  {
-  "id": "d214d67953",
+  "id": "b9ca3013d3",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: How both ideas score",
   "label": "Card explanation",
-  "text": "Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green, yellow or red band. A filled dot uses standard values and a ring the best realistic fit. The last column says which idea fits best once tuned values are paid for."
+  "text": "Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green (close), yellow (rough) or red (poor) band. A filled dot uses standard values and a ring the best realistic fit. The Fits best column picks a winner after giving each idea a penalty for every value it tuned to the galaxy."
  },
  {
   "id": "ff58dab6ba",
@@ -9296,12 +9296,12 @@
   "text": "Build your own galaxy"
  },
  {
-  "id": "0edfbeff35",
+  "id": "f691934a91",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Build your own galaxy",
   "label": "Card explanation",
-  "text": "Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. You never set the dark matter: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows."
+  "text": "Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. The dark matter starts at the halo typical for your galaxy: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows."
  },
  {
   "id": "2cf29ad1bb",
@@ -9344,12 +9344,12 @@
   "text": "Spread the stars out"
  },
  {
-  "id": "aefe5ba3da",
+  "id": "eb6b8ae02e",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Spread the stars out",
   "label": "Card explanation",
-  "text": "The scale length sets how quickly the disk’s density fades outwards; the truncation radius is where it ends."
+  "text": "The scale length sets how quickly the disk’s stars thin out with distance from the centre; the truncation radius is where the disk ends."
  },
  {
   "id": "77af4dacdc",
@@ -9792,20 +9792,20 @@
   "text": "χ²ᵣ (the second number in the yellow box) rises above ${goal}"
  },
  {
-  "id": "83743d9a3c",
+  "id": "6867762820",
   "kind": "js",
   "page": "messages",
   "section": "Tutorial instruction",
   "label": "Message",
-  "text": "the yellow box reads Close fit"
+  "text": "until it reads Close fit again"
  },
  {
-  "id": "2938ff69db",
+  "id": "11de2174eb",
   "kind": "js",
   "page": "messages",
   "section": "Tutorial instruction",
   "label": "Message",
-  "text": "χ²ᵣ drops below ${goal}, close to the best the published fit manages for this galaxy"
+  "text": "until χ²ᵣ drops back below ${goal}, close to the best the published fit manages for this galaxy"
  },
  {
   "id": "547c872084",

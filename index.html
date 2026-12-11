@@ -197,6 +197,11 @@
     .plot { width:100%; height:min(68vh,700px); min-height:420px; }
     /* Rotation-curve readout: a custom box, guide line and dots that glide between SPARC radii (visual only). */
     .curve-wrap { position:relative; }
+    /* With no halo (Dark matter halo chosen, halo mass 0) the model is the visible matter alone, so the halo and total
+       lines (and their legend entries) fade out rather than lie on the axis and on the cyan line. */
+    #curvePlot .tracecurveHalo, #curvePlot .tracecurveTotal, #curvePlot .legend-trace-2, #curvePlot .legend-trace-3 { transition:opacity .45s ease; }
+    #curvePlot.no-halo-model .tracecurveHalo, #curvePlot.no-halo-model .tracecurveTotal, #curvePlot.no-halo-model .legend-trace-2, #curvePlot.no-halo-model .legend-trace-3 { opacity:0 !important; } /* beats the opacity Plotly writes on each trace */
+    html.calm #curvePlot .tracecurveHalo, html.calm #curvePlot .tracecurveTotal, html.calm #curvePlot .legend-trace-2, html.calm #curvePlot .legend-trace-3 { transition:none; }
     #curvePlot { touch-action:pan-y; -webkit-tap-highlight-color:transparent; }
     .curve-hover { position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .18s ease; }
     .curve-hover.on { opacity:1; }
@@ -1999,7 +2004,7 @@
         <details class="key">
           <summary>Understanding the colours<span data-preset-only> and χ²</span></summary>
           <div class="key-content">
-            <ul><li data-preset-only><i class="sw dot" style="background:#f4f7fb"></i><b>White points</b> are measured speeds of <span data-galaxy-name>NGC 3198</span> (SPARC); bars show uncertainty.</li><li><i class="sw ldash" style="border-color:#5fd0e0"></i><b>Cyan dashed</b> is the speed expected from visible matter only (stars + gas).</li><li><i class="sw dash" style="border-color:#b39ae8"></i><b>Purple</b> is the extra speed supplied by the dark matter halo (NFW mode).</li><li><i class="sw" style="background:#ffae5c"></i><b>Orange</b> is the combined model (or the MOND prediction in MOND mode).<span data-preset-only> The closer it hugs the white points, the better the fit.</span></li><li data-preset-only><i class="sw bar" style="background:#aab8cc"></i><b>Grey bars</b> show each point’s gap in error bars: up means the model is too slow there, down too fast.</li><li data-preset-only><b>Fit badge:</b> <span class="g">green</span> close (χ<sup>2</sup><sub>r</sub> below 2), <span class="o">yellow</span> rough (2 to 10), <span class="r">red</span> poor (above 10). The cut-offs are this site’s rule of thumb, not a published standard.</li><li id="componentKey" hidden><b>Thin dotted lines</b> show your custom galaxy's stellar disk, bulge and gas contributions; their squared speeds add to give the cyan curve.</li></ul>
+            <ul><li data-preset-only><i class="sw dot" style="background:#f4f7fb"></i><b>White points</b> are measured speeds of <span data-galaxy-name>NGC 3198</span> (SPARC); bars show uncertainty.</li><li><i class="sw ldash" style="border-color:#5fd0e0"></i><b>Cyan dashed</b> is the speed expected from visible matter only (stars + gas).</li><li><i class="sw dash" style="border-color:#b39ae8"></i><b>Purple</b> is the extra speed supplied by the dark matter halo (NFW mode). With no halo, it and orange fade out.</li><li><i class="sw" style="background:#ffae5c"></i><b>Orange</b> is the combined model (or the MOND prediction in MOND mode).<span data-preset-only> The closer it hugs the white points, the better the fit.</span></li><li data-preset-only><i class="sw bar" style="background:#aab8cc"></i><b>Grey bars</b> show each point’s gap in error bars: up means the model is too slow there, down too fast.</li><li data-preset-only><b>Fit badge:</b> <span class="g">green</span> close (χ<sup>2</sup><sub>r</sub> below 2), <span class="o">yellow</span> rough (2 to 10), <span class="r">red</span> poor (above 10). The cut-offs are this site’s rule of thumb, not a published standard.</li><li id="componentKey" hidden><b>Thin dotted lines</b> show your custom galaxy's stellar disk, bulge and gas contributions; their squared speeds add to give the cyan curve.</li></ul>
             <div data-preset-only>
             <h3>What do χ² and χ<sup>2</sup><sub>r</sub> mean?</h3>
             <p>At each point, take the gap between the model and the measurement, divide it by the error bar and square it. χ² is the total of these. χ<sup>2</sup><sub>r</sub> divides that total by the number of points minus the number of values tuned, so different galaxies and models can be compared fairly. Missing every point by one error bar gives about 1, and missing by three gives about 9.</p>
@@ -4446,8 +4451,8 @@ window.GALAXIES = {
     const buildCurveData=(halo,total)=>[
       {type:'scatter',mode:'markers',name:LEGEND_NAMES.observed,visible:!customActive,x:radii,y:obsV,error_y:{type:'data',array:obsErr,visible:true,color:'rgba(232,238,246,0.5)',thickness:1.1,width:3},marker:{size:6.5,color:'#f4f7fb',line:{color:'#070b14',width:1.4}},customdata:obsErr,hovertemplate:'Observed <b>%{y:.0f}</b> ± %{customdata:.0f} km/s<extra></extra>'},
       {type:'scatter',mode:'lines',name:LEGEND_NAMES.visible,x:radii,y:vBary.slice(),line:{color:'#5fd0e0',width:2.2,dash:'6px,4px',shape:'spline',smoothing:0.6},hovertemplate:'Visible <b>%{y:.0f}</b> km/s<extra></extra>'},
-      {type:'scatter',mode:'lines',name:'Dark matter halo',x:radii,y:halo,fill:'tozeroy',fillcolor:'rgba(179,154,232,0.08)',line:{color:'#b39ae8',width:1.8,dash:'dot',shape:'spline',smoothing:0.6},hovertemplate:'Halo <b>%{y:.0f}</b> km/s<extra></extra>'},
-      {type:'scatter',mode:'lines',name:'Total model',x:radii,y:total,line:{color:'#ffae5c',width:3,shape:'spline',smoothing:0.6},hovertemplate:'Model <b>%{y:.0f}</b> km/s<extra></extra>'},
+      {type:'scatter',mode:'lines',name:'Dark matter halo',uid:'curveHalo',x:radii,y:halo,fill:'tozeroy',fillcolor:'rgba(179,154,232,0.08)',line:{color:'#b39ae8',width:1.8,dash:'dot',shape:'spline',smoothing:0.6},hovertemplate:'Halo <b>%{y:.0f}</b> km/s<extra></extra>'},
+      {type:'scatter',mode:'lines',name:'Total model',uid:'curveTotal',x:radii,y:total,line:{color:'#ffae5c',width:3,shape:'spline',smoothing:0.6},hovertemplate:'Model <b>%{y:.0f}</b> km/s<extra></extra>'},
       {type:'bar',name:'Residual',visible:!customActive,x:radii,y:residualsOf(total),yaxis:'y2',showlegend:false,width:residualBarWidth(),marker:{color:RESIDUAL_COLOR},hovertemplate:'Residual <b>%{y:+.1f}</b> error bars<extra></extra>'},
       ...COMPONENT_STYLE.map(([name,color],i)=>({type:'scatter',mode:'lines',name,x:radii,y:componentCurves[i].slice(),visible:componentVisible(i),line:{color,width:1.6,dash:'dot',shape:'spline',smoothing:0.6},hovertemplate:name+' <b>%{y:.0f}</b><extra></extra>'})),
       curveGhostTrace() // last trace: updateHalo's Plotly.update leaves it alone
@@ -4526,6 +4531,10 @@ window.GALAXIES = {
       };
     }
     Plotly.newPlot('curvePlot',buildCurveData(initialHalo,totalCurve),curveLayoutNow(),curveConfig);
+    // Legend entries carry no trace class, so each is tagged with its trace index after every redraw (for the fade above).
+    document.getElementById('curvePlot').on('plotly_afterplot',()=>document.querySelectorAll('#curvePlot .legend .traces').forEach(el=>{
+      const t=el.__data__&&el.__data__[0]&&el.__data__[0].trace;if(t)el.classList.add('legend-trace-'+t.index);
+    }));
     updateChi(totalCurve);
     setupCurveReadout();
     /* ---------- a₀ explainer (The two ideas page, "Find a₀ yourself" card) ----------
@@ -4623,7 +4632,7 @@ window.GALAXIES = {
         rEl.textContent=`R = ${Number(xs[i]).toFixed(1)} kpc`;
         let html='';dots=[];
         ROWS.forEach(([k,label,colour])=>{
-          const t=d[k];if(!isOn(t)||!t.y||t.y[i]==null)return;
+          const t=d[k];if(!isOn(t)||!t.y||t.y[i]==null||(k===2||k===3)&&gd.classList.contains('no-halo-model'))return;
           const v=Number(t.y[i]);
           const value=k===0?`${v.toFixed(0)} ± ${Number(t.customdata[i]).toFixed(0)}`:v.toFixed(0);
           html+=`<div class="ch-row"><i style="background:${colour}"></i><span>${label||(mondMode?'MOND':'Model')}</span><b>${value} km/s</b></div>`;
@@ -5037,6 +5046,7 @@ window.GALAXIES = {
       cancelAnimationFrame(sliderFrame);sliderFrame=0;clearTimeout(curveSettleTimer);curveSettleTimer=null;
       const massT=Number(massSlider.value),rs=Number(scaleSlider.value);
       const{halo,total}=modelCurves(massT,rs);
+      document.getElementById('curvePlot').classList.toggle('no-halo-model',!mondMode&&massT===0);
       document.getElementById('massValue').textContent=haloMassText(massT);
       document.getElementById('scaleValue').textContent=`${rs.toFixed(1)} kpc`;
       const res=residualsOf(total);updateChi(total);
@@ -6713,23 +6723,23 @@ window.GALAXIES = {
       main:{label:'Simulator tutorial',steps:[
         {id:'puzzle',mode:'preset',target:'curvePlot',gesture:'scan',tag:'Move along the right half',title:'Spot the gap',
          checks:{scanNear:()=>tutorialFlags.scan0,scanMid:()=>tutorialFlags.scan1,scanFar:()=>tutorialFlags.scan2},
-         doneText:'Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation.',
-         text:'Each white point is a measured orbital speed, with its error bar. The line below them is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas): cyan dashed, with the orange model line drawn over it, since no dark matter has been added yet.',
-         action:'Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the line?'},
+         doneText:'Spotted: all the way out, the measured speeds stay well above what the visible matter predicts. Press Next to test an explanation.',
+         text:'Each white point is a measured speed: how fast this galaxy’s stars and gas orbit at that distance from the centre, with its error bar. The cyan dashed line is the speed Newton’s gravity predicts from the visible matter alone: its stars and gas.',
+         action:'Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the cyan line?'},
         {id:'addHalo',nfw:true,mode:'preset',target:'massSlider',cardSlider:{massSlider:'curvePlot'},gesture:'increase',watch:['curvePlot:Watch the orange line'],title:'Add a dark matter halo',
          checks:{massSlider:()=>Number(massSlider.value)>0&&tutorialOuterReached()},doneText:'Gap closed: with enough dark matter, the model reaches the measured speeds.',
-         text:'That gap is the missing mass problem. One proposed answer is dark matter: a vast, roughly spherical halo of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most of all far out, where the visible matter thins. The orange line is the visible matter plus the halo.',
-         action:'Drag Halo mass (blue box) to the right until the orange line climbs up to the white points on the right of the graph.'},
+         text:'That gap is the missing mass problem. One proposed answer is dark matter: a vast, roughly spherical halo of unseen matter around the galaxy. Its extra gravity speeds up the orbits, most of all far out, where the visible matter thins. Add a halo and two lines appear: purple dotted for the halo alone, and orange for the visible matter and halo together.',
+         action:'Drag Halo mass (blue box) to the right until the orange line reaches the white points on the right of the graph.'},
         {id:'haloShape',nfw:true,target:'scaleSlider',cardSlider:{scaleSlider:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['curvePlot:Watch the left of the orange line'],title:'Pack the halo in or spread it out',
          text:'The scale radius sets how tightly the dark matter is packed towards the centre, while the halo’s total mass stays the same. A compact halo pulls hardest near the centre.',
          action:'1. Drag Scale radius left: the inner (left) part of the orange line rises. 2. Drag it right: that part falls.'},
         {id:'fit',nfw:true,mode:'preset',target:'massSlider',cardSlider:{massSlider:'curvePlot',scaleSlider:'curvePlot'},gesture:'adjust',tag:'1 · Drag',also:['scaleSlider:2 · Drag'],watch:['chiBadge:χ² (lower is better)'],title:'Score your fit',
          checks:{massSlider:()=>Number(massSlider.value)!==tutorialStart.mass&&shownRedChi>=tutorialChiGoal(),scaleSlider:()=>Number(scaleSlider.value)!==tutorialStart.scale,
            chiGoal:()=>tutorialLatched.massSlider&&tutorialLatched.scaleSlider&&shownRedChi<tutorialChiGoal()},doneText:'Fitted by hand: your halo now reproduces the measured speeds closely.',
-         text:'χ² (yellow box) scores the fit. The grey bars under the graph show how many error bars each point misses by, and χ² adds up their squares. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow.',
+         text:'χ² (“chi-squared”, yellow box) scores the fit. The grey bars under the graph show how many error bars each point misses by, and χ² adds up their squares. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow.',
          action:'1. Drag Halo mass until the yellow box no longer reads Close fit. 2. Drag Scale radius and watch χ² respond. 3. Fine-tune both until it reads Close fit again.'},
         {id:'mond',target:'modelBar',gesture:'switch',tag:'Choose MOND',watch:['chiBadge:Compare χ²'],keepWatch:true,title:'Test a rival idea',
-         text:'MOND (Modified Newtonian Dynamics) has no dark matter at all. It changes the law of gravity instead, with a boost that’s small where gravity is strong and grows as gravity weakens. Deeper gold on the graph means a bigger boost.',
+         text:'MOND (Modified Newtonian Dynamics) has no dark matter at all. It changes the law of gravity instead, with a boost that’s small where gravity is strong and grows as gravity weakens. The orange line becomes MOND’s prediction, and deeper gold on the graph means a bigger boost.',
          action:'Click the MOND card (blue box), then compare χ² in the yellow box with the halo’s.'},
         {id:'mondZone3d',mond:true,viewPanel:true,cardRight:true,given:['toggleMondZone'],target:'toggleMondZone',gesture:'click',tag:'Switch on',title:'See where MOND acts',
          checks:{toggleMondZone:()=>mondMode&&mondZoneShown},doneText:'Faint gold means a small boost; deep gold means MOND supplies most of the pull there.',
@@ -6742,12 +6752,12 @@ window.GALAXIES = {
          action:'1. Drag a₀ all the way to the left. 2. Press Measured value to put it back.',
          doneText:()=>tutorialCalled(0,'with a smaller a₀, gravity must be weaker before MOND boosts it, so the boost shrinks and the orange line sinks towards the cyan line. The measured a₀ comes from 153 SPARC galaxies (McGaugh, Lelli & Schombert 2016).')},
         {id:'bestFit',mond:true,mode:'preset',target:'bestFitWrap',gesture:'click',tag:'Turn on',watch:['chiBadge:Watch χ²','mlStat:M/L','tiltStat:Tilt'],keepWatch:true,title:'Give both their best shot',
-         text:'Telescopes measure starlight, not mass, so three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (M/L, their mass per unit of light), the distance and the tilt. This switch lets each model adjust them, but every step away from the published value costs points, and none can go past 3 times its uncertainty.',
+         text:'Telescopes measure starlight, not mass, so three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (M/L, their mass per unit of light), the distance and the tilt. This switch lets each model adjust them, but every step away from the published value adds to its χ², and none can go past 3 times its uncertainty.',
          action:'Turn on Best realistic fits (blue box). Watch χ², M/L and tilt change.'},
         // Watching the simulation: these steps run inside fullscreen (fs), where the tour card follows.
         {id:'fsEnter',given:['toggleFullscreen'],nfw:true,viewPanel:true,target:'toggleFullscreen',gesture:'click',tag:'1 · Fullscreen',also:['fsPlay:2 · Play'],freeCamera:true,title:'Now watch it happen',
          checks:{toggleFullscreen:tutorialIsFullscreen,fsPlay:()=>playing},doneText:'Fullscreen and playing: watch for as long as you like, then press Next.',
-         text:'The 3D view follows hundreds of test stars moving under the model’s gravity for a billion years. If it runs jerkily, untick High-quality visuals in Settings (the gear, top right).',
+         text:'The 3D view follows hundreds of test stars, which feel the model’s gravity but add none of their own, for a billion years. If it runs jerkily, untick High-quality visuals in Settings (the gear, top right).',
          action:'1. Press Fullscreen: the tour comes too. 2. Press ▶ Play (or Space).'},
         {id:'fsClean',given:['toggleGas','toggleHalo'],fs:true,viewPanel:true,target:'toggleGas',tag:'1 · Gas off',also:['toggleHalo:2 · Halo off'],gesture:'click',freeCamera:true,title:'Clear the stage',
          text:'The blue haze is cold gas. The purple cloud marks the halo so you can see it; dark matter, if it exists, would give out no light at all.',
@@ -6783,7 +6793,7 @@ window.GALAXIES = {
          text:'Each galaxy has its own measured speeds and mass model. The profile card (yellow box) gives its type, its distance and how its visible mass splits between stars and gas. Neither idea wins everywhere: NGC 3109, a small gas-rich galaxy, is fitted better by MOND.',
          action:'Open the Galaxy menu (blue box) and pick another galaxy.'},
         {id:'scorecard',closing:true,target:'scoreChart',gesture:'look',tag:'Read along the rows',title:'How both ideas score',
-         text:'Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green, yellow or red band. A filled dot uses standard values and a ring the best realistic fit. The last column says which idea fits best once tuned values are paid for.',
+         text:'Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green (close), yellow (rough) or red (poor) band. A filled dot uses standard values and a ring the best realistic fit. The Fits best column picks a winner after giving each idea a penalty for every value it tuned to the galaxy.',
          action:'Read along the rows in the blue box, then press Next.'},
         {id:'finish',closing:true,target:'allGalaxies',gesture:'look',tag:'Read this',title:'What this does and doesn’t show',
          text:'A few galaxies are a small sample, so all 175 in SPARC are scored the same way. A close fit is consistent with an idea but doesn’t prove it: both models are simplified, the result depends on how the fits are done, and the rest of the evidence matters too (the next page).',
@@ -6791,11 +6801,11 @@ window.GALAXIES = {
       ]},
       sandbox:{label:'Sandbox tutorial',steps:[
         {id:'sbDisk',mode:'custom',target:'sbDiskMass',cardSlider:{sbDiskMass:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['massValue:Halo mass','curvePlot:Watch the cyan line'],title:'Build your own galaxy',
-         text:'Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. You never set the dark matter: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows.',
+         text:'Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. The dark matter starts at the halo typical for your galaxy: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows.',
          action:'Drag Disk mass up and down. Watch the cyan line and Halo mass.'},
         {id:'sbSize',mode:'custom',partPause:true,cardRight:true,target:'sbDiskScale',cardSlider:{sbDiskScale:'curvePlot',sbTruncation:'orbitPlot'},tag:'1 · Drag',also:['sbTruncation:2 · Drag'],gesture:'adjust',
          checks:{sbDiskScale:()=>sbVal('sbDiskScale')!==tutorialStart.sbDiskScale,sbTruncation:()=>sbVal('sbTruncation')!==tutorialStart.sbTruncation},doneText:'Disk reshaped and edge moved.',title:'Spread the stars out',
-         text:'The scale length sets how quickly the disk’s density fades outwards; the truncation radius is where it ends.',
+         text:'The scale length sets how quickly the disk’s stars thin out with distance from the centre; the truncation radius is where the disk ends.',
          action:'1. Drag Scale length and watch the peak of the cyan line. 2. Drag Truncation radius and watch the 3D galaxy’s size.'},
         {id:'sbBulge',mode:'custom',target:'sbBulgeMass',cardSlider:{sbBulgeMass:'curvePlot'},gesture:'increase',watch:['curvePlot:Watch the left of the cyan line'],allow:['sbBulgeRadius'],title:'Add a bulge',
          text:'A bulge is a dense, roughly spherical concentration of stars at the centre. Its mass speeds up the innermost orbits.',
@@ -7041,7 +7051,7 @@ window.GALAXIES = {
       if(step.id==='fit'&&tutorialChiGoal()>CLOSE_FIT_RED_CHI){
         const goal=tutorialChiGoal().toFixed(1);
         return step.action.replace('the yellow box no longer reads Close fit',`χ²ᵣ (the second number in the yellow box) rises above ${goal}`)
-          .replace('the yellow box reads Close fit',`χ²ᵣ drops below ${goal}, close to the best the published fit manages for this galaxy`);
+          .replace('until it reads Close fit again',`until χ²ᵣ drops back below ${goal}, close to the best the published fit manages for this galaxy`);
       }
       // Break the halo: with a heavy halo only the small end of the slider leaves the band, so say so at the other end.
       if(step.id==='sbStability'&&!tutorialCompleted.sbStability){

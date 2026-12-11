@@ -517,6 +517,12 @@ Dragging the halo mass to zero does the same, and dragging it back up
 restores the fit's M/L, distance and tilt until Visible matter only is pressed; Fit halo
 to data restores the halo fit for the switch's state (halo only, or the
 NFW best fit's halo, M/L, distance and tilt).
+Whenever the halo mass is 0 in NFW mode (preset or sandbox), the rotation curve's purple halo and orange
+total lines, and their legend entries, fade out over 0.45 s (`no-halo-model` on `#curvePlot`), since the
+model is then the cyan line alone; they fade back in as soon as the halo is above 0, and the graph's
+readout leaves them out meanwhile. The fade is CSS on Plotly's trace groups (uids `curveHalo`,
+`curveTotal`; legend entries tagged `legend-trace-<index>` after each redraw), so drags never redraw
+the chart for it. Reduced motion makes it instant. MOND's line never fades (11 Dec 2026, Will's request).
 The M/L tile shows the values in use and, under them, where they come from
 ("standard SPARC values", "NFW best fit" or "MOND best fit"); the Method page's
 visible-matter formula shows the same numbers and label. The fit badge's tooltip
