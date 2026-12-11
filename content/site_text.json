@@ -8368,132 +8368,60 @@
   "text": "Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation."
  },
  {
-  "id": "f75b7c25f6",
+  "id": "0f36572deb",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "Card explanation",
-  "text": "Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas)."
+  "text": "Each white point is a measured orbital speed, with its error bar. The line below them is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas): cyan dashed, with the orange model line drawn over it, since no dark matter has been added yet."
  },
  {
-  "id": "2d9ce70376",
+  "id": "0f2c51cb4e",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "What to do",
-  "text": "Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the cyan line?"
+  "text": "Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the line?"
  },
  {
   "id": "b31322ede6",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
+  "section": "Simulator tutorial: Add a dark matter halo",
   "label": "Watch hint",
   "text": "Watch the orange line"
  },
  {
-  "id": "d806c43de4",
+  "id": "f6b59258ec",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
+  "section": "Simulator tutorial: Add a dark matter halo",
   "label": "Card title",
-  "text": "Take the dark matter away"
- },
- {
-  "id": "7eb67e6944",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "Prediction question",
-  "text": "Predict first: with no dark matter at all, what will the orange line do on the right of the graph?"
- },
- {
-  "id": "280f261e05",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "Answer choice",
-  "text": "Drop to the cyan line"
- },
- {
-  "id": "783a3a61b2",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "Answer choice",
-  "text": "Stay at the white points"
- },
- {
-  "id": "8c148dbd80",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "Answer choice",
-  "text": "Rise even higher"
- },
- {
-  "id": "59312a7095",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "Tour message",
-  "text": "with no halo, the model is the visible matter alone, so the orange line drops onto the cyan line, far below the measured speeds."
- },
- {
-  "id": "7296ef474d",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "Card explanation",
-  "text": "That gap is the missing mass problem. The orange line is one proposed solution: the visible matter plus a halo of dark matter."
- },
- {
-  "id": "79d36e20e9",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Take the dark matter away",
-  "label": "What to do",
-  "text": "Drag Halo mass (blue box) all the way to the left, to 0."
- },
- {
-  "id": "37e380d14b",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Add the halo back",
-  "label": "Watch hint",
-  "text": "Watch the orange line"
- },
- {
-  "id": "20d08d1ea1",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Add the halo back",
-  "label": "Card title",
-  "text": "Add the halo back"
+  "text": "Add a dark matter halo"
  },
  {
   "id": "da83a61895",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Add the halo back",
+  "section": "Simulator tutorial: Add a dark matter halo",
   "label": "Shown when the step is done",
   "text": "Gap closed: with enough dark matter, the model reaches the measured speeds."
  },
  {
-  "id": "46f2266d8e",
+  "id": "8d305887f8",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Add the halo back",
+  "section": "Simulator tutorial: Add a dark matter halo",
   "label": "Card explanation",
-  "text": "In the dark matter idea, a halo is a vast, roughly spherical cloud of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most noticeably far out, where the visible matter thins."
+  "text": "That gap is the missing mass problem. One proposed answer is dark matter: a vast, roughly spherical halo of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most of all far out, where the visible matter thins. The orange line is the visible matter plus the halo."
  },
  {
-  "id": "3c793e466f",
+  "id": "d15ffcbeee",
   "kind": "js",
   "page": "tour",
-  "section": "Simulator tutorial: Add the halo back",
+  "section": "Simulator tutorial: Add a dark matter halo",
   "label": "What to do",
-  "text": "Drag Halo mass to the right until the orange line climbs up to the white points on the right of the graph."
+  "text": "Drag Halo mass (blue box) to the right until the orange line climbs up to the white points on the right of the graph."
  },
  {
   "id": "0917a9fd38",
@@ -8688,7 +8616,7 @@
   "text": "2 · Measured value"
  },
  {
-  "id": "e677711b54",
+  "id": "37e380d14b",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: MOND’s one dial",
@@ -9624,7 +9552,7 @@
   "text": "2 · Reset"
  },
  {
-  "id": "8e02841e0a",
+  "id": "e677711b54",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Tune the halo yourself",
@@ -9896,22 +9824,6 @@
   "text": " Now drag it ${dir.up?'down':'up'} too."
  },
  {
-  "id": "191ecf6251",
-  "kind": "js",
-  "page": "messages",
-  "section": "Tutorial instruction",
-  "label": "Message",
-  "text": "Compare the orange line with the white points on the right. (The new Visible matter only button is a shortcut back to 0.)"
- },
- {
-  "id": "17b14bf109",
-  "kind": "js",
-  "page": "messages",
-  "section": "Tutorial instruction",
-  "label": "Message",
-  "text": "Halo mass is already 0: drag it right, then back to 0."
- },
- {
   "id": "e08afde9b0",
   "kind": "js",
   "page": "messages",
@@ -9944,28 +9856,12 @@
   "text": "Warning shown: this halo is outside the range seen in simulated halos."
  },
  {
-  "id": "d468ec2779",
-  "kind": "js",
-  "page": "messages",
-  "section": "Check stability step",
-  "label": "Message",
-  "text": "Halo removed: the orange line now shows visible matter only."
- },
- {
   "id": "3ad71561e8",
   "kind": "js",
   "page": "messages",
   "section": "Check stability step",
   "label": "Message",
   "text": "Both ways: the same mass, arranged differently."
- },
- {
-  "id": "a974891abc",
-  "kind": "js",
-  "page": "messages",
-  "section": "Check stability step",
-  "label": "Message",
-  "text": "Halo removed: the orange line now shows visible matter only."
  },
  {
   "id": "88f21d2af0",

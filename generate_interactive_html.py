@@ -622,8 +622,6 @@ HTML_TEMPLATE = r"""<!doctype html>
     .control-help { color:var(--muted); font-size:11px; margin:6px 0 0; min-height:32px; }
     .fit-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:7px; }
     .fit-button { font-size:11px; }
-    #visibleMatterOnly.tutorial-reveal { animation:tutorial-reveal .3s ease-out; }
-    @keyframes tutorial-reveal { from { opacity:0; } to { opacity:1; } }
     .model-bar { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 16px; border:1px solid var(--line); background:var(--panel); border-radius:5px; margin-bottom:14px; }
     .model-bar .model-label { color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
     .switch { display:inline-flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
@@ -1071,7 +1069,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     /* groups: the pointer rests on each group's heading in turn (no drag), then pops back to the first. */
     @keyframes tutorial-gesture { 0%,15% { transform:translate(var(--from-x),var(--from-y)); } 65%,85% { transform:translate(var(--to-x),var(--to-y)); } 100% { transform:translate(var(--from-x),var(--from-y)); } }
     @keyframes tutorial-click { 0%,35%,100% { transform:translate(var(--to-x),var(--to-y)) scale(1); } 50%,65% { transform:translate(var(--to-x),var(--to-y)) scale(.8); } }
-    html.calm .tutorial-pointer, html.calm .tutorial-spotlight.is-click .tutorial-pointer, html.calm #visibleMatterOnly.tutorial-reveal { animation:none; } html.calm .tutorial-pointer { transform:translate(var(--to-x),var(--to-y)); } html.calm .tutorial-progress-fill, html.calm .tutorial-spotlight, html.calm .tutorial-card, html.calm .tutorial-content, html.calm .tutorial-feedback { transition:none; } html.calm .tutorial-spotlight, html.calm .tutorial-spotlight.is-arriving, html.calm .tutorial-spotlight.is-complete, html.calm .tutorial-card.is-celebrating, html.calm #tutorialFeedbackText b, html.calm .tutorial-also, html.calm .tutorial-feedback, html.calm .tutorial-card.enter :is(#tutorialTitle,#tutorialText,#tutorialTry), html.calm .tutorial-card.enter-side { animation:none; } html.calm .tutorial-spotlight.is-complete::after { display:none; }
+    html.calm .tutorial-pointer, html.calm .tutorial-spotlight.is-click .tutorial-pointer { animation:none; } html.calm .tutorial-pointer { transform:translate(var(--to-x),var(--to-y)); } html.calm .tutorial-progress-fill, html.calm .tutorial-spotlight, html.calm .tutorial-card, html.calm .tutorial-content, html.calm .tutorial-feedback { transition:none; } html.calm .tutorial-spotlight, html.calm .tutorial-spotlight.is-arriving, html.calm .tutorial-spotlight.is-complete, html.calm .tutorial-card.is-celebrating, html.calm #tutorialFeedbackText b, html.calm .tutorial-also, html.calm .tutorial-feedback, html.calm .tutorial-card.enter :is(#tutorialTitle,#tutorialText,#tutorialTry), html.calm .tutorial-card.enter-side { animation:none; } html.calm .tutorial-spotlight.is-complete::after { display:none; }
     #orbitPlot:fullscreen { touch-action:auto; }
     #orbitPlot:-webkit-full-screen { touch-action:auto; }
     #orbitPlot.fullscreen-active { touch-action:auto; }
@@ -5658,12 +5656,13 @@ __GALAXIES_JS__
         nfwFitApplied=true;applyBaryonState();
         updateHalo();
     });
-    document.getElementById('visibleMatterOnly').addEventListener('click',()=>{
+    function setVisibleMatterOnly(){
         massSlider.value=0;
         haloFine=0;
         nfwFitApplied=false;applyBaryonState(); // visible matter with SPARC's standard values
         updateHalo();
-    });
+    }
+    document.getElementById('visibleMatterOnly').addEventListener('click',setVisibleMatterOnly);
 
     /* ---------- Galaxy presets and the Custom Sandbox physics ----------
        The dropdown swaps the active SPARC galaxy: its baryonic baseline, observed halo fit, slider ranges,
@@ -7143,17 +7142,12 @@ __GALAXIES_JS__
         {id:'puzzle',mode:'preset',target:'curvePlot',gesture:'scan',tag:'Move along the right half',title:'Spot the gap',
          checks:{scanNear:()=>tutorialFlags.scan0,scanMid:()=>tutorialFlags.scan1,scanFar:()=>tutorialFlags.scan2},
          doneText:'Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation.',
-         text:'Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas).',
-         action:'Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the cyan line?'},
-        {id:'removeHalo',nfw:true,target:'massSlider',cardSlider:{massSlider:'curvePlot'},gesture:'zero',allow:['visibleMatterOnly'],watch:['curvePlot:Watch the orange line'],title:'Take the dark matter away',
-         predict:{question:'Predict first: with no dark matter at all, what will the orange line do on the right of the graph?',options:['Drop to the cyan line','Stay at the white points','Rise even higher'],answer:0},
-         doneText:()=>tutorialCalled(0,'with no halo, the model is the visible matter alone, so the orange line drops onto the cyan line, far below the measured speeds.'),
-         text:'That gap is the missing mass problem. The orange line is one proposed solution: the visible matter plus a halo of dark matter.',
-         action:'Drag Halo mass (blue box) all the way to the left, to 0.'},
-        {id:'addHalo',nfw:true,mode:'preset',target:'massSlider',cardSlider:{massSlider:'curvePlot'},gesture:'increase',watch:['curvePlot:Watch the orange line'],title:'Add the halo back',
+         text:'Each white point is a measured orbital speed, with its error bar. The line below them is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas): cyan dashed, with the orange model line drawn over it, since no dark matter has been added yet.',
+         action:'Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the line?'},
+        {id:'addHalo',nfw:true,mode:'preset',target:'massSlider',cardSlider:{massSlider:'curvePlot'},gesture:'increase',watch:['curvePlot:Watch the orange line'],title:'Add a dark matter halo',
          checks:{massSlider:()=>Number(massSlider.value)>0&&tutorialOuterReached()},doneText:'Gap closed: with enough dark matter, the model reaches the measured speeds.',
-         text:'In the dark matter idea, a halo is a vast, roughly spherical cloud of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most noticeably far out, where the visible matter thins.',
-         action:'Drag Halo mass to the right until the orange line climbs up to the white points on the right of the graph.'},
+         text:'That gap is the missing mass problem. One proposed answer is dark matter: a vast, roughly spherical halo of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most of all far out, where the visible matter thins. The orange line is the visible matter plus the halo.',
+         action:'Drag Halo mass (blue box) to the right until the orange line climbs up to the white points on the right of the graph.'},
         {id:'haloShape',nfw:true,target:'scaleSlider',cardSlider:{scaleSlider:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['curvePlot:Watch the left of the orange line'],title:'Pack the halo in or spread it out',
          text:'The scale radius sets how tightly the dark matter is packed towards the centre, while the halo’s total mass stays the same. A compact halo pulls hardest near the centre.',
          action:'1. Drag Scale radius left: the inner (left) part of the orange line rises. 2. Drag it right: that part falls.'},
@@ -7276,7 +7270,7 @@ __GALAXIES_JS__
     TOURS.closing={label:'Wrapping up',steps:TOURS.main.steps.filter(s=>s.closing)};
     const FULL_TOUR=['main','sandbox','closing'];let tutorialFull=false;
     const tourSteps=(tour,full)=>full&&tour==='main'?TOURS.main.steps.filter(s=>!s.closing):TOURS[tour].steps;
-    let tutorialLastMass=0,tutorialLastScale=0,tutorialLastTime=0,tutorialDrag=null,tutorialShortcutUnlocked=false,tutorialBlockTarget=null,tutorialAimTarget=null,tutorialCarryTarget=null;
+    let tutorialLastMass=0,tutorialLastScale=0,tutorialLastTime=0,tutorialDrag=null,tutorialZeroedHalo=false,tutorialBlockTarget=null,tutorialAimTarget=null,tutorialCarryTarget=null;
     const tutorialStep=()=>tutorialSteps[tutorialIndex];
     // Multi-part steps: checks maps each ringed control to a test of whether its part is done. A part, once done,
     // stays done for that card; its ring disappears and the pointer moves on to the next part.
@@ -7489,10 +7483,6 @@ __GALAXIES_JS__
       }
       // Test a rival idea: the halo's score disappears once MOND is chosen, so the card keeps it for the comparison.
       if(step.id==='mond'&&tutorialStart.haloChi!=null)return step.action+` Your halo’s χ²ᵣ: ${tutorialStart.haloChi.toFixed(1)}.`;
-      if(step.id==='removeHalo'){
-        if(tutorialShortcutUnlocked)return 'Compare the orange line with the white points on the right. (The new Visible matter only button is a shortcut back to 0.)';
-        if(Number(massSlider.value)===0)return 'Halo mass is already 0: drag it right, then back to 0.';
-      }
       return step.action;
     }
     // Which numbered part of the action the viewer is on: the first part not yet done (the last part once all are).
@@ -8142,8 +8132,12 @@ __GALAXIES_JS__
       stopTutorialAuto();clearTimeout(tutorialSwitchTimer);tutorialCard.classList.remove('leave','leave-side');endTutorialSwap();
       tutorialIndex=0;
       tutorialCompleted={};
-      // In the main tour the Visible matter only shortcut is revealed by the step that sets the halo to zero.
-      visibleMatterOnly.hidden=tutorialTour==='main'&&!tutorialShortcutUnlocked;
+      // The simulator tour starts from visible matter alone, so the first card shows the gap before any dark matter is
+      // added (no spoiler). If the halo is never added, leaving the tour puts the fitted halo back (endTutorial).
+      if(tutorialTour==='main'&&galaxyMode==='preset'){
+        if(mondMode)document.getElementById('optNfw').click();
+        if(Number(massSlider.value)>0){setVisibleMatterOnly();tutorialZeroedHalo=true;}
+      }
       document.body.classList.add('tutorial-active');
       tutorialCard.hidden=false;
       showTutorialStep();
@@ -8227,7 +8221,8 @@ __GALAXIES_JS__
       tutorialCard.hidden=true;
       syncTutorialSlider();
       tutorialSpotlight.hidden=true;
-      visibleMatterOnly.hidden=false;
+      if(tutorialZeroedHalo&&galaxyMode==='preset'&&!mondMode&&Number(massSlider.value)===0)document.getElementById('applyObservedFit').click();
+      tutorialZeroedHalo=false;
       tutorialSpotlight.classList.remove('is-interacting');
       document.body.classList.remove('tutorial-active');
       setStarMarks([]);applyTutorialLocks();
@@ -8371,12 +8366,7 @@ __GALAXIES_JS__
       const value=Number(massSlider.value);
       const crossedZero=(value===0)!==(tutorialLastMass===0);
       if(!mondMode){
-        if(!tutorialCard.hidden&&tutorialTour==='main'&&value===0&&!tutorialShortcutUnlocked){
-          tutorialShortcutUnlocked=true;
-          visibleMatterOnly.hidden=false;
-          visibleMatterOnly.classList.add('tutorial-reveal');
-        }
-        if(value===0)completeTutorialAction('removeHalo','Halo removed: the orange line now shows visible matter only.');
+        if(value>0)tutorialZeroedHalo=false;
         checkStabilityStep();
       }
       tutorialLastMass=value;
@@ -8401,12 +8391,11 @@ __GALAXIES_JS__
       tutorialLastScale=value;
     });
     visibleMatterOnly.addEventListener('click',()=>{
-      if(!mondMode)completeTutorialAction('removeHalo','Halo removed: the orange line now shows visible matter only.');
       tutorialLastMass=Number(massSlider.value);
       tutorialRecheck();
     });
     document.getElementById('applyObservedFit').addEventListener('click',()=>{
-      tutorialFlags.typical=true;
+      tutorialFlags.typical=true;tutorialZeroedHalo=false;
       tutorialLastMass=Number(massSlider.value);
       tutorialLastScale=Number(scaleSlider.value);
       tutorialRecheck();

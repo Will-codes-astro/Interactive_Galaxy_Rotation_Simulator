@@ -406,7 +406,7 @@ is then a different star.
 
 The dashboard offers an optional hands-on tutorial when opened. Visitors can
 skip it at any point and restart it using the Simulator tutorial button beside the
-Model setup heading. The tours do not reset or change simulator settings.
+Model setup heading. The tours do not reset simulator settings, with one exception: the simulator tour (alone or in the full tour) starts from visible matter alone (Dark matter halo chosen, halo mass 0, as Visible matter only does), so its first card shows the gap with no halo line giving the answer away (Will's request, 11 Dec 2026). If the tour ends before any halo is added, the fitted halo is put back.
 While a card is open, every simulator control it does not name is locked
 (inert and dimmed), and so are the top menu and the 3D camera's drag and zoom
 (except from "Now watch it happen" until Face-on is done on "Look down on the
@@ -419,10 +419,10 @@ the box opens right beside its control, and if an opened info box would sit
 under the tutorial card, the card moves to the other side. Ending or
 skipping the tour unlocks everything. Instructions with several actions show
 one numbered action at a time.
-The welcome offer gives the tour's length ("19 short steps", filled in from the step list). The main tutorial's 19 steps start from the mass discrepancy in the rotation curve ("Spot the gap")
+The welcome offer gives the tour's length ("18 short steps", filled in from the step list). The main tutorial's 18 steps start from the mass discrepancy in the rotation curve ("Spot the gap")
 (measured speeds stay above the visible-matter prediction; the pointer must
-cover all three stretches of the graph's right half), then remove and
-restore the halo (adding it back is done once the model reaches 90% of the
+cover all three stretches of the graph's right half), then add the halo
+("Add a dark matter halo", done once the model reaches 90% of the
 measured speeds over the outer third of the points), change its shape (at least 2 kpc left, then 2 kpc back right,
 `TOUR_SCALE_MOVE_KPC`, so the jump when the thumb is grabbed off-centre never counts), then fit the halo by hand: break the fit with Halo
 mass, then tune both sliders until the badge reads Close fit (Fit halo to
@@ -497,8 +497,7 @@ when the last control used (a slider, the Galaxy menu, a button) still has
 focus; only a text box being typed in keeps them, and up and down still move a
 focused slider. The highlight on a slider step rings the slider together with
 its label row (name and value) and its description. Outside the tour, in fullscreen only, the arrows
-step the time by 50 Myr (hold to scrub). During the tutorial, the Visible matter only shortcut appears after
-the halo mass is first moved to zero; skipping the tutorial makes it available.
+step the time by 50 Myr (hold to scrub).
 In MOND mode the halo mass and scale radius sliders (and their fullscreen
 copies) are hidden, not greyed out, since MOND has no halo; on wide screens the
 remaining time and Track a star controls share the bar in two columns. The same
@@ -661,8 +660,8 @@ it to restart its clock). The tour's ring goes round the question and its answer
 The card's controls stay locked until a prediction is chosen; then the done
 message (`tutorialCalled`) begins "You called it:" after the right answer, or, after a wrong one, gives
 the same explanation in orange under "Not quite." and waits for Next instead of moving on by itself (after a wrong pick, every ring on that card that finishes fades orange, never green: `body.tutorial-missed`)
-(`completeTutorialAction` applies this to every predict card, whichever check finishes it). Four cards
-use it: "Take the dark matter away" (what the orange line will do with no halo), "MOND's one dial" (what
+(`completeTutorialAction` applies this to every predict card, whichever check finishes it). Three cards
+use it: "MOND's one dial" (what
 a ten-times-smaller a₀ does to it; drag a₀ to within `TOUR_A0_LOW_DEX` of the slider's left end, then
 press Measured value), "Which star laps more?" and "Pull the halo away" (what the outer stars will do;
 the card no longer says the answer before it is asked).
