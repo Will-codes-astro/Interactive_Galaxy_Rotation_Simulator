@@ -5750,12 +5750,12 @@
   "text": "Welcome to the simulator"
  },
  {
-  "id": "0128675fd8",
+  "id": "4b8e220e03",
   "kind": "html",
   "page": "shared",
   "section": "Welcome to the simulator",
   "label": "Paragraph",
-  "text": "A short hands-on tour: find the missing mass in a real galaxy’s rotation curve, then test dark matter and modified gravity against it. Skip it any time."
+  "text": "A hands-on tour in <span id=\"welcomeSteps\">19</span> short steps: find the missing mass in a real galaxy’s rotation curve, test dark matter and modified gravity against it, then watch its stars move. Skip it any time."
  },
  {
   "id": "4a650708d3",
@@ -5782,12 +5782,12 @@
   "text": "Tutorial complete!"
  },
  {
-  "id": "16edb5a4ad",
+  "id": "4e8a602b39",
   "kind": "html",
   "page": "shared",
   "section": "Tutorial complete!",
   "label": "Paragraph",
-  "text": "Now it’s yours: try other galaxies, switch between dark matter and MOND, or build your own."
+  "text": "Now it’s yours: try other galaxies, switch between dark matter and MOND, or build your own. Then see how much you’ve learned in the quiz."
  },
  {
   "id": "f71a4bfb37",
@@ -5796,6 +5796,14 @@
   "section": "Tutorial complete!",
   "label": "Button",
   "text": "Start exploring"
+ },
+ {
+  "id": "4d4e229208",
+  "kind": "html",
+  "page": "shared",
+  "section": "Tutorial complete!",
+  "label": "Button",
+  "text": "Take the quiz"
  },
  {
   "id": "0355bd857d",
@@ -8331,7 +8339,7 @@
   "id": "545a37e65a",
   "kind": "js",
   "page": "messages",
-  "section": "Tour bob watch myr",
+  "section": "Tour halo back fraction",
   "label": "Message",
   "text": "You called it: "
  },
@@ -8368,12 +8376,12 @@
   "text": "Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas)."
  },
  {
-  "id": "84f82a7e35",
+  "id": "2d9ce70376",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Spot the gap",
   "label": "What to do",
-  "text": "Move your mouse (or slide your finger) slowly across the right half of the graph, from the middle to the far edge, reading the speeds. Do the white points stay above the cyan line?"
+  "text": "Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the cyan line?"
  },
  {
   "id": "b31322ede6",
@@ -8512,12 +8520,12 @@
   "text": "Pack the halo in or spread it out"
  },
  {
-  "id": "66d0617ea3",
+  "id": "de90d1cf78",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Pack the halo in or spread it out",
   "label": "Card explanation",
-  "text": "The scale radius, rₛ, sets how centrally concentrated the halo is, while its mass, M₂₀₀, stays fixed. A compact halo pulls hardest near the centre."
+  "text": "The scale radius sets how tightly the dark matter is packed towards the centre, while the halo’s total mass stays the same. A compact halo pulls hardest near the centre."
  },
  {
   "id": "1521614361",
@@ -8526,62 +8534,6 @@
   "section": "Simulator tutorial: Pack the halo in or spread it out",
   "label": "What to do",
   "text": "1. Drag Scale radius left: the inner (left) part of the orange line rises. 2. Drag it right: that part falls."
- },
- {
-  "id": "58c0bde88a",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "Hint by the highlighted control",
-  "text": "1 · Open"
- },
- {
-  "id": "5a15835a84",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "Hint by another highlighted control",
-  "text": "2 · Open"
- },
- {
-  "id": "7185654183",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "Hint by another highlighted control",
-  "text": "3 · Open"
- },
- {
-  "id": "bb433ef40b",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "Card title",
-  "text": "Read the halo’s numbers"
- },
- {
-  "id": "a6db362d06",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "Shown when the step is done",
-  "text": "All three read: each value updates as you move the halo sliders."
- },
- {
-  "id": "e534ab60ab",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "Card explanation",
-  "text": "These cards describe your halo. r₂₀₀ is its conventional outer edge, and the concentration, c = r₂₀₀ ÷ rₛ, measures how centrally packed it is."
- },
- {
-  "id": "6e810d7854",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Read the halo’s numbers",
-  "label": "What to do",
-  "text": "1. Hover over (or tap) Halo radius. 2. Then Scale radius. 3. Then Concentration."
  },
  {
   "id": "fe4271d27b",
@@ -8624,12 +8576,12 @@
   "text": "Fitted by hand: your halo now reproduces the measured speeds closely."
  },
  {
-  "id": "023db4725f",
+  "id": "72633d8a8e",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Score your fit",
   "label": "Card explanation",
-  "text": "χ² (yellow box) scores the fit. It adds up the squared gaps between the orange line and the white points, each measured in error bars. The badge shows χ²ᵣ, which is roughly that total per point, and about 1 is as close as the error bars allow."
+  "text": "χ² (yellow box) scores the fit. The grey bars under the graph show how many error bars each point misses by, and χ² adds up their squares. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow."
  },
  {
   "id": "aadea5be60",
@@ -8848,12 +8800,12 @@
   "text": "Give both their best shot"
  },
  {
-  "id": "f5ab61a490",
+  "id": "6f54a5fdaf",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Give both their best shot",
   "label": "Card explanation",
-  "text": "Three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (their mass per unit of light), the distance and the tilt. This switch lets each model move them, but every step away from the usual value costs points, and none can go past 3 times its published uncertainty."
+  "text": "Telescopes measure starlight, not mass, so three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (M/L, their mass per unit of light), the distance and the tilt. This switch lets each model adjust them, but every step away from the published value costs points, and none can go past 3 times its uncertainty."
  },
  {
   "id": "c6bf7b4fa8",
@@ -9096,54 +9048,6 @@
   "text": "The inner star wins. At similar speeds, the outer star’s lap (2πr) is about four times longer, so the inner star finishes several laps for each of the outer star’s. This is differential rotation."
  },
  {
-  "id": "0bb44f777e",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Turn it on its side",
-  "label": "Hint by the highlighted control",
-  "text": "1 · Edge-on"
- },
- {
-  "id": "75febafa11",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Turn it on its side",
-  "label": "Hint by another highlighted control",
-  "text": "2 · Keep playing"
- },
- {
-  "id": "5ac8626b4a",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Turn it on its side",
-  "label": "Card title",
-  "text": "Turn it on its side"
- },
- {
-  "id": "dbf780556d",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Turn it on its side",
-  "label": "Card explanation",
-  "text": "Edge-on, the disk is a thin line. The ringed star bobs above and below it as it orbits."
- },
- {
-  "id": "c1659108ce",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Turn it on its side",
-  "label": "What to do",
-  "text": "1. Press Edge-on. 2. Press ▶ Play and watch the ringed star’s height."
- },
- {
-  "id": "8cbdd09f2e",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: Turn it on its side",
-  "label": "Shown when the step is done",
-  "text": "Up, down, up: one bob per lap here, because this model’s pull is spherical. In a real, flat disk, the disk’s own pull makes stars bob faster than they orbit."
- },
- {
   "id": "eeea2a7299",
   "kind": "js",
   "page": "tour",
@@ -9312,12 +9216,12 @@
   "text": "Zoomed out: the whole visible galaxy is that bright speck, deep inside its halo."
  },
  {
-  "id": "690c616b56",
+  "id": "442e6d6b1c",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Put the halo back, and step back",
   "label": "Card explanation",
-  "text": "With the halo restored, the stars stay bound. The sphere marks the halo’s edge, r₂₀₀; the bright speck at its centre is the entire visible galaxy."
+  "text": "With the halo restored, the stars stay bound. The sphere marks where the halo is conventionally said to end; the bright speck at its centre is the entire visible galaxy."
  },
  {
   "id": "874d747cf6",
@@ -9352,12 +9256,12 @@
   "text": "Try another galaxy"
  },
  {
-  "id": "74f12a0cc4",
+  "id": "8f916e355a",
   "kind": "js",
   "page": "tour",
   "section": "Simulator tutorial: Try another galaxy",
   "label": "Card explanation",
-  "text": "Each galaxy has its own measured speeds and mass model. The profile card (yellow box) gives its type, its distance and how its visible mass splits between stars and gas."
+  "text": "Each galaxy has its own measured speeds and mass model. The profile card (yellow box) gives its type, its distance and how its visible mass splits between stars and gas. Neither idea wins everywhere: NGC 3109, a small gas-rich galaxy, is fitted better by MOND."
  },
  {
   "id": "a804b037ed",
@@ -9366,38 +9270,6 @@
   "section": "Simulator tutorial: Try another galaxy",
   "label": "What to do",
   "text": "Open the Galaxy menu (blue box) and pick another galaxy."
- },
- {
-  "id": "f592286296",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: How heavy are the stars?",
-  "label": "Hint by the highlighted control",
-  "text": "Hover or tap"
- },
- {
-  "id": "45f8bec488",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: How heavy are the stars?",
-  "label": "Card title",
-  "text": "How heavy are the stars?"
- },
- {
-  "id": "f8a035decd",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: How heavy are the stars?",
-  "label": "Card explanation",
-  "text": "Telescopes measure light, not mass. The mass-to-light ratio converts one into the other, and its real uncertainty is why the best fits may vary it."
- },
- {
-  "id": "126c9c6289",
-  "kind": "js",
-  "page": "tour",
-  "section": "Simulator tutorial: How heavy are the stars?",
-  "label": "What to do",
-  "text": "Hover over (or tap) the ? in the blue box."
  },
  {
   "id": "6d32aa6a18",
@@ -9464,12 +9336,28 @@
   "text": "Read the bar in the blue box, then press Finish."
  },
  {
-  "id": "a233b617af",
+  "id": "7138a93c7c",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Build your own galaxy",
   "label": "Hint by the highlighted control",
-  "text": "Your galaxy’s sliders"
+  "text": "Drag both ways"
+ },
+ {
+  "id": "92d786c51f",
+  "kind": "js",
+  "page": "tour",
+  "section": "Sandbox tutorial: Build your own galaxy",
+  "label": "Watch hint",
+  "text": "Halo mass"
+ },
+ {
+  "id": "73a5831fc8",
+  "kind": "js",
+  "page": "tour",
+  "section": "Sandbox tutorial: Build your own galaxy",
+  "label": "Watch hint",
+  "text": "Watch the cyan line"
  },
  {
   "id": "24dad4efca",
@@ -9480,66 +9368,18 @@
   "text": "Build your own galaxy"
  },
  {
-  "id": "b78eb5220c",
+  "id": "0edfbeff35",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Build your own galaxy",
   "label": "Card explanation",
-  "text": "Here you design the galaxy yourself: the mass of its stars and gas, and how they’re spread out."
- },
- {
-  "id": "f67f442a18",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Build your own galaxy",
-  "label": "What to do",
-  "text": "Look at the three groups of sliders in the blue box, then press Next."
- },
- {
-  "id": "7138a93c7c",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Make the disk heavier or lighter",
-  "label": "Hint by the highlighted control",
-  "text": "Drag both ways"
- },
- {
-  "id": "92d786c51f",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Make the disk heavier or lighter",
-  "label": "Watch hint",
-  "text": "Halo mass"
- },
- {
-  "id": "73a5831fc8",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Make the disk heavier or lighter",
-  "label": "Watch hint",
-  "text": "Watch the cyan line"
- },
- {
-  "id": "0596fc4473",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Make the disk heavier or lighter",
-  "label": "Card title",
-  "text": "Make the disk heavier or lighter"
- },
- {
-  "id": "a6e060d357",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Make the disk heavier or lighter",
-  "label": "Card explanation",
-  "text": "The disk is the flat, rotating part that holds most of the stars. In the dark matter picture, galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows."
+  "text": "Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. You never set the dark matter: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows."
  },
  {
   "id": "2cf29ad1bb",
   "kind": "js",
   "page": "tour",
-  "section": "Sandbox tutorial: Make the disk heavier or lighter",
+  "section": "Sandbox tutorial: Build your own galaxy",
   "label": "What to do",
   "text": "Drag Disk mass up and down. Watch the cyan line and Halo mass."
  },
@@ -9664,54 +9504,6 @@
   "text": "Drag Gas mass up and down. Watch the right of the cyan line."
  },
  {
-  "id": "8710512981",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Check the totals",
-  "label": "Watch hint",
-  "text": "Typical halo mass"
- },
- {
-  "id": "4060cecf95",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Check the totals",
-  "label": "Hint by the highlighted control",
-  "text": "Watch the totals"
- },
- {
-  "id": "a129928573",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Check the totals",
-  "label": "Hint by another highlighted control",
-  "text": "Drag this"
- },
- {
-  "id": "7de3039ace",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Check the totals",
-  "label": "Card title",
-  "text": "Check the totals"
- },
- {
-  "id": "aed90e6943",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Check the totals",
-  "label": "Card explanation",
-  "text": "You never set the dark matter directly: your galaxy gets the halo typical for its stellar mass (Moster et al. 2013)."
- },
- {
-  "id": "287f8453ed",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Check the totals",
-  "label": "What to do",
-  "text": "Drag Disk mass and watch Typical halo mass change."
- },
- {
   "id": "eef184c727",
   "kind": "js",
   "page": "tour",
@@ -9768,78 +9560,6 @@
   "text": "1. Choose MOND. 2. Drag Disk mass to the right until the gold near the centre of the graph turns very faint."
  },
  {
-  "id": "6481f7dfb5",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: MOND in your galaxy",
-  "label": "Hint by the highlighted control",
-  "text": "Switch on"
- },
- {
-  "id": "4f2bbf7df7",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: MOND in your galaxy",
-  "label": "Card title",
-  "text": "MOND in your galaxy"
- },
- {
-  "id": "baea3646c3",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: MOND in your galaxy",
-  "label": "Shown when the step is done",
-  "text": "Dim in the middle, where your disk pulls hard, and deeper gold outwards, where MOND takes over."
- },
- {
-  "id": "b9a4f5d020",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: MOND in your galaxy",
-  "label": "Card explanation",
-  "text": "This puts the graph’s gold onto your galaxy. The deeper the gold, the more MOND boosts gravity there."
- },
- {
-  "id": "0e844797c0",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: MOND in your galaxy",
-  "label": "What to do",
-  "text": "Switch on Where MOND acts in the View panel."
- },
- {
-  "id": "afbc65777f",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Meet the halo shape monitor",
-  "label": "Hint by the highlighted control",
-  "text": "Look at the gauge"
- },
- {
-  "id": "a5defb2dd0",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Meet the halo shape monitor",
-  "label": "Card title",
-  "text": "Meet the halo shape monitor"
- },
- {
-  "id": "b5c03467ae",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Meet the halo shape monitor",
-  "label": "Card explanation",
-  "text": "This monitor checks that your halo has a realistic shape, using its concentration c. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb from halos in computer simulations."
- },
- {
-  "id": "b0efd02b7b",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Meet the halo shape monitor",
-  "label": "What to do",
-  "text": "Look at the monitor (blue box) and find its marker. Is it inside the shaded band? Then press Next."
- },
- {
   "id": "cbaab26572",
   "kind": "js",
   "page": "tour",
@@ -9872,20 +9592,20 @@
   "text": "Break the halo"
  },
  {
-  "id": "2130371505",
+  "id": "487c647bf8",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Break the halo",
   "label": "Card explanation",
-  "text": "A very small or very large scale radius gives a halo unlike any found in simulations. The monitor turns red, but the simulation still runs."
+  "text": "The halo shape monitor (yellow box) checks your halo is realistic, using its concentration c: how tightly its dark matter is packed in. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb from halos in computer simulations. Outside it the monitor turns red, but the simulation still runs."
  },
  {
-  "id": "329bfd7dbe",
+  "id": "e8056b77b8",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Break the halo",
   "label": "What to do",
-  "text": "Drag Scale radius to one end until the monitor turns red."
+  "text": "Drag Scale radius to one end until the marker leaves the band and the monitor turns red."
  },
  {
   "id": "fd37d3a5bc",
@@ -9944,54 +9664,6 @@
   "text": "1. Drag Halo mass low, then high. 2. Press Typical halo to reset it."
  },
  {
-  "id": "82d0baab13",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Watch your galaxy",
-  "label": "Hint by the highlighted control",
-  "text": "1 · Fullscreen"
- },
- {
-  "id": "9269819a92",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Watch your galaxy",
-  "label": "Hint by another highlighted control",
-  "text": "2 · Play"
- },
- {
-  "id": "62a3f59429",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Watch your galaxy",
-  "label": "Card title",
-  "text": "Watch your galaxy"
- },
- {
-  "id": "eee60030b3",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Watch your galaxy",
-  "label": "Shown when the step is done",
-  "text": "Fullscreen and playing: watch for as long as you like, then press Next."
- },
- {
-  "id": "fae46a2969",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Watch your galaxy",
-  "label": "Card explanation",
-  "text": "Now watch your own galaxy evolve."
- },
- {
-  "id": "760b267137",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Watch your galaxy",
-  "label": "What to do",
-  "text": "1. Press Fullscreen: the tour comes too. 2. Press ▶ Play (or Space)."
- },
- {
   "id": "ba13896581",
   "kind": "js",
   "page": "tour",
@@ -10032,12 +9704,12 @@
   "text": "Two kinds of orbit"
  },
  {
-  "id": "61ba31e0b5",
+  "id": "c58c1806a6",
   "kind": "js",
   "page": "tour",
   "section": "Sandbox tutorial: Two kinds of orbit",
   "label": "Card explanation",
-  "text": "Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation."
+  "text": "Now watch your galaxy. Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation."
  },
  {
   "id": "45e01af145",
@@ -10054,70 +9726,6 @@
   "section": "Sandbox tutorial: Two kinds of orbit",
   "label": "Shown when the step is done",
   "text": "Circles in the disk, a tangle in the bulge."
- },
- {
-  "id": "4c5034112a",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Hint by the highlighted control",
-  "text": "1 · Ejection line on"
- },
- {
-  "id": "36ae3d6cdd",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Hint by another highlighted control",
-  "text": "2 · Drag to 0"
- },
- {
-  "id": "baf9177200",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Hint by another highlighted control",
-  "text": "3 · Restart"
- },
- {
-  "id": "6ad91f48bf",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Watch hint",
-  "text": "escape-counter:Ejected count"
- },
- {
-  "id": "33fb070c5d",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Card title",
-  "text": "Starve it of dark matter"
- },
- {
-  "id": "119c7dd3d3",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Card explanation",
-  "text": "Remove the halo and the ringed star is the first your galaxy loses."
- },
- {
-  "id": "607111ebe6",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "What to do",
-  "text": "1. Switch on Ejection line. 2. Drag Halo mass to 0. 3. Press Restart and watch the ringed star."
- },
- {
-  "id": "601a798c02",
-  "kind": "js",
-  "page": "tour",
-  "section": "Sandbox tutorial: Starve it of dark matter",
-  "label": "Shown when the step is done",
-  "text": "Lost: without dark matter, the visible matter can’t hold the outer stars."
  },
  {
   "id": "dd3028f452",
@@ -10328,14 +9936,6 @@
   "text": "tutorial-also is-leaving"
  },
  {
-  "id": "fe0275ac1e",
-  "kind": "js",
-  "page": "messages",
-  "section": "Tutorial pointer reach",
-  "label": "Message",
-  "text": "Found it. Next, push the marker out of the band."
- },
- {
   "id": "948f1fa3a5",
   "kind": "js",
   "page": "messages",
@@ -10390,14 +9990,6 @@
   "section": "Sandbox step feedback",
   "label": "Message",
   "text": "Bulge added: the inner orbits speed up."
- },
- {
-  "id": "288add0337",
-  "kind": "js",
-  "page": "messages",
-  "section": "Sandbox step feedback",
-  "label": "Message",
-  "text": "Totals updated: the typical halo follows the mass of the stars."
  },
  {
   "id": "6d6514d5a0",

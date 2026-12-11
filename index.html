@@ -373,6 +373,7 @@
     .tutorial-done-box { width:min(400px,100%); padding:26px 24px 22px; text-align:center; border:1px solid rgba(165,227,194,.35); border-radius:18px; background:linear-gradient(145deg,#132739,#0b1522 65%); color:var(--ink); box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 40px rgba(165,227,194,.12); animation:tutorial-done-pop .6s cubic-bezier(.2,1.4,.4,1) both; }
     .tutorial-done-box h2 { margin:14px 0 6px; font-size:22px; }
     .tutorial-done-box p { margin:0 0 18px; color:#b5c5d5; }
+    .tutorial-done-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; }
     .tutorial-done-orbit { position:relative; width:84px; height:84px; margin:0 auto; border:1px dashed rgba(165,227,194,.35); border-radius:50%; }
     .tutorial-done-orbit b { position:absolute; inset:22px; display:grid; place-items:center; border-radius:50%; background:#a5e3c2; color:#06131f; font-size:22px; box-shadow:0 0 22px rgba(165,227,194,.7); animation:tutorial-done-pop .6s .15s cubic-bezier(.2,1.4,.4,1) both; }
     .tutorial-done-orbit i { position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px; border-radius:50%; background:#f4f7fb; box-shadow:0 0 8px #8ab4f8; animation:tutorial-done-spin 3s linear infinite; }
@@ -466,6 +467,7 @@
     /* Blue boxes = controls to use; yellow dashed boxes = things to watch. */
     /* Live copies of watched values that are off screen or under the card, boxed like the yellow watch rings. */
     .tutorial-readout { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .tutorial-readout[hidden] { display:none; }
     .tutorial-readout span { padding:4px 9px; border:1.5px dashed #ffcf7a; border-radius:8px; color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums; }
     .tutorial-readout b { margin-right:5px; color:#ffcf7a; font-weight:600; }
     .tutorial-also.is-watch { border:2px dashed #ffcf7a; box-shadow:0 0 12px 3px rgba(255,207,122,.45); }
@@ -2418,15 +2420,15 @@
   <dialog class="tutorial-welcome" id="tutorialWelcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeDescription">
     <div class="tutorial-eyebrow">Explore <span data-galaxy-name>NGC 3198</span></div>
     <h2 id="welcomeTitle">Welcome to the simulator</h2>
-    <p id="welcomeDescription">A short hands-on tour: find the missing mass in a real galaxy’s rotation curve, then test dark matter and modified gravity against it. Skip it any time.</p>
+    <p id="welcomeDescription">A hands-on tour in <span id="welcomeSteps">19</span> short steps: find the missing mass in a real galaxy’s rotation curve, test dark matter and modified gravity against it, then watch its stars move. Skip it any time.</p>
     <div class="tutorial-welcome-actions"><button type="button" class="tutorial-primary" id="tutorialStart">Start simulator tutorial</button><button type="button" id="tutorialWelcomeSkip">I've been here before</button></div>
   </dialog>
   <div class="tutorial-done" id="tutorialDone" role="status" aria-labelledby="tutorialDoneTitle" hidden>
     <div class="tutorial-done-box">
       <div class="tutorial-done-orbit" aria-hidden="true"><i></i><i></i><i></i><b>✓</b></div>
       <h2 id="tutorialDoneTitle">Tutorial complete!</h2>
-      <p>Now it’s yours: try other galaxies, switch between dark matter and MOND, or build your own.</p>
-      <button type="button" class="tutorial-primary" id="tutorialDoneClose">Start exploring</button>
+      <p>Now it’s yours: try other galaxies, switch between dark matter and MOND, or build your own. Then see how much you’ve learned in the quiz.</p>
+      <div class="tutorial-done-actions"><button type="button" class="tutorial-primary" id="tutorialDoneClose">Start exploring</button><button type="button" id="tutorialDoneQuiz">Take the quiz</button></div>
     </div>
   </div>
   <div class="tutorial-spotlight" id="tutorialSpotlight" aria-hidden="true" hidden>
@@ -4078,7 +4080,6 @@ window.GALAXIES = {
             const sync=()=>{
                 const open=metric.classList.contains('hovered')||metric.classList.contains('expanded');
                 button.setAttribute('aria-expanded',String(open));
-                trackExplainerRead(metric,open);
             };
             let lastPointer='';
             button.addEventListener('pointerdown',event=>{lastPointer=event.pointerType;});
@@ -4091,7 +4092,6 @@ window.GALAXIES = {
                     other.classList.remove('expanded');
                     const open=other.classList.contains('hovered');
                     other.querySelector('button').setAttribute('aria-expanded',String(open));
-                    trackExplainerRead(other,open);
                 });
                 metric.classList.toggle('expanded');sync();
             });
@@ -5144,15 +5144,8 @@ window.GALAXIES = {
     // "?" on the M/L and tilt tiles: a mouse hover fades the explainer in and moving away fades it out
     // (a short grace period lets the pointer travel into the box). Touch and keyboard users tap/press
     // the button instead, and close it with ×, Escape or a tap elsewhere.
-    // Hover explainers (halo cards, the ? boxes): a mouse rests this long before one opens, and it counts as read
-    // (for the tutorial) only once it has stayed open this long, so a brushed-past box is neither opened nor ticked.
+    // Hover explainers (halo cards, the ? boxes): a mouse rests this long before one opens, so a brushed-past box stays shut.
     const HOVER_OPEN_DELAY_MS=350;
-    const EXPLAINER_READ_MS=1500;
-    // Fires an 'explainerread' event on el once it has stayed open for EXPLAINER_READ_MS; closing early cancels it.
-    function trackExplainerRead(el,open){
-      if(!open){clearTimeout(el._readTimer);el._readTimer=null;return;}
-      if(!el._readTimer)el._readTimer=setTimeout(()=>el.dispatchEvent(new Event('explainerread')),EXPLAINER_READ_MS);
-    }
     function setupExplainer(btnId,boxId,closeId){
       const btn=document.getElementById(btnId),box=document.getElementById(boxId);
       let hover=false,pinned=false,closeTimer=null,lastPointer='';
@@ -5167,7 +5160,6 @@ window.GALAXIES = {
         box.classList.toggle('open',open);
         box.setAttribute('aria-hidden',String(!open));
         btn.setAttribute('aria-expanded',String(open));
-        trackExplainerRead(btn,open);
       };
       const close=()=>{hover=false;pinned=false;clearTimeout(closeTimer);render();};
       [btn,box].forEach(el=>{
@@ -6604,12 +6596,12 @@ window.GALAXIES = {
       return Math.abs(angle)/(2*Math.PI);
     }
     // Stars are numbered by radius, so bulge and disk stars are mixed in the list: filter by kind.
-    function diskStarNear(radius,tilted){
+    function diskStarNear(radius){
       let best=-1,score=Infinity;
       for(let k=0;k<starCount;k++){
         if(particles[k].kind!=='disk')continue;
         const p=particles[k].position,R=Math.hypot(p[0],p[1]),off=Math.abs(R-radius)/radius;
-        const s=tilted?(off<0.25?-Math.abs(p[2]):Infinity):off+Math.abs(p[2]);
+        const s=off+Math.abs(p[2]);
         if(s<score){score=s;best=k;}
       }
       return best;
@@ -6631,10 +6623,9 @@ window.GALAXIES = {
     const lapText=(name,idx)=>`${name} · ${lapsAt(idx,simTime,raceStartMyr).toFixed(1)} laps · ${starSpeedAt(idx,simTime).toFixed(0)} km/s`;
     const STAR_MARKS={
       race:[
-        {pick:()=>diskStarNear(0.1*currentAnatomy.rMax,false),label:idx=>lapText('Inner star',idx)},
-        {pick:()=>diskStarNear(0.4*currentAnatomy.rMax,false),warm:true,label:idx=>lapText('Outer star',idx)}
+        {pick:()=>diskStarNear(0.1*currentAnatomy.rMax),label:idx=>lapText('Inner star',idx)},
+        {pick:()=>diskStarNear(0.4*currentAnatomy.rMax),warm:true,label:idx=>lapText('Outer star',idx)}
       ],
-      tilt:[{pick:()=>diskStarNear(0.4*currentAnatomy.rMax,true),label:idx=>{const h=heightText(starPositionAt(idx,simTime)[2]);return h[0].toUpperCase()+h.slice(1);}}],
       escaper:[{pick:firstEscaper,warm:true,label:idx=>{
         const out=escapeTimeByStar[idx];
         return simTime<out?`First to leave · ${Math.round(out)} Myr`:`Ejected · ${Math.hypot(...starPositionAt(idx,simTime)).toFixed(0)} kpc out`;
@@ -6717,7 +6708,6 @@ window.GALAXIES = {
     const TOUR_RACE_MYR=400; // how long the 'Which star laps more?' race runs
     const TOUR_A0_LOW_DEX=0.1; // 'MOND's one dial' wants a0 within this of the slider's left end (0.1 × 10⁻¹⁰ m/s²)
     const TOUR_HALO_BACK_FRACTION=0.9; // 'Put the halo back' wants at least this share of the fitted halo mass
-    const TOUR_BOB_WATCH_MYR=200; // 'Turn it on its side' ticks only after this much playing, so its result has been seen
     // A predict-first card's done message: 'You called it: …' after the right answer, otherwise the same explanation.
     const tutorialCalled=(answer,text)=>tutorialFlags.prediction===answer?'You called it: '+text:text.charAt(0).toUpperCase()+text.slice(1);
     const TOURS={
@@ -6726,7 +6716,7 @@ window.GALAXIES = {
          checks:{scanNear:()=>tutorialFlags.scan0,scanMid:()=>tutorialFlags.scan1,scanFar:()=>tutorialFlags.scan2},
          doneText:'Spotted: all the way out, the measured speeds stay well above the visible-matter prediction. Press Next to test an explanation.',
          text:'Each white point is a measured orbital speed, with its error bar. The cyan dashed line is the speed Newtonian gravity predicts from the visible matter alone (the stars and gas).',
-         action:'Move your mouse (or slide your finger) slowly across the right half of the graph, from the middle to the far edge, reading the speeds. Do the white points stay above the cyan line?'},
+         action:'Slide your mouse (or finger) slowly along the right half of the graph, reading the speeds. Do the white points stay above the cyan line?'},
         {id:'removeHalo',nfw:true,target:'massSlider',cardSlider:{massSlider:'curvePlot'},gesture:'zero',allow:['visibleMatterOnly'],watch:['curvePlot:Watch the orange line'],title:'Take the dark matter away',
          predict:{question:'Predict first: with no dark matter at all, what will the orange line do on the right of the graph?',options:['Drop to the cyan line','Stay at the white points','Rise even higher'],answer:0},
          doneText:()=>tutorialCalled(0,'with no halo, the model is the visible matter alone, so the orange line drops onto the cyan line, far below the measured speeds.'),
@@ -6737,16 +6727,12 @@ window.GALAXIES = {
          text:'In the dark matter idea, a halo is a vast, roughly spherical cloud of unseen matter around the galaxy. Its extra gravity raises the orbital speeds, most noticeably far out, where the visible matter thins.',
          action:'Drag Halo mass to the right until the orange line climbs up to the white points on the right of the graph.'},
         {id:'haloShape',nfw:true,target:'scaleSlider',cardSlider:{scaleSlider:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['curvePlot:Watch the left of the orange line'],title:'Pack the halo in or spread it out',
-         text:'The scale radius, rₛ, sets how centrally concentrated the halo is, while its mass, M₂₀₀, stays fixed. A compact halo pulls hardest near the centre.',
+         text:'The scale radius sets how tightly the dark matter is packed towards the centre, while the halo’s total mass stays the same. A compact halo pulls hardest near the centre.',
          action:'1. Drag Scale radius left: the inner (left) part of the orange line rises. 2. Drag it right: that part falls.'},
-        {id:'haloNumbers',nfw:true,halo:true,cardRight:true,scrollPad:130,target:'haloRadiusCard',gesture:'click',tag:'1 · Open',also:['haloScaleCard:2 · Open','haloConcentrationCard:3 · Open'],title:'Read the halo’s numbers',
-         checks:{haloRadiusCard:()=>tutorialFlags.haloRadiusCard,haloScaleCard:()=>tutorialFlags.haloScaleCard,haloConcentrationCard:()=>tutorialFlags.haloConcentrationCard},doneText:'All three read: each value updates as you move the halo sliders.',
-         text:'These cards describe your halo. r₂₀₀ is its conventional outer edge, and the concentration, c = r₂₀₀ ÷ rₛ, measures how centrally packed it is.',
-         action:'1. Hover over (or tap) Halo radius. 2. Then Scale radius. 3. Then Concentration.'},
         {id:'fit',nfw:true,mode:'preset',target:'massSlider',cardSlider:{massSlider:'curvePlot',scaleSlider:'curvePlot'},gesture:'adjust',tag:'1 · Drag',also:['scaleSlider:2 · Drag'],watch:['chiBadge:χ² (lower is better)'],title:'Score your fit',
          checks:{massSlider:()=>Number(massSlider.value)!==tutorialStart.mass&&shownRedChi>=tutorialChiGoal(),scaleSlider:()=>Number(scaleSlider.value)!==tutorialStart.scale,
            chiGoal:()=>tutorialLatched.massSlider&&tutorialLatched.scaleSlider&&shownRedChi<tutorialChiGoal()},doneText:'Fitted by hand: your halo now reproduces the measured speeds closely.',
-         text:'χ² (yellow box) scores the fit. It adds up the squared gaps between the orange line and the white points, each measured in error bars. The badge shows χ²ᵣ, which is roughly that total per point, and about 1 is as close as the error bars allow.',
+         text:'χ² (yellow box) scores the fit. The grey bars under the graph show how many error bars each point misses by, and χ² adds up their squares. The badge shows χ²ᵣ, roughly that total per point: about 1 is as close as the error bars allow.',
          action:'1. Drag Halo mass until the yellow box no longer reads Close fit. 2. Drag Scale radius and watch χ² respond. 3. Fine-tune both until it reads Close fit again.'},
         {id:'mond',target:'modelBar',gesture:'switch',tag:'Choose MOND',watch:['chiBadge:Compare χ²'],keepWatch:true,title:'Test a rival idea',
          text:'MOND (Modified Newtonian Dynamics) has no dark matter at all. It changes the law of gravity instead, with a boost that’s small where gravity is strong and grows as gravity weakens. Deeper gold on the graph means a bigger boost.',
@@ -6762,7 +6748,7 @@ window.GALAXIES = {
          action:'1. Drag a₀ all the way to the left. 2. Press Measured value to put it back.',
          doneText:()=>tutorialCalled(0,'with a smaller a₀, gravity must be weaker before MOND boosts it, so the boost shrinks and the orange line sinks towards the cyan line. The measured a₀ comes from 153 SPARC galaxies (McGaugh, Lelli & Schombert 2016).')},
         {id:'bestFit',mond:true,mode:'preset',target:'bestFitWrap',gesture:'click',tag:'Turn on',watch:['chiBadge:Watch χ²','mlStat:M/L','tiltStat:Tilt'],keepWatch:true,title:'Give both their best shot',
-         text:'Three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (their mass per unit of light), the distance and the tilt. This switch lets each model move them, but every step away from the usual value costs points, and none can go past 3 times its published uncertainty.',
+         text:'Telescopes measure starlight, not mass, so three inputs are uncertain for every galaxy: the stars’ mass-to-light ratio (M/L, their mass per unit of light), the distance and the tilt. This switch lets each model adjust them, but every step away from the published value costs points, and none can go past 3 times its uncertainty.',
          action:'Turn on Best realistic fits (blue box). Watch χ², M/L and tilt change.'},
         // Watching the simulation: these steps run inside fullscreen (fs), where the tour card follows.
         {id:'fsEnter',given:['toggleFullscreen'],nfw:true,viewPanel:true,target:'toggleFullscreen',gesture:'click',tag:'1 · Fullscreen',also:['fsPlay:2 · Play'],freeCamera:true,title:'Now watch it happen',
@@ -6785,10 +6771,6 @@ window.GALAXIES = {
          action:'Press ▶ Play and watch the lap counts on the two ringed stars.',
          done:()=>tutorialFlags.prediction!=null&&tutorialPlayedMyr>=TOUR_RACE_MYR,
          doneText:()=>tutorialFlags.prediction===0?'You called it: at similar speeds, the inner star’s much shorter lap means it laps far more often. This is differential rotation.':'The inner star wins. At similar speeds, the outer star’s lap (2πr) is about four times longer, so the inner star finishes several laps for each of the outer star’s. This is differential rotation.'},
-        {id:'fsTilt',fs:true,viewPanel:true,marks:['tilt'],target:'viewEdgeOn',tag:'1 · Edge-on',also:['fsPlay:2 · Keep playing'],gesture:'click',title:'Turn it on its side',
-         text:'Edge-on, the disk is a thin line. The ringed star bobs above and below it as it orbits.',
-         action:'1. Press Edge-on. 2. Press ▶ Play and watch the ringed star’s height.',
-         checks:{viewEdgeOn:()=>edgeOn(controls.goal.phi),fsPlay:()=>playing&&tutorialPlayedMyr>=TOUR_BOB_WATCH_MYR},doneText:'Up, down, up: one bob per lap here, because this model’s pull is spherical. In a real, flat disk, the disk’s own pull makes stars bob faster than they orbit.'},
         {id:'fsTrack',fs:true,target:'fsTrack',gesture:'click',tag:'Type a number',title:'Follow any star',
          checks:{fsTrack:()=>trackedStar>=0},doneText:'Tracked: its label shows its laps, its speed, and its distance from the centre (its height above the disk when edge-on).',
          text:'Every star has a number: star 1 starts nearest the centre. A ringed star shows its laps, speed and distance as it orbits.',
@@ -6801,14 +6783,11 @@ window.GALAXIES = {
          done:prev=>{const k=firstEscaper();return Number(massSlider.value)===0&&k>=0&&prev<escapeTimeByStar[k]&&simTime>=escapeTimeByStar[k];},doneText:()=>tutorialCalled(0,'the outer stars move too fast for the visible matter’s gravity alone to hold them, so they fly outwards and escape.')},
         {id:'fsFullHalo',fs:true,nfw:true,halo:true,viewPanel:true,target:'fsRestart',gesture:'click',tag:'1 · Restart',also:['viewFullHalo:2 · Full halo'],title:'Put the halo back, and step back',
          checks:{fsRestart:()=>tutorialFlags.restartHalo,viewFullHalo:()=>tutorialFlags.fullHalo},doneText:'Zoomed out: the whole visible galaxy is that bright speck, deep inside its halo.',
-         text:'With the halo restored, the stars stay bound. The sphere marks the halo’s edge, r₂₀₀; the bright speck at its centre is the entire visible galaxy.',
+         text:'With the halo restored, the stars stay bound. The sphere marks where the halo is conventionally said to end; the bright speck at its centre is the entire visible galaxy.',
          action:'1. Press Restart: the stars stay put. 2. Press Full halo to zoom out.'},
         {id:'galaxies',mode:'preset',target:'galaxyMenu',gesture:'click',tag:'Choose a galaxy',watch:['galaxyProfile:Its profile'],keepWatch:true,title:'Try another galaxy',
-         text:'Each galaxy has its own measured speeds and mass model. The profile card (yellow box) gives its type, its distance and how its visible mass splits between stars and gas.',
+         text:'Each galaxy has its own measured speeds and mass model. The profile card (yellow box) gives its type, its distance and how its visible mass splits between stars and gas. Neither idea wins everywhere: NGC 3109, a small gas-rich galaxy, is fitted better by MOND.',
          action:'Open the Galaxy menu (blue box) and pick another galaxy.'},
-        {id:'ml',mode:'preset',target:'mlInfoBtn',gesture:'click',tag:'Hover or tap',title:'How heavy are the stars?',
-         text:'Telescopes measure light, not mass. The mass-to-light ratio converts one into the other, and its real uncertainty is why the best fits may vary it.',
-         action:'Hover over (or tap) the ? in the blue box.'},
         {id:'scorecard',closing:true,target:'scoreChart',gesture:'look',tag:'Read along the rows',title:'How both ideas score',
          text:'Each row is a galaxy. Each dot shows how far an idea’s curve misses: further left is closer, in the green, yellow or red band. A filled dot uses standard values and a ring the best realistic fit. The last column says which idea fits best once tuned values are paid for.',
          action:'Read along the rows in the blue box, then press Next.'},
@@ -6817,11 +6796,8 @@ window.GALAXIES = {
          action:'Read the bar in the blue box, then press Finish.'}
       ]},
       sandbox:{label:'Sandbox tutorial',steps:[
-        {id:'sbIntro',mode:'custom',target:'sandboxGroups',gesture:'look',tag:'Your galaxy’s sliders',title:'Build your own galaxy',
-         text:'Here you design the galaxy yourself: the mass of its stars and gas, and how they’re spread out.',
-         action:'Look at the three groups of sliders in the blue box, then press Next.'},
-        {id:'sbDisk',mode:'custom',target:'sbDiskMass',cardSlider:{sbDiskMass:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['massValue:Halo mass','curvePlot:Watch the cyan line'],title:'Make the disk heavier or lighter',
-         text:'The disk is the flat, rotating part that holds most of the stars. In the dark matter picture, galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows.',
+        {id:'sbDisk',mode:'custom',target:'sbDiskMass',cardSlider:{sbDiskMass:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['massValue:Halo mass','curvePlot:Watch the cyan line'],title:'Build your own galaxy',
+         text:'Here you design the galaxy: its stars, its gas and how they’re spread out. Start with the disk, the flat, rotating part that holds most of the stars. You never set the dark matter: galaxies with more stars sit in more massive halos (Moster et al. 2013), so the halo mass follows.',
          action:'Drag Disk mass up and down. Watch the cyan line and Halo mass.'},
         {id:'sbSize',mode:'custom',partPause:true,cardRight:true,target:'sbDiskScale',cardSlider:{sbDiskScale:'curvePlot',sbTruncation:'orbitPlot'},tag:'1 · Drag',also:['sbTruncation:2 · Drag'],gesture:'adjust',
          checks:{sbDiskScale:()=>sbVal('sbDiskScale')!==tutorialStart.sbDiskScale,sbTruncation:()=>sbVal('sbTruncation')!==tutorialStart.sbTruncation},doneText:'Disk reshaped and edge moved.',title:'Spread the stars out',
@@ -6833,46 +6809,28 @@ window.GALAXIES = {
         {id:'sbGas',mode:'custom',target:'sbGasMass',cardSlider:{sbGasMass:'curvePlot'},gesture:'adjust',tag:'Drag both ways',watch:['curvePlot:Watch the right of the cyan line'],title:'Add the gas',
          text:'Here the gas disk is three times wider than the stars (real gas disks extend beyond the starlight), so it matters most far out.',
          action:'Drag Gas mass up and down. Watch the right of the cyan line.'},
-        {id:'sbSummary',mode:'custom',target:'sandboxSummary',cardSlider:{sbDiskMass:'sandboxSummary'},cardSliderPhone:true,gesture:'look',watch:['sbHaloBaseline:Typical halo mass'],tag:'Watch the totals',also:['sbDiskMass:Drag this'],allow:['sandboxGroups'],title:'Check the totals',
-         text:'You never set the dark matter directly: your galaxy gets the halo typical for its stellar mass (Moster et al. 2013).',
-         action:'Drag Disk mass and watch Typical halo mass change.'},
         {id:'sbMond',mode:'custom',partPause:true,given:['optMond'],target:'optMond',gesture:'click',tag:'1 · Choose MOND',also:['sbDiskMass:2 · Drag right'],cardSlider:{sbDiskMass:'curvePlot'},watch:['curvePlot:Watch the gold zone'],title:'Where MOND steps in',
          // The default disk is already heavy enough for faint gold, so the part also needs a real drag to the right
          // (or the slider already at its top end).
          checks:{optMond:()=>mondMode,sbDiskMass:()=>mondMode&&mondFaintSomewhere()&&(sbVal('sbDiskMass')>tutorialStart.sbDiskMass||sbVal('sbDiskMass')>=Number(document.getElementById('sbDiskMass').max))},doneText:'Near a heavy disk’s centre gravity is strong, so MOND changes it only a little. Its boost grows further out.',
          text:'MOND boosts gravity everywhere, but only a little where gravity is strong. The weaker it gets, the bigger the boost, and the deeper the gold on the graph.',
          action:'1. Choose MOND. 2. Drag Disk mass to the right until the gold near the centre of the graph turns very faint.'},
-        {id:'sbMondZone3d',mode:'custom',mond:true,viewPanel:true,cardRight:true,given:['toggleMondZone'],target:'toggleMondZone',gesture:'click',tag:'Switch on',title:'MOND in your galaxy',
-         checks:{toggleMondZone:()=>mondMode&&mondZoneShown},doneText:'Dim in the middle, where your disk pulls hard, and deeper gold outwards, where MOND takes over.',
-         text:'This puts the graph’s gold onto your galaxy. The deeper the gold, the more MOND boosts gravity there.',
-         action:'Switch on Where MOND acts in the View panel.'},
-        {id:'sbMonitor',mode:'custom',nfw:true,halo:true,target:'stabilityMonitor',gesture:'look',tag:'Look at the gauge',title:'Meet the halo shape monitor',
-         text:`This monitor checks that your halo has a realistic shape, using its concentration c. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb from halos in computer simulations.`,
-         action:'Look at the monitor (blue box) and find its marker. Is it inside the shaded band? Then press Next.'},
         {id:'sbStability',mode:'custom',nfw:true,halo:true,target:'scaleSlider',cardSlider:{scaleSlider:'stabilityMonitor'},tag:'Drag to each end',watch:['stabilityMonitor:Watch the marker','stabilityChip:Warning shows here'],gesture:'adjust',title:'Break the halo',
-         text:'A very small or very large scale radius gives a halo unlike any found in simulations. The monitor turns red, but the simulation still runs.',
-         action:'Drag Scale radius to one end until the monitor turns red.'},
+         text:`The halo shape monitor (yellow box) checks your halo is realistic, using its concentration c: how tightly its dark matter is packed in. The shaded band, c from ${STABLE_C_MIN} to ${STABLE_C_MAX}, is a rule of thumb from halos in computer simulations. Outside it the monitor turns red, but the simulation still runs.`,
+         action:'Drag Scale radius to one end until the marker leaves the band and the monitor turns red.'},
         {id:'sbHalo',mode:'custom',nfw:true,target:'massSlider',cardSlider:{massSlider:'curvePlot'},tag:'1 · Drag',also:['applyObservedFit:2 · Reset'],watch:['curvePlot:Watch the orange line'],gesture:'decrease',
          checks:{massSlider:()=>Number(massSlider.value)!==tutorialStart.mass,applyObservedFit:()=>tutorialFlags.typical},doneText:'Halo back to typical. Try a heavy or light halo in fullscreen after the tour.',title:'Tune the halo yourself',
          text:'Halo mass runs from 0 to 5 × the typical halo. The stars start in balance with the typical one, so any other value unsettles them.',
          action:'1. Drag Halo mass low, then high. 2. Press Typical halo to reset it.'},
-        {id:'sbFs',given:['toggleFullscreen'],mode:'custom',nfw:true,viewPanel:true,target:'toggleFullscreen',gesture:'click',tag:'1 · Fullscreen',also:['fsPlay:2 · Play'],freeCamera:true,title:'Watch your galaxy',
-         checks:{toggleFullscreen:tutorialIsFullscreen,fsPlay:()=>playing},doneText:'Fullscreen and playing: watch for as long as you like, then press Next.',
-         text:'Now watch your own galaxy evolve.',
-         action:'1. Press Fullscreen: the tour comes too. 2. Press ▶ Play (or Space).'},
         {id:'sbOrbits',given:['toggleOrbits','toggleGas','toggleHalo','fsPlay'],fs:true,viewPanel:true,marks:['bulge'],target:'toggleOrbits',tag:'1 · Orbits on',also:['toggleGas:2 · Gas off','toggleHalo:3 · Halo off','fsPlay:4 · Play'],gesture:'click',freeCamera:true,title:'Two kinds of orbit',
          checks:{toggleOrbits:()=>orbitLines.visible,toggleGas:()=>!gasCloud.visible,toggleHalo:()=>haloHidden||Number(massSlider.value)===0,fsPlay:()=>playing||tutorialPlayedMyr>0},
-         text:'Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation.',
+         text:'Now watch your galaxy. Disk stars trace near-circles. Bulge stars (the ringed one) trace tangled loops, because the bulge is held up by its stars’ random motions, not by rotation.',
          action:'1. Switch on Orbits. 2. Switch off Gas. 3. Switch off Halo. 4. Press ▶ Play.',
-         doneText:'Circles in the disk, a tangle in the bulge.'},
-        {id:'sbFsEscape',given:['toggleEjection'],fs:true,nfw:true,viewPanel:true,marks:['escaper'],ring:true,target:'toggleEjection',tag:'1 · Ejection line on',also:['fsMassSlider:2 · Drag to 0','fsRestart:3 · Restart'],
-         checks:{toggleEjection:()=>ejectionLineShown,fsMassSlider:()=>Number(massSlider.value)===0,fsRestart:()=>tutorialFlags.restart0},gesture:'click',watch:['escape-counter:Ejected count'],title:'Starve it of dark matter',
-         text:'Remove the halo and the ringed star is the first your galaxy loses.',
-         action:'1. Switch on Ejection line. 2. Drag Halo mass to 0. 3. Press Restart and watch the ringed star.',
-         done:prev=>{const k=firstEscaper();return Number(massSlider.value)===0&&k>=0&&prev<escapeTimeByStar[k]&&simTime>=escapeTimeByStar[k];},doneText:'Lost: without dark matter, the visible matter can’t hold the outer stars.'}
+         doneText:'Circles in the disk, a tangle in the bulge.'}
       ]}
     };
     const tutorialWelcome=document.getElementById('tutorialWelcome'),tutorialCard=document.getElementById('tutorialCard');
+    document.getElementById('welcomeSteps').textContent=TOURS.main.steps.length;
     const tutorialTitle=document.getElementById('tutorialTitle'),tutorialProgress=document.getElementById('tutorialProgress');
     const tutorialText=document.getElementById('tutorialText'),tutorialTry=document.getElementById('tutorialTry');
     const tutorialBack=document.getElementById('tutorialBack'),tutorialNext=document.getElementById('tutorialNext');
@@ -6960,8 +6918,7 @@ window.GALAXIES = {
     let tutorialSliderId=null,tutorialSliderSig='';
     // The card's copy of a real slider (null when the card does not carry one).
     const tutorialCopy=id=>id&&!tutorialSliders.hidden?tutorialSliders.querySelector(`input[data-real="${id}"]`):null;
-    // cardSliderPhone: the copy is only needed on a phone, where the slider and what it changes are far apart.
-    const tutorialCarriesSliders=step=>!tutorialCard.hidden&&!!step.cardSlider&&!tutorialBlocker()&&!(step.cardSliderPhone&&!tutorialPhone());
+    const tutorialCarriesSliders=step=>!tutorialCard.hidden&&!!step.cardSlider&&!tutorialBlocker();
     function tutorialCardSliderId(){
       const step=tutorialStep();
       if(!tutorialCarriesSliders(step))return null;
@@ -7034,7 +6991,7 @@ window.GALAXIES = {
     }
     function tutorialPageBlocker(){
       const step=tutorialStep(),fullscreen=tutorialIsFullscreen();
-      if(!step.fs&&fullscreen&&!orbitPlot.contains(document.getElementById(step.target))&&!/^(fsEnter|sbFs)$/.test(step.id)){
+      if(!step.fs&&fullscreen&&!orbitPlot.contains(document.getElementById(step.target))&&step.id!=='fsEnter'){
         const viewClosed=viewPanel.classList.contains('collapsed');
         return{target:viewClosed?viewToggle:fsBtn,gesture:'click',say:'Leave fullscreen first: press Esc. '};
       }
@@ -7202,10 +7159,9 @@ window.GALAXIES = {
       const anchor=document.getElementById('controlsAnchor'),inPlots=tutorialPlots.contains(target);
       if(tutorialBar&&innerWidth>960&&!document.fullscreenElement&&(tutorialBar.contains(target)||inPlots)){
         top=anchor.getBoundingClientRect().top+y-56;
-        // A target in the plots (e.g. the halo numbers): scroll on until it is in view, but no further than keeps the bar
-        // on screen. scrollPad leaves room below for boxes that open on hover (the halo cards' explainers).
+        // A target in the plots: scroll on until it is in view, but no further than keeps the bar on screen.
         const low=inPlots?target:null;
-        if(low){const r=low.getBoundingClientRect(),need=r.bottom+y-innerHeight+16+(step.scrollPad||0);if(need>top)top=Math.min(need,r.top+y-64-tutorialBar.offsetHeight);}
+        if(low){const r=low.getBoundingClientRect(),need=r.bottom+y-innerHeight+16;if(need>top)top=Math.min(need,r.top+y-64-tutorialBar.offsetHeight);}
       }
       // Phones: when the control (or what its card slider changes) and everything else the card rings fit between the
       // top menu and the tour card together, scroll so they are all in view at once.
@@ -7276,9 +7232,9 @@ window.GALAXIES = {
       tutorialSpotlight.classList.remove('is-revisit');tutorialSpotlight.classList.add('is-complete');
       updateTutorialNextGate();
     }
-    // The 'press Fullscreen' steps cannot be skipped with Next: the steps after them need fullscreen.
+    // The 'press Fullscreen' step cannot be skipped with Next: the steps after it need fullscreen.
     function updateTutorialNextGate(){
-      const step=tutorialStep(),gated=/^(fsEnter|sbFs)$/.test(step.id)&&!tutorialIsFullscreen();
+      const step=tutorialStep(),gated=step.id==='fsEnter'&&!tutorialIsFullscreen();
       tutorialNext.disabled=gated;
       tutorialNext.title=gated?'Press Fullscreen to carry on':'';
     }
@@ -7862,7 +7818,6 @@ window.GALAXIES = {
       tutorialSpotlight.classList.add('is-reached');
       // Spot the puzzle needs all three stretches of the graph's right half (where the gap is) to be visited.
       if(tutorialStep().id==='puzzle'&&x>r.left+r.width*.5)tutorialFlags['scan'+Math.min(2,Math.floor((x-r.left-r.width*.5)/(r.width/6)))]=true;
-      if(e.type==='pointerdown')completeTutorialAction('sbMonitor','Found it. Next, push the marker out of the band.');
     }
     window.addEventListener('pointermove',tutorialPointerReach,{capture:true,passive:true});
     window.addEventListener('pointerdown',tutorialPointerReach,{capture:true,passive:true});
@@ -8017,9 +7972,6 @@ window.GALAXIES = {
       }
       tutorialLastScale=value;
     });
-    document.querySelectorAll('#haloMetrics .halo-metric').forEach(metric=>{
-      metric.addEventListener('explainerread',()=>{tutorialFlags[metric.id]=true;});
-    });
     visibleMatterOnly.addEventListener('click',()=>{
       if(!mondMode)completeTutorialAction('removeHalo','Halo removed: the orange line now shows visible matter only.');
       tutorialLastMass=Number(massSlider.value);
@@ -8038,7 +7990,6 @@ window.GALAXIES = {
     fullHaloBtn.addEventListener('click',()=>{tutorialFlags.fullHalo=true;});
     // Restart (fullscreen corner panel): back to 0 Myr and play, so a new halo can be watched from the start.
     document.getElementById('fsRestart').addEventListener('click',()=>{tutorialFlags[Number(massSlider.value)===0?'restart0':'restartHalo']=true;onSliderInput(0);setPlaying(true);});
-    document.getElementById('mlInfoBtn').addEventListener('explainerread',()=>completeTutorialAction('ml','Explainer read.'));
     // 'Drag Disk (or Gas) mass up and down': done once it has moved at least TOUR_BOTH_WAYS_FRACTION of the track each way
     // from where the card started (or reached that end of the track).
     const TOUR_BOTH_WAYS_FRACTION=0.05;
@@ -8059,7 +8010,6 @@ window.GALAXIES = {
         if(dir.down&&dir.up)completeTutorialAction(feedback[0],feedback[1]);else renderTutorialTry();
       }
       if(input.id==='sbBulgeMass'&&Number(input.value)>0)completeTutorialAction('sbBulge','Bulge added: the inner orbits speed up.');
-      completeTutorialAction('sbSummary','Totals updated: the typical halo follows the mass of the stars.');
     }));
     window.addEventListener('pointerup',()=>tutorialSpotlight.classList.remove('is-interacting'));
     window.addEventListener('pointercancel',()=>tutorialSpotlight.classList.remove('is-interacting'));
@@ -8102,6 +8052,7 @@ window.GALAXIES = {
     function showTutorialDone(){
       (tutorialIsFullscreen()?orbitPlot:document.body).appendChild(tutorialDone);
       tutorialDone.classList.remove('is-leaving');tutorialDone.hidden=false;
+      document.getElementById('tutorialDoneQuiz').hidden=tutorialIsFullscreen(); // the quiz is a page, hidden behind fullscreen
       document.getElementById('tutorialDoneClose').focus({preventScroll:true});
       clearTimeout(tutorialDoneTimer);tutorialDoneTimer=setTimeout(closeTutorialDone,TUTORIAL_DONE_MS);
     }
@@ -8111,6 +8062,7 @@ window.GALAXIES = {
       setTimeout(()=>{tutorialDone.hidden=true;tutorialDone.classList.remove('is-leaving');},calmMotion()?0:400);
     }
     document.getElementById('tutorialDoneClose').addEventListener('click',closeTutorialDone);
+    document.getElementById('tutorialDoneQuiz').addEventListener('click',()=>{closeTutorialDone();pageLink('quiz').click();});
     tutorialDone.addEventListener('click',e=>{if(e.target===tutorialDone)closeTutorialDone();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tutorialDone.hidden){e.stopPropagation();closeTutorialDone();}},{capture:true});
     // The main tour's last step offers the sandbox tour; pressing it opens the Custom Sandbox.

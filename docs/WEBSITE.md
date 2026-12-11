@@ -83,10 +83,11 @@ off, already playing, fullscreen, the ejection line, MOND chosen) count as done.
 Next from the sandbox tour's last card in the full tour leaves fullscreen before
 Wrapping up opens. Finishing a tour (Finish on its last card, not Skip) shows a short
 "Tutorial complete!" box with three stars orbiting a green tick (visual only);
-it closes on its button, a tap outside it, Esc, or by itself after 9 s.
+it closes on its "Start exploring" button, a tap outside it, Esc, or by itself after 9 s. Its
+"Take the quiz" button opens the Quiz page, so the tour ends on the before/after quiz (hidden
+when the tour ends in fullscreen, where the page can't be seen).
 
-On phones (600 px wide or less) the tour adapts: the halo slider cards (and the
-sandbox totals card) carry their slider on the card and scroll to the graph, a
+On phones (600 px wide or less) the tour adapts: the halo slider cards carry their slider on the card and scroll to the graph, a
 card's control and everything it rings are scrolled into view together when they
 fit above the card, the View panel opens by itself on cards that use it, and in
 fullscreen the View panel and the halo slider panel show only the rows the card
@@ -95,8 +96,8 @@ off the right edge.
 
 On every screen size, when a value the card says to watch (χ², M/L, tilt, halo mass) is off
 screen or under the card, a live copy of it sits on the card in a yellow dashed box
-(`TUTORIAL_READOUTS`), so the sandbox's "Make the disk heavier or lighter" shows the halo mass
-without scrolling.
+(`TUTORIAL_READOUTS`), so the sandbox's first card, "Build your own galaxy", shows the halo mass
+without scrolling. The copies go when the card changes.
 
 The tutorial offer appears the first time the Simulator page opens in each page
 load, not over the opening story. "I've been here before" closes it for the rest
@@ -399,7 +400,7 @@ Next to the orbit timeline, "Track a star" takes a star number and rings that
 star in the 3D view with its laps round the centre since 0 Myr, speed and
 distance from the centre; with the view within 0.2 rad (about 11°) of edge-on,
 the distance is replaced by the star's height above or below the disk, its
-bob, as in the tour's edge-on card (also in the fullscreen corner panel, beside the round Play and
+bob (also in the fullscreen corner panel, beside the round Play and
 Restart buttons). It only reads the computed orbits. Choosing another galaxy or the sandbox clears it, since star N
 is then a different star.
 
@@ -409,7 +410,7 @@ Model setup heading. The tours do not reset or change simulator settings.
 While a card is open, every simulator control it does not name is locked
 (inert and dimmed), and so are the top menu and the 3D camera's drag and zoom
 (except from "Now watch it happen" until Face-on is done on "Look down on the
-disk", and on the sandbox tour's "Watch your galaxy" and "Two kinds of orbit",
+disk", and on the sandbox tour's "Two kinds of orbit",
 where the camera moves as normal and Reset, Face-on, Edge-on and Full halo are
 free too); when something is in the way, only
 the control that fixes it is free. Playback speed, the info (?) buttons and the
@@ -418,13 +419,12 @@ the box opens right beside its control, and if an opened info box would sit
 under the tutorial card, the card moves to the other side. Ending or
 skipping the tour unlocks everything. Instructions with several actions show
 one numbered action at a time.
-The main tutorial's 22 steps start from the mass discrepancy in the rotation curve ("Spot the mass discrepancy")
+The welcome offer gives the tour's length ("19 short steps", filled in from the step list). The main tutorial's 19 steps start from the mass discrepancy in the rotation curve ("Spot the gap")
 (measured speeds stay above the visible-matter prediction; the pointer must
 cover all three stretches of the graph's right half), then remove and
 restore the halo (adding it back is done once the model reaches 90% of the
 measured speeds over the outer third of the points), change its shape (at least 2 kpc left, then 2 kpc back right,
-`TOUR_SCALE_MOVE_KPC`, so the jump when the thumb is grabbed off-centre never counts), open all three halo cards (r200, scale
-radius, concentration), then fit the halo by hand: break the fit with Halo
+`TOUR_SCALE_MOVE_KPC`, so the jump when the thumb is grabbed off-centre never counts), then fit the halo by hand: break the fit with Halo
 mass, then tune both sliders until the badge reads Close fit (Fit halo to
 data stays locked; if the last card left the fit off already, part 1 just asks for a drag). For a galaxy whose published halo fit is not Close, the goal
 is χ²ᵣ within 1.25 × that fit's value. Then it compares MOND, has the visitor turn its one dial, a₀ ("MOND's one dial"), and its best-fit
@@ -435,11 +435,10 @@ predict which of two ringed stars will finish more laps (Play stays locked
 until a prediction is chosen), then watch them race (live lap counts and
 speeds show differential rotation on a flat rotation curve; the lap counts start at zero when the race card
 opens, so they cannot give the answer away, and start again if the clock is taken back; with less than the race's
-400 Myr (`TOUR_RACE_MYR`) left on the clock, choosing a prediction takes it back to 0 Myr), turn edge-on to see a ringed star bob
-through the thin disk (it ticks after 200 Myr of playing, `TOUR_BOB_WATCH_MYR`, so the bob has been seen), type a number in the Star # box to follow any star, switch on the ejection line, remove the halo and follow
+400 Myr (`TOUR_RACE_MYR`) left on the clock, choosing a prediction takes it back to 0 Myr), type a number in the Star # box to follow any star, switch on the ejection line, remove the halo and follow
 the first star to cross it (the ejection line is drawn in red), then restore the halo (to at least 90% of the fitted
 halo mass, `TOUR_HALO_BACK_FRACTION`, since a smaller halo still loses stars) and zoom out to the full halo.
-It ends with the Galaxy menu, the mass-to-light explainer, the Scorecard
+It ends with the Galaxy menu (whose card points to NGC 3109 as a galaxy MOND fits better), the Scorecard
 (read along the chart's rows, `#scoreChart`, then press Next) and the all-175 bar (`#allGalaxies`: a close fit is consistent with an idea but doesn't prove it, and the next page has the rest of the evidence). The rings and labels are tutorial aids drawn from the
 already computed trajectories; they never change the simulation. Watch steps
 tick themselves off once the camera, layers or clock reach the right state. An animated pointer shows where to go on
@@ -473,12 +472,12 @@ panel or the fullscreen slider box covers it (open info boxes are not dimmed). B
 can be done. On screens wider than 700 px every card shows all its text without
 scrolling: a card too long for its space widens step by step (to 540 px at
 most), and in fullscreen can also grow up to just below the view buttons. On
-phones the card keeps its full-width layout and scrolls if it must. A second, 14-step Sandbox tutorial covers
-the Custom Sandbox: the disk, bulge and gas sliders, the totals list, the
-halo shape monitor (what it reads, then pushing a halo out of range; at an end of the slider that is still
+phones the card keeps its full-width layout and scrolls if it must. A second, 8-step Sandbox tutorial covers
+the Custom Sandbox: the disk (with the typical halo following its mass), bulge and gas sliders, where MOND
+steps in, the halo shape monitor (what it reads and pushing a halo out of range, on one card; at an end of the slider that is still
 in range, the card says to try the other end), the
-halo sliders (the disk and gas cards need a drag of at least 5% of the track each way), and a fullscreen chapter (disk circles versus tangled bulge
-orbits, then the first star lost without dark matter). It follows on from the simulator
+halo sliders (the disk and gas cards need a drag of at least 5% of the track each way), and a last card in fullscreen (disk circles versus tangled bulge
+orbits; when not yet fullscreen, the card's first instruction asks for it). It follows on from the simulator
 tutorial in the full guided tour, or starts from the Sandbox tutorial button on
 the simulator tutorial's last step (which opens the Custom Sandbox), or from the
 Simulator tutorial button, which reads "Sandbox tutorial" while the sandbox is
@@ -497,8 +496,7 @@ the left and right arrow keys always navigate the tour while it is open, even
 when the last control used (a slider, the Galaxy menu, a button) still has
 focus; only a text box being typed in keeps them, and up and down still move a
 focused slider. The highlight on a slider step rings the slider together with
-its label row (name and value) and its description; the sandbox tutorial's first
-card boxes the slider groups with no pointer. Outside the tour, in fullscreen only, the arrows
+its label row (name and value) and its description. Outside the tour, in fullscreen only, the arrows
 step the time by 50 Myr (hold to scrub). During the tutorial, the Visible matter only shortcut appears after
 the halo mass is first moved to zero; skipping the tutorial makes it available.
 In MOND mode the halo mass and scale radius sliders (and their fullscreen
@@ -568,8 +566,8 @@ halo card's note pulls out below the card like a drawer, over the content
 beneath, so the page never reflows. The collapsed View panel is its open
 panel clipped down to the "View" pill, so opening grows the pill into the
 panel. Only opacity, transform and clip-path animate. Lite visuals chosen
-in Settings and reduced motion make it a plain, instant show and hide. In the tutorial, an explainer counts as read only once it has
-stayed open for 1.5 s (`HOVER_OPEN_DELAY_MS`, `EXPLAINER_READ_MS`). While a
+in Settings and reduced motion make it a plain, instant show and hide. A hover explainer opens only once the mouse has rested on it for 0.35 s
+(`HOVER_OPEN_DELAY_MS`). While a
 tutorial card is up, the page is dimmed except for every control the card
 names and any explainer it has opened.
 
