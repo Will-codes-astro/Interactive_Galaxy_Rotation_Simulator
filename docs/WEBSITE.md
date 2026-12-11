@@ -152,7 +152,10 @@ visual aid only. While the figure sits beside the steps (901 px and wider), it b
 story's order as each step reaches the reading line: the prediction line (Prediction), then the
 measured points and a neutral white gap labelled "the gap" (Observation), then the gap takes the
 title's violet-to-gold "missing mass" colours and is labelled "unseen mass?" (violet) and
-"stronger gravity?" (gold) (Hypotheses; stage `s-ideas`, added 26 Nov 2026). The step being read
+"stronger gravity?" (gold) (Hypotheses; stage `s-ideas`, added 26 Nov 2026). The neutral gap and its label fade
+out over 0.9 s as the answers fade in; if Hypotheses arrives while they are still fading in (always under
+the steps, where the stages play in a row), they go at once (`pf-skip-gap`) so "the gap" never flashes up
+(fixed 11 Dec 2026). The step being read
 is lit (its number filled blue) and the others dim; the rail between passed numbers turns blue.
 In the narrow layout the stages play in turn when the figure scrolls in.
 

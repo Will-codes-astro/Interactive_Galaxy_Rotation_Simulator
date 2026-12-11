@@ -237,12 +237,12 @@
   "text": "Question"
  },
  {
-  "id": "7eaca87c07",
+  "id": "9124e23b06",
   "kind": "html",
   "page": "puzzle",
   "section": "Galaxy rotation and the missing mass problem",
   "label": "Description",
-  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>In the dark matter idea, each galaxy sits inside a huge, roughly round cloud of unseen matter that reaches far beyond its stars. It would give out no light, so only its gravity could give it away. No detection has been confirmed yet. One experiment saw a possible hint in 2026, but it could still be a fluke. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Short for Modified Newtonian Dynamics. It’s the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
+  "text": "How well do <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-halo\">dark matter halos</button><span class=\"term-def\" id=\"gl-halo\" role=\"note\" hidden>In the dark matter idea, each galaxy sits inside a huge, roughly spherical cloud of unseen matter that reaches far beyond its stars. It would give out no light, so only its gravity could give it away. No detection has been confirmed yet. One experiment saw a possible hint in 2026, but it could still be a fluke. <a href=\"#ideaHalo\">More on dark matter halos</a></span></span> and <span class=\"term\"><button type=\"button\" class=\"term-btn\" aria-expanded=\"false\" aria-controls=\"gl-mond\">MOND</button><span class=\"term-def\" id=\"gl-mond\" role=\"note\" hidden>Short for Modified Newtonian Dynamics. It’s the idea that there’s no extra matter at all. Instead, gravity is stronger than Newton’s law says wherever it is very weak (Milgrom 1983). <a href=\"#ideaMond\">More on MOND</a></span></span> reproduce the measured rotation curves of real galaxies, and can an interactive simulator help non-specialists understand the missing mass problem?"
  },
  {
   "id": "d2bdadc196",
@@ -438,12 +438,12 @@
   "text": "How are speeds that far out measured?"
  },
  {
-  "id": "53fc163e5c",
+  "id": "017b6a9c72",
   "kind": "html",
   "page": "puzzle",
   "section": "They don’t",
   "label": "Paragraph",
-  "text": "Using the Doppler shift. Gas moving towards us looks slightly bluer and gas moving away looks slightly redder, and the size of the shift gives the speed. Cold hydrogen gas gives off a faint radio glow at a wavelength of 21 cm, and it reaches far beyond the stars, so speeds can be measured much further out than starlight allows (Lelli, McGaugh &amp; Schombert 2016)."
+  "text": "Using the Doppler shift. Gas moving towards us looks slightly bluer and gas moving away looks slightly redder, and the size of the shift gives the speed. Neutral hydrogen gas gives off faint radio waves at a wavelength of 21 cm, and it reaches far beyond the stars, so speeds can be measured much further out than starlight allows (Lelli, McGaugh &amp; Schombert 2016)."
  },
  {
   "id": "06f1092964",
@@ -783,12 +783,12 @@
   "text": "What is a dark matter halo?"
  },
  {
-  "id": "b5690cc989",
+  "id": "86ee6e0b13",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "Dark matter is a proposed kind of matter that gives out no light, so we could only ever detect it through its gravity. In this idea, every galaxy sits inside a halo, a huge and roughly round cloud of dark matter that reaches far beyond its stars."
+  "text": "Dark matter is a proposed kind of matter that neither gives out nor absorbs light, so we could only ever detect it through its gravity. In this idea, every galaxy sits inside a halo, a huge, roughly spherical cloud of dark matter that reaches far beyond its stars."
  },
  {
   "id": "fda5292cae",
@@ -879,20 +879,20 @@
   "text": "What could dark matter be?"
  },
  {
-  "id": "0ea0130983",
+  "id": "5831ba185b",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "<b>Probably not just dim ordinary matter.</b> Cold gas, dead stars or black holes would all show up in other ways. Searches for dark, star-sized objects, which briefly brighten a background star as they pass in front of it, found far too few of them (Bertone &amp; Hooper 2018). The cosmic microwave background (the oldest light in the Universe) also allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
+  "text": "<b>Probably not just dim ordinary matter.</b> Cold gas, stellar remnants (white dwarfs and neutron stars) or black holes would all show up in other ways. Microlensing searches for dark objects with the mass of a star, which briefly brighten a background star as their gravity bends its light, found far too few of them (Bertone &amp; Hooper 2018). The cosmic microwave background (the oldest light in the Universe) also allows only about a sixth of all matter to be ordinary (Planck Collaboration 2020)."
  },
  {
-  "id": "b240010e90",
+  "id": "1f3869e93e",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "<b>So most ideas are a new kind of particle</b> that barely interacts with light or ordinary matter. Detectors deep underground have been looking for one for decades, but none has given a confirmed signal yet (Bertone &amp; Hooper 2018). The closest so far is LZ’s single unexplained event in 2026, still too weak to count as a discovery (LZ Collaboration 2026)."
+  "text": "<b>So the leading idea is a new kind of particle</b> that interacts with light and ordinary matter barely or not at all, except through gravity. Detectors deep underground have been looking for one for decades, but none has given a confirmed signal yet (Bertone &amp; Hooper 2018). The closest so far is LZ’s single unexplained event in 2026, still too weak to count as a discovery (LZ Collaboration 2026)."
  },
  {
   "id": "9448c70f7a",
@@ -903,12 +903,12 @@
   "text": "A known weakness: the cusp–core problem"
  },
  {
-  "id": "c75bd53dd0",
+  "id": "841cbb1114",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "In many small, faint galaxies the speeds near the centre rise more gently than an NFW halo’s steep, dense middle (its “cusp”) allows. They suggest a flatter middle, or “core”, instead (de Blok 2010). Some astronomers think exploding stars could stir the dark matter enough to flatten its centre, but that’s still debated."
+  "text": "In many small, faint galaxies the speeds near the centre rise more gently than an NFW halo’s steep, dense middle (its “cusp”) allows. They suggest a flatter middle, or “core”, instead (de Blok 2010). One proposed fix is supernova feedback: repeated bursts of supernovae blow gas out of the centre, and the sudden loss of its gravity lets the dark matter spread out too, flattening the cusp. Whether this works in every galaxy is still debated (de Blok 2010)."
  },
  {
   "id": "b01cc403e5",
@@ -927,12 +927,12 @@
   "text": "<b>Key:</b> \\(v\\) = a star’s orbit speed; \\(r\\) = its distance from the centre; \\(m\\) = the star’s mass; \\(M(r)\\) = the mass inside radius \\(r\\); \\(G\\) = the gravitational constant, \\(6.67\\times10^{-11}\\ \\text{N m}^2\\,\\text{kg}^{-2}\\); \\(\\rho\\) = density (mass per cubic metre); \\(\\Delta r\\) = a thin step outwards, and \\(\\Delta M\\) = the mass in it; \\(\\rho_s\\) and \\(r_s\\) = the halo’s density scale and scale radius; \\(\\propto\\) = “is proportional to”; \\(\\ll\\) and \\(\\gg\\) = “much smaller than” and “much bigger than”."
  },
  {
-  "id": "afbedcae56",
+  "id": "c08a8b5877",
   "kind": "html",
   "page": "background",
   "section": "What is a dark matter halo?",
   "label": "Paragraph",
-  "text": "<b>1. Speed from the mass inside.</b> Gravity provides the centripetal force that keeps a star of mass \\(m\\) moving in a circle. For a round cloud of mass, only the mass inside the star’s orbit, \\(M(r)\\), pulls on it overall (Newton’s shell theorem). Set the two forces equal, then rearrange for \\(v\\):"
+  "text": "<b>1. Speed from the mass inside.</b> Gravity provides the centripetal force that keeps a star of mass \\(m\\) moving in a circle. For a spherical distribution of mass, only the mass inside the star’s orbit, \\(M(r)\\), pulls on it overall (Newton’s shell theorem). Set the two forces equal, then rearrange for \\(v\\):"
  },
  {
   "id": "c515d689cc",
@@ -1135,12 +1135,12 @@
   "text": "<b>How it keeps the outer stars fast.</b> Where gravity is strong, as it is near a galaxy’s centre, MOND gives almost exactly the same answer as Newton. Where gravity is very weak, MOND makes it stronger than Newton’s law says, and the weaker it is, the bigger the boost. Far out in a galaxy gravity is that weak, so the outer stars are pulled harder than the visible matter alone could manage, and they keep moving fast."
  },
  {
-  "id": "b7e7e5bd26",
+  "id": "dc51e62235",
   "kind": "html",
   "page": "background",
   "section": "What is MOND?",
   "label": "Paragraph",
-  "text": "<b>One number for every galaxy.</b> What counts as “very weak” is set by MOND’s constant, a<sub>0</sub> = 1.2 × 10⁻¹⁰ m/s². That’s a strength of gravity, measured in the same units as the 9.8 m/s² we feel on Earth, but about 80 billion times weaker. Every galaxy uses the same a<sub>0</sub>, so unlike the halo, MOND has nothing to tune to each one."
+  "text": "<b>One number for every galaxy.</b> What counts as “very weak” is set by MOND’s constant, a<sub>0</sub> = 1.2 × 10⁻¹⁰ m/s². That’s an acceleration, in the same units as the 9.8 m/s² of gravity at Earth’s surface, but about 80 billion times weaker. Every galaxy uses the same a<sub>0</sub>, so unlike the halo, MOND has nothing to tune to each one."
  },
  {
   "id": "3547d948fc",
@@ -2094,12 +2094,12 @@
   "text": "<span>Bulge mass, M<sub>bulge</sub></span>"
  },
  {
-  "id": "9adde539e5",
+  "id": "a28d46507d",
   "kind": "html",
   "page": "simulator",
   "section": "Bulge",
   "label": "Paragraph",
-  "text": "Mass of the round ball of stars at the centre. Zero means no bulge."
+  "text": "Mass of the dense, roughly spherical group of stars at the centre. Zero means no bulge."
  },
  {
   "id": "3923ee416f",
@@ -2953,12 +2953,12 @@
   "text": "Halo radius, r<sub>200</sub><span class=\"info-icon\" aria-hidden=\"true\">ⓘ</span><span class=\"metric-value\" id=\"haloRadius\">—</span>"
  },
  {
-  "id": "5f97f65fef",
+  "id": "60b93b0eeb",
   "kind": "html",
   "page": "simulator",
   "section": "Your NFW halo",
   "label": "Description",
-  "text": "<span><span>Halos fade out gradually, so this is the usual way to mark where one ends. Inside it, the dark matter’s average density is 200 times the Universe’s critical density (about five hydrogen atoms’ worth per cubic metre).</span></span>"
+  "text": "<span><span>Halos fade out gradually, so this is the usual way to mark where one ends. Inside it, the dark matter’s average density is 200 times the Universe’s critical density (which is itself only about five hydrogen atoms’ worth per cubic metre).</span></span>"
  },
  {
   "id": "44830dd7fe",
@@ -2969,12 +2969,12 @@
   "text": "Scale radius, r<sub>s</sub><span class=\"info-icon\" aria-hidden=\"true\">ⓘ</span><span class=\"metric-value\" id=\"haloScale\">—</span>"
  },
  {
-  "id": "1a950a3cfd",
+  "id": "f3748d2918",
   "kind": "html",
   "page": "simulator",
   "section": "Your NFW halo",
   "label": "Description",
-  "text": "<span><span>Where the halo’s density stops falling as 1/r (inside) and starts heading towards 1/r³ (outside). A small r<sub>s</sub> packs the dark matter towards the centre.</span></span>"
+  "text": "<span><span>Where the halo’s density changes from falling as 1/r (well inside) towards 1/r³ (well outside). At r<sub>s</sub> itself it falls as 1/r². A small r<sub>s</sub> packs the dark matter towards the centre.</span></span>"
  },
  {
   "id": "a6beee9d78",
@@ -3639,12 +3639,12 @@
   "text": "The Bullet Cluster"
  },
  {
-  "id": "eea664c10b",
+  "id": "39e925e262",
   "kind": "html",
   "page": "evidence",
   "section": "The Bullet Cluster",
   "label": "Paragraph",
-  "text": "<b>Seen:</b> two clusters collided. Their hot gas, which is most of the visible matter, slowed down in the middle. But the way the mass bends light from galaxies behind shows most of the mass carried on with the galaxies (Clowe et al. 2006)."
+  "text": "<b>Seen:</b> two clusters collided. Their hot gas, which is most of the visible matter, was slowed by the collision and stayed in the middle. But gravitational lensing (the way mass bends light from galaxies behind it) shows most of the mass carried on with the galaxies (Clowe et al. 2006)."
  },
  {
   "id": "b1b16226c7",
@@ -3671,12 +3671,12 @@
   "text": "The oldest light"
  },
  {
-  "id": "580b5664c1",
+  "id": "ec697c9be6",
   "kind": "html",
   "page": "evidence",
   "section": "The oldest light",
   "label": "Paragraph",
-  "text": "<b>Seen:</b> the cosmic microwave background, light left over from the early Universe, has a pattern of slightly hotter and cooler patches."
+  "text": "<b>Seen:</b> the cosmic microwave background, light left over from the early Universe, has a pattern of slightly hotter and cooler patches, differing by only about 1 part in 100,000."
  },
  {
   "id": "339d59bd38",
@@ -4452,12 +4452,12 @@
   "text": "SPARC marks an outward pull by listing \\(V_\\text{gas}\\) as negative. Squaring would turn that negative into a positive, so an outward pull would wrongly count as an inward one. \\(V_\\text{gas}\\lvert V_\\text{gas}\\rvert\\) keeps the minus sign, so in those places the gas lowers the total instead of raising it."
  },
  {
-  "id": "cf710eac4c",
+  "id": "a4450e4dcf",
   "kind": "html",
   "page": "method",
   "section": "Add up the visible matter",
   "label": "Paragraph",
-  "text": "In the Custom Sandbox you set the masses yourself, so nothing needs converting from light. The stars and the gas are flat disks that fade steadily outwards (exponential disks), and the bulge is a ball of stars (a Hernquist profile)."
+  "text": "In the Custom Sandbox you set the masses yourself, so nothing needs converting from light. The stars and the gas are flat disks that fade steadily outwards (exponential disks), and the bulge is a sphere of stars (a Hernquist profile)."
  },
  {
   "id": "fce712b0bd",
@@ -4548,12 +4548,12 @@
   "text": "<span class=\"eq\">\\[V_\\text{model}=\\sqrt{V_\\text{bar}^2+V_\\text{halo}^2}\\]</span>"
  },
  {
-  "id": "bc5b09d36d",
+  "id": "8f38ceeecc",
   "kind": "html",
   "page": "method",
   "section": "Answer A: a dark matter halo",
   "label": "Paragraph",
-  "text": "\\(M_\\text{halo}(r)\\) is the dark matter inside radius \\(r\\). For a round cloud, only that mass pulls overall (Newton’s shell theorem). In an NFW halo it is"
+  "text": "\\(M_\\text{halo}(r)\\) is the dark matter inside radius \\(r\\). For a spherical halo, only that mass pulls overall (Newton’s shell theorem). In an NFW halo it is"
  },
  {
   "id": "7334ddec62",
@@ -6184,12 +6184,12 @@
   "text": "Faint, spread-out disk"
  },
  {
-  "id": "9630fe1d8c",
+  "id": "0f74725e84",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "Every dial turned up. This is heavier than almost any spiral known, a bright, gas-stuffed giant that would need a huge halo to keep its outer stars from flying off."
+  "text": "Every dial turned up. This is heavier than almost any spiral known, a bright, gas-rich giant that would need a huge halo to keep its outer stars from flying off."
  },
  {
   "id": "a8bd6000b8",
@@ -6208,12 +6208,12 @@
   "text": "Gas-rich dwarf irregular"
  },
  {
-  "id": "9dbfba62de",
+  "id": "cb7cdaeff3",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A small, scruffy galaxy with more gas than stars. Its gravity is so weak that dark matter (or MOND) does almost all the work, which makes dwarfs some of the best tests in this project."
+  "text": "A small, irregular dwarf galaxy with more gas than stars. Its gravity is so weak that dark matter (or MOND) does almost all the work, which makes dwarfs some of the best tests in this project."
  },
  {
   "id": "20bf5ec6b1",
@@ -6224,12 +6224,12 @@
   "text": "Real example: DDO 154, where the gas outweighs the stars."
  },
  {
-  "id": "3249f486b9",
+  "id": "c9e389d368",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A lightweight with only a few billion suns of stars. Dwarfs are the most common galaxies in the Universe, but they’re faint, and their slow-spinning stars need far more pull than their stars and gas can give."
+  "text": "A dwarf galaxy with only a few billion solar masses of stars. Dwarfs are the most common galaxies in the Universe, but they’re faint, and their slow-spinning stars need far more pull than their stars and gas can give."
  },
  {
   "id": "f582bad1e1",
@@ -6248,12 +6248,12 @@
   "text": "Low surface brightness galaxy"
  },
  {
-  "id": "5aa8cbd5b7",
+  "id": "7cf0ec47ac",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A ghostly disk, with its stars spread so thinly that it barely shows up against the night sky. They give so little pull that nearly all of it must come from dark matter, or from MOND’s boost."
+  "text": "A low surface brightness disk: its stars are spread so thinly that it’s barely brighter than the night sky. They give so little pull that nearly all of it must come from dark matter, or from MOND’s boost."
  },
  {
   "id": "70732d7121",
@@ -6264,12 +6264,12 @@
   "text": "Real examples: UGC 128, and the giant Malin 1."
  },
  {
-  "id": "cee5d3aa37",
+  "id": "9bb1bd7c45",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A big, bright bulge with a smooth disk and almost no gas left. With no fuel left, it has stopped making new stars, so it sits halfway between a spiral and an elliptical."
+  "text": "A big, bright bulge in a smooth disk with almost no gas. With no gas left to form new stars, it has stopped making them, so it sits between the spirals and the ellipticals (Hubble 1926)."
  },
  {
   "id": "b6b5342a01",
@@ -6288,12 +6288,12 @@
   "text": "Bulge-heavy spiral (Sa)"
  },
  {
-  "id": "65ce6b92fa",
+  "id": "9a1c6b9741",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "The central bulge outshines the disk, so the spiral arms are tightly wound and faint. Push the bulge any further and it starts to look like an elliptical."
+  "text": "The central bulge outshines the disk, and the spiral arms are tightly wound and faint, as in Hubble’s early-type spirals (Hubble 1926). Take away nearly all its gas as well and it becomes a lenticular."
  },
  {
   "id": "c9531af963",
@@ -6312,12 +6312,12 @@
   "text": "Spiral with a bright bulge (Sb)"
  },
  {
-  "id": "eb3f164663",
+  "id": "a02ac4d25b",
   "kind": "js",
   "page": "messages",
   "section": "Classify galaxy",
   "label": "Card explanation",
-  "text": "A classic grand spiral, with a glowing central bulge wrapped in a disk of stars and gas. The bulge makes the inner stars orbit fast, so the curve rises steeply."
+  "text": "A classic spiral, with a bright central bulge inside a disk of stars and gas. The bulge makes the inner stars orbit fast, so the curve rises steeply."
  },
  {
   "id": "b4470b2b13",
@@ -7616,12 +7616,12 @@
   "text": "Simulator: Custom galaxy builder"
  },
  {
-  "id": "46fcc3d2e5",
+  "id": "2415a2c863",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Quiz question",
-  "text": "In the custom galaxy builder, if you make the bulge (the ball of stars at the centre) heavier, which part of the curve changes the most?"
+  "text": "In the custom galaxy builder, if you make the bulge (the dense, roughly spherical group of stars at the centre) heavier, which part of the curve changes the most?"
  },
  {
   "id": "119f8c4f4b",
@@ -8064,20 +8064,20 @@
   "text": "Why do most astronomers think dark matter is a new kind of particle, instead of just gas or dead stars that are too dim to see?"
  },
  {
-  "id": "d1088a5661",
+  "id": "00b2312679",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Model answer (written question)",
-  "text": "If dark matter were ordinary stuff that’s just dim, like cold gas, dead stars or black holes, it would show up in other ways. Searches for dark, star-sized objects passing in front of background stars found far too few of them. And the pattern in the cosmic microwave background only allows about a sixth of all matter to be ordinary. So most of it has to be something else, probably a new kind of particle that barely interacts with light."
+  "text": "If dark matter were ordinary stuff that’s just dim, like cold gas, stellar remnants or black holes, it would show up in other ways. Microlensing searches for dark objects with the mass of a star, passing in front of background stars, found far too few of them. And the pattern in the cosmic microwave background only allows about a sixth of all matter to be ordinary. So most of it has to be something else, probably a new kind of particle that barely interacts with light."
  },
  {
-  "id": "ae9aa2e2d9",
+  "id": "ea21c7b380",
   "kind": "js",
   "page": "messages",
   "section": "Quiz questions",
   "label": "Mark scheme point",
-  "text": "Dim ordinary matter would show up in other ways: searches for dark star-sized objects found far too few (Bertone & Hooper 2018)."
+  "text": "Dim ordinary matter would show up in other ways: microlensing searches for dark objects with the mass of a star found far too few (Bertone & Hooper 2018)."
  },
  {
   "id": "83e6079595",
